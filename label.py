@@ -44,7 +44,8 @@ for f in glob.glob("data/cohort2/*.json"):
         "lifespan_h": round((last + 3600 - t0) / 3600, 1),
         "alive_24h": int(last >= t0 + 86400), "alive_7d": int(last >= t0 + 7 * 86400),
         "dead": int((now - last) / 3600 > QUIET_H)}
-    row["qualified"] = int(row["n_trades"] >= 20 and row["n_wallets"] >= 10)
+    row["age_d"] = round((now - t0) / 86400, 1)
+    row["qualified"] = int(row["n_trades"] >= 20 and row["n_wallets"] >= 10 and 10 <= row["age_d"] <= 31)
     rows.append(row)
 
 with open("data/study/tokens.csv", "w", newline="") as f:
