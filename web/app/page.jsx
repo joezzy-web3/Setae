@@ -2,6 +2,7 @@ import Link from "next/link";
 import GeckoEngraving from "../components/GeckoEngraving";
 import MintSearch from "../components/MintSearch";
 import card from "../data/report_card.json";
+import fresh from "../data/fresh_result.json";
 
 const count = (word) => Object.values(card.signals).filter((s) => s.verdict.startsWith(word)).length;
 
@@ -18,7 +19,16 @@ export default function Home() {
             Tailproof measures which signals from a token&apos;s first 30 minutes actually tell you whether anyone
             will still be trading it tomorrow, and publishes how often it is wrong.
           </p>
-          <div className="mt-10 max-w-xl"><MintSearch /></div>
+          {fresh && (
+            <div className="sheet tilt-r mt-8 max-w-xl p-4">
+              <span className={`stamp ${fresh.verdict === "PASS" ? "solid" : ""}`}>{fresh.verdict === "PASS" ? "Passed" : "Did not pass"}</span>
+              <p className="mt-3 text-sm">
+                Frozen before the data existed, tested once on <span className="num">{fresh.primary_24h.n.toLocaleString()}</span> fresh launches:
+                the model scored <span className="num">{fresh.primary_24h.auc_model.toFixed(2)}</span> where plain volume scored <span className="num">{fresh.primary_24h.auc_volume.toFixed(2)}</span>.
+              </p>
+            </div>
+          )}
+          <div className="mt-8 max-w-xl"><MintSearch /></div>
         </div>
         <GeckoEngraving className="mx-auto w-full max-w-md fade-in" />
       </section>

@@ -1,11 +1,16 @@
 import addresses from "../../data/addresses.json";
 import selftest from "../../data/selftest.json";
+import { forwardData } from "../../lib/forward.mjs";
+
+export const revalidate = 300;
 
 export const metadata = { title: "Forward test - Tailproof" };
 const tx = (s) => `https://explorer.solana.com/tx/${s}?cluster=devnet`;
 const acct = (a) => `https://explorer.solana.com/address/${a}?cluster=devnet`;
 
-export default function Forward() {
+export default async function Forward() {
+  const { calibration: cal, rows } = await forwardData();
+  const total = rows.reduce((s, r) => s + r.scored, 0);
   return (
     <div className="pt-16">
       <p className="label">Forward test</p>
@@ -15,8 +20,44 @@ export default function Forward() {
         hashed into one Merkle root and attested on Solana. When a launch&apos;s day 2 ends, it is graded in public here,
         misses included.
       </p>
-      <section className="mt-16 rounded-[var(--radius-lg)] border border-dashed border-line-strong p-6 text-quiet">
-        Daily roots and the live calibration table appear here once the first day is complete.
+      <section className="mt-16 grid gap-8 md:grid-cols-[1fr_1.4fr]">
+        <div className="sheet tape p-6">
+          <p className="label">Scored so far</p>
+          <p className="mt-2 font-display text-6xl">{total.toLocaleString()}</p>
+          <p className="mt-2 text-sm text-quiet">launches scored live from their first 30 minutes, by the frozen model. 5 December is a warm-up; the official test counts from 6 December (UTC).</p>
+        </div>
+        <div className="sheet tilt-r p-6">
+          <p className="label">Graded so far</p>
+          {cal && cal.auc_model !== undefined ? (
+            <>
+              <p className="mt-2 font-display text-4xl">{cal.auc_model.toFixed(2)} <span className="text-quiet">vs volume</span> {cal.auc_volume.toFixed(2)}</p>
+              <p className="num mt-2 text-sm text-quiet">{cal.graded} graded · lift {cal.lift >= 0 ? "+" : ""}{cal.lift} ({cal.lift_95[0]} to {cal.lift_95[1]}) · base rate {Math.round(cal.base_rate * 100)}%</p>
+              <table className="num mt-4 w-full text-sm">
+                <thead><tr className="text-left text-quiet"><th className="font-normal">Model said</th><th className="text-right font-normal">Actually traded day 2</th><th className="text-right font-normal">Launches</th></tr></thead>
+                <tbody>{cal.buckets.map((b) => <tr key={b.bucket} className="border-t border-dashed border-line"><td className="py-1">{b.bucket}</td><td className="text-right">{Math.round(b.actual * 100)}%</td><td className="text-right">{b.n}</td></tr>)}</tbody>
+              </table>
+            </>
+          ) : (
+            <p className="mt-3 text-quiet">Grading starts 48 hours after the first scores: a launch&apos;s day 2 has to finish before it can be checked. Misses will be shown here too.</p>
+          )}
+        </div>
+      </section>
+
+      <section className="mt-16">
+        <h2 className="text-2xl">Daily roots on Solana</h2>
+        <div className="sheet mt-6 overflow-x-auto">
+          <table className="num w-full min-w-[640px] text-sm">
+            <thead><tr className="text-left"><th className="label px-4 py-3 font-normal">Day (UTC)</th><th className="label px-4 py-3 text-right font-normal">Scored</th><th className="label px-4 py-3 font-normal">Merkle root</th><th className="label px-4 py-3 font-normal">Attestation</th></tr></thead>
+            <tbody>{rows.map((r) => (
+              <tr key={r.date} className="border-t border-dashed border-line">
+                <td className="px-4 py-3">{r.date}</td>
+                <td className="px-4 py-3 text-right">{r.scored}</td>
+                <td className="px-4 py-3">{r.root ? `${r.root.root.slice(0, 12)}…` : <span className="text-quiet">day not closed yet</span>}</td>
+                <td className="px-4 py-3">{r.root?.attest_tx ? <a href={tx(r.root.attest_tx)}>on Solana ↗</a> : <span className="text-quiet">-</span>}</td>
+              </tr>))}</tbody>
+          </table>
+        </div>
+        <p className="mt-3 text-sm text-quiet">Each root commits to every score of that day before any of those launches reached day 2. Data by Coingecko API.</p>
       </section>
       {addresses && (
         <section className="mt-16">
