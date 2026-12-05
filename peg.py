@@ -44,6 +44,7 @@ def resolve(ids):
         print(f"RESOLVE {cid} status {s} | {(c or {}).get('symbol', '?').upper() if isinstance(c, dict) else '?'} | mint {mint} | solana liquidity ${f_(a.get('total_reserve_in_usd')) or 0:,.0f}")
 
 JUP = os.environ.get("JUPITER_QUOTE_URL", "https://api.jup.ag/swap/v1/quote")
+JUP_START, JUP_ERR = time.time(), []
 canon = lambda o: json.dumps(o, sort_keys=True, separators=(",", ":"))
 sha = lambda x: hashlib.sha256(x.encode()).hexdigest()
 money = lambda v: f"${v:,.0f}"                                   # liquidity
@@ -56,16 +57,15 @@ def sell_cost(mint, price, decimals, usd):
     out_mint = USDT if mint == USDC else USDC
     amount = int(usd / price * 10 ** decimals)
     url = JUP + "?" + urllib.parse.urlencode({"inputMint": mint, "outputMint": out_mint, "amount": amount, "slippageBps": 300})
-    for i in range(2):
-        try:
-            time.sleep(2.2)   # keyless Jupiter access is 0.5 requests per second
-            req = urllib.request.Request(url, headers={"User-Agent": "setae/0.1", "accept": "application/json"})
-            with urllib.request.urlopen(req, timeout=20) as r: q = json.load(r)
-            got = int(q["outAmount"]) / 1e6
-            return round(max(0.0, 1 - got / usd), 6)
-        except Exception:
-            continue
-    return None
+    if time.time() - JUP_START > 150: return None   # at most ~2.5 minutes of quotes per run
+    try:
+        time.sleep(2.2)   # keyless Jupiter access is 0.5 requests per second
+        req = urllib.request.Request(url, headers={"User-Agent": "setae/0.1", "accept": "application/json"})
+        with urllib.request.urlopen(req, timeout=10) as r: q = json.load(r)
+        got = int(q["outAmount"]) / 1e6
+        return round(max(0.0, 1 - got / usd), 6)
+    except Exception as e:
+        JUP_ERR.append(type(e).__name__ + ": " + str(e)[:80]); return None
 
 def note(kind, f):
     if kind == "off_peg":
@@ -136,6 +136,7 @@ def run():
     json.dump(latest, open(f"{P}/latest.json", "w"), indent=0, sort_keys=True)
     json.dump(state, open(f"{P}/state.json", "w"), indent=1, sort_keys=True)
     quotes = sum(1 for r in readings if r["sell_cost"] is not None)
+    if JUP_ERR: print("peg: Jupiter quote errors (first 3):", JUP_ERR[:3])
     print(f"peg: {len(readings)}/{len(assets)} assets read | {quotes} Jupiter quotes | {len(new)} new alerts: " +
           ", ".join(f"{r['kind']} {r['facts']['asset']} ({r['note']['source']})" for r in new))
 
