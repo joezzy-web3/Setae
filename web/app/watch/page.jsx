@@ -56,7 +56,6 @@ export default async function Watch() {
           </div>
         </aside>
       </section>
-      <p className="mt-10 text-sm text-quiet">Data by Coingecko API.</p>
     </div>
   );
 }
