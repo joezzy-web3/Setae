@@ -42,7 +42,8 @@ def fit(X, Y, l2=0.01, lr=0.3, it=600):
         w = [w[0] - lr * g[0] / n] + [wk - lr * (gk / n + l2 * wk) for wk, gk in zip(w[1:], g[1:])]
     return w
 
-rows = [r for r in csv.DictReader(open("data/study/tokens.csv")) if r["qualified"] == "1"]
+import sys
+rows = [r for r in csv.DictReader(open(sys.argv[1] if len(sys.argv) > 1 else "data/study/tokens.csv")) if r["qualified"] == "1"]
 rows.sort(key=lambda r: -float(r["age_d"]))
 cut = int(len(rows) * 2 / 3); train, test = rows[:cut], rows[cut:]
 print(f"real launches: {len(rows)} | learn on oldest {len(train)} (age {train[-1]['age_d']}-{train[0]['age_d']}d) "
@@ -51,7 +52,7 @@ mu = {k: sum(val(r, k) for r in train) / len(train) for k in FEATS}
 sd = {k: (sum((val(r, k) - mu[k]) ** 2 for r in train) / len(train)) ** 0.5 or 1 for k in FEATS}
 Z = lambda r, ks: [(val(r, k) - mu[k]) / sd[k] for k in ks]
 
-for target in ["alive_24h", "alive_7d"]:
+for target in (sys.argv[2:] or ["alive_24h", "alive_7d"]):
     ytr = [int(r[target]) for r in train]; yte = [int(r[target]) for r in test]
     print(f"===== outcome: {target} | base rate on learn days {100 * sum(ytr) / len(ytr):.0f}% =====")
     print("single signals, AUC on the NEW days (0.50 = coin flip):")
