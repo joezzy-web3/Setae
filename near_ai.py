@@ -26,8 +26,8 @@ def _req(method, path, body=None, timeout=60):
     with urllib.request.urlopen(req, timeout=timeout, context=CTX) as r:
         return r.read()
 
-def numbers(text):
-    return {n.replace(",", "").rstrip(".") for n in re.findall(r"\d[\d,]*\.?\d*", text)}
+def numbers(text):  # compared by value, so "$1" matches "$1.00"
+    return {str(float(n.replace(",", "").rstrip("."))) for n in re.findall(r"\d[\d,]*\.?\d*", text)}
 
 def _recover(text, signature):
     from eth_account import Account
@@ -39,7 +39,7 @@ def write_note(facts):
     LAST.clear()
     if not os.environ.get("NEAR_AI_API_KEY"): LAST.append(("-", "no NEAR_AI_API_KEY")); return None
     facts_text = json.dumps(facts, indent=1)
-    allowed = numbers(facts_text) | {"2", "30", "48"}
+    allowed = numbers(facts_text) | numbers("2 30 48")
     for model in MODELS:
         try:
             nonce = os.urandom(32).hex()

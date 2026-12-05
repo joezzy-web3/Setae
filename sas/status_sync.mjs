@@ -26,7 +26,7 @@ export async function sync(state, ops, now) {
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
-  const STATE = "data/watch/state.json";
+  const STATE = process.argv[2] || "data/watch/state.json";   // the watcher by default; data/peg/state.json for the peg watch
   if (!fs.existsSync(STATE)) { console.log("status: no watcher state yet"); process.exit(0); }
   const state = JSON.parse(fs.readFileSync(STATE, "utf8"));
   const { makeClient, attest, revoke, buildAttest, readAttestation, loadAddresses } = await import("./common.mjs");

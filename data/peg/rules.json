@@ -1,0 +1,13 @@
+{
+ "version": 1,
+ "frozen": "2026-12-05",
+ "stable_off_peg": 0.005,
+ "price_drift": 0.02,
+ "liquidity_drop_share": 0.5,
+ "baseline_readings": 24,
+ "min_baseline_readings": 12,
+ "clear_after_readings": 3,
+ "sell_test_usd": 10000,
+ "alert_max_days": 7,
+ "notes": "Hourly, for each asset on Solana. off_peg (stablecoins): CoinGecko's Solana price is 0.5% or more away from $1.00. price_drift (tokenized stocks and RWAs): CoinGecko's Solana price is 2% or more away from CoinGecko's market price for the same asset. liquidity_drop: Solana liquidity (CoinGecko total reserve) falls below half of its median over the previous 24 readings (needs at least 12). An alert opens when a rule trips and closes after 3 readings in a row without it, or after 7 days at most. The $10,000 sell cost is a Jupiter quote (shown, not an alert rule)."
+}
