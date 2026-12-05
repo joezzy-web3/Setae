@@ -1,12 +1,32 @@
 import Link from "next/link";
 import GeckoEngraving from "../components/GeckoEngraving";
 import MintSearch from "../components/MintSearch";
+import CoinGlobe from "../components/CoinGlobe";
+import { watchData } from "../lib/watch.mjs";
 import card from "../data/report_card.json";
 import fresh from "../data/fresh_result.json";
 
 const count = (word) => Object.values(card.signals).filter((s) => s.verdict.startsWith(word)).length;
 
-export default function Home() {
+export const revalidate = 300;
+
+// The launches being watched now (flagged ones first), as coins for the globe in the gecko's ring.
+async function globeCoins() {
+  const { state, incidents } = await watchData();
+  const flagged = new Set(incidents.map((x) => x.mint));
+  const now = Date.now() / 1000;
+  const ticker = (name, mint) => (String(name || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 5) || mint.slice(0, 4));
+  const list = Object.entries(state).filter(([m, s]) => s.t0 > now - 48 * 3600 || flagged.has(m))
+    .sort(([a, x], [b, y]) => (flagged.has(b) - flagged.has(a)) || y.t0 - x.t0).slice(0, 40)
+    .map(([mint, s]) => ({ mint, name: s.name || mint.slice(0, 6), ticker: ticker(s.name, mint), flagged: flagged.has(mint) }));
+  const red = list.filter((c) => c.flagged), rest = list.filter((c) => !c.flagged), out = [];   // spread red coins over the sphere
+  const every = Math.max(1, Math.round(list.length / Math.max(1, red.length)));
+  for (let i = 0; red.length || rest.length; i++) out.push((i % every === 0 && red.length) || !rest.length ? red.shift() : rest.shift());
+  return out;
+}
+
+export default async function Home() {
+  const coins = await globeCoins();
   const holds = Object.values(card.signals).filter((s) => s.verdict.includes("24h and 7d")).length;
   const noise = count("NO SIGNAL") + count("UNSTABLE") + count("ARTIFACT");
   return (
@@ -31,10 +51,14 @@ export default function Home() {
           <div className="mt-8 max-w-xl"><MintSearch /></div>
         </div>
         <figure className="fade-in">
-          <GeckoEngraving className="mx-auto w-full max-w-md" />
+          <div className="relative mx-auto w-full max-w-md">
+            <GeckoEngraving className="w-full" />
+            <CoinGlobe coins={coins} />
+          </div>
           <figcaption className="mx-auto mt-2 max-w-sm text-center text-xs text-quiet">
             <span className="text-ink">setae</span> (SEE-tee): the tiny hairs on a gecko&apos;s toes that let it grip.
             A launch with grip is still trading on day two.
+            {coins.length > 0 && <><br />Inside the ring: the launches Setae is watching now. Red ones were flagged.</>}
           </figcaption>
         </figure>
       </section>

@@ -101,3 +101,12 @@ body { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
 .gk-lid { transform-box: fill-box; transform-origin: center; transform: scaleY(0); animation: gk-blink 6.5s ease-in-out 2.2s infinite; }
 @keyframes gk-blink { 0%, 94%, 100% { transform: scaleY(0); } 96.5% { transform: scaleY(1); } }
 @media (prefers-reduced-motion: reduce) { .gk-turn { transition: none; } .gk-walking .gk-leg-a, .gk-walking .gk-leg-b, .gk-lid { animation: none; } }
+
+/* Coin globe inside the gecko's ring: engraved discs, ticker stamped in typewriter type. */
+.coin-globe { aspect-ratio: 1; container-type: inline-size; }
+.coin { width: 17cqw; height: 17cqw; background: var(--surface); color: var(--text); border: 1px solid var(--text);
+  box-shadow: inset 0 0 0 1.6cqw var(--surface), inset 0 0 0 calc(1.6cqw + 1px) color-mix(in srgb, var(--text) 45%, transparent), 1px 1px 0 rgba(0,0,0,.25);
+  transition: background-color .2s, color .2s; will-change: transform, opacity; }
+.coin:hover, .coin:focus-visible { background: var(--text); color: var(--surface); outline: none; }
+.coin-flagged { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.coin-ticker { font-family: var(--font-mono, "Courier Prime", monospace); font-size: 3.7cqw; font-weight: 700; letter-spacing: -.02em; line-height: 1; }
