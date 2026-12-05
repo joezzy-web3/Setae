@@ -1,10 +1,10 @@
-import csv, json, glob
+import csv, json, glob, os
 from concurrent.futures import ThreadPoolExecutor
 from cg import get
 S = "/onchain/networks/solana"
-rows = [r for r in csv.DictReader(open("data/study/tokens.csv")) if r["qualified"] == "1"]
+rows = [r for r in csv.DictReader(open(os.environ.get("TP_TABLE", "data/study/tokens.csv"))) if r["qualified"] == "1"]
 t0 = {}
-for f in glob.glob("data/cohort2/*.json"):
+for f in glob.glob(os.environ.get("TP_COHORT", "data/cohort2") + "/*.json"):
     r = json.load(open(f)); t0[r["mint"]] = r["t0"]
 
 def window(mint, start):
@@ -20,8 +20,9 @@ def one(r):
             "alive_24h_strict": int(d2[0] >= 10 and d2[1] >= 5), "alive_7d_strict": int(d8[0] >= 10 and d8[1] >= 5)}
 
 with ThreadPoolExecutor(6) as ex: out = [x for x in ex.map(one, rows) if x]
-with open("data/study/tokens_strict.csv", "w", newline="") as f:
+with open(os.environ.get("TP_STRICT", "data/study/tokens_strict.csv"), "w", newline="") as f:
     w = csv.DictWriter(f, fieldnames=list(out[0].keys())); w.writeheader(); w.writerows(out)
+if os.environ.get("TP_QUIET"): print(f"outcomes checked for {len(out)} launches"); raise SystemExit
 agree = lambda a, b: 100 * sum(int(x[a]) == int(x[b]) for x in out) / len(out)
 print(f"tokens checked: {len(out)}/{len(rows)}")
 print(f"alive@24h: dollar rule {100*sum(int(x['alive_24h']) for x in out)/len(out):.0f}% | activity rule "

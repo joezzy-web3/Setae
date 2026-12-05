@@ -8,13 +8,13 @@ QUOTES = {"So11111111111111111111111111111111111111112", "EPjFWdd5AufqSSqeM2qN1x
 PAGES = int(sys.argv[1]) if len(sys.argv) > 1 else 2
 LIMIT = int(sys.argv[2]) if len(sys.argv) > 2 else 2000
 WINDOW = 30 * 60
-OUT = "data/cohort2"; os.makedirs(OUT, exist_ok=True)
+OUT = os.environ.get("TP_OUT", "data/cohort2"); os.makedirs(OUT, exist_ok=True)
 ts = lambda s: int(datetime.fromisoformat(s.replace("Z", "+00:00")).timestamp())
 rid = lambda p, k: p.get("relationships", {}).get(k, {}).get("data", {}).get("id", "_").split("_", 1)[-1]
 
 def discover():
     found = {}
-    for start in range(240, 720, 24):
+    for start in range(int(os.environ.get("TP_HMIN", 240)), int(os.environ.get("TP_HMAX", 720)), 24):
         for dex in DEXES:
             for page in range(1, PAGES + 1):
                 st, d = get("/onchain/pools/megafilter", {"networks": "solana", "dexes": dex,

@@ -11,7 +11,7 @@ def price(x):
     except (TypeError, ValueError): return None
 
 rows = []
-for f in glob.glob("data/cohort2/*.json"):
+for f in glob.glob(os.environ.get("TP_COHORT", "data/cohort2") + "/*.json"):
     try: r = json.load(open(f))
     except Exception: continue
     t0, now, info, pools = r["t0"], r["collected_at"], r["info"], r["pools"]
@@ -45,12 +45,13 @@ for f in glob.glob("data/cohort2/*.json"):
         "alive_24h": int(last >= t0 + 86400), "alive_7d": int(last >= t0 + 7 * 86400),
         "dead": int((now - last) / 3600 > QUIET_H)}
     row["age_d"] = round((now - t0) / 86400, 1)
-    row["qualified"] = int(row["n_trades"] >= 20 and row["n_wallets"] >= 10 and 10 <= row["age_d"] <= 31)
+    row["qualified"] = int(row["n_trades"] >= 20 and row["n_wallets"] >= 10 and float(os.environ.get("TP_AGE_MIN", 10)) <= row["age_d"] <= float(os.environ.get("TP_AGE_MAX", 31)))
     rows.append(row)
 
-with open("data/study/tokens.csv", "w", newline="") as f:
+with open(os.environ.get("TP_TABLE", "data/study/tokens.csv"), "w", newline="") as f:
     w = csv.DictWriter(f, fieldnames=list(rows[0].keys())); w.writeheader(); w.writerows(rows)
 q = [x for x in rows if x["qualified"]]
+if os.environ.get("TP_QUIET"): print(f"labelled {len(rows)} tokens, {len(q)} real launches"); raise SystemExit
 pct = lambda g, k: f"{100 * sum(x[k] for x in g) / len(g):.0f}%" if g else "-"
 print(f"tokens: {len(rows)} | real launches: {len(q)} | alive@24h: {pct(q,'alive_24h')} | "
       f"alive@7d: {pct(q,'alive_7d')} | median lifespan: {statistics.median(x['lifespan_h'] for x in q) if q else '-'}h\n")

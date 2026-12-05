@@ -1,11 +1,11 @@
 from stats import auc, boot
-import csv, json, glob, statistics
+import csv, json, glob, statistics, os
 from datetime import datetime
 ts = lambda s: int(datetime.fromisoformat(s.replace("Z", "+00:00")).timestamp())
 usd = lambda x: float(x.get("volume_in_usd") or 0)
-base = {r["mint"]: r for r in csv.DictReader(open("data/study/tokens_strict.csv"))}
+base = {r["mint"]: r for r in csv.DictReader(open(os.environ.get("TP_STRICT", "data/study/tokens_strict.csv")))}
 out = []
-for f in glob.glob("data/cohort2/*.json"):
+for f in glob.glob(os.environ.get("TP_COHORT", "data/cohort2") + "/*.json"):
     r = json.load(open(f)); b = base.get(r["mint"])
     if not b: continue
     t0, dev = r["t0"], r["info"].get("developer_address")
@@ -34,8 +34,9 @@ for f in glob.glob("data/cohort2/*.json"):
         "median_trade_usd": round(statistics.median(map(usd, tr)), 2) if tr else 0,
         "bot_share": round(sum(c for c in counts.values() if c >= 5) / len(tr), 3) if tr else 0})
 
-with open("data/study/tokens_v2.csv", "w", newline="") as f:
+with open(os.environ.get("TP_V2", "data/study/tokens_v2.csv"), "w", newline="") as f:
     w = csv.DictWriter(f, fieldnames=list(out[0].keys())); w.writeheader(); w.writerows(out)
+if os.environ.get("TP_QUIET"): print(f"signals built for {len(out)} launches"); raise SystemExit
 NEW = ["launch_block_share", "max_block_buyers", "net_flow", "fresh_late", "first_big_sell_min",
        "dev_sell_ratio", "seller_buyer_ratio", "median_trade_usd", "bot_share"]
 OLD = ["vol_usd", "buy_share", "decay", "ret_30m"]
