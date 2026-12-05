@@ -23,8 +23,8 @@ export default async function Bots() {
       </p>
 
       <section className="mt-14">
-        <h2 className="text-2xl">Paper trading, live</h2>
-        <p className="mt-2 max-w-2xl text-sm text-quiet">Two bots, ${rules.stake_usd} a trade, priced with live Jupiter quotes both ways. Rules frozen on {rules.frozen}. {summary ? `Updated ${when(summary.updated)}.` : "First trades on their way."}</p>
+        <h2 className="text-2xl">Trading on live quotes</h2>
+        <p className="mt-2 max-w-2xl text-sm text-quiet">Two bots, ${rules.stake_usd} a trade. Every buy and every sell is priced from a live Jupiter quote: the amount Jupiter would have filled at that moment, price impact included. Only the transaction is not sent. Rules frozen on {rules.frozen}. {summary ? `Updated ${when(summary.updated)}.` : "First trades on their way."}</p>
         <div className="mt-6 grid gap-6 md:grid-cols-2">
           {BOTS.map(([k, title, about], i) => {
             const s = summary?.strategies?.[k];
@@ -89,7 +89,7 @@ const flagged = (await fetchMaybeAttestation(rpc, pda)).exists;`}</Code>
           <li>Reads start at minute 30 by design: that is the window the model passed its fresh test on, so no bot acts on an untested signal.</li>
           <li>Fast liquidity checks run about every 10 minutes on high-scoring launches and open trades; the full watcher runs hourly. A guard is only as fresh as its last check, so every answer carries its check time.</li>
           <li>A developer who removes all liquidity in one transaction leaves nothing to sell into. The guard protects against that by never buying a flagged token and by selling on slower drains and dumps; the paper results count the losses it could not avoid.</li>
-          <li>Paper trades only: the results are public and graded, and no real funds are moved. Not financial advice.</li>
+          <li>The bots trade on live quotes without sending transactions, so their record is real market prices with no funds at risk. A live bot would also pay network fees (fractions of a cent) and could fill a little worse if the price moves between quote and send. Not financial advice.</li>
         </ul>
       </section>
     </div>
