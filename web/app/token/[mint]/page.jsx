@@ -56,6 +56,13 @@ export default async function Token({ params }) {
   return (
     <>
       {head}
+      {incs.length > 0 && (
+        <section className="mt-10">
+          <h2 className="text-2xl">Flagged by the watcher after the first 30 minutes</h2>
+          <div className="mt-6 grid gap-8 md:grid-cols-2">{incs.map((inc) => <IncidentCard key={inc.report_hash} inc={inc} chain={w.state[mint]} showToken={false} />)}</div>
+        </section>
+      )}
+
       {!r.realLaunch ? (
         <Notice title="Too quiet to read">
           <p>In its first 30 minutes this launch had <span className="num text-ink">{f.n_trades}</span> trades from <span className="num text-ink">{f.n_wallets}</span> wallets.
@@ -87,13 +94,6 @@ export default async function Token({ params }) {
               </div>
             )}
           </div>
-        </section>
-      )}
-
-      {incs.length > 0 && (
-        <section className="mt-16">
-          <h2 className="text-2xl">Flagged by the watcher</h2>
-          <div className="mt-6 grid gap-8 md:grid-cols-2">{incs.map((inc) => <IncidentCard key={inc.report_hash} inc={inc} chain={w.state[mint]} showToken={false} />)}</div>
         </section>
       )}
 

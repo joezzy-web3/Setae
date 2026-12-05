@@ -29,11 +29,28 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const STATE = "data/watch/state.json";
   if (!fs.existsSync(STATE)) { console.log("status: no watcher state yet"); process.exit(0); }
   const state = JSON.parse(fs.readFileSync(STATE, "utf8"));
-  const { makeClient, attest, revoke } = await import("./common.mjs");
+  const { makeClient, attest, revoke, buildAttest, readAttestation, loadAddresses } = await import("./common.mjs");
   let client = null;
   const c = async () => (client ??= await makeClient());
-  const ops = { attest: async (mint, data, exp) => attest(await c(), "status", mint, data, exp),
-                revoke: async (a) => revoke(await c(), a) };
+  const pause = (ms) => new Promise((r) => setTimeout(r, ms));
+  // Public devnet RPC rate-limits bursts: pace every call and back off on 429.
+  const paced = async (fn) => {
+    for (let i = 0; ; i++) {
+      try { const r = await fn(); await pause(1500); return r; }
+      catch (e) { if (i < 3 && /429|Too Many/i.test(String(e.message))) { await pause(5000 * (i + 1)); continue; } throw e; }
+    }
+  };
+  const ops = {
+    attest: (mint, data, exp) => paced(async () => {
+      const cl = await c();
+      const { attestation } = await buildAttest(cl, loadAddresses(), "status", mint, data, exp);
+      const cur = await readAttestation(cl, attestation);  // an earlier try may have landed
+      if (cur && cur.data.reason === data.reason && cur.data.report_hash === data.report_hash) return { attestation, signature: null };
+      if (cur) await revoke(cl, attestation);
+      return attest(cl, "status", mint, data, exp);
+    }),
+    revoke: (a) => paced(async () => revoke(await c(), a)),
+  };
   const n = await sync(state, ops, Math.floor(Date.now() / 1000));
   fs.writeFileSync(STATE, JSON.stringify(state, null, 1) + "\n");
   console.log(`status: ${n.issued} issued, ${n.closed} closed, ${n.failed} failed (retried next hour)`);
