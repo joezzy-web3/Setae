@@ -38,6 +38,21 @@ Then Setae went live:
 
 Built for the CoinGecko × Superteam **Long Tail** hackathon (1–15 December 2026), track **Analytics, Data & Media**. The repository's first commit is 4 December 2026; everything here was built during the hackathon ([timeline](#timeline)).
 
+## What it looks like
+
+[![Setae home: the frozen model's fresh-test result, and the launches being watched inside the gecko's ring (red ones were flagged)](docs/screens/home.jpg)](https://setae.vercel.app)
+
+| | |
+|---|---|
+| [![CLAUDIA: scored 88% at minute 30, then 100% of its liquidity pulled; the watcher's flag sits above the score](docs/screens/claudia.jpg)](https://setae.vercel.app/token/6N1Rj5Bhrv7NRuGGma8icdbgXrd8F9Tn5CVKHrrvxBcW) | [![Watcher: incidents with sort, filter and search, and the frozen rules](docs/screens/watch.jpg)](https://setae.vercel.app/watch) |
+| **A launch read.** CLAUDIA looked strong at minute 30; the watcher's flag, its Solana alert and the creator-held liquidity warning come first. | **The watcher.** Every incident with its numbers, its note and its alert on Solana; the rules beside them were frozen before the first incident. |
+| [![Forward test: scores committed on Solana before the outcome exists](docs/screens/forward.jpg)](https://setae.vercel.app/forward) | [![Peg and depth watch: 32 stablecoins, tokenized stocks and RWAs on Solana](docs/screens/peg.jpg)](https://setae.vercel.app/peg) |
+| **The forward test.** Each day's scores become one Merkle root on Solana before any of those launches reaches day 2. | **Peg and depth watch.** STRCx sells about 9% above its market price on Solana, and a $10,000 sell costs about 31%. |
+
+[![Bots: two bots trading on live Jupiter quotes, the guard API and the MCP server](docs/screens/bots.jpg)](https://setae.vercel.app/bots)
+
+*Screens captured from the live site on 5 December 2026; every number in them comes from the data committed in this repository.*
+
 ---
 
 ## How the code meets the judging criteria
@@ -163,7 +178,7 @@ Hourly (`peg.py`), for **6 stablecoins, 23 tokenized stocks (every xStock with $
 - **Depth:** how much worse a $10,000 sell does than a $1,000 sell.
 - **Liquidity:** CoinGecko's Solana reserve, against its median over the last 24 readings.
 
-Frozen rules ([`data/peg/rules.json`](data/peg/rules.json)): off peg at 0.5%, price drift at 2%, liquidity drop below half its median. An alert closes after 3 clean readings, and a missing quote never counts as clean. First real finding: **STRCx sells about 11% above its market price on Solana, and a $10,000 sell costs about 30% more than a $1,000 one.**
+Frozen rules ([`data/peg/rules.json`](data/peg/rules.json)): off peg at 0.5%, price drift at 2%, liquidity drop below half its median. An alert closes after 3 clean readings, and a missing quote never counts as clean. First real finding: **STRCx sells about 9–11% above its market price on Solana, and a $10,000 sell costs about 30% more than a $1,000 one.**
 
 ## For bots and AI agents
 

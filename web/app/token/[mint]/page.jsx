@@ -82,7 +82,7 @@ export default async function Token({ params }) {
           <div className="sheet tape p-6">
             <span className={`stamp ${r.rank >= 0.75 ? "solid" : r.rank < 0.25 ? "" : "blue"}`}>{r.rank >= 0.75 ? "Strong start" : r.rank < 0.25 ? "Weak start" : "Mixed start"}</span>
             <p className="mt-5 font-display text-4xl leading-tight">Ranks above {pct(r.rank)} of the launches we studied.</p>
-            <p className="mt-4 text-quiet">Model score <span className="num text-ink">{pct(r.score)}</span>. {band(r.score) && <>On the fresh test, launches scored {band(r.score).bucket} were still trading on day 2 <span className="num text-ink">{pct(band(r.score).actual)}</span> of the time ({band(r.score).n} launches).</>}
+            <p className="mt-4 text-quiet">Model score <span className="num text-ink">{pct(r.score)}</span>. {band(r.score) && <>On the fresh test, launches scored {band(r.score).bucket} were still trading on day 2 <span className="num text-ink">{pct(band(r.score).actual)}</span> of the time ({band(r.score).n} launches). </>}
               Volume alone would rank it above <span className="num text-ink">{pct(r.volRank)}</span>.</p>
             <p className="mt-3 text-sm text-quiet">The model beat volume on 1,232 fresh launches (<Link href="/study" className="text-ink">see the test</Link>). Its estimates can run high when the market cools; live calibration is on the <Link href="/forward" className="text-ink">forward test</Link> page.</p>
             {!r.tradesComplete && <p className="mt-3 text-sm text-quiet">This launch was very busy: only the most recent 4,500 trades of its first 30 minutes were read.</p>}
