@@ -1,0 +1,21 @@
+name: peg-discover
+# Manual, read-only: lists stablecoins, tokenized stocks and RWAs that live on Solana, from CoinGecko.
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Discover
+        env:
+          CG_KEY: ${{ secrets.COINGECKO_API_KEY }}
+        run: |
+          umask 077
+          printf 'COINGECKO_API_KEY=%s\nCOINGECKO_BASE_URL=https://pro-api.coingecko.com/api/v3\n' "$CG_KEY" > .env
+          mkdir -p data/peg && python peg.py discover
+          rm -f .env
