@@ -18,6 +18,8 @@ SYSTEM = ("You write incident notes for Solana traders. Write 2 or 3 short plain
           "Copy every number exactly as written in the facts. Do not add numbers, advice, predictions or opinions.")
 sha = lambda b: hashlib.sha256(b).hexdigest()
 LAST = []  # why the last attempt fell back, per model (no secrets), for debugging
+MAX_NOTES = int(os.environ.get("NEAR_AI_MAX_NOTES", "4"))   # per run: each signed note takes 30-60 s
+_used = [0]
 
 def _req(method, path, body=None, timeout=60):
     key = os.environ.get("NEAR_AI_API_KEY", "")
@@ -38,6 +40,8 @@ def write_note(facts):
     """Returns {"text", "source": "near-ai", "model", "verified": True, "proof": {...}} or None."""
     LAST.clear()
     if not os.environ.get("NEAR_AI_API_KEY"): LAST.append(("-", "no NEAR_AI_API_KEY")); return None
+    if _used[0] >= MAX_NOTES: LAST.append(("-", "note limit for this run reached")); return None
+    _used[0] += 1
     facts_text = json.dumps(facts, indent=1)
     allowed = numbers(facts_text) | numbers("2 30 48")
     for model in MODELS:

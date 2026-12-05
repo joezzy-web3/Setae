@@ -45,13 +45,15 @@ async function devRegistry() {
   return registry;
 }
 
-// A finished time window never changes, so its trades are cached for 30 days.
+// A finished time window never changes, so its trades are cached for 30 days, but only once the window
+// ended at least 15 minutes ago: just after the window, the newest trades may not be indexed yet.
 const FOREVER = 30 * 86400;
+const ttlFor = (to) => (Date.now() / 1000 - to > 900 ? FOREVER : 120);
 async function tradesWindow(mint, from, to, maxPages = 15) {
   const out = []; let cursor = null;
   for (let i = 0; i < maxPages; i++) {
     const params = { from, to, per_page: 300, include_anomalous: "true", ...(cursor ? { cursor } : {}) };
-    const { status, body } = await cg(`${S}/tokens/${mint}/trades/range`, params, FOREVER);
+    const { status, body } = await cg(`${S}/tokens/${mint}/trades/range`, params, ttlFor(to));
     if (status !== 200) return { trades: out, ok: false, complete: false };
     out.push(...(body.data || []).map((d) => d.attributes));
     cursor = body.meta?.next_cursor;
@@ -87,7 +89,7 @@ export async function readLaunch(mint) {
     Object.assign(out, { score: p, volScore: pv, rank: rankIn(devScores, p), volRank: rankIn(devVol, pv), similar: similar(features) });
   }
   if (now >= t0 + 2 * 86400) {                                   // day 2 is over: show what actually happened
-    const { status, body } = await cg(`${S}/tokens/${mint}/trades/range`, { from: t0 + 86400, to: t0 + 172800, per_page: 300 }, FOREVER);
+    const { status, body } = await cg(`${S}/tokens/${mint}/trades/range`, { from: t0 + 86400, to: t0 + 172800, per_page: 300 }, ttlFor(t0 + 172800));
     if (status === 200) {
       const a = (body.data || []).map((d) => d.attributes);
       const w = new Set(a.map((x) => x.tx_from_address)).size;
