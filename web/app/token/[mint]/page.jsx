@@ -39,7 +39,7 @@ export default async function Token({ params }) {
       <p className="label">Launch read</p>
       <h1 className="mt-3 break-words">{r.name || "Unknown token"}{r.symbol && r.symbol !== r.name ? <span className="text-quiet"> · {r.symbol}</span> : null}</h1>
       <p className="num mt-3 break-all text-sm text-quiet">{mint}</p>
-      {r.t0 && <p className="mt-2 text-sm text-quiet">Launched {when(r.t0)} on {r.launchDex} · {r.ageMin < 120 ? `${r.ageMin} minutes` : r.ageMin < 2880 ? `${Math.round(r.ageMin / 60)} hours` : `${Math.round(r.ageMin / 1440)} days`} ago</p>}
+      {r.t0 && <p className="mt-2 text-sm text-quiet">Launched {when(r.t0)}{r.launchDex ? ` on ${r.launchDex}` : ""} · {r.ageMin < 120 ? `${r.ageMin} minutes` : r.ageMin < 2880 ? `${Math.round(r.ageMin / 60)} hours` : `${Math.round(r.ageMin / 1440)} days`} ago</p>}
     </header>
   );
   if (r.status === "invalid") return <>{head}<Notice title="That is not a Solana token address">Paste the token&apos;s mint address, the long base58 string.</Notice></>;
@@ -97,7 +97,7 @@ export default async function Token({ params }) {
                 <td className="num px-4 py-3 text-right">{fmt(k, f[k])}</td>
                 <td className="px-4 py-3">
                   <div className="flex items-center gap-3">
-                    <div className="h-3 w-40 border border-line bg-surface-2" aria-hidden="true"><div className="halftone h-full" style={{ width: pct(r.percentiles[k]) }} /></div>
+                    <div className="relative h-2 w-40 bg-surface-2" aria-hidden="true"><div className="absolute inset-y-0 left-0 bg-ink" style={{ width: pct(r.percentiles[k]) }} /><div className="absolute -top-1 h-4 w-px bg-ink" style={{ left: pct(r.percentiles[k]) }} /></div>
                     <span className="num text-xs text-quiet">higher than {pct(r.percentiles[k])}</span>
                   </div>
                 </td>

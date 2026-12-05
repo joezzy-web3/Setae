@@ -8,7 +8,8 @@ import train from "../data/train_dev.json";
 
 const S = "/onchain/networks/solana";
 const ts = (s) => Math.floor(Date.parse(s) / 1000);
-const rid = (p, k) => (p?.relationships?.[k]?.data?.id || "_").split("_").slice(1).join("_");
+// Ids look like "solana_<address>" or a bare "pump-fun": keep the whole id when there is no network prefix.
+const rid = (p, k) => { const id = p?.relationships?.[k]?.data?.id || ""; return id.startsWith("solana_") ? id.slice(7) : id; };
 const MINT = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
 
 // Study reference: transformed + standardized feature space, and every dev launch's model score.
