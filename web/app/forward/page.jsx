@@ -1,6 +1,8 @@
 import addresses from "../../data/addresses.json";
 import selftest from "../../data/selftest.json";
 import { forwardData } from "../../lib/forward.mjs";
+import { headSha } from "../../lib/repo.mjs";
+import VerifyRoot from "../../components/VerifyRoot";
 
 export const dynamic = "force-dynamic";  // fresh on every visit; the data reads below are cached briefly
 
@@ -9,7 +11,7 @@ const tx = (s) => `https://explorer.solana.com/tx/${s}?cluster=devnet`;
 const acct = (a) => `https://explorer.solana.com/address/${a}?cluster=devnet`;
 
 export default async function Forward() {
-  const { calibration: cal, rows } = await forwardData();
+  const [{ calibration: cal, rows }, sha] = await Promise.all([forwardData(), headSha()]);
   const total = rows.reduce((s, r) => s + r.scored, 0);
   return (
     <div className="pt-16">
@@ -64,6 +66,13 @@ export default async function Forward() {
         </div>
         <p className="mt-3 text-sm text-quiet">Each root commits to every score of that day before any of those launches reached day 2. Data by Coingecko API.</p>
       </section>
+      {sha && rows.some((r) => r.scored) && (
+        <section id="check" className="mt-16 scroll-mt-6">
+          <h2 className="text-2xl">Check a day yourself</h2>
+          <p className="mt-2 max-w-2xl text-sm text-quiet">Don't take the table's word for it. Pick a day and your browser rebuilds its Merkle root from the committed scores, then compares it with the root file and with the record on Solana. From the command line: <span className="num text-ink">python forward.py verify DATE</span> and <span className="num text-ink">node sas/verify_root.mjs DATE</span>.</p>
+          <VerifyRoot sha={sha} addresses={addresses} days={rows.filter((r) => r.scored).map((r) => ({ date: r.date, scored: r.scored, hasRoot: !!r.root }))} />
+        </section>
+      )}
       {addresses && (
         <section className="mt-16">
           <h2 className="text-2xl">On-chain records</h2>

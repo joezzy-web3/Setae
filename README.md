@@ -148,7 +148,7 @@ Every day (first run after 00:00 UTC): `forward.py root` builds the Merkle root 
 
 Grading (`forward.py grade`): when a launch's day 2 ends, the same activity rule as the study grades it; `calibration.json` and the [forward page](https://setae.vercel.app/forward) show model AUC against volume and the observed rate per score band, misses included.
 
-**Verify a day yourself:**
+**Verify a day yourself.** On the [forward page](https://setae.vercel.app/forward#check), *Verify in my browser* downloads the day's scores from GitHub, rebuilds the root in the visitor's browser (`web/lib/rootcheck.mjs`, byte-for-byte the same leaves as `forward.py`), and reads the attestation from Solana devnet (`web/lib/chainroot.mjs`); Setae's server is not involved. A *Try tampering* button moves one launch's start time by a minute and shows the root change. From the command line:
 
 ```bash
 python forward.py verify 2026-12-06      # recompute the root from data/forward/scores/2026-12-06.jsonl
