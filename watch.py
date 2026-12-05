@@ -23,7 +23,9 @@ sha = lambda s: hashlib.sha256(s.encode()).hexdigest()
 RPC = os.environ.get("SOLANA_MAINNET_RPC", "https://api.mainnet-beta.solana.com")
 _lock, _last = threading.Lock(), [0.0]
 START = time.time()
-TRACE_BUDGET_S = 420   # at most ~7 minutes of Solana lookups per run; the rest waits for the next hour
+TRACE_BUDGET_S = 420   # linking (early buyers, handoffs, Solana lookups) stops after ~7 minutes per run
+WATCH_BUDGET_S = 720   # checking stops after ~12 minutes; unchecked launches carry to the next hour
+over = lambda limit: time.time() - START > limit
 FRESH_MAX = 300        # wallets with this many transactions or more are treated as busy (bots, exchanges)
 FUNDERS = json.load(open(FUND)) if os.path.exists(FUND) else {}
 
@@ -38,13 +40,13 @@ def rpc(method, params):
             _last[0] = time.time()
         try:
             req = urllib.request.Request(RPC, data=body, headers={"Content-Type": "application/json", "User-Agent": "setae/0.1"})
-            with urllib.request.urlopen(req, timeout=30) as r: out = json.load(r)
+            with urllib.request.urlopen(req, timeout=15) as r: out = json.load(r)
             if "error" in out:
-                if i < 3: time.sleep(2 * (i + 1)); continue
+                if i < 3 and not over(TRACE_BUDGET_S): time.sleep(2 * (i + 1)); continue
                 return None
             return out.get("result")
         except Exception:
-            if i < 3: time.sleep(2 * (i + 1)); continue
+            if i < 3 and not over(TRACE_BUDGET_S): time.sleep(2 * (i + 1)); continue
             return None
 
 def funder(wallet):
@@ -103,7 +105,7 @@ def active(now):
 def check(mint, st, now):
     since = st.get("last_checked") or st["t0"] + R["watch_starts_min"] * 60
     until = min(now, st["t0"] + R["watch_hours"] * 3600)
-    if until <= since: return None
+    if until <= since or over(WATCH_BUDGET_S): return None
     s, d = get(f"{S}/tokens/{mint}/pools", {"page": 1})
     if s != 200: return {"error": f"pools {s}"}
     rows = d.get("data", []) if isinstance(d, dict) else []
@@ -123,7 +125,7 @@ def check(mint, st, now):
             w = x.get("tx_from_address")
             if w and w != st["dev"]: o = others.setdefault(w, [0.0, 0]); o[0] += usd(x); o[1] += 1
         known = dict(st.get("linked", {}))
-        if sum(v[0] for v in others.values()) >= R["link_check_min_usd"]:
+        if sum(v[0] for v in others.values()) >= R["link_check_min_usd"] and not over(TRACE_BUDGET_S):
             early = st.get("early")
             if early is None:  # buyers in the first 5 minutes, once per token (12-char prefixes keep state small)
                 etr, ecode, _ = trades_window(mint, st["t0"], st["t0"] + 300, max_pages=3)
@@ -257,7 +259,8 @@ def main():
     old = now - 3 * 86400
     json.dump({w: v for w, v in FUNDERS.items() if v.get("at", 0) >= old}, open(FUND, "w"), indent=0, sort_keys=True)
     watching = sum(1 for m in act if now < state[m]["t0"] + R["watch_hours"] * 3600)
-    print(f"watch: {watching} launches watched | {len(todo)} checked | {errors} errors (retried next hour) | "
+    skipped = sum(1 for m in todo if res.get(m) is None and state.get(m, {}).get("last_checked", 0) < now - 3600)
+    print(f"watch: {round(time.time() - START)}s | {watching} launches watched | {len(todo) - skipped} checked, {skipped} carried to next hour | {errors} errors (retried next hour) | "
           f"{len(new)} new incidents: " + ", ".join(f"{r['kind']} {r['mint'][:6]} ({r['note']['source']})" for r in new))
 
 def probe(mint):
