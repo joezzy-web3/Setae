@@ -1,0 +1,286 @@
+# Setae
+
+**Setae tests which signals from a Solana launch's first 30 minutes predict real trading on day 2, commits its predictions on Solana before the outcome exists, and watches whether the evidence proves it wrong.**
+
+*Most launch checks were never tested. Setae tested them on 1,197 launches, pre-registered a model, passed a one-shot test on 1,232 fresh launches, and now grades itself in public every hour.*
+
+**[Live site](https://setae.vercel.app)** · **[Read a launch](https://setae.vercel.app/read)** · **[The study](https://setae.vercel.app/study)** · **[Forward test](https://setae.vercel.app/forward)** · **[Watcher](https://setae.vercel.app/watch)** · **[Peg watch](https://setae.vercel.app/peg)** · **[Bots and MCP](https://setae.vercel.app/bots)** · [Pre-registration](prereg.md) · [Pre-registration check](data/study/PREREG_CHECK.md) · [@joezzyweb3](https://x.com/joezzyweb3)
+
+![forward-test](https://github.com/joezzy-web3/Setae/actions/workflows/forward.yml/badge.svg) ![Solana](https://img.shields.io/badge/Solana-devnet-9945FF) ![Data](https://img.shields.io/badge/data-CoinGecko%20API-8DC63F) ![Track](https://img.shields.io/badge/Long%20Tail-Analytics%2C%20Data%20%26%20Media-1F1810)
+
+> **Judges: 3 minutes, no wallet, no install.**
+> 1. Open the **[study](https://setae.vercel.app/study)**. Of 11 popular launch signals, 2 held up on every outcome; trade count and wallet count were coin flips; the mint/freeze authority check was never even set on 1,197 launches.
+> 2. Open the **[launch read for CLAUDIA](https://setae.vercel.app/token/6N1Rj5Bhrv7NRuGGma8icdbgXrd8F9Tn5CVKHrrvxBcW)**. A strong first 30 minutes (model score 88%), then 1.4 hours after launch the developer pulled **all $28,957 of liquidity in one transaction**. The watcher's flag sits above the score, with its alert on Solana.
+> 3. Ask the guard the same question a trading bot would: `curl https://setae.vercel.app/api/guard/6N1Rj5Bhrv7NRuGGma8icdbgXrd8F9Tn5CVKHrrvxBcW` → `"verdict": "block"`, with the reason and the Solana alert address.
+> 4. Open the **[forward test](https://setae.vercel.app/forward)**: every score of the day is hashed into one Merkle root and attested on Solana devnet before any of those launches reaches day 2. Anyone can recompute it (`python forward.py verify <date>`) and read it back from the chain (`node sas/verify_root.mjs <date>`).
+
+## In plain words
+
+Every day thousands of tokens launch on Solana. Within hours most stop trading, and many are pulled by their own developer. Traders and their bots lean on launch checks: volume, number of buyers, holder spread, "is the mint authority revoked". **Nobody publishes whether those checks actually predict anything.**
+
+Setae measured it. It took 1,197 real launches, recorded only what was visible in their first 30 minutes, and checked which of those signals told apart the launches still actively traded on day 2. Most popular checks failed. A model built from the signals that held up was **frozen in git before any fresh data existed**, then tested once on 1,232 launches it had never seen. It beat plain volume, with the whole 95% range above zero.
+
+Then Setae went live:
+
+1. **Every hour** it scores new launches with the frozen model, from their first 30 minutes only.
+2. **Every day** it commits those scores to Solana as one Merkle root, before the outcomes exist. On day 2 each launch is graded in public, misses included.
+3. **For 48 hours** it watches every scored launch for the developer selling, wallets linked to the developer selling, and liquidity being pulled. Each incident is written up from computed numbers and put on Solana as an alert any bot can read from the token's mint alone.
+4. **For bots and AI agents**, a guard answers ok, caution or block, over a JSON API and an MCP server.
+5. **Beyond memecoins**, a peg and depth watch checks 32 stablecoins, tokenized stocks and real-world assets on Solana every hour.
+
+## Judge summary
+
+**Problem:** launch checks are opinions with weights nobody tested; bots act on them anyway.
+**Insight:** of 11 popular first-30-minute signals, only buy share and activity holding up predicted day-2 trading on every outcome definition. A model of the signals that held up beat volume on fresh data: **AUC 0.843 vs 0.742, lift +0.101 (95% range +0.072 to +0.131)**.
+**New finding from the live watcher:** **22 of the 25 liquidity pulls** recorded on 5 December were launches that began as a PumpSwap pool funded by their creator (22 of the 75 such launches scored that day, 29%), against **1 of 93** pump.fun launches. A strong first 30 minutes cannot see who holds the pool's LP tokens; the guard now flags it.
+**Proof:** [pre-registration](prereg.md) (commit `795771c`), the [fresh result](data/study/fresh_result.json), [daily roots](data/forward/roots/) attested on Solana devnet, every score and incident committed to this repository by the hourly workflow.
+**Status:** live since 5 December 2026 (warm-up day); the official forward test counts from 6 December. Every part runs unattended on GitHub Actions and Vercel.
+
+Built for the CoinGecko × Superteam **Long Tail** hackathon (1–15 December 2026), track **Analytics, Data & Media**. The repository's first commit is 4 December 2026; everything here was built during the hackathon ([timeline](#timeline)).
+
+---
+
+## How the code meets the judging criteria
+
+Each line names the file to open.
+
+### How CoinGecko is used
+
+CoinGecko's API is the only market data source for the study, the forward test, the watcher and the site. Every request carries the key in a header, server-side only (`cg.py`, `web/lib/cg.mjs`).
+
+| Endpoint | What Setae uses it for | Code |
+|---|---|---|
+| `/onchain/pools/megafilter` | Finding launches by pool age, venue and quote token (study cohorts, the hourly forward test) | `collect2.py`, `forward.py` |
+| `/onchain/networks/solana/tokens/{mint}/pools` | A token's first pool (launch time `t0`, launch venue), its liquidity, its name | `forward.py`, `watch.py`, `web/lib/launch.mjs` |
+| `/onchain/networks/solana/tokens/{mint}/trades/range` | Every trade of the first 30 minutes (the signals), of day 2 (the outcome) and of each watched hour (developer and linked-wallet selling), anomalous trades flagged and dropped | `tp_features.py`, `forward.py`, `watch.py`, `web/lib/launch.mjs` |
+| `/onchain/networks/solana/tokens/{mint}/info` | The developer wallet | `forward.py`, `web/lib/launch.mjs` |
+| `/onchain/networks/solana/pools/{pool}/liquidity_events` | Liquidity removals on PumpSwap and Meteora DAMM v2 pools (the "liquidity pulled" rule) | `watch.py` |
+| `/onchain/networks/solana/wallets/{wallet}/transfers` | Wallets the developer handed this token to (developer-linked selling) | `watch.py` |
+| `/onchain/networks/solana/tokens/multi/{mints}` | Liquidity and prices of up to 30 tokens per call (fast lane, peg watch) | `fast.py`, `peg.py` |
+| `/simple/price`, `/coins/{id}`, `/coins/markets`, `/coins/categories/list` | Market price of tokenized stocks and RWAs; finding the 32 peg-watch assets and their Solana addresses from CoinGecko's own categories | `peg.py` |
+| `/onchain/.../tokens/{mint}/ohlcv/hour` | The dollar-volume outcome used as a sensitivity check in the study | `label.py` |
+
+### How Solana is used
+
+All records use the **Solana Attestation Service** (SAS) on devnet during the hackathon, issued by one public issuer key.
+
+| What goes on Solana | Why it matters | Code |
+|---|---|---|
+| **Daily root** (schema `setae-daily-root`): the Merkle root of a UTC day's scores, the count, the pre-registration commit and the report card hash | Commits every prediction **before** its outcome exists; any later edit to a score, launch time or feature changes the root | `forward.py` (`merkle`, `root`), `sas/daily_root.mjs` |
+| **Token status alert** (schema `setae-token-status`): `mint`, `alert`, the reason, the report hash; the attestation's nonce is the mint | Any bot can find a token's alert from its mint alone, with no API; an alert is closed (revoked) when it expires | `sas/status_sync.mjs`, `web/app/bots/page.jsx` |
+| **Peg alerts**: off peg, price drift, liquidity drop for the 32 peg-watch assets | Same schema and lifecycle; closed after 3 clean readings | `peg.py`, `sas/status_sync.mjs` |
+| **Mainnet reads** (public RPC): a selling wallet's first transaction | Finds wallets whose first SOL came from the developer, or from the developer's own funder | `watch.py` (`funder`) |
+| **Jupiter quotes** (Solana DEX aggregator) | Executable sell price and depth for the peg watch; prices both ways for the paper-trading bots | `peg.py`, `fast.py` |
+
+Public addresses (devnet): program `22zoJMtdu4tQc2PzL74ZUT7FrwgB1Udec8DdW4yw4BdG`, issuer `E2n6XEBLC9mkWH57DhzkuomfFzF8H3XWs9pb4hm5sMtZ`, credential `Db9LD3KESo9navJ4kxjE86Cihk6btfXZPGtoT9CNwKjC`, daily-root schema `9YSNwE3MHnpU7BZH7BnJ6A3SYMaRqGCro5idFJshppxq`, status schema `D46qYifW83tA5HPzPt3saq21XwcYgjSCnh6fRz4WG3kN` ([sas/addresses.json](sas/addresses.json)). The issue → read back → revoke cycle was proven on devnet ([sas/selftest.json](sas/selftest.json)).
+
+### Originality and accuracy of insight
+
+| Claim | Where it lives |
+|---|---|
+| Signals measured on real launches, with confidence intervals, under two outcome definitions | `test_signals.py`, `stats.py`, `report_card.py` → [`data/study/report_card.json`](data/study/report_card.json) |
+| A kill rule fired: the first combined model did not beat volume once survival was measured by real trading, and we stopped instead of tuning | `report_card.py`, study page "What we did not claim" |
+| Eight candidate models compared with time-based cross-validation, selection rule written first | `modelsel.py` → [`data/study/modelsel.json`](data/study/modelsel.json) |
+| Pre-registration frozen before fresh data; one-shot test that refuses to run twice | [`prereg.md`](prereg.md), `fresh_test.py` → [`data/study/fresh_result.json`](data/study/fresh_result.json) |
+| The same frozen trees score in Python and on the site; the live forward scores reproduce exactly | `frozen_model.py`, `web/model.json`, `web/lib/score.mjs`, `web/lib/features.mjs` |
+
+### Execution
+
+Everything runs unattended: an hourly forward test (`.github/workflows/forward.yml`), a fast lane every ~10 minutes (`fast.yml`), and a backup clock (`ticker.yml`) because GitHub's own cron is best-effort. Each run commits its data to this repository, so every number on the site has a public history.
+
+---
+
+## The study
+
+| | |
+|---|---|
+| **Launches** | 1,197 Solana launches 10–31 days old at collection, found on pump.fun, PumpSwap and Meteora DAMM v2, paired with SOL or USDC |
+| **Launch time `t0`** | The token's earliest pool |
+| **Real launch** | At least 20 trades from at least 10 wallets in the first 30 minutes (anomalous trades dropped) |
+| **Signals** | Only from trades in `[t0, t0 + 30 min]` |
+| **Outcome (primary)** | Still actively traded on day 2: at least 10 trades from at least 5 wallets during hours 24–48 |
+| **Outcome (sensitivity)** | Any hour with $100 or more of volume after the window; the 7-day version of both |
+| **Validation** | Time-split held-out tests (older launches learn, newer launches check); AUC with bootstrap 95% ranges |
+
+**The report card** ([study page](https://setae.vercel.app/study)):
+
+| Signal | Verdict |
+|---|---|
+| Buy share (share of trades that were buys) | **Holds** on day 2 and day 8 |
+| Activity holding up (trades in minutes 20–30 vs 0–10) | **Holds** on day 2 and day 8 |
+| Volume, 30-minute price move, developer selling | Hold on day 2 only |
+| Number of trades, number of wallets | **Coin flips** |
+| Top buyer's share | Unstable: flips direction between outcome definitions |
+| "Graduated" in 30 minutes | An artifact of the dollar outcome |
+| Mint / freeze authority set | **Never reported on any of 1,197 launches**: the check most rug checkers lead with had nothing to say here |
+
+**The pre-registered model:** boosted trees (`HistGradientBoostingClassifier`, depth 3, 200 rounds) on ten signals: volume, buy share, activity holding up, new wallets late in the window, net flow, sellers per buyer, typical trade size, the largest crowd of buyers in one block, developer sell ratio, and the developer's earlier launches. Chosen by a rule written before the results: highest mean lift over volume among candidates that beat volume in every fold (dev mean lift +0.136, worst fold +0.084; optimistic, since it is the best of eight).
+
+**The one-shot fresh test** (1,232 launches, collected only after the freeze, 31–46 days old at collection, none shared with the dev set):
+
+| Outcome | Model AUC | Volume AUC | Lift (95% range) | Verdict |
+|---|---|---|---|---|
+| Day 2 (primary) | **0.843** | 0.742 | **+0.101** (+0.072 to +0.131) | **PASS** |
+| Day 8 (secondary) | 0.739 | 0.667 | +0.071 (+0.029 to +0.111) | reported |
+
+The model is read as a **score**, not a probability. On the fresh test, launches it scored 80–100% were still trading on day 2 **86%** of the time (367 launches); 40–60% only 34%. The site and the guard show that observed rate beside every score. The fresh cohort is older than the dev cohort, so it proves the model generalises to launches it never saw; the forward test supplies the truly future check.
+
+## The forward test
+
+Every hour (`forward.py score`): the newest pools on pump.fun, PumpSwap and Meteora DAMM v2 (about 20 per venue) paired with SOL or USDC, 1–2 hours old. A real launch is scored from its first 30 minutes by the frozen model loaded from `web/model.json`; each score records the model file's fingerprint (`model_sha`). A launch too busy to read in full is logged in `data/forward/unscored/`, never scored, because the model was only tested on complete windows.
+
+Every day (first run after 00:00 UTC): `forward.py root` builds the Merkle root of the day's scores (leaf v2 commits the mint, launch time, venue, score, volume score, scoring time, completeness, model, model file and a hash of the features), and `sas/daily_root.mjs` attests it. It reads the chain first, so a retried run never creates a second record.
+
+Grading (`forward.py grade`): when a launch's day 2 ends, the same activity rule as the study grades it; `calibration.json` and the [forward page](https://setae.vercel.app/forward) show model AUC against volume and the observed rate per score band, misses included.
+
+**Verify a day yourself:**
+
+```bash
+python forward.py verify 2026-12-06      # recompute the root from data/forward/scores/2026-12-06.jsonl
+node sas/verify_root.mjs 2026-12-06      # read the attestation back from Solana devnet (no key needed)
+```
+
+## The watcher
+
+Every scored launch is watched from minute 30 to hour 48 (`watch.py`), with rules frozen in [`data/watch/rules.json`](data/watch/rules.json):
+
+| Incident | Rule |
+|---|---|
+| **Developer sold** | The developer wallet sells $250 or more |
+| **Developer-linked wallets sold** | Linked wallets sell $250 or more. A wallet is linked if the developer sent it this token (CoinGecko wallet transfers), paid for its very first SOL, or the same private wallet funded both (busy wallets such as exchanges excluded). Early buyers are traced first: developer-funded wallets usually snipe their own launch |
+| **Liquidity pulled** | Removals of $1,000 or more and at least half of the liquidity in the token's PumpSwap and Meteora DAMM v2 pools |
+
+Each incident gets a fact sheet computed in code and a short note. The note comes from **NEAR AI** only if its signature over the exact request and reply recovers to a key listed in NEAR's attestation report for our fresh nonce, it contains no links or markup, and every number in it appears in the facts; otherwise a template note with the same numbers is used (`near_ai.py`). The site says which key signed (the model enclave's or NEAR AI's gateway). The incident then goes on Solana as a token status alert for 7 days.
+
+A **fast lane** (`fast.py`, every ~10 minutes) checks the liquidity of high-scoring launches and open paper trades, and flags a 50% drop between two checks at once.
+
+## Peg and depth watch
+
+Hourly (`peg.py`), for **6 stablecoins, 23 tokenized stocks (every xStock with $100,000+ of Solana liquidity) and 3 real-world assets**, listed by CoinGecko's own categories ([`data/peg/assets.json`](data/peg/assets.json)):
+
+- **Solana sell price:** what selling about $1,000 actually fetches, from a live Jupiter quote, so one odd trade cannot trip an alert.
+- **Gap:** from $1.00 for stablecoins; from CoinGecko's market price for stocks and RWAs.
+- **Depth:** how much worse a $10,000 sell does than a $1,000 sell.
+- **Liquidity:** CoinGecko's Solana reserve, against its median over the last 24 readings.
+
+Frozen rules ([`data/peg/rules.json`](data/peg/rules.json)): off peg at 0.5%, price drift at 2%, liquidity drop below half its median. An alert closes after 3 clean readings, and a missing quote never counts as clean. First real finding: **STRCx sells about 11% above its market price on Solana, and a $10,000 sell costs about 30% more than a $1,000 one.**
+
+## For bots and AI agents
+
+| Interface | What it gives | Code |
+|---|---|---|
+| `GET /api/guard/<mint>` | **ok / caution / block** with reasons: watcher incidents and fast flags block; a partial read, a weak score, a token Setae is not watching, a missing developer wallet, creator-held PumpSwap liquidity or unreadable watcher data mean caution. Includes the fresh-test day-2 rate for the token's score band | `web/lib/guard.mjs` |
+| `GET /api/launch/<mint>` | The full launch read as JSON, with watcher data | `web/app/api/launch/[mint]/route.js` |
+| **MCP server** `https://setae.vercel.app/api/mcp` | Six tools for AI agents: `guard`, `read_launch`, `recent_launches`, `watcher_flags`, `peg_status`, `paper_results` (Streamable HTTP, stateless) | `web/app/api/mcp/route.js` |
+| **Straight from Solana** | A token's alert, found from its mint with `deriveAttestationPda` | [Bots page](https://setae.vercel.app/bots) |
+
+```bash
+curl -s https://setae.vercel.app/api/mcp -H 'content-type: application/json' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"guard","arguments":{"mint":"6N1Rj5Bhrv7NRuGGma8icdbgXrd8F9Tn5CVKHrrvxBcW"}}}'
+```
+
+**Trading on live quotes** ([rules](data/paper/rules.json)): a guarded bot (buys only launches scored 50% or more with no flag, sells on any flag) and a buy-everything bot, $100 a trade. Every buy and sell is priced from a live Jupiter quote, the amount Jupiter would have filled at that moment; only the transaction is not sent. First result, published as it is: the guarded bot's first three closed trades were launches scored 88–90% whose developers pulled 100% of the liquidity within an hour, each a total loss. That is the limit no guard can beat, and it is what led to the creator-held liquidity caution.
+
+## Claims and proof
+
+- **The frozen model is the model that scores.** *Where:* `frozen_model.py` loads `web/model.json`; `forward.py` never retrains. *Proof:* the exported trees reproduce all 295 committed forward scores of 5 December with a difference of 0.0 (model and volume baseline); every score records `model_sha`.
+- **Nothing in the study changed between the pre-registration and the fresh test.** *Where:* [`data/study/PREREG_CHECK.md`](data/study/PREREG_CHECK.md). *Proof:* `git diff --diff-filter=M --stat 795771c b12d086` lists only `.gitignore` (6 ignore rules); every other change in between is a new file.
+- **The fresh test ran once.** *Where:* `fresh_test.py` refuses to run if `data/study/fresh_result.json` exists; that file is committed, so a rerun would show in git.
+- **A day's scores cannot be edited after their root is attested without it showing.** *Where:* `forward.py` (`merkle`, leaf v2). *Proof:* changing one launch's `t0` by 60 seconds changes the root; `python forward.py verify <date>` and `node sas/verify_root.mjs <date>` compare scores, root file and chain.
+- **The site scores like the forward test.** *Where:* `web/lib/features.mjs` (exact Python rounding and float summation), `web/lib/score.mjs`. *Proof:* `parity.py`, `web/parity.mjs`, `web/features_parity.mjs`: all match on the 1,197 study launches.
+- **A partial read is never presented as a tested read.** *Where:* `forward.py` (unscored log), `web/lib/guard.mjs` (caution).
+- **A mispriced trade cannot raise an alert.** *Where:* `watch.py` drops anomalous trades, as the study does.
+- **Late-indexed trades are not missed.** *Where:* `watch.py` re-reads the last 20 minutes every hour and de-duplicates by transaction.
+- **An alert is never issued twice or left behind.** *Where:* `sas/status_sync.mjs` reads the chain before creating and before closing. *Proof:* the decision function `sync()` is tested on issue, unchanged, a second incident (close and re-issue) and expiry (close).
+- **A NEAR AI note never says more than the data.** *Where:* `near_ai.py`. *Proof:* a forged signer, a changed reply, a missing nonce, an invented number and a link are each rejected in tests, and the note falls back to the template.
+- **Token names cannot steer an AI agent.** *Where:* `watch.py` and `web/lib/launch.mjs` keep letters of any language, digits and `. $ _ -`, at most 24 characters; the MCP instructions mark tool text as untrusted.
+
+## Run your own
+
+Needs Python 3.12, Node 22 and a CoinGecko API key (Analyst plan or above for the onchain endpoints). NEAR AI and a Solana keypair are optional.
+
+```bash
+git clone https://github.com/joezzy-web3/Setae && cd Setae
+cp .env.example .env              # add COINGECKO_API_KEY (and NEAR_AI_API_KEY for AI notes)
+python -m venv .venv && . .venv/bin/activate
+pip install -r requirements.txt
+npm ci --ignore-scripts           # Solana Attestation Service scripts
+```
+
+| Step | Command |
+|---|---|
+| Score new launches, grade, build and check a root | `python forward.py score` · `python forward.py grade` · `python forward.py root 2026-12-06` · `python forward.py verify 2026-12-06` |
+| Watcher, peg watch, fast lane | `python watch.py` · `python peg.py run` · `python fast.py` |
+| Probe one token (read-only) | `python watch.py probe <mint>` |
+| Solana devnet setup (needs `ISSUER_KEYPAIR_PATH` in `.env`) | `npm run sas:setup` · `npm run sas:selftest` · `node sas/daily_root.mjs <date>` · `node sas/status_sync.mjs` |
+| Read a root back from devnet (no key) | `node sas/verify_root.mjs <date>` |
+| Website | `cd web && npm ci && COINGECKO_API_KEY=... npm run dev` |
+| Rebuild the study (hours of API calls) | `collect2.py` → `label.py` → `strict.py` → `features2.py` → `test_signals.py` / `report_card.py` → `modelsel.py`; fresh cohort: `fresh_pipeline.sh` → `fresh_test.py`. Settings are read from environment variables named at the top of each script |
+
+In GitHub Actions the secrets are `COINGECKO_API_KEY`, `ISSUER_KEYPAIR` (the keypair JSON) and `NEAR_AI_API_KEY`; each run writes them to a file only it can read and deletes them at the end. Manual workflows: `near-check` (one NEAR AI note, verified), `watch-probe` (one token, read-only), `peg-discover` (asset discovery).
+
+## Architecture
+
+```mermaid
+flowchart LR
+  CG[(CoinGecko API)] --> S[Study: 1,197 launches] --> P[Pre-registration 795771c] --> F[One-shot fresh test: 1,232 launches, PASS]
+  P --> M[Frozen model web/model.json]
+  CG --> FT[Forward test, hourly] --> M
+  FT -->|daily Merkle root| SOL[(Solana devnet: SAS)]
+  FT --> W[Watcher, 48 h] -->|incidents| SOL
+  W --> N[NEAR AI note, signature checked]
+  CG --> PG[Peg and depth watch] -->|alerts| SOL
+  JUP[(Jupiter quotes)] --> PG
+  JUP --> FL[Fast lane and two bots]
+  RPC[(Solana mainnet RPC)] --> W
+  M --> SITE[setae.vercel.app]
+  W --> G[Guard API and MCP server]
+  FL --> G
+  SOL --> BOT[Any bot: alert from the mint]
+```
+
+## Security notes
+
+- **Secrets** never enter the repository or the browser: the CoinGecko key is used only in server code (`web/lib/cg.mjs` is `server-only`); workflows write keys to a file only the run can read and delete it in an `always()` step; workflow inputs reach scripts through environment variables and are validated first.
+- **Abuse of the API key** is limited twice: a Vercel Firewall rule allows 60 requests a minute per IP on `/api/*`, and the app allows each visitor 30 different tokens per 10 minutes (repeat reads are cached and count toward a cap of 120). Mints are validated before either.
+- **NEAR AI notes** are checked by signature: it must recover to a key in NEAR's attestation report for our fresh nonce. Checking the hardware quote itself is left to NEAR's own verifier, so we save the nonce that lets anyone run it.
+- **Attestations** are on Solana devnet during the hackathon; the same scripts target mainnet by changing the RPC.
+
+### Security reviews
+
+**5 December 2026: our own review and two external reviews**, each finding checked against the code before any change. Fixed in commit "Audit fixes":
+
+- The Merkle leaf now commits the launch time, venue, completeness, model, model file and features (before, the launch time could change after attestation without changing the root).
+- The scorer loads the exported frozen trees instead of retraining each hour; dependencies are pinned.
+- Partial first-30-minute windows are no longer scored.
+- The daily root step reads the chain before creating, refuses a conflicting root, and can no longer stop the run.
+- NEAR AI notes: nonce echo required, links and markup refused, and the site states which key signed and what is not re-verified.
+- The watcher drops anomalous trades and re-reads 20 minutes to catch late indexing; token names are cleaned before any AI, note or agent output.
+- The guard gives caution on partial reads, a missing developer wallet and unreadable watcher data; scores are shown with their observed fresh-test rate instead of as a "chance".
+- Cache times shortened where data can still change; mints validated before rate limiting.
+
+Not adopted, with the reason: rejecting gateway-signed NEAR notes (it would turn every note into a template; honest labelling is the fix); an ASCII-only name filter (it erased non-English token names); a model digest check (loading the exact exported model is stronger).
+
+## Scope, by design
+
+- **Reads start at minute 30.** That is the window the model passed its fresh test on, so no score is shown from an untested signal. A launch read earlier says how many minutes to wait.
+- **Liquidity pulls are watched on PumpSwap and Meteora DAMM v2**, the pools CoinGecko reports liquidity events for. Pulls elsewhere are not seen, and the watcher page says so.
+- **Developer checks need CoinGecko to know the developer wallet.** When it does not, the guard gives caution instead of a clean ok.
+- **Wallet links are one hop** (the developer, or the developer's own funder), and wallets with 300+ transactions are not traced, so exchanges and bots never create a false link.
+- **A guard cannot escape a rug that removes all liquidity in one transaction.** It protects by never approving a flagged token, by flagging creator-held PumpSwap liquidity before entry, and by selling on slower drains; the bots' results count the losses it could not avoid.
+- **The bots trade on live quotes without sending transactions**, so their record is real market prices with no funds at risk. A live bot would also pay network fees and could fill slightly worse.
+- **Each forward run samples the newest ~20 pools per venue**, so the forward test is a large, continuous sample of new launches rather than every launch on Solana.
+
+## Timeline
+
+| Date | Built |
+|---|---|
+| 4 Dec | Repository, CoinGecko endpoint tests, exchange coverage, trade pagination, first labelling |
+| 5 Dec | Study population and bias check; held-out signal test; kill rule; new signals; model selection; **pre-registration (14:58)**; Solana attestation setup and self-test; forward test on GitHub Actions; frozen model export with Python/JS parity; website; **fresh test PASS (16:52)**; launch read; rename to Setae; watcher with NEAR AI notes and Solana alerts; developer-linked wallets; Read a launch; peg and depth watch; guard API, MCP server, fast lane and bots; two external security reviews and fixes |
+| 6 Dec | Official forward test begins; first daily root attested |
+
+Full history: `git log`. Data commits are made by `github-actions[bot]`.
+
+---
+
+Data by [CoinGecko API](https://www.coingecko.com/en/api). Built by [@joezzyweb3](https://x.com/joezzyweb3). Not financial advice.
