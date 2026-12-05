@@ -20,6 +20,7 @@ export default function RootLayout({ children }) {
           <nav className="flex gap-6 text-sm text-quiet">
             <Link href="/study" className="no-underline hover:text-stamp">Study</Link>
             <Link href="/forward" className="no-underline hover:text-stamp">Forward test</Link>
+            <Link href="/watch" className="no-underline hover:text-stamp">Watcher</Link>
             <a href="https://github.com/joezzy-web3/Setae" className="no-underline hover:text-stamp">Code</a>
           </nav>
         </header>

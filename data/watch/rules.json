@@ -1,0 +1,11 @@
+{
+ "version": 1,
+ "frozen": "2026-12-05",
+ "watch_hours": 48,
+ "watch_starts_min": 30,
+ "dev_sold_usd": 250,
+ "liquidity_removed_usd": 1000,
+ "liquidity_removed_share": 0.5,
+ "alert_days": 7,
+ "notes": "A launch is watched from minute 30 (after it is scored) until hour 48. dev_sold: the launch's developer wallet sold at least dev_sold_usd in total during the watch. liquidity_pulled: liquidity removals on PumpSwap or Meteora DAMM v2 pools add up to at least liquidity_removed_usd AND at least liquidity_removed_share of (removed + liquidity still in those pools). An alert stays on Solana for alert_days, then it is closed."
+}

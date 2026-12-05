@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { readLaunch } from "../../../lib/launch.mjs";
 import MintSearch from "../../../components/MintSearch";
+import IncidentCard from "../../../components/IncidentCard";
+import { watchData } from "../../../lib/watch.mjs";
 
 export const revalidate = 300;
 export async function generateMetadata({ params }) {
@@ -49,6 +51,8 @@ export default async function Token({ params }) {
   if (r.status === "no_history") return <>{head}<Notice title="No trade history for the launch window">CoinGecko returned no trades for this token&apos;s first 30 minutes. Setae is built for recent launches; older tokens may fall outside the trade history that is kept.</Notice></>;
 
   const f = r.features;
+  const w = await watchData();
+  const incs = w.incidents.filter((x) => x.mint === mint);
   return (
     <>
       {head}
@@ -83,6 +87,13 @@ export default async function Token({ params }) {
               </div>
             )}
           </div>
+        </section>
+      )}
+
+      {incs.length > 0 && (
+        <section className="mt-16">
+          <h2 className="text-2xl">Flagged by the watcher</h2>
+          <div className="mt-6 grid gap-8 md:grid-cols-2">{incs.map((inc) => <IncidentCard key={inc.report_hash} inc={inc} chain={w.state[mint]} showToken={false} />)}</div>
         </section>
       )}
 
