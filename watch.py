@@ -39,8 +39,7 @@ def rpc(method, params):
             if wait > 0: time.sleep(wait)
             _last[0] = time.time()
         try:
-            req = urllib.request.Request(RPC, data=body, headers={"Content-Type": "application/json", "User-Agent": "setae/0.1"})
-            with urllib.request.urlopen(req, timeout=15) as r: out = json.load(r)
+            out = _post(body)
             if "error" in out:
                 if i < 3 and not over(TRACE_BUDGET_S): time.sleep(2 * (i + 1)); continue
                 return None
@@ -48,6 +47,18 @@ def rpc(method, params):
         except Exception:
             if i < 3 and not over(TRACE_BUDGET_S): time.sleep(2 * (i + 1)); continue
             return None
+
+def _post(body, limit=20):
+    """One RPC call with a hard wall-clock limit (a slow node can trickle bytes past socket timeouts)."""
+    box = {}
+    def go():
+        try:
+            req = urllib.request.Request(RPC, data=body, headers={"Content-Type": "application/json", "User-Agent": "setae/0.1"})
+            with urllib.request.urlopen(req, timeout=15) as r: box["out"] = json.load(r)
+        except Exception as e: box["err"] = e
+    t = threading.Thread(target=go, daemon=True); t.start(); t.join(limit)
+    if "out" in box: return box["out"]
+    raise box.get("err") or TimeoutError("rpc wall-clock limit")
 
 def funder(wallet):
     """Who paid for this wallet's first SOL: the system transfer in its first transaction (one hop).
@@ -212,6 +223,8 @@ def incident(kind, mint, st, now):
     return rec
 
 def main():
+    import faulthandler
+    faulthandler.dump_traceback_later(840, exit=True)   # if ever stuck past 14 minutes: print where, then exit
     now = int(time.time()); state = load_state(); dev = devs(); act = active(now)
     for m, r in act.items():
         state.setdefault(m, {"t0": r["t0"], "score": r["score"], "dev": dev.get(m), "dev_usd": 0.0, "dev_n": 0,

@@ -64,14 +64,17 @@ jobs:
           fi
           if [ -f "data/forward/roots/$D.json" ]; then node sas/daily_root.mjs "$D"; fi
       - name: Watcher (dev sells, liquidity pulls)
+        timeout-minutes: 15
         if: steps.ready.outputs.ok == 'true'
         continue-on-error: true
         run: python watch.py
       - name: Watcher alerts on Solana
+        timeout-minutes: 8
         if: steps.ready.outputs.ok == 'true'
         continue-on-error: true
         run: node sas/status_sync.mjs
       - name: Peg and depth watch (stablecoins, tokenized stocks, RWAs)
+        timeout-minutes: 10
         if: steps.ready.outputs.ok == 'true'
         continue-on-error: true
         run: |
