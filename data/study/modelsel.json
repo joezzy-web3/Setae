@@ -1,0 +1,121 @@
+{
+ "target": "alive_24h_strict",
+ "volume_fold_aucs": [
+  0.673,
+  0.648,
+  0.627
+ ],
+ "results": [
+  {
+   "set": "all but price",
+   "model": "boosted trees",
+   "mean_lift": 0.13566306844308795,
+   "worst_lift": 0.08420163334272035,
+   "aucs": [
+    0.811,
+    0.732,
+    0.811
+   ]
+  },
+  {
+   "set": "all signals",
+   "model": "boosted trees",
+   "mean_lift": 0.11888970933716525,
+   "worst_lift": -0.004928189242466963,
+   "aucs": [
+    0.842,
+    0.643,
+    0.819
+   ]
+  },
+  {
+   "set": "compact",
+   "model": "boosted trees",
+   "mean_lift": 0.11717476331142047,
+   "worst_lift": 0.00193607434525489,
+   "aucs": [
+    0.836,
+    0.65,
+    0.814
+   ]
+  },
+  {
+   "set": "proven 4",
+   "model": "boosted trees",
+   "mean_lift": 0.0981098390352592,
+   "worst_lift": 0.0052802027597859125,
+   "aucs": [
+    0.811,
+    0.653,
+    0.778
+   ]
+  },
+  {
+   "set": "all but price",
+   "model": "logistic",
+   "mean_lift": 0.07623084303888135,
+   "worst_lift": 0.036116586876936085,
+   "aucs": [
+    0.729,
+    0.684,
+    0.763
+   ]
+  },
+  {
+   "set": "all signals",
+   "model": "logistic",
+   "mean_lift": 0.05911293426936307,
+   "worst_lift": -0.0862433117431709,
+   "aucs": [
+    0.788,
+    0.562,
+    0.775
+   ]
+  },
+  {
+   "set": "proven 4",
+   "model": "logistic",
+   "mean_lift": 0.0404938930123994,
+   "worst_lift": -0.08884821177133195,
+   "aucs": [
+    0.778,
+    0.559,
+    0.732
+   ]
+  },
+  {
+   "set": "compact",
+   "model": "logistic",
+   "mean_lift": 0.03955974133909727,
+   "worst_lift": -0.11595325260490008,
+   "aucs": [
+    0.785,
+    0.532,
+    0.75
+   ]
+  }
+ ],
+ "chosen": {
+  "set": "all but price",
+  "model": "boosted trees",
+  "mean_lift": 0.13566306844308795,
+  "worst_lift": 0.08420163334272035,
+  "aucs": [
+   0.811,
+   0.732,
+   0.811
+  ]
+ },
+ "features": [
+  "vol_usd",
+  "buy_share",
+  "decay",
+  "fresh_late",
+  "net_flow",
+  "seller_buyer_ratio",
+  "median_trade_usd",
+  "max_block_buyers",
+  "dev_sell_ratio",
+  "dev_prior"
+ ]
+}
