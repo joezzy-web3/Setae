@@ -22,10 +22,14 @@ sha = lambda s: hashlib.sha256(s.encode()).hexdigest()
 
 RPC = os.environ.get("SOLANA_MAINNET_RPC", "https://api.mainnet-beta.solana.com")
 _lock, _last = threading.Lock(), [0.0]
+START = time.time()
+TRACE_BUDGET_S = 420   # at most ~7 minutes of Solana lookups per run; the rest waits for the next hour
+FRESH_MAX = 300        # wallets with this many transactions or more are treated as busy (bots, exchanges)
 FUNDERS = json.load(open(FUND)) if os.path.exists(FUND) else {}
 
 def rpc(method, params):
     """Solana mainnet JSON-RPC, paced for the public endpoint. None means unknown (try again later)."""
+    if time.time() - START > TRACE_BUDGET_S: return None
     body = json.dumps({"jsonrpc": "2.0", "id": 1, "method": method, "params": params}).encode()
     for i in range(4):
         with _lock:
@@ -45,11 +49,11 @@ def rpc(method, params):
 
 def funder(wallet):
     """Who paid for this wallet's first SOL: the system transfer in its first transaction (one hop).
-    Busy wallets (1,000+ transactions) are not fresh, so they are not traced."""
+    Busy wallets (FRESH_MAX+ transactions) are not fresh, so they are not traced."""
     if wallet in FUNDERS: return FUNDERS[wallet]
-    sigs = rpc("getSignaturesForAddress", [wallet, {"limit": 1000}])
+    sigs = rpc("getSignaturesForAddress", [wallet, {"limit": FRESH_MAX}])
     if sigs is None: return None
-    if len(sigs) >= 1000: res = {"by": None, "tx": None, "busy": True}
+    if len(sigs) >= FRESH_MAX: res = {"by": None, "tx": None, "busy": True}
     elif not sigs: res = {"by": None, "tx": None}
     else:
         first = sigs[-1]["signature"]
@@ -69,12 +73,12 @@ def funder(wallet):
     return res
 
 def busy(wallet):
-    """True if a wallet has 1,000+ transactions (an exchange or bot); None if unknown."""
+    """True if a wallet has FRESH_MAX+ transactions (an exchange or bot); None if unknown."""
     key = "busy:" + wallet
     if key in FUNDERS: return FUNDERS[key]["busy"]
-    sigs = rpc("getSignaturesForAddress", [wallet, {"limit": 1000}])
+    sigs = rpc("getSignaturesForAddress", [wallet, {"limit": FRESH_MAX}])
     if sigs is None: return None
-    FUNDERS[key] = {"busy": len(sigs) >= 1000, "at": int(time.time())}
+    FUNDERS[key] = {"busy": len(sigs) >= FRESH_MAX, "at": int(time.time())}
     return FUNDERS[key]["busy"]
 
 def handoffs(dev, mint, start, end):
@@ -274,7 +278,7 @@ def probe(mint):
     for w, e in o.get("traced", []):
         v = FUNDERS.get(w) or {}
         df = (FUNDERS.get(dev) or {}).get("by")
-        print(f"  traced {w[:8]} early_buyer={e} -> " + ("busy wallet (1000+ txs)" if v.get("busy") else f"first SOL from {(v.get('by') or 'unknown')[:8]}"
+        print(f"  traced {w[:8]} early_buyer={e} -> " + (f"busy wallet ({FRESH_MAX}+ txs)" if v.get("busy") else f"first SOL from {(v.get('by') or 'unknown')[:8]}"
               + (" = DEVELOPER" if v.get("by") == dev else " = SAME FUNDER AS DEVELOPER" if df and v.get("by") == df else "")))
     print("developer's own funder:", ((FUNDERS.get(dev) or {}).get("by") or "unknown")[:8])
 
