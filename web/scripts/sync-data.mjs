@@ -11,4 +11,12 @@ for (const [src, dst] of Object.entries(files)) {
   if (fs.existsSync(p)) fs.copyFileSync(p, path.join(out, dst));
   else fs.writeFileSync(path.join(out, dst), "null\n");
 }
+// Training table as JSON for the token page (similar launches and percentiles).
+const csv = path.join(root, "data/study/train_dev.csv");
+if (fs.existsSync(csv)) {
+  const [head, ...lines] = fs.readFileSync(csv, "utf8").trim().split(/\r?\n/);
+  const cols = head.split(",").map((c) => c.trim());
+  const rows = lines.map((l) => Object.fromEntries(l.split(",").map((v, i) => [cols[i], cols[i] === "mint" ? v : Number(v)])));
+  fs.writeFileSync(path.join(out, "train_dev.json"), JSON.stringify(rows));
+} else fs.writeFileSync(path.join(out, "train_dev.json"), "[]\n");
 console.log("synced study data into web/data");
