@@ -35,10 +35,8 @@ def trades_window(mint, start, end, max_pages=15):
     return out, 200, False
 
 def models():
-    rows = list(csv.DictReader(open("data/study/train_dev.csv")))
-    y = np.array([int(r["alive_24h_strict"]) for r in rows])
-    m = MODELS["boosted trees"](); m.fit(np.array([[v(r, k) for k in MODEL_FEATS] for r in rows]), y)
-    b = MODELS["logistic"](); b.fit(np.array([[v(r, "vol_usd")] for r in rows]), y)
+    from tp_model import train
+    m, b, _ = train()
     return m, b
 
 def load_reg():
