@@ -1,0 +1,163 @@
+"""Tailproof forward test, run hourly by GitHub Actions.
+  python forward.py score       score launches that are 1-2 hours old (first 30 minutes of trades only)
+  python forward.py grade       grade scored launches whose day 2 has ended; update calibration
+  python forward.py root DATE   Merkle root of one UTC day of scores (attested by sas/daily_root.mjs)
+Scores come from the FROZEN pre-registered model (prereg.md, commit 795771c), never retuned."""
+import csv, json, os, sys, time, glob, hashlib, datetime as dt
+from concurrent.futures import ThreadPoolExecutor
+import numpy as np
+from sklearn.metrics import roc_auc_score
+from cg import get
+from tp_features import compute, dev_prior, MODEL_FEATS, ts
+from modelsel import v, MODELS
+
+S = "/onchain/networks/solana"
+DEXES = ["pump-fun", "pumpswap", "meteora-damm-v2"]
+QUOTES = {"So11111111111111111111111111111111111111112", "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"}
+PREREG = "795771c"
+F = "data/forward"
+REG, SEEN, GRADES, CALIB = f"{F}/dev_registry.csv", f"{F}/seen.txt", f"{F}/grades.jsonl", f"{F}/calibration.json"
+for d in (f"{F}/scores", f"{F}/roots"): os.makedirs(d, exist_ok=True)
+rid = lambda p, k: p.get("relationships", {}).get(k, {}).get("data", {}).get("id", "_").split("_", 1)[-1]
+day = lambda t: dt.datetime.fromtimestamp(t, dt.timezone.utc).strftime("%Y-%m-%d")
+jl = lambda path: [json.loads(l) for l in open(path) if l.strip()] if os.path.exists(path) else []
+
+def trades_window(mint, start, end, max_pages=15):
+    out, cur = [], None
+    for _ in range(max_pages):
+        p = {"from": start, "to": end, "per_page": 300, "include_anomalous": "true"}
+        if cur: p["cursor"] = cur
+        st, d = get(f"{S}/tokens/{mint}/trades/range", p)
+        if st != 200: return out, st, False
+        out += [r["attributes"] for r in d.get("data", [])]
+        cur = (d.get("meta") or {}).get("next_cursor")
+        if not cur: return out, 200, True
+    return out, 200, False
+
+def models():
+    rows = list(csv.DictReader(open("data/study/train_dev.csv")))
+    y = np.array([int(r["alive_24h_strict"]) for r in rows])
+    m = MODELS["boosted trees"](); m.fit(np.array([[v(r, k) for k in MODEL_FEATS] for r in rows]), y)
+    b = MODELS["logistic"](); b.fit(np.array([[v(r, "vol_usd")] for r in rows]), y)
+    return m, b
+
+def load_reg():
+    reg = {}
+    if os.path.exists(REG):
+        for r in csv.DictReader(open(REG)): reg.setdefault(r["dev"], []).append(int(r["t0"]))
+    return reg
+
+def score():
+    now = int(time.time())
+    seen = set(open(SEEN).read().split()) if os.path.exists(SEEN) else set()
+    cands = {}
+    for dex in DEXES:
+        st, d = get("/onchain/pools/megafilter", {"networks": "solana", "dexes": dex, "pool_created_hour_min": 1,
+                    "pool_created_hour_max": 2, "sort": "pool_created_at_desc", "page": 1})
+        for p in (d.get("data", []) if isinstance(d, dict) else []):
+            if rid(p, "quote_token") in QUOTES and rid(p, "base_token") not in seen:
+                cands.setdefault(rid(p, "base_token"), dex)
+
+    def one(item):
+        mint, dex = item
+        st, pools = get(f"{S}/tokens/{mint}/pools", {"page": 1})
+        prow = pools.get("data", []) if isinstance(pools, dict) else []
+        if st != 200 or not prow: return {"mint": mint, "retry": True}
+        t0 = min(ts(p["attributes"]["pool_created_at"]) for p in prow)
+        launch_dex = rid(min(prow, key=lambda p: ts(p["attributes"]["pool_created_at"])), "dex")
+        if not (now - 4 * 3600 <= t0 <= now - 1800): return {"mint": mint, "skip": "launch outside window"}
+        tr, tst, complete = trades_window(mint, t0, t0 + 1800)
+        if tst != 200: return {"mint": mint, "retry": True}
+        _, info = get(f"{S}/tokens/{mint}/info")
+        attrs = (info.get("data") or {}).get("attributes", {}) if isinstance(info, dict) else {}
+        dev = attrs.get("developer_address")
+        return {"mint": mint, "t0": t0, "found_on": dex, "launch_dex": launch_dex, "dev": dev,
+                "complete": complete, "f": compute(t0, tr, dev)}
+
+    with ThreadPoolExecutor(6) as ex: res = list(ex.map(one, cands.items()))
+    reg = load_reg(); model, base = models()
+    out_path = f"{F}/scores/{day(now)}.jsonl"; scored = 0
+    with open(SEEN, "a") as seen_f, open(REG, "a", newline="") as reg_f, open(out_path, "a") as out_f:
+        rw = csv.writer(reg_f)
+        if os.path.getsize(REG) == 0: rw.writerow(["dev", "t0", "mint"])
+        for r in res:
+            if r.get("retry"): continue
+            seen_f.write(r["mint"] + "\n")
+            if "f" not in r: continue
+            f = r["f"]; f["dev_prior"] = dev_prior(reg, r["dev"], r["t0"])
+            if r["dev"]:
+                rw.writerow([r["dev"], r["t0"], r["mint"]]); reg.setdefault(r["dev"], []).append(r["t0"])
+            if not f["real_launch"]: continue
+            p = float(model.predict_proba(np.array([[v(f, k) for k in MODEL_FEATS]]))[0, 1])
+            pb = float(base.predict_proba(np.array([[v(f, "vol_usd")]]))[0, 1])
+            out_f.write(json.dumps({"mint": r["mint"], "t0": r["t0"], "scored_at": now, "launch_dex": r["launch_dex"],
+                "found_on": r["found_on"], "features": {k: f[k] for k in MODEL_FEATS}, "n_trades": f["n_trades"],
+                "n_wallets": f["n_wallets"], "trades_complete": r["complete"], "score": round(p, 6),
+                "vol_score": round(pb, 6), "model": f"prereg-{PREREG}"}) + "\n")
+            scored += 1
+    print(f"score: {len(cands)} candidates | {scored} real launches scored -> {out_path} | "
+          f"{sum(1 for r in res if r.get('retry'))} to retry next hour")
+
+def grade(limit=1500):
+    now = int(time.time())
+    done = {g["mint"] for g in jl(GRADES)}
+    todo = [r for f in sorted(glob.glob(f"{F}/scores/*.jsonl")) for r in jl(f)
+            if r["mint"] not in done and r["t0"] + 48 * 3600 <= now][:limit]
+
+    def one(r):
+        st, d = get(f"{S}/tokens/{r['mint']}/trades/range", {"from": r["t0"] + 86400, "to": r["t0"] + 172800, "per_page": 300})
+        if st != 200: return None
+        a = [x["attributes"] for x in d.get("data", [])]
+        n, w = len(a), len({x["tx_from_address"] for x in a})
+        return {"mint": r["mint"], "t0": r["t0"], "d2_trades": n, "d2_wallets": w,
+                "alive_24h_strict": int(n >= 10 and w >= 5), "graded_at": now}
+
+    with ThreadPoolExecutor(6) as ex: res = [x for x in ex.map(one, todo) if x]
+    with open(GRADES, "a") as g:
+        for x in res: g.write(json.dumps(x) + "\n")
+    print(f"grade: {len(res)} newly graded of {len(todo)} due")
+    calibration()
+
+def calibration():
+    grades = {g["mint"]: g["alive_24h_strict"] for g in jl(GRADES)}
+    rows = [r for f in sorted(glob.glob(f"{F}/scores/*.jsonl")) for r in jl(f) if r["mint"] in grades]
+    out = {"updated_at": int(time.time()), "graded": len(rows), "model": f"prereg-{PREREG}",
+           "outcome": "alive_24h_strict: >= 10 trades from >= 5 wallets during day 2", "source": "Data by Coingecko API"}
+    y = np.array([grades[r["mint"]] for r in rows])
+    if len(rows) >= 30 and 0 < y.sum() < len(y):
+        pm = np.array([r["score"] for r in rows]); pb = np.array([r["vol_score"] for r in rows])
+        rng = np.random.default_rng(7); lifts = []
+        for _ in range(1000):
+            i = rng.integers(0, len(y), len(y))
+            if 0 < y[i].sum() < len(i): lifts.append(roc_auc_score(y[i], pm[i]) - roc_auc_score(y[i], pb[i]))
+        am, ab = roc_auc_score(y, pm), roc_auc_score(y, pb)
+        out.update({"base_rate": round(float(y.mean()), 3), "auc_model": round(am, 3), "auc_volume": round(ab, 3),
+                    "lift": round(am - ab, 3), "lift_95": [round(float(x), 3) for x in np.percentile(lifts, [2.5, 97.5])],
+                    "buckets": [{"bucket": f"{int(a*100)}-{int(a*100)+20}%", "n": int(k.sum()),
+                                 "predicted": round(float(pm[k].mean()), 3), "actual": round(float(y[k].mean()), 3)}
+                                for a in (0, .2, .4, .6, .8)
+                                for k in [((pm >= a) & (pm < a + .2)) if a < .8 else (pm >= .8)] if k.sum()]})
+    json.dump(out, open(CALIB, "w"), indent=1)
+    print(f"calibration: {len(rows)} graded" + (f" | model {out['auc_model']} vs volume {out['auc_volume']}" if "auc_model" in out else ""))
+
+def root(date):
+    recs = jl(f"{F}/scores/{date}.jsonl")
+    leaf = lambda r: hashlib.sha256(f"{r['mint']}|{r['score']:.6f}|{r['vol_score']:.6f}|{r['scored_at']}".encode()).hexdigest()
+    level = [bytes.fromhex(h) for h in sorted(leaf(r) for r in recs)]
+    if not level: level = [hashlib.sha256(b"").digest()]
+    while len(level) > 1:
+        if len(level) % 2: level.append(level[-1])
+        level = [hashlib.sha256(level[i] + level[i + 1]).digest() for i in range(0, len(level), 2)]
+    out = {"date": date, "count": len(recs), "root": level[0].hex(), "formula_commit": PREREG,
+           "report_card_hash": hashlib.sha256(open("data/study/report_card.json", "rb").read()).hexdigest(),
+           "leaf_rule": "sha256('mint|score:.6f|vol_score:.6f|scored_at'), sorted; pairs hashed with sha256; odd last node repeated",
+           "leaves": sorted(leaf(r) for r in recs)}
+    json.dump(out, open(f"{F}/roots/{date}.json", "w"), indent=1)
+    print(f"root {date}: {len(recs)} scores -> {out['root']}")
+
+if __name__ == "__main__":
+    cmd = sys.argv[1] if len(sys.argv) > 1 else ""
+    if cmd == "score": score()
+    elif cmd == "grade": grade()
+    elif cmd == "root": root(sys.argv[2])
+    else: print(__doc__)

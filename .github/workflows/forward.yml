@@ -1,0 +1,75 @@
+name: forward-test
+# Hourly: score launches 1-2 hours old, grade finished day-2 windows.
+# First run of each UTC day: Merkle root of yesterday's scores, attested on Solana devnet.
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: forward-test
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ready?
+        id: ready
+        env:
+          CG_KEY: ${{ secrets.COINGECKO_API_KEY }}
+          ISSUER: ${{ secrets.ISSUER_KEYPAIR }}
+        run: |
+          if [ -f data/study/train_dev.csv ] && [ -n "$CG_KEY" ] && [ -n "$ISSUER" ]; then echo "ok=true" >> "$GITHUB_OUTPUT"
+          else echo "Not ready yet (needs data/study/train_dev.csv and both secrets). Skipping."; fi
+      - uses: actions/setup-python@v5
+        if: steps.ready.outputs.ok == 'true'
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        if: steps.ready.outputs.ok == 'true'
+        with:
+          node-version: "22"
+      - name: Install
+        if: steps.ready.outputs.ok == 'true'
+        run: |
+          pip install -q scikit-learn numpy
+          npm ci
+      - name: Write runtime secrets (deleted at the end of the run)
+        if: steps.ready.outputs.ok == 'true'
+        env:
+          CG_KEY: ${{ secrets.COINGECKO_API_KEY }}
+          ISSUER: ${{ secrets.ISSUER_KEYPAIR }}
+        run: |
+          umask 077
+          printf '%s' "$ISSUER" > "$RUNNER_TEMP/issuer.json"
+          printf 'COINGECKO_API_KEY=%s\nCOINGECKO_BASE_URL=https://pro-api.coingecko.com/api/v3\nISSUER_KEYPAIR_PATH=%s\n' "$CG_KEY" "$RUNNER_TEMP/issuer.json" > .env
+      - name: Score new launches
+        if: steps.ready.outputs.ok == 'true'
+        run: python forward.py score
+      - name: Grade finished day-2 windows
+        if: steps.ready.outputs.ok == 'true'
+        run: python forward.py grade
+      - name: Daily root and Solana attestation (once per UTC day)
+        if: steps.ready.outputs.ok == 'true'
+        run: |
+          D=$(date -u -d yesterday +%F)
+          if [ -f "data/forward/scores/$D.jsonl" ] && [ ! -f "data/forward/roots/$D.json" ]; then
+            python forward.py root "$D"
+          fi
+          if [ -f "data/forward/roots/$D.json" ]; then node sas/daily_root.mjs "$D"; fi
+      - name: Remove secrets
+        if: always()
+        run: rm -f .env "$RUNNER_TEMP/issuer.json"
+      - name: Commit results
+        if: steps.ready.outputs.ok == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/forward
+          if ! git diff --cached --quiet; then
+            git commit -q -m "forward: $(date -u +%Y-%m-%dT%H:%MZ)"
+            git pull -q --rebase && git push -q
+          fi
