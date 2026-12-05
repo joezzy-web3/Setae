@@ -54,7 +54,7 @@ export default async function Bots() {
         </div>
       </section>
 
-      <section className="mt-16 grid gap-8 md:grid-cols-2">
+      <section className="mt-16 grid gap-8 md:grid-cols-2 [&>*]:min-w-0">
         <div className="sheet p-6">
           <p className="label">1 · Guard API</p>
           <p className="mt-3 text-sm text-quiet"><span className="text-ink">block</span>: a watcher incident or a fast liquidity flag. <span className="text-ink">caution</span>: no tested read yet, a weak start, or not watched now. <span className="text-ink">ok</span>: tested read at or above {Math.round(rules.min_score * 100)}%, watched, no flags.</p>

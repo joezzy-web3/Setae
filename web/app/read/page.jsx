@@ -39,12 +39,12 @@ export default async function Read() {
       </section>
 
       <section className="mt-16 grid gap-10 md:grid-cols-[1.4fr_1fr]">
-        <div>
+        <div className="min-w-0">
           <h2 className="text-2xl">Just scored by the forward test</h2>
           <p className="mt-2 text-sm text-quiet">The newest launches scored live, every hour. Click one to read it.</p>
           <div className="sheet mt-6 overflow-x-auto">
-            <table className="w-full min-w-[480px] text-sm">
-              <thead><tr className="text-left"><th className="label px-4 py-3 font-normal">Token</th><th className="label px-4 py-3 text-right font-normal">Model</th><th className="label px-4 py-3 text-right font-normal">Trades · wallets</th><th className="label px-4 py-3 text-right font-normal">Scored</th></tr></thead>
+            <table className="w-full text-sm sm:min-w-[480px]">
+              <thead><tr className="text-left"><th className="label px-4 py-3 font-normal">Token</th><th className="label px-4 py-3 text-right font-normal">Model</th><th className="label px-4 py-3 text-right font-normal">Trades · wallets</th><th className="label hidden px-4 py-3 text-right font-normal sm:table-cell">Scored</th></tr></thead>
               <tbody>{recent.length ? recent.map((r) => (
                 <tr key={r.mint} className="border-t border-dashed border-line">
                   <td className="px-4 py-3">
@@ -53,7 +53,7 @@ export default async function Read() {
                   </td>
                   <td className="num px-4 py-3 text-right">{pct(r.score)}</td>
                   <td className="num px-4 py-3 text-right text-quiet">{r.n_trades} · {r.n_wallets}</td>
-                  <td className="num px-4 py-3 text-right text-quiet">{ago(r.scored_at)}</td>
+                  <td className="num hidden px-4 py-3 text-right text-quiet sm:table-cell">{ago(r.scored_at)}</td>
                 </tr>)) : <tr><td colSpan={4} className="px-4 py-6 text-quiet">The forward test has not scored anything yet today.</td></tr>}</tbody>
             </table>
           </div>
