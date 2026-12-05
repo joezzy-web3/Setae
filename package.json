@@ -1,0 +1,15 @@
+{
+  "name": "tailproof",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sas:setup": "node sas/setup.mjs",
+    "sas:selftest": "node sas/selftest.mjs"
+  },
+  "dependencies": {
+    "@solana/attestation": "2.1.0",
+    "@solana/kit": "8.6.0",
+    "@solana/kit-plugin-rpc": "0.23.0",
+    "@solana/kit-plugin-signer": "0.23.0"
+  }
+}
