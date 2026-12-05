@@ -8,19 +8,19 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" data-preset="zen">
+    <html lang="en" data-preset="zine">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet" />
       </head>
       <body className="min-h-screen bg-paper text-ink">
         <header className="mx-auto flex max-w-6xl items-baseline justify-between px-6 pt-6 md:px-10">
-          <Link href="/" className="font-display text-lg no-underline hover:text-moss">Tailproof</Link>
+          <Link href="/" className="font-display text-lg no-underline hover:text-stamp">Tailproof</Link>
           <nav className="flex gap-6 text-sm text-quiet">
-            <Link href="/study" className="no-underline hover:text-moss">Study</Link>
-            <Link href="/forward" className="no-underline hover:text-moss">Forward test</Link>
-            <a href="https://github.com/joezzy-web3/tailproof" className="no-underline hover:text-moss">Code</a>
+            <Link href="/study" className="no-underline hover:text-stamp">Study</Link>
+            <Link href="/forward" className="no-underline hover:text-stamp">Forward test</Link>
+            <a href="https://github.com/joezzy-web3/tailproof" className="no-underline hover:text-stamp">Code</a>
           </nav>
         </header>
         <main className="mx-auto max-w-6xl px-6 md:px-10">{children}</main>

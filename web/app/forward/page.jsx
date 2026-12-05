@@ -21,10 +21,10 @@ export default function Forward() {
       {addresses && (
         <section className="mt-16">
           <h2 className="text-2xl">On-chain records</h2>
-          <dl className="mt-6 grid gap-px overflow-hidden rounded-[var(--radius-lg)] border border-line bg-line text-sm">
+          <dl className="sheet tape mt-8 grid text-sm">
             {[["Issuer", addresses.issuer], ["Credential", addresses.credential], ["Daily root schema", addresses.schemas.daily],
               ["Token status schema", addresses.schemas.status]].map(([k, v]) => (
-              <div key={k} className="grid gap-1 bg-surface px-4 py-3 md:grid-cols-[220px_1fr]">
+              <div key={k} className="grid gap-1 border-t border-dashed border-line px-4 py-3 first:border-t-0 md:grid-cols-[220px_1fr]">
                 <dt className="text-quiet">{k}</dt>
                 <dd className="num break-all"><a href={acct(v)}>{v}</a></dd>
               </div>

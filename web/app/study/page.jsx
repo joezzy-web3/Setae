@@ -25,10 +25,16 @@ function Score({ r }) {
 }
 
 function Verdict({ text }) {
-  const holds = text.startsWith("HOLDS"), everywhere = text.includes("24h and 7d");
-  const label = text.replace("HOLDS (24h and 7d)", "Holds everywhere").replace("HOLDS (24h only)", "Day 2 only").replace("NO SIGNAL (coin flip)", "No signal").replace("UNSTABLE (flips direction)", "Unstable")
-    .replace("ARTIFACT of the dollar rule", "Artifact").replace("NEVER FIRES on these launches", "Never fires");
-  return <span className={`inline-block rounded-[var(--radius-sm)] px-2 py-0.5 text-xs ${everywhere ? "bg-moss text-moss-ink" : holds ? "border border-moss text-moss" : "border border-line-strong text-quiet"}`}>{label}</span>;
+  const map = [
+    ["HOLDS (24h and 7d)", "Holds everywhere", "stamp solid"],
+    ["HOLDS (24h only)", "Day 2 only", "stamp blue"],
+    ["ARTIFACT", "Artifact", "stamp ink"],
+    ["NO SIGNAL", "Coin flip", "stamp"],
+    ["UNSTABLE", "Flips sides", "stamp"],
+    ["NEVER FIRES", "Never fired", "stamp"],
+  ];
+  const [, label, cls] = map.find(([k]) => text.startsWith(k)) || [null, text, "stamp ink"];
+  return <span className={cls}>{label}</span>;
 }
 
 export default function Study() {
@@ -49,8 +55,8 @@ export default function Study() {
           <h2 className="text-2xl">Signal report card</h2>
           <p className="text-sm text-quiet">Score: 0.50 is a coin flip, 1.00 is perfect. Range: 95% confidence.</p>
         </div>
-        <div className="mt-6 overflow-x-auto rounded-[var(--radius-lg)] border border-line">
-          <table className="w-full min-w-[720px] border-collapse bg-surface text-sm">
+        <div className="sheet tape mt-8 overflow-x-auto">
+          <table className="w-full min-w-[720px] border-collapse text-sm">
             <thead>
               <tr className="text-left">
                 <th className="label px-4 py-3 font-normal">Signal</th>
@@ -63,11 +69,11 @@ export default function Study() {
               {ORDER.map((k) => {
                 const s = card.signals[k];
                 return (
-                  <tr key={k} className="border-t border-line align-top">
+                  <tr key={k} className="border-t border-dashed border-line align-middle">
                     <td className="px-4 py-3"><div className="text-ink">{NAMES[k][0]}</div><div className="text-xs text-quiet">{NAMES[k][1]}</div></td>
                     <td className="px-4 py-3 text-right">{s.fires_on !== undefined ? <span className="num text-quiet">fired {s.fires_on} / {s.of}</span> : <Score r={s.alive_24h_strict} />}</td>
                     <td className="px-4 py-3 text-right">{s.fires_on !== undefined ? <span className="text-quiet">-</span> : <Score r={s.alive_7d_strict} />}</td>
-                    <td className="px-4 py-3"><Verdict text={s.verdict} /></td>
+                    <td className="px-4 py-4"><Verdict text={s.verdict} /></td>
                   </tr>
                 );
               })}
@@ -98,7 +104,7 @@ export default function Study() {
             before any fresh data existed.</p>}
           <p><a href="https://github.com/joezzy-web3/tailproof/blob/main/prereg.md" className="text-ink">Read the pre-registration</a> (commit <span className="num">795771c</span>).</p>
           {fresh ? (
-            <div className="rounded-[var(--radius-lg)] border border-line bg-surface p-5 text-ink">
+            <div className="sheet tilt-r p-5 text-ink">
               <p className="label">One-shot result on fresh launches</p>
               <p className="mt-2 font-display text-3xl">{fresh.verdict === "PASS" ? "Passed" : "Did not pass"}</p>
               <p className="num mt-2 text-sm text-quiet">

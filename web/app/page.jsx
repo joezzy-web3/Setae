@@ -1,5 +1,5 @@
 import Link from "next/link";
-import GeckoLoop from "../components/GeckoLoop";
+import GeckoEngraving from "../components/GeckoEngraving";
 import MintSearch from "../components/MintSearch";
 import card from "../data/report_card.json";
 
@@ -13,25 +13,25 @@ export default function Home() {
       <section className="grid items-center gap-10 pt-16 md:grid-cols-[1.15fr_1fr] md:pt-24">
         <div className="fade-in">
           <p className="label mb-6">A study of {card.meta.tokens.toLocaleString()} Solana launches</p>
-          <h1>Most launch checks were never tested. We tested them.</h1>
+          <h1>Most launch checks were never tested. <span className="text-stamp">We tested them.</span></h1>
           <p className="mt-6 max-w-xl text-lg text-quiet">
             Tailproof measures which signals from a token&apos;s first 30 minutes actually tell you whether anyone
             will still be trading it tomorrow, and publishes how often it is wrong.
           </p>
           <div className="mt-10 max-w-xl"><MintSearch /></div>
         </div>
-        <GeckoLoop className="mx-auto w-full max-w-md fade-in" />
+        <GeckoEngraving className="mx-auto w-full max-w-md fade-in" />
       </section>
 
-      <section className="mt-24 grid gap-px overflow-hidden rounded-[var(--radius-lg)] border border-line bg-line grid-cols-2 md:grid-cols-4">
+      <section className="mt-24 grid grid-cols-2 gap-6 md:grid-cols-4">
         {[
           [card.meta.tokens.toLocaleString(), "real launches studied, from first trade to day 8"],
           [String(holds), "signals that held up under every definition we tried"],
           [String(noise), "popular signals that were coin flips, unstable, or an artifact"],
           ["0", `times the mint/freeze authority check fired, out of ${card.meta.tokens.toLocaleString()}`],
-        ].map(([n, text]) => (
-          <div key={text} className="bg-surface p-6">
-            <div className="num text-4xl text-ink">{n}</div>
+        ].map(([n, text], i) => (
+          <div key={text} className={`sheet ${i % 2 ? "tilt-r" : ""} ${i === 3 ? "tape" : ""} p-5`}>
+            <div className="font-display text-5xl text-ink">{n}</div>{i === 3 && <span className="stamp mt-3">Never fired</span>}
             <p className="mt-2 text-sm text-quiet">{text}</p>
           </div>
         ))}
