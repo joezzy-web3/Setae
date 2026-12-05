@@ -1,0 +1,31 @@
+"use client";
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { ArrowRight } from "lucide-react";
+
+const MINT = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
+
+export default function MintSearch() {
+  const [value, setValue] = useState("");
+  const [error, setError] = useState("");
+  const router = useRouter();
+  const go = (e) => {
+    e.preventDefault();
+    const mint = value.trim();
+    if (!MINT.test(mint)) { setError("That does not look like a Solana token address."); return; }
+    setError(""); router.push(`/token/${mint}`);
+  };
+  return (
+    <form onSubmit={go} className="flex flex-col gap-2">
+      <label htmlFor="mint" className="label">Read a launch</label>
+      <div className="flex rounded-[var(--radius)] border border-line-strong bg-surface focus-within:border-moss">
+        <input id="mint" value={value} onChange={(e) => setValue(e.target.value)} placeholder="Paste a Solana token address"
+          className="num min-w-0 flex-1 bg-transparent px-4 py-3 text-sm outline-none placeholder:text-quiet" autoComplete="off" spellCheck="false" />
+        <button type="submit" className="flex items-center gap-2 rounded-r-[var(--radius)] bg-moss px-5 text-sm text-moss-ink transition-opacity hover:opacity-90 disabled:opacity-50" disabled={!value.trim()}>
+          Read <ArrowRight size={16} strokeWidth={1.75} />
+        </button>
+      </div>
+      <p className="min-h-5 text-sm text-[var(--danger)]" role="alert">{error}</p>
+    </form>
+  );
+}
