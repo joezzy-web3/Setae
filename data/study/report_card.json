@@ -1,0 +1,273 @@
+{
+ "meta": {
+  "tokens": 1197,
+  "learn_days": [
+   "15.0",
+   "30.9"
+  ],
+  "check_days": [
+   "10.0",
+   "15.0"
+  ],
+  "source": "Data by Coingecko API",
+  "rules": {
+   "dollar": "any hour with >= $100 volume after the window",
+   "activity": ">= 10 trades from >= 5 wallets in the following day"
+  }
+ },
+ "signals": {
+  "n_trades": {
+   "alive_24h": {
+    "auc": 0.514,
+    "lo": 0.449,
+    "hi": 0.578,
+    "dir": -1
+   },
+   "alive_24h_strict": {
+    "auc": 0.528,
+    "lo": 0.468,
+    "hi": 0.59,
+    "dir": 1
+   },
+   "alive_7d": {
+    "auc": 0.479,
+    "lo": 0.4,
+    "hi": 0.562,
+    "dir": -1
+   },
+   "alive_7d_strict": {
+    "auc": 0.471,
+    "lo": 0.405,
+    "hi": 0.55,
+    "dir": 1
+   },
+   "verdict": "NO SIGNAL (coin flip)"
+  },
+  "n_wallets": {
+   "alive_24h": {
+    "auc": 0.451,
+    "lo": 0.384,
+    "hi": 0.511,
+    "dir": -1
+   },
+   "alive_24h_strict": {
+    "auc": 0.55,
+    "lo": 0.497,
+    "hi": 0.606,
+    "dir": 1
+   },
+   "alive_7d": {
+    "auc": 0.425,
+    "lo": 0.36,
+    "hi": 0.502,
+    "dir": -1
+   },
+   "alive_7d_strict": {
+    "auc": 0.476,
+    "lo": 0.411,
+    "hi": 0.541,
+    "dir": 1
+   },
+   "verdict": "NO SIGNAL (coin flip)"
+  },
+  "buy_share": {
+   "alive_24h": {
+    "auc": 0.588,
+    "lo": 0.531,
+    "hi": 0.646,
+    "dir": 1
+   },
+   "alive_24h_strict": {
+    "auc": 0.656,
+    "lo": 0.602,
+    "hi": 0.709,
+    "dir": 1
+   },
+   "alive_7d": {
+    "auc": 0.63,
+    "lo": 0.558,
+    "hi": 0.702,
+    "dir": 1
+   },
+   "alive_7d_strict": {
+    "auc": 0.619,
+    "lo": 0.546,
+    "hi": 0.69,
+    "dir": 1
+   },
+   "verdict": "HOLDS (24h and 7d)"
+  },
+  "vol_usd": {
+   "alive_24h": {
+    "auc": 0.623,
+    "lo": 0.568,
+    "hi": 0.677,
+    "dir": 1
+   },
+   "alive_24h_strict": {
+    "auc": 0.635,
+    "lo": 0.579,
+    "hi": 0.688,
+    "dir": 1
+   },
+   "alive_7d": {
+    "auc": 0.648,
+    "lo": 0.58,
+    "hi": 0.717,
+    "dir": 1
+   },
+   "alive_7d_strict": {
+    "auc": 0.552,
+    "lo": 0.48,
+    "hi": 0.627,
+    "dir": 1
+   },
+   "verdict": "HOLDS (24h only)"
+  },
+  "top_buyer_share": {
+   "alive_24h": {
+    "auc": 0.413,
+    "lo": 0.362,
+    "hi": 0.464,
+    "dir": 1
+   },
+   "alive_24h_strict": {
+    "auc": 0.547,
+    "lo": 0.492,
+    "hi": 0.605,
+    "dir": -1
+   },
+   "alive_7d": {
+    "auc": 0.421,
+    "lo": 0.356,
+    "hi": 0.485,
+    "dir": 1
+   },
+   "alive_7d_strict": {
+    "auc": 0.509,
+    "lo": 0.439,
+    "hi": 0.573,
+    "dir": -1
+   },
+   "verdict": "UNSTABLE (flips direction)"
+  },
+  "decay": {
+   "alive_24h": {
+    "auc": 0.651,
+    "lo": 0.595,
+    "hi": 0.704,
+    "dir": 1
+   },
+   "alive_24h_strict": {
+    "auc": 0.659,
+    "lo": 0.608,
+    "hi": 0.711,
+    "dir": 1
+   },
+   "alive_7d": {
+    "auc": 0.626,
+    "lo": 0.553,
+    "hi": 0.697,
+    "dir": 1
+   },
+   "alive_7d_strict": {
+    "auc": 0.613,
+    "lo": 0.534,
+    "hi": 0.686,
+    "dir": 1
+   },
+   "verdict": "HOLDS (24h and 7d)"
+  },
+  "ret_30m": {
+   "alive_24h": {
+    "auc": 0.768,
+    "lo": 0.716,
+    "hi": 0.81,
+    "dir": 1
+   },
+   "alive_24h_strict": {
+    "auc": 0.606,
+    "lo": 0.546,
+    "hi": 0.663,
+    "dir": 1
+   },
+   "alive_7d": {
+    "auc": 0.729,
+    "lo": 0.673,
+    "hi": 0.782,
+    "dir": 1
+   },
+   "alive_7d_strict": {
+    "auc": 0.461,
+    "lo": 0.388,
+    "hi": 0.54,
+    "dir": 1
+   },
+   "verdict": "HOLDS (24h only)"
+  },
+  "dev_sold_30m": {
+   "alive_24h": {
+    "auc": 0.637,
+    "lo": 0.585,
+    "hi": 0.681,
+    "dir": -1
+   },
+   "alive_24h_strict": {
+    "auc": 0.564,
+    "lo": 0.512,
+    "hi": 0.609,
+    "dir": -1
+   },
+   "alive_7d": {
+    "auc": 0.364,
+    "lo": 0.309,
+    "hi": 0.413,
+    "dir": 1
+   },
+   "alive_7d_strict": {
+    "auc": 0.473,
+    "lo": 0.404,
+    "hi": 0.528,
+    "dir": -1
+   },
+   "verdict": "HOLDS (24h only)"
+  },
+  "graduated_30m": {
+   "alive_24h": {
+    "auc": 0.617,
+    "lo": 0.567,
+    "hi": 0.666,
+    "dir": -1
+   },
+   "alive_24h_strict": {
+    "auc": 0.518,
+    "lo": 0.472,
+    "hi": 0.567,
+    "dir": 1
+   },
+   "alive_7d": {
+    "auc": 0.566,
+    "lo": 0.503,
+    "hi": 0.636,
+    "dir": -1
+   },
+   "alive_7d_strict": {
+    "auc": 0.536,
+    "lo": 0.482,
+    "hi": 0.585,
+    "dir": 1
+   },
+   "verdict": "ARTIFACT of the dollar rule"
+  },
+  "mint_auth": {
+   "fires_on": 0,
+   "of": 1197,
+   "verdict": "NEVER FIRES on these launches"
+  },
+  "freeze_auth": {
+   "fires_on": 0,
+   "of": 1197,
+   "verdict": "NEVER FIRES on these launches"
+  }
+ }
+}
