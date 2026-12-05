@@ -38,7 +38,7 @@ export default function IncidentCard({ inc, chain, showToken = true, open, onTog
         <p className="mt-2 leading-relaxed">{inc.note.text}</p>
         <p className="mt-3 text-xs text-quiet">
           {inc.note.source === "near-ai"
-            ? <>Note written by NEAR AI ({inc.note.model}) inside a TEE. Its signature over the exact request and reply was checked against the signing key in NEAR&apos;s attestation report (signer <span className="num">{short(inc.note.proof.signer)}</span>), and every number in it was matched to the facts below.</>
+            ? <>Note written by NEAR AI ({inc.note.model}). Its signature over the exact request and reply recovers to {inc.note.proof.signature_kind === "provider_tee" ? "the model enclave's key" : "NEAR AI's gateway key"} (<span className="num">{short(inc.note.proof.signer)}</span>) listed in the attestation report NEAR returned for our nonce; the hardware quote in that report is not re-verified here. Every number in the note appears in the facts below.</>
             : <>Template note: the numbers come straight from the watcher&apos;s code.</>}
           {inc.partial_coverage ? " Very busy token: some hours were only partly read." : ""}
         </p>

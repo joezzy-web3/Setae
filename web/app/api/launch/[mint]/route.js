@@ -1,9 +1,10 @@
 import { readLaunch } from "../../../../lib/launch.mjs";
 import { watchData } from "../../../../lib/watch.mjs";
-import { allow } from "../../../../lib/limit.mjs";
+import { allow, isMint } from "../../../../lib/limit.mjs";
 
 export async function GET(req, { params }) {
   const { mint } = await params;
+  if (!isMint(mint)) return Response.json({ status: "invalid", mint: String(mint).slice(0, 50) }, { status: 400 });   // before the limiter and CoinGecko
   const ip = (req.headers.get("x-forwarded-for") || "").split(",")[0].trim() || "unknown";
   const gate = allow(ip, mint);
   if (!gate.ok) return Response.json({ status: "rate_limited", detail: "Too many different tokens read in 10 minutes. Try again shortly." },

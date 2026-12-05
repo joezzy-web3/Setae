@@ -7,6 +7,7 @@ import rules from "../data/paper_rules.json";
 import { readLaunch } from "./launch.mjs";
 import { watchData } from "./watch.mjs";
 import { fastState } from "./fastpaper.mjs";
+import { band } from "./calib.mjs";
 
 export async function guard(mint) {
   const [r, w, fast] = await Promise.all([readLaunch(mint), watchData(), fastState()]);
@@ -21,15 +22,20 @@ export async function guard(mint) {
   const reasons = []; let verdict = "ok";
   const down = (v, why) => { reasons.push(why); if (v === "block" || (v === "caution" && verdict === "ok")) verdict = v; };
   for (const x of flags) down("block", `Flagged: ${x.kind.replaceAll("_", " ")}. ${x.note}`);
+  if (!w.ok) down("caution", "The watcher record could not be read just now, so flags cannot be ruled out.");
   if (r.status !== "ok") down("caution", r.status === "too_early" ? `Too early: the read needs 30 minutes of trading (${r.readyInMin} min to go).` : r.status === "not_found" ? "No Solana pool found on CoinGecko." : r.status === "no_history" ? "No trades found for the launch window." : "The read did not finish; try again shortly.");
+  else if (r.tradesComplete === false) down("caution", "The first 30 minutes were too busy to read in full; the model was only tested on complete windows.");
   else if (!r.realLaunch) down("caution", "Too quiet in its first 30 minutes for a tested read (under 20 trades or 10 wallets).");
-  else if (r.score < rules.min_score) down("caution", `Weak start: the model gives ${Math.round(r.score * 100)}%, under the ${Math.round(rules.min_score * 100)}% bar.`);
+  else if (r.score < rules.min_score) down("caution", `Weak start: model score ${Math.round(r.score * 100)}%, under the ${Math.round(rules.min_score * 100)}% bar.`);
   if (!watched) down("caution", "Setae is not watching this token now (only launches it scored, for 48 hours), so a rug would not be flagged here.");
   else if (lastCheck && now - lastCheck > 75 * 60) down("caution", "The last liquidity check is over 75 minutes old.");
-  if (verdict === "ok") reasons.push(`Tested read ${Math.round(r.score * 100)}% (bar ${Math.round(rules.min_score * 100)}%), watched by Setae, no flags.`);
+  if (watched && !st.dev) down("caution", "CoinGecko has no developer wallet for this token, so developer and linked-wallet selling cannot be watched.");
+  const b = r.score != null ? band(r.score) : null;
+  if (verdict === "ok") reasons.push(`Model score ${Math.round(r.score * 100)}% (bar ${Math.round(rules.min_score * 100)}%), watched by Setae, no flags.`);
   return {
     status: "ok", mint, verdict, reasons, name: r.name || st?.name || null,
-    score: r.score ?? null, rank: r.rank ?? null, flags,
+    score: r.score ?? null, rank: r.rank ?? null, trades_complete: r.tradesComplete ?? null,
+    fresh_test_day2_rate: b ? { score_band: b.bucket, still_trading_day2: b.actual, launches: b.n } : null, flags,
     solana_alert: st?.onchain ? { attestation: st.onchain.attestation, reason: st.onchain.reason, expiry: st.onchain.expiry } : null,
     watched_until: st ? st.t0 + 48 * 3600 : null, last_liquidity_check: lastCheck,
     model: "prereg-795771c", rules_version: rules.version, checked_at: now,

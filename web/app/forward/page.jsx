@@ -17,9 +17,14 @@ export default async function Forward() {
       <h1 className="mt-4 max-w-3xl">Scores go on Solana before the outcome exists.</h1>
       <p className="mt-6 max-w-2xl text-lg text-quiet">
         From 6 December, every hour, new Solana launches are scored with the frozen model. Each day&apos;s scores are
-        hashed into one Merkle root and attested on Solana. When a launch&apos;s day 2 ends, it is graded in public here,
+        hashed into one Merkle root and attested on Solana devnet. When a launch&apos;s day 2 ends, it is graded in public here,
         misses included.
+      
       </p>
+      <p className="mt-3 max-w-2xl text-sm text-quiet">
+        Which launches: every hour, the newest pools on pump.fun, PumpSwap and Meteora DAMM v2 (about 20 per venue) paired with SOL or USDC,
+        1 to 2 hours old, with at least 20 trades from 10 wallets in their first 30 minutes. A launch too busy to read in full is logged, not scored,
+        because the model was only tested on complete windows. The root commits each score with its launch time, venue, features and model file.</p>
       <section className="mt-16 grid gap-8 md:grid-cols-[1fr_1.4fr]">
         <div className="sheet tape p-6">
           <p className="label">Scored so far</p>

@@ -11,6 +11,7 @@ const ts = (s) => Math.floor(Date.parse(s) / 1000);
 // Ids look like "solana_<address>" or a bare "pump-fun": keep the whole id when there is no network prefix.
 const rid = (p, k) => { const id = p?.relationships?.[k]?.data?.id || ""; return id.startsWith("solana_") ? id.slice(7) : id; };
 const MINT = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
+const clean = (s) => String(s || "").replace(/[^\p{L}\p{N} .$_-]/gu, "").slice(0, 24).trim();   // token names are attacker-controlled text: letters of any language, no links or markup
 
 // Study reference: transformed + standardized feature space, and every dev launch's model score.
 const F = model.features;
@@ -38,6 +39,7 @@ async function devRegistry() {
   if (registry && Date.now() - registryAt < 3600e3) return registry;
   try {
     const r = await fetch("https://raw.githubusercontent.com/joezzy-web3/Setae/main/data/forward/dev_registry.csv", { next: { revalidate: 3600 } });
+    if (!r.ok) throw new Error(`registry ${r.status}`);   // never parse an error page as the registry
     const reg = {};
     for (const line of (await r.text()).trim().split(/\r?\n/).slice(1)) { const [dev, t0] = line.split(","); (reg[dev] ||= []).push(Number(t0)); }
     registry = reg; registryAt = Date.now();
@@ -48,7 +50,7 @@ async function devRegistry() {
 // A finished time window never changes, so its trades are cached for 30 days, but only once the window
 // ended at least 15 minutes ago: just after the window, the newest trades may not be indexed yet.
 const FOREVER = 30 * 86400;
-const ttlFor = (to) => (Date.now() / 1000 - to > 900 ? FOREVER : 120);
+const ttlFor = (to) => (Date.now() / 1000 - to > 1800 ? FOREVER : 120);   // the hourly scorer reads a window no earlier than 30 min after it ended
 async function tradesWindow(mint, from, to, maxPages = 15) {
   const out = []; let cursor = null;
   for (let i = 0; i < maxPages; i++) {
@@ -65,24 +67,24 @@ async function tradesWindow(mint, from, to, maxPages = 15) {
 export async function readLaunch(mint) {
   if (!MINT.test(mint)) return { status: "invalid", mint };
   const now = Math.floor(Date.now() / 1000);
-  const pools = await cg(`${S}/tokens/${mint}/pools`, { page: 1 }, 3600);
+  const pools = await cg(`${S}/tokens/${mint}/pools`, { page: 1 }, 300);   // a 200 with no pools must not stick for an hour
   const list = pools.body?.data || [];
   if (pools.status === 404 || (pools.status === 200 && !list.length)) return { status: "not_found", mint };
   if (pools.status !== 200) return { status: "error", mint, detail: `CoinGecko answered ${pools.status}` };
   const first = list.reduce((a, b) => (ts(a.attributes.pool_created_at) <= ts(b.attributes.pool_created_at) ? a : b));
   const t0 = ts(first.attributes.pool_created_at);
-  const name = (first.attributes.name || "").split(" / ")[0];
+  const name = clean((first.attributes.name || "").split(" / ")[0]);
   const base = { mint, name, launchDex: rid(first, "dex"), t0, ageMin: Math.floor((now - t0) / 60) };
   if (now < t0 + 1800) return { ...base, status: "too_early", readyInMin: Math.ceil((t0 + 1800 - now) / 60) };
 
-  const [tw, info] = await Promise.all([tradesWindow(mint, t0, t0 + 1800), cg(`${S}/tokens/${mint}/info`, {}, 86400)]);
+  const [tw, info] = await Promise.all([tradesWindow(mint, t0, t0 + 1800), cg(`${S}/tokens/${mint}/info`, {}, 600)]);
   if (!tw.ok) return { ...base, status: "error", detail: "Could not read the launch trades from CoinGecko" };
   if (!tw.trades.length) return { ...base, status: "no_history" };
   const attrs = info.body?.data?.attributes || {};
   const dev = attrs.developer_address || null;
   const features = compute(t0, tw.trades, dev);
   features.dev_prior = devPrior(await devRegistry(), dev, t0);
-  const out = { ...base, symbol: attrs.symbol || null, dev, features, tradesComplete: tw.complete, realLaunch: !!features.real_launch,
+  const out = { ...base, symbol: attrs.symbol ? clean(attrs.symbol) : null, dev, features, tradesComplete: tw.complete, realLaunch: !!features.real_launch,
     percentiles: Object.fromEntries(F.map((k) => [k, percentile(k, features[k])])) };
   if (out.realLaunch) {
     const p = score(model, features), pv = volumeScore(model, features.vol_usd);

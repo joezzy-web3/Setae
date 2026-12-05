@@ -1,8 +1,12 @@
 """Short incident notes from NEAR AI Cloud, kept only when they can be checked.
-A note is used only if (1) NEAR's TEE signature over the exact request and response checks out
-and was made by a signing address from NEAR's attestation report, and (2) every number in the
-note appears in the facts we computed. Otherwise the caller falls back to a template note."""
+A note is used only if: (1) the signature over the exact request and response bytes recovers to a signing
+address listed in the attestation report NEAR returned for our fresh random nonce, and the report echoes that
+nonce; (2) the note has no links or markup; (3) every number in it appears in the facts we computed (a set
+check, not a per-field check). The proof records which key signed: "provider_tee" (the model's enclave key) or
+"gateway" (NEAR AI's gateway key). The hardware quote inside the report (Intel TDX / NVIDIA) is NOT re-verified
+here; NEAR's own verifier can check it from the saved nonce. Otherwise the caller uses a template note."""
 import hashlib, json, os, re, ssl, time, urllib.request, urllib.parse
+LINKY = re.compile(r"https?://|www\.|[@`<>\[\]]|\.(com|io|xyz|app|org|net|fun)\b", re.I)   # a note is plain sentences
 
 def _ssl():
     try:
@@ -49,6 +53,7 @@ def write_note(facts):
             nonce = os.urandom(32).hex()
             rep = json.loads(_req("GET", "/attestation/report?" + urllib.parse.urlencode(
                 {"model": model, "signing_algo": "ecdsa", "nonce": nonce})))
+            echoed = nonce in json.dumps(rep)
             model_addrs = {a.get("signing_address", "").lower() for a in rep.get("model_attestations") or []}
             gateway_addr = ((rep.get("gateway_attestation") or {}).get("signing_address") or "").lower()
             body = json.dumps({"model": model, "temperature": 0.2, "max_tokens": 220, "messages": [
@@ -69,12 +74,15 @@ def write_note(facts):
             hashes_ok = parts[-2:] == [sha(body), sha(raw)] and (len(parts) == 2 or parts[0] == model)
             expected = model_addrs if kind == "provider_tee" else {gateway_addr}
             signer = _recover(sig["text"], sig["signature"])
+            if not echoed: LAST.append((model, "attestation report did not echo our nonce")); continue
             if not (hashes_ok and signer in expected):
                 LAST.append((model, f"signature check failed: hashes_ok={hashes_ok} signer_in_report={signer in expected} kind={kind}")); continue
+            if LINKY.search(text): LAST.append((model, "note contains a link or markup")); continue
             if not numbers(text) <= allowed: LAST.append((model, f"unsupported numbers {sorted(numbers(text) - allowed)}")); continue
             return {"text": text, "source": "near-ai", "model": model, "verified": True, "proof": {
                 "chat_id": out["id"], "signed_text": sig["text"], "signature": sig["signature"], "signer": signer,
-                "signature_kind": kind, "attestation_nonce": nonce, "request_sha256": sha(body), "response_sha256": sha(raw)}}
+                "signature_kind": kind, "attestation_nonce": nonce, "nonce_echoed": True,
+                "scope": "signature over the exact request and response recovers to the " + ("model enclave" if kind == "provider_tee" else "NEAR AI gateway") + " key listed in the attestation report for our nonce; the hardware quote is not re-verified here", "request_sha256": sha(body), "response_sha256": sha(raw)}}
         except Exception as e:
             LAST.append((model, f"{type(e).__name__}: {str(e)[:120]}")); continue
     return None

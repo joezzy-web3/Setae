@@ -49,7 +49,11 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       if (cur) await revoke(cl, attestation);
       return attest(cl, "status", mint, data, exp);
     }),
-    revoke: (a) => paced(async () => revoke(await c(), a)),
+    revoke: (a) => paced(async () => {   // an earlier close may have landed even if its call errored
+      const cl = await c();
+      if (!(await readAttestation(cl, a))) return { signature: null };
+      return revoke(cl, a);
+    }),
   };
   const n = await sync(state, ops, Math.floor(Date.now() / 1000));
   fs.writeFileSync(STATE, JSON.stringify(state, null, 1) + "\n");

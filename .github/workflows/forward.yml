@@ -37,8 +37,8 @@ jobs:
       - name: Install
         if: steps.ready.outputs.ok == 'true'
         run: |
-          pip install -q scikit-learn numpy eth-account certifi
-          npm ci
+          pip install -q -r requirements.txt
+          npm ci --ignore-scripts
       - name: Write runtime secrets (deleted at the end of the run)
         if: steps.ready.outputs.ok == 'true'
         env:
@@ -57,6 +57,8 @@ jobs:
         run: python forward.py grade
       - name: Daily root and Solana attestation (once per UTC day)
         if: steps.ready.outputs.ok == 'true'
+        continue-on-error: true   # a stuck attestation must never stop scoring, grading and the watchers
+        timeout-minutes: 5
         run: |
           D=$(date -u -d yesterday +%F)
           if [ -f "data/forward/scores/$D.jsonl" ] && [ ! -f "data/forward/roots/$D.json" ]; then
@@ -91,5 +93,7 @@ jobs:
           git add data/forward data/watch data/peg
           if ! git diff --cached --quiet; then
             git commit -q -m "forward: $(date -u +%Y-%m-%dT%H:%MZ)"
-            for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
+            pushed=0
+            for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && pushed=1 && break; sleep $((i * 5)); done
+            [ "$pushed" = 1 ] || { echo "push failed after 5 tries"; exit 1; }
           fi

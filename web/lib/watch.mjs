@@ -12,9 +12,10 @@ const get = async (path) => {
 };
 export async function watchData() {
   const [stateText, incText] = await Promise.all([get("state.json"), get("incidents.jsonl")]);
+  const ok = stateText != null && incText != null;
   let state = {};
   try { state = stateText ? JSON.parse(stateText) : {}; } catch { state = {}; }
   const incidents = (incText || "").split("\n").filter(Boolean).map((l) => { try { return JSON.parse(l); } catch { return null; } })
     .filter(Boolean).sort((a, b) => b.at - a.at);
-  return { state, incidents };
+  return { state, incidents, ok };
 }

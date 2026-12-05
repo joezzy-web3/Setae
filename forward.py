@@ -2,14 +2,16 @@
   python forward.py score       score launches that are 1-2 hours old (first 30 minutes of trades only)
   python forward.py grade       grade scored launches whose day 2 has ended; update calibration
   python forward.py root DATE   Merkle root of one UTC day of scores (attested by sas/daily_root.mjs)
-Scores come from the FROZEN pre-registered model (prereg.md, commit 795771c), never retuned."""
+Scores come from the FROZEN pre-registered model (prereg.md, commit 795771c), loaded from its exported trees
+(web/model.json via frozen_model.py), never retrained or retuned. A launch whose first 30 minutes could not be read
+in full is not scored (it is logged in unscored/), because the model was only tested on complete windows."""
 import csv, json, os, sys, time, glob, hashlib, datetime as dt
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 from sklearn.metrics import roc_auc_score
 from cg import get
 from tp_features import compute, dev_prior, MODEL_FEATS, ts
-from modelsel import v, MODELS
+from frozen_model import score as frozen_score, volume_score, MODEL_SHA
 
 S = "/onchain/networks/solana"
 DEXES = ["pump-fun", "pumpswap", "meteora-damm-v2"]
@@ -33,11 +35,6 @@ def trades_window(mint, start, end, max_pages=15):
         cur = (d.get("meta") or {}).get("next_cursor")
         if not cur: return out, 200, True
     return out, 200, False
-
-def models():
-    from tp_model import train
-    m, b, _ = train()
-    return m, b
 
 def load_reg():
     reg = {}
@@ -73,8 +70,9 @@ def score():
                 "complete": complete, "f": compute(t0, tr, dev)}
 
     with ThreadPoolExecutor(6) as ex: res = list(ex.map(one, cands.items()))
-    reg = load_reg(); model, base = models()
-    out_path = f"{F}/scores/{day(now)}.jsonl"; scored = 0
+    reg = load_reg()
+    out_path = f"{F}/scores/{day(now)}.jsonl"; scored = unscored = 0
+    os.makedirs(f"{F}/unscored", exist_ok=True)
     with open(SEEN, "a") as seen_f, open(REG, "a", newline="") as reg_f, open(out_path, "a") as out_f:
         rw = csv.writer(reg_f)
         if os.path.getsize(REG) == 0: rw.writerow(["dev", "t0", "mint"])
@@ -86,14 +84,18 @@ def score():
             if r["dev"]:
                 rw.writerow([r["dev"], r["t0"], r["mint"]]); reg.setdefault(r["dev"], []).append(r["t0"])
             if not f["real_launch"]: continue
-            p = float(model.predict_proba(np.array([[v(f, k) for k in MODEL_FEATS]]))[0, 1])
-            pb = float(base.predict_proba(np.array([[v(f, "vol_usd")]]))[0, 1])
+            if not r["complete"]:   # the model was tested on complete windows only: never score a partial read
+                with open(f"{F}/unscored/{day(now)}.jsonl", "a") as uf:
+                    uf.write(json.dumps({"mint": r["mint"], "t0": r["t0"], "at": now, "reason": "first 30 minutes too busy to read in full",
+                                         "trades_read": f["n_trades"]}) + "\n")
+                unscored += 1; continue
+            p, pb = frozen_score(f), volume_score(f["vol_usd"])
             out_f.write(json.dumps({"mint": r["mint"], "t0": r["t0"], "scored_at": now, "launch_dex": r["launch_dex"],
                 "found_on": r["found_on"], "features": {k: f[k] for k in MODEL_FEATS}, "n_trades": f["n_trades"],
                 "n_wallets": f["n_wallets"], "trades_complete": r["complete"], "score": round(p, 6),
-                "vol_score": round(pb, 6), "model": f"prereg-{PREREG}"}) + "\n")
+                "vol_score": round(pb, 6), "model": f"prereg-{PREREG}", "model_sha": MODEL_SHA[:16]}) + "\n")
             scored += 1
-    print(f"score: {len(cands)} candidates | {scored} real launches scored -> {out_path} | "
+    print(f"score: {len(cands)} candidates | {scored} real launches scored -> {out_path} | {unscored} too busy to read in full | "
           f"{sum(1 for r in res if r.get('retry'))} to retry next hour")
 
 def grade(limit=1500):
@@ -139,16 +141,23 @@ def calibration():
     print(f"calibration: {len(rows)} graded" + (f" | model {out['auc_model']} vs volume {out['auc_volume']}" if "auc_model" in out else ""))
 
 def root(date):
+    """Merkle root of one UTC day of scores. Leaf v2 commits everything grading and checking depend on:
+    the launch time (it sets the day-2 window), the dex, completeness, the model and its file, the features."""
     recs = jl(f"{F}/scores/{date}.jsonl")
-    leaf = lambda r: hashlib.sha256(f"{r['mint']}|{r['score']:.6f}|{r['vol_score']:.6f}|{r['scored_at']}".encode()).hexdigest()
+    if len({r["mint"] for r in recs}) != len(recs): raise SystemExit(f"root {date}: duplicate mint in the scores file; refusing to commit a root")
+    fh = lambda r: hashlib.sha256(json.dumps(r["features"], sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+    leaf = lambda r: hashlib.sha256((f"{r['mint']}|{r['t0']}|{r.get('launch_dex', '')}|{r['score']:.6f}|{r['vol_score']:.6f}|{r['scored_at']}|"
+                                     f"{int(bool(r.get('trades_complete', True)))}|{r['model']}|{r.get('model_sha', '')}|{fh(r)}").encode()).hexdigest()
     level = [bytes.fromhex(h) for h in sorted(leaf(r) for r in recs)]
     if not level: level = [hashlib.sha256(b"").digest()]
-    while len(level) > 1:
-        if len(level) % 2: level.append(level[-1])
-        level = [hashlib.sha256(level[i] + level[i + 1]).digest() for i in range(0, len(level), 2)]
+    while len(level) > 1:   # an odd last node is promoted unchanged
+        nxt = [hashlib.sha256(level[i] + level[i + 1]).digest() for i in range(0, len(level) - 1, 2)]
+        if len(level) % 2: nxt.append(level[-1])
+        level = nxt
     out = {"date": date, "count": len(recs), "root": level[0].hex(), "formula_commit": PREREG,
            "report_card_hash": hashlib.sha256(open("data/study/report_card.json", "rb").read()).hexdigest(),
-           "leaf_rule": "sha256('mint|score:.6f|vol_score:.6f|scored_at'), sorted; pairs hashed with sha256; odd last node repeated",
+           "leaf_version": 2,
+           "leaf_rule": "sha256('mint|t0|launch_dex|score:.6f|vol_score:.6f|scored_at|trades_complete 0/1|model|model_sha|sha256(features as JSON, sorted keys, compact)'); leaves sorted; pairs hashed with sha256; an odd last node is promoted unchanged",
            "leaves": sorted(leaf(r) for r in recs)}
     json.dump(out, open(f"{F}/roots/{date}.json", "w"), indent=1)
     print(f"root {date}: {len(recs)} scores -> {out['root']}")

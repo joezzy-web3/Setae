@@ -10,7 +10,7 @@ const ago = (t) => { const m = Math.max(1, Math.round((Date.now() / 1000 - t) / 
 const short = (a) => `${a.slice(0, 6)}…${a.slice(-4)}`;
 
 const GETS = [
-  ["Where it ranks", "The pre-registered model's chance that the token still trades on day 2, and where that sits among the 1,197 launches we studied, next to what volume alone would say."],
+  ["Where it ranks", "The pre-registered model's score, how often launches with that score were still trading on day 2 in the fresh test, and where it sits among the 1,197 launches we studied, next to volume alone."],
   ["Its closest look-alikes", "The 60 past launches with the most similar first 30 minutes, and how many of them were still trading on day 2 and day 8."],
   ["What actually happened", "Once day 2 is over, the real result, so you can see whether the read was right."],
   ["Watcher flags", "If the token was watched and its developer sold, wallets linked to the developer sold, or its liquidity was pulled, that shows first."],

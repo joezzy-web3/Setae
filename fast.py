@@ -51,7 +51,9 @@ def main():
         s, d = get(f"{S}/tokens/multi/{','.join(track[i:i + 30])}")
         if s != 200: continue
         for row in d.get("data", []):
-            a = row["attributes"]; m = a["address"]; res = float(a.get("total_reserve_in_usd") or 0)
+            a = row["attributes"]; m = a["address"]
+            if a.get("total_reserve_in_usd") in (None, ""): continue   # no reading is not a zero reading
+            res = float(a["total_reserve_in_usd"])
             st = fast.setdefault(m, {"flag": None})
             prev = st.get("reserve")
             if prev is not None and prev >= R["fast_min_reserve_usd"] and res <= (1 - R["fast_drop_share"]) * prev and not st["flag"]:
@@ -68,9 +70,12 @@ def main():
         why = ("fast liquidity flag" if fast.get(p["mint"], {}).get("flag") else "watcher incident") if p["strategy"] == "guarded" and p["mint"] in flagged else ("held 24h" if held else None)
         if not why: still.append(p); continue
         got = jupiter(p["mint"], USDC, p["tokens_raw"])
-        if got is None: still.append(p); continue
-        if got == 0:
-            p["no_route"] = p.get("no_route", 0) + 1
+        if got is None:   # unknown (rate limit, outage): not a no-route, so the no-route count starts over
+            p["no_route"] = 0; p["unknown"] = p.get("unknown", 0) + 1
+            if p["unknown"] < 12: still.append(p); continue
+            got, why = 0, why + ", stuck: no sell quote for 2 hours"
+        elif got == 0:
+            p["unknown"] = 0; p["no_route"] = p.get("no_route", 0) + 1
             if p["no_route"] < 3: still.append(p); continue
             why += ", no route left"
         usd_out = got / 1e6

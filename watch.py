@@ -4,7 +4,7 @@ the developer wallet selling, wallets linked to the developer selling (the dev s
 paid for their first SOL), and liquidity being pulled from its pools.
 An incident gets a fact sheet computed here, a short note (NEAR AI if its signature checks out,
 else a template), and a status the sync step (sas/status_sync.mjs) puts on Solana."""
-import csv, glob, hashlib, json, os, sys, threading, time, urllib.request
+import csv, glob, hashlib, json, os, re, sys, threading, time, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from cg import get
 from tp_features import ts
@@ -15,6 +15,7 @@ W = "data/watch"; STATE, INC, FUND = f"{W}/state.json", f"{W}/incidents.jsonl", 
 R = json.load(open(f"{W}/rules.json"))
 LIQ_DEXES = {"pumpswap", "meteora-damm-v2"}
 usd = lambda x, k="volume_in_usd": float(x.get(k) or 0)
+clean_name = lambda s: "".join(c for c in str(s or "") if c.isalnum() or c in " .$_-")[:24].strip()   # token names are attacker-controlled text: letters of any language, no links or markup
 money = lambda v: f"${v:,.0f}"
 share = lambda v: f"{round(v * 100)}%"
 canon = lambda o: json.dumps(o, sort_keys=True, separators=(",", ":"))
@@ -113,22 +114,30 @@ def active(now):
             if now - R["watch_hours"] * 3600 <= r["t0"]: out[r["mint"]] = r
     return out
 
+LAG = 1200   # re-read the last 20 minutes every hour: CoinGecko can index trades and liquidity events late
+ekey = lambda x: sha(f"{x.get('tx_hash')}:{x.get('block_number')}:{x.get('tx_from_address')}:{x.get('volume_in_usd')}:{x.get('kind')}")[:10]
+
 def check(mint, st, now):
-    since = st.get("last_checked") or st["t0"] + R["watch_starts_min"] * 60
+    start = st["t0"] + R["watch_starts_min"] * 60
+    since0 = st.get("last_checked") or start
     until = min(now, st["t0"] + R["watch_hours"] * 3600)
-    if until <= since or over(WATCH_BUDGET_S): return None
+    if until <= since0 or over(WATCH_BUDGET_S): return None
+    since = max(start, since0 - LAG) if st.get("last_checked") else since0
+    seen = {h for _, h in st.get("seen_tx", [])}; fresh = []
     s, d = get(f"{S}/tokens/{mint}/pools", {"page": 1})
     if s != 200: return {"error": f"pools {s}"}
     rows = d.get("data", []) if isinstance(d, dict) else []
     pools = [{"address": p["attributes"]["address"], "dex": rid(p, "dex"), "name": p["attributes"].get("name", ""),
               "reserve": usd(p["attributes"], "reserve_in_usd")} for p in rows]
-    out = {"until": until, "name": (pools[0]["name"].split(" / ")[0] if pools else ""), "dev_usd": 0.0,
+    out = {"until": until, "name": clean_name(pools[0]["name"].split(" / ")[0] if pools else ""), "dev_usd": 0.0,
            "dev_n": 0, "sell_usd": 0.0, "partial": False, "removed": [], "reserve": 0.0, "liq_pools": 0,
            "linked_new": {}, "linked_sells": {}}
     if st.get("dev"):
         tr, code, complete = trades_window(mint, since, until, max_pages=5)
         if code != 200: return {"error": f"trades {code}"}
-        sells = [x for x in tr if x.get("kind") == "sell" and since <= ts(x["block_timestamp"]) < until]
+        tr = [x for x in tr if not x.get("is_anomalous")]   # the study drops these; a mispriced trade must not raise an alert
+        sells = [x for x in tr if x.get("kind") == "sell" and since <= ts(x["block_timestamp"]) < until and ekey(x) not in seen]
+        fresh += [[ts(x["block_timestamp"]), ekey(x)] for x in sells]
         mine = [x for x in sells if x.get("tx_from_address") == st["dev"]]
         out.update(dev_usd=sum(map(usd, mine)), dev_n=len(mine), sell_usd=sum(map(usd, sells)), partial=not complete)
         others = {}
@@ -168,10 +177,13 @@ def check(mint, st, now):
             if s != 200: return {"error": f"liquidity {s}"}
             ev = [r["attributes"] for r in d.get("data", [])]
             for a in ev:
-                if since <= ts(a["block_timestamp"]) < until:
+                k = ekey({**a, "kind": "remove"})
+                if since <= ts(a["block_timestamp"]) < until and k not in seen:
+                    fresh.append([ts(a["block_timestamp"]), k])
                     out["removed"].append({"usd": usd(a), "by": a.get("tx_from_address"), "tx": a.get("tx_hash")})
             cur = (d.get("meta") or {}).get("next_cursor")
             if not ev or not cur or min(ts(a["block_timestamp"]) for a in ev) < since: break
+    out["seen_tx"] = fresh
     return out
 
 def note_for(kind, name, f):
@@ -243,6 +255,7 @@ def main():
         st["removed_usd"] += sum(x["usd"] for x in o["removed"]); st["removals"] += len(o["removed"])
         st["removed_by_dev"] = st["removed_by_dev"] or any(st["dev"] and x["by"] == st["dev"] for x in o["removed"])
         st["last_checked"] = o["until"]
+        st["seen_tx"] = [e for e in st.get("seen_tx", []) + o.get("seen_tx", []) if e[0] >= o["until"] - 2 * LAG]
         st.setdefault("linked", {}).update(o["linked_new"])
         if o.get("early") is not None: st["early"] = o["early"]
         if len(st["linked"]) > 200: st["linked"] = dict(list(st["linked"].items())[:200])

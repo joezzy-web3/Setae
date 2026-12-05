@@ -68,10 +68,10 @@ export default async function Home() {
           [card.meta.tokens.toLocaleString(), "real launches studied, from first trade to day 8"],
           [String(holds), "signals that held up under every definition we tried"],
           [String(noise), "popular signals that were coin flips, unstable, or an artifact"],
-          ["0", `times the mint/freeze authority check fired, out of ${card.meta.tokens.toLocaleString()}`],
+          ["0", `launches where CoinGecko reported a mint or freeze authority, out of ${card.meta.tokens.toLocaleString()}`],
         ].map(([n, text], i) => (
           <div key={text} className={`sheet ${i % 2 ? "tilt-r" : ""} ${i === 3 ? "tape" : ""} p-5`}>
-            <div className="font-display text-5xl text-ink">{n}</div>{i === 3 && <span className="stamp mt-3">Never fired</span>}
+            <div className="font-display text-5xl text-ink">{n}</div>{i === 3 && <span className="stamp mt-3">No authority reported</span>}
             <p className="mt-2 text-sm text-quiet">{text}</p>
           </div>
         ))}
@@ -82,7 +82,7 @@ export default async function Home() {
         <div className="space-y-5 text-quiet">
           <p>Rug checkers score tokens with weights someone chose. Setae learns nothing it cannot test: every signal is
             measured on launches the model never saw, and the verdicts that failed are shown, not hidden.</p>
-          <p>Every day, the scores are committed on Solana before anyone knows how those tokens turned out. A day later the
+          <p>Every day, the scores are committed on Solana (devnet during the hackathon) before anyone knows how those tokens turned out. A day later the
             same scores are graded in public.</p>
           <p><Link href="/study" className="text-ink">Read the signal report card →</Link></p>
         </div>

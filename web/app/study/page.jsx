@@ -31,7 +31,7 @@ function Verdict({ text }) {
     ["ARTIFACT", "Artifact", "stamp ink"],
     ["NO SIGNAL", "Coin flip", "stamp"],
     ["UNSTABLE", "Flips sides", "stamp"],
-    ["NEVER FIRES", "Never fired", "stamp"],
+    ["NEVER FIRES", "No authority reported", "stamp"],
   ];
   const [, label, cls] = map.find(([k]) => text.startsWith(k)) || [null, text, "stamp ink"];
   return <span className={cls}>{label}</span>;

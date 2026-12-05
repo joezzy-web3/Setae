@@ -20,7 +20,7 @@ export default async function Watch() {
       <h1 className="mt-4 max-w-3xl">When a developer sells or the liquidity leaves, it goes on the record.</h1>
       <p className="mt-6 max-w-2xl text-lg text-quiet">
         Every launch Setae scores is watched for {rules.watch_hours} hours. If its developer sells, directly or through wallets
-        the developer funded, or its liquidity is pulled, the watcher writes up what happened in numbers and puts an alert for that token on Solana,
+        the developer funded, or its liquidity is pulled, the watcher writes up what happened in numbers and puts an alert for that token on Solana (devnet during the hackathon),
         where any app or bot can read it.
       </p>
       <section className="mt-16 grid gap-8 md:grid-cols-3">
@@ -42,7 +42,7 @@ export default async function Watch() {
             <ul className="mt-4 space-y-3">
               <li><span className="stamp solid">Developer sold</span><p className="mt-2 text-quiet">The developer wallet sells <span className="num text-ink">${rules.dev_sold_usd.toLocaleString()}</span> or more between minute {rules.watch_starts_min} and hour {rules.watch_hours}.</p></li>
               <li><span className="stamp solid">Dev-linked wallets sold</span><p className="mt-2 text-quiet">Wallets linked to the developer sell <span className="num text-ink">${rules.linked_sold_usd.toLocaleString()}</span> or more. A wallet is linked if the developer sent it this token, paid for its very first SOL, or the same private wallet funded both of them. Sellers of <span className="num text-ink">${rules.link_check_min_usd}</span> or more are traced, biggest first.</p></li>
-              <li><span className="stamp solid">Liquidity pulled</span><p className="mt-2 text-quiet">Removals add up to <span className="num text-ink">${rules.liquidity_removed_usd.toLocaleString()}</span> or more and at least <span className="num text-ink">{Math.round(rules.liquidity_removed_share * 100)}%</span> of the liquidity in the token&apos;s PumpSwap and Meteora DAMM v2 pools, the pools CoinGecko reports liquidity events for.</p></li>
+              <li><span className="stamp solid">Liquidity pulled</span><p className="mt-2 text-quiet">Removals add up to <span className="num text-ink">${rules.liquidity_removed_usd.toLocaleString()}</span> or more and at least <span className="num text-ink">{Math.round(rules.liquidity_removed_share * 100)}%</span> of the liquidity in the token&apos;s PumpSwap and Meteora DAMM v2 pools, the pools CoinGecko reports liquidity events for. Pulls on other venues are not seen.</p></li>
             </ul>
           </div>
           <div className="sheet p-6 text-sm text-quiet">
@@ -52,7 +52,7 @@ export default async function Watch() {
           </div>
           <div className="sheet tilt-r p-6 text-sm text-quiet">
             <p className="label">Why the notes can be trusted</p>
-            <p className="mt-3">The numbers are computed by the watcher&apos;s code from CoinGecko data. A NEAR AI note is kept only if NEAR&apos;s TEE signature checks out and every number in it matches those facts. Otherwise a plain template note is used, so a note never says more than the data does.</p>
+            <p className="mt-3">The numbers are computed by the watcher&apos;s code from CoinGecko data. A NEAR AI note is kept only if its signature over the exact request and reply recovers to a key in NEAR&apos;s attestation report, it has no links or markup, and every number in it appears in those facts. Otherwise a plain template note is used, so a note never says more than the data does.</p>
           </div>
         </aside>
       </section>

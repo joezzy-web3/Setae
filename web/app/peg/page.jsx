@@ -27,7 +27,7 @@ export default async function Peg() {
       <p className="mt-6 max-w-2xl text-lg text-quiet">
         Memecoins are not the only long tail. Every hour Setae checks {assets.length} stablecoins, tokenized stocks and real-world assets on Solana, every xStock with
         $100,000 or more of Solana liquidity included: does the onchain price hold, how much liquidity is really there, and what would a $10,000 sell cost.
-        When a frozen rule trips, an alert goes on Solana.
+        When a frozen rule trips, an alert goes on Solana (devnet during the hackathon).
       </p>
       <p className="num mt-3 text-sm text-quiet">Stablecoins alert at {(rules.stable_off_peg * 100).toFixed(1)}% from $1.00; stocks and RWAs at {(rules.price_drift * 100).toFixed(0)}% from CoinGecko&apos;s market price. {updated ? `Last reading ${updated}` : "First reading on its way."} · {live} live alert{live === 1 ? "" : "s"} on Solana</p>
 
@@ -43,7 +43,7 @@ export default async function Peg() {
               <div key={x.report_hash} className="sheet p-5">
                 <div className="flex flex-wrap items-center gap-3"><span className="stamp solid">{KIND[x.kind] || x.kind}</span><span className="font-display text-lg">{x.facts.asset}</span><span className="num text-xs text-quiet">{when(x.at)}</span></div>
                 <p className="mt-3">{x.note.text}</p>
-                <p className="mt-2 text-xs text-quiet">{x.note.source === "near-ai" ? `Note by NEAR AI (${x.note.model}), TEE signature checked, numbers matched to the reading.` : "Template note from the reading."} Report hash <span className="num">{x.report_hash.slice(0, 12)}…</span></p>
+                <p className="mt-2 text-xs text-quiet">{x.note.source === "near-ai" ? `Note by NEAR AI (${x.note.model}), signature checked against NEAR's attestation report, numbers matched to the reading.` : "Template note from the reading."} Report hash <span className="num">{x.report_hash.slice(0, 12)}…</span></p>
               </div>)) : <div className="sheet p-6 text-quiet">No alerts yet. Quiet hours are the expected result for most of these assets; the table above shows every reading.</div>}
           </div>
         </div>

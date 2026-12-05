@@ -119,7 +119,7 @@ def run():
             rec["report_hash"] = sha(canon(rec)); new.append(rec)
             st["active"][k] = {"since": now, "clear": 0, "report_hash": rec["report_hash"]}; st["incidents"].append(k)
         for k in list(st["active"]):
-            if k not in tripped:
+            if k not in tripped and not (r["gap"] is None and k in ("off_peg", "price_drift")):   # no executable quote = unknown, not recovered
                 st["active"][k]["clear"] += 1
                 if st["active"][k]["clear"] >= R["clear_after_readings"]: del st["active"][k]
         if st["active"]:
