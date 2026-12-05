@@ -77,6 +77,25 @@ export default async function Home() {
         ))}
       </section>
 
+      <section className="mt-24">
+        <h2 className="text-3xl">How it fits together</h2>
+        <p className="mt-2 max-w-2xl text-quiet">Five steps, each one checking the last. Every step has its own page and its own public record.</p>
+        <ol className="mt-8 grid gap-4 md:grid-cols-5">
+          {[["1", "Test", "Measure which first-30-minute signals predicted day-2 trading on 1,197 launches.", "/study"],
+            ["2", "Freeze", "Lock the model in git, then test it once on 1,232 launches it never saw.", "https://github.com/joezzy-web3/Setae/blob/main/prereg.md"],
+            ["3", "Commit", "Score new launches hourly; put each day's scores on Solana before the outcome exists.", "/forward"],
+            ["4", "Watch", "For 48 hours, flag developer selling and pulled liquidity, with an alert on Solana.", "/watch"],
+            ["5", "Serve", "Give bots and AI agents the answer: ok, caution or block, by API or MCP.", "/bots"]].map(([n, t, d, href], i) => (
+            <li key={t} className="relative">
+              <a href={href} className={`sheet block h-full p-5 no-underline ${i % 2 ? "tilt-r" : ""}`}>
+                <span className="num text-xs text-quiet">{n}</span>
+                <p className="font-display text-2xl">{t} <span aria-hidden="true" className="text-stamp">→</span></p>
+                <p className="mt-2 text-sm text-quiet">{d}</p>
+              </a>
+            </li>))}
+        </ol>
+      </section>
+
       <section className="mt-24 grid gap-10 md:grid-cols-[1fr_2fr]">
         <h2 className="text-3xl">Proof, not vibes</h2>
         <div className="space-y-5 text-quiet">

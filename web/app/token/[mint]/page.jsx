@@ -4,6 +4,10 @@ import MintSearch from "../../../components/MintSearch";
 import IncidentCard from "../../../components/IncidentCard";
 import { band } from "../../../lib/calib.mjs";
 import { watchData } from "../../../lib/watch.mjs";
+import { forwardRecord } from "../../../lib/forward.mjs";
+import { headSha } from "../../../lib/repo.mjs";
+import addresses from "../../../data/addresses.json";
+import VerifyPrediction from "../../../components/VerifyPrediction";
 
 export const dynamic = "force-dynamic";  // fresh on every visit; the data reads below are cached briefly
 export async function generateMetadata({ params }) {
@@ -55,13 +59,27 @@ export default async function Token({ params }) {
   if (r.status === "no_history") return <>{head}<Notice title="No trade history for the launch window">CoinGecko returned no trades for this token&apos;s first 30 minutes. Setae is built for recent launches; older tokens may fall outside the trade history that is kept.</Notice></>;
 
   const f = r.features;
-  const w = await watchData();
+  const [w, fwd, sha] = await Promise.all([watchData(), forwardRecord(mint), headSha()]);
   const incs = w.incidents.filter((x) => x.mint === mint);
   const ws = w.state[mint];
+  const now = Date.now() / 1000, t0w = ws?.t0 || fwd?.rec?.t0 || r.t0, watchEnd = t0w ? t0w + 48 * 3600 : null;
+  const ago = (t) => { const m = Math.round((now - t) / 60); return m < 90 ? `${m} min ago` : `${Math.round(m / 60)} h ago`; };
+  const watchLine = !w.ok ? ["caution", "Watcher data could not be read right now. No flag here does not mean the launch is clean."]
+    : ws && now < watchEnd ? [now - (ws.last_checked || 0) > 75 * 60 ? "caution" : "live",
+        `Watching until ${when(watchEnd)} · last checked ${ws.last_checked ? ago(ws.last_checked) : "not yet"}`
+        + (now - (ws.last_checked || 0) > 75 * 60 ? " · behind schedule, so a new incident may not show yet" : "")
+        + (ws.liq_pools === 0 ? " · no PumpSwap or Meteora DAMM v2 pool, so a liquidity pull would not be seen" : "")
+        + (ws.partial_hours ? ` · ${ws.partial_hours} busy hour${ws.partial_hours === 1 ? " was" : "s were"} only partly read` : "")]
+    : fwd && watchEnd && now >= watchEnd ? ["done", `Watch finished ${when(watchEnd)}, 48 hours after launch. ${incs.length ? `${incs.length} incident${incs.length === 1 ? "" : "s"} recorded.` : "No incident recorded during the watch."}`]
+    : fwd ? ["caution", "In the forward test but not on the watch list right now. No flag here does not mean the launch is clean."]
+    : ["none", "Not watched. Setae watches the launches its hourly forward test scores; this read was made on request."];
   const chain = ws ? { live: ws.onchain ? { attestation: ws.onchain.attestation, expiry: ws.onchain.expiry } : null, closed: !ws.onchain && (ws.chain_log || []).length > 0 } : null;
   return (
     <>
       {head}
+      <p className={`mt-6 max-w-3xl border-l-4 pl-3 text-sm ${watchLine[0] === "caution" ? "border-stamp text-ink" : "border-line text-quiet"}`}>
+        <span className="label mr-2">Watcher</span>{watchLine[1]}
+      </p>
       {incs.length > 0 && (
         <section className="mt-10">
           <h2 className="text-2xl">Flagged by the watcher after the first 30 minutes</h2>
@@ -104,6 +122,26 @@ export default async function Token({ params }) {
             )}
           </div>
         </section>
+      )}
+
+      {fwd ? (
+        <section className="mt-16">
+          <h2 className="text-2xl">The prediction on record</h2>
+          <div className="sheet mt-6 p-6">
+            <dl className="grid gap-x-8 gap-y-4 text-sm md:grid-cols-2">
+              {[["What it predicts", "Still actively traded on day 2: at least 10 trades from 5 wallets during hours 24 to 48 after launch. It measures trading, not price or profit."],
+                ["Committed score", `${pct(fwd.rec.score)} (volume alone: ${pct(fwd.rec.vol_score)})`],
+                ["Scored at", `${when(fwd.rec.scored_at)}, ${Math.round((fwd.rec.scored_at - fwd.rec.t0) / 60)} minutes after launch, from the first 30 minutes only`],
+                ["Launch window read", fwd.rec.trades_complete === false ? "Partly: the busiest launches are logged, not scored" : "In full"],
+                ["Model", `${fwd.rec.model}${fwd.rec.model_sha ? ` · model file ${fwd.rec.model_sha.slice(0, 12)}…` : ""}, frozen before the fresh test`],
+                ["Committed in", fwd.root ? `The Merkle root of ${fwd.date} (UTC), ${fwd.root.root.slice(0, 16)}…` : `The Merkle root of ${fwd.date} (UTC), committed after that day closes`]]
+                .map(([k, v]) => <div key={k}><dt className="label">{k}</dt><dd className="mt-1 text-ink">{v}</dd></div>)}
+            </dl>
+            {sha && <VerifyPrediction mint={mint} date={fwd.date} sha={sha} addresses={addresses} />}
+          </div>
+        </section>
+      ) : (
+        <p className="mt-12 max-w-3xl text-sm text-quiet">This read was computed on request. It is not part of the hourly forward test, so it was not committed on Solana.</p>
       )}
 
       <section className="mt-16">

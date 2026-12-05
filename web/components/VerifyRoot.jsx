@@ -72,7 +72,7 @@ export default function VerifyRoot({ days, sha, addresses }) {
       } catch (e) {
         chainErr = true; out.pop(); push({ state: "bad", title: "Could not reach Solana devnet from this browser", body: String(e?.message || e).slice(0, 140) });
       }
-      setVerdict(fileOk === false || chainOk === false ? "bad" : chainOk ? "ok" : chainErr ? "offline" : "partial");
+      setVerdict(fileOk === false || chainOk === false ? "bad" : chainOk ? "ok" : chainErr && fileOk ? "offline" : "partial");
     } catch (e) {
       push({ state: "bad", title: "Could not finish", body: String(e?.message || e).slice(0, 160) });
       setVerdict("bad");

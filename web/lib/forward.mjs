@@ -31,3 +31,18 @@ export async function recentScores(n = 12) {
   return texts.flatMap((t) => (t || "").split("\n").filter(Boolean).map((l) => { try { return JSON.parse(l); } catch { return null; } }))
     .filter(Boolean).sort((a, b) => b.scored_at - a.scored_at || b.t0 - a.t0).slice(0, n);
 }
+
+// The forward test's committed record for one launch, if it was scored: which day's file and root hold it.
+export async function forwardRecord(mint) {
+  if (!/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(mint)) return null;
+  const needle = `"mint": "${mint}"`;
+  for (const d of days()) {
+    const text = await get(`scores/${d}.jsonl`, "text");
+    const line = (text || "").split("\n").find((l) => l.includes(needle));
+    if (line) {
+      let rec = null; try { rec = JSON.parse(line); } catch { return null; }
+      return { date: d, rec, root: await get(`roots/${d}.json`) };
+    }
+  }
+  return null;
+}

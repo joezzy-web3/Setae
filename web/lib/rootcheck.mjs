@@ -47,14 +47,49 @@ const hex = (buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart
 const sha = async (bytes) => new Uint8Array(await crypto.subtle.digest("SHA-256", bytes));
 const fromHex = (h) => new Uint8Array(h.match(/../g).map((x) => parseInt(x, 16)));
 
-export async function leafOf(line) {
+export async function leafTextOf(line) {
   const r = rawParse(line);
   const n = (k) => (isNum(r[k]) ? r[k].__n : String(r[k]));
   const fixed6 = (k) => Number(r[k].__n).toFixed(6);
   const complete = r.trades_complete === undefined ? 1 : (r.trades_complete && !(isNum(r.trades_complete) && Number(r.trades_complete.__n) === 0) ? 1 : 0);
   const fh = hex(await sha(enc.encode(pyDump(r.features))));
-  const text = [r.mint, n("t0"), r.launch_dex ?? "", fixed6("score"), fixed6("vol_score"), n("scored_at"), complete, r.model, r.model_sha ?? "", fh].join("|");
-  return hex(await sha(enc.encode(text)));
+  return [r.mint, n("t0"), r.launch_dex ?? "", fixed6("score"), fixed6("vol_score"), n("scored_at"), complete, r.model, r.model_sha ?? "", fh].join("|");
+}
+export async function leafOf(line) { return hex(await sha(enc.encode(await leafTextOf(line)))); }
+
+// The path from one launch's leaf up to the day's root: the sibling at each level, and which side it sits on.
+export async function proofOf(jsonl, mint) {
+  const lines = jsonl.split("\n").filter((l) => l.trim());
+  const mine = lines.find((l) => JSON.parse(l).mint === mint);
+  if (!mine) return null;
+  const leafText = await leafTextOf(mine), leaf = hex(await sha(enc.encode(leafText)));
+  const leaves = [];
+  for (const l of lines) leaves.push(await leafOf(l));
+  leaves.sort();
+  let idx = leaves.indexOf(leaf), level = leaves.map(fromHex);
+  const path = [];
+  while (level.length > 1) {
+    const sib = idx % 2 ? idx - 1 : idx + 1;
+    if (sib < level.length) path.push({ side: idx % 2 ? "left" : "right", hash: hex(level[sib]) });
+    else path.push({ side: "promoted", hash: null });   // an odd last node moves up unchanged
+    const next = [];
+    for (let i = 0; i + 1 < level.length; i += 2) { const b = new Uint8Array(64); b.set(level[i]); b.set(level[i + 1], 32); next.push(await sha(b)); }
+    if (level.length % 2) next.push(level[level.length - 1]);
+    level = next; idx = Math.floor(idx / 2);
+  }
+  return { line: mine, leafText, leaf, path, root: hex(level[0]), count: lines.length };
+}
+
+// Fold a proof back up: anyone can check a leaf against a root with nothing but these hashes.
+export async function foldProof(leaf, path) {
+  let h = fromHex(leaf);
+  for (const p of path) {
+    if (p.side === "promoted") continue;
+    const b = new Uint8Array(64), s = fromHex(p.hash);
+    if (p.side === "left") { b.set(s); b.set(h, 32); } else { b.set(h); b.set(s, 32); }
+    h = await sha(b);
+  }
+  return hex(h);
 }
 
 export async function rootOf(jsonl) {
