@@ -29,6 +29,7 @@ export async function guard(mint) {
   else if (r.score < rules.min_score) down("caution", `Weak start: model score ${Math.round(r.score * 100)}%, under the ${Math.round(rules.min_score * 100)}% bar.`);
   if (!watched) down("caution", "Setae is not watching this token now (only launches it scored, for 48 hours), so a rug would not be flagged here.");
   else if (lastCheck && now - lastCheck > 75 * 60) down("caution", "The last liquidity check is over 75 minutes old.");
+  if (r.launchDex === "pumpswap") down("caution", "This launch began as a PumpSwap pool funded by its creator, who holds the pool's LP tokens and can withdraw all of its liquidity at any time. Most liquidity pulls Setae has recorded came from launches that began this way (see the Watcher page).");
   if (watched && !st.dev) down("caution", "CoinGecko has no developer wallet for this token, so developer and linked-wallet selling cannot be watched.");
   const b = r.score != null ? band(r.score) : null;
   if (verdict === "ok") reasons.push(`Model score ${Math.round(r.score * 100)}% (bar ${Math.round(rules.min_score * 100)}%), watched by Setae, no flags.`);

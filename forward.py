@@ -2,6 +2,7 @@
   python forward.py score       score launches that are 1-2 hours old (first 30 minutes of trades only)
   python forward.py grade       grade scored launches whose day 2 has ended; update calibration
   python forward.py root DATE   Merkle root of one UTC day of scores (attested by sas/daily_root.mjs)
+  python forward.py verify DATE recompute a day's root from the committed scores and compare (anyone can run it)
 Scores come from the FROZEN pre-registered model (prereg.md, commit 795771c), loaded from its exported trees
 (web/model.json via frozen_model.py), never retrained or retuned. A launch whose first 30 minutes could not be read
 in full is not scored (it is logged in unscored/), because the model was only tested on complete windows."""
@@ -140,10 +141,9 @@ def calibration():
     json.dump(out, open(CALIB, "w"), indent=1)
     print(f"calibration: {len(rows)} graded" + (f" | model {out['auc_model']} vs volume {out['auc_volume']}" if "auc_model" in out else ""))
 
-def root(date):
-    """Merkle root of one UTC day of scores. Leaf v2 commits everything grading and checking depend on:
+def merkle(recs):
+    """Merkle root of a day's score records. Leaf v2 commits everything grading and checking depend on:
     the launch time (it sets the day-2 window), the dex, completeness, the model and its file, the features."""
-    recs = jl(f"{F}/scores/{date}.jsonl")
     if len({r["mint"] for r in recs}) != len(recs): raise SystemExit(f"root {date}: duplicate mint in the scores file; refusing to commit a root")
     fh = lambda r: hashlib.sha256(json.dumps(r["features"], sort_keys=True, separators=(",", ":")).encode()).hexdigest()
     leaf = lambda r: hashlib.sha256((f"{r['mint']}|{r['t0']}|{r.get('launch_dex', '')}|{r['score']:.6f}|{r['vol_score']:.6f}|{r['scored_at']}|"
@@ -154,17 +154,32 @@ def root(date):
         nxt = [hashlib.sha256(level[i] + level[i + 1]).digest() for i in range(0, len(level) - 1, 2)]
         if len(level) % 2: nxt.append(level[-1])
         level = nxt
-    out = {"date": date, "count": len(recs), "root": level[0].hex(), "formula_commit": PREREG,
+    return level[0].hex(), sorted(leaf(r) for r in recs)
+
+def root(date):
+    recs = jl(f"{F}/scores/{date}.jsonl")
+    if len({r["mint"] for r in recs}) != len(recs): raise SystemExit(f"root {date}: duplicate mint in the scores file; refusing to commit a root")
+    rt, leaves = merkle(recs)
+    out = {"date": date, "count": len(recs), "root": rt, "formula_commit": PREREG,
            "report_card_hash": hashlib.sha256(open("data/study/report_card.json", "rb").read()).hexdigest(),
            "leaf_version": 2,
            "leaf_rule": "sha256('mint|t0|launch_dex|score:.6f|vol_score:.6f|scored_at|trades_complete 0/1|model|model_sha|sha256(features as JSON, sorted keys, compact)'); leaves sorted; pairs hashed with sha256; an odd last node is promoted unchanged",
-           "leaves": sorted(leaf(r) for r in recs)}
+           "leaves": leaves}
     json.dump(out, open(f"{F}/roots/{date}.json", "w"), indent=1)
     print(f"root {date}: {len(recs)} scores -> {out['root']}")
+
+def verify(date):
+    """Recompute a day's root from the committed scores and compare it with the committed root file."""
+    rt, _ = merkle(jl(f"{F}/scores/{date}.jsonl"))
+    f = json.load(open(f"{F}/roots/{date}.json"))
+    ok = rt == f["root"]
+    print(f"{date}: recomputed {rt}\n{'':12}committed  {f['root']}\n{'':12}{'MATCH' if ok else 'MISMATCH'} | attestation {f.get('attestation', 'not yet attested')}")
+    if not ok: sys.exit(1)
 
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
     if cmd == "score": score()
     elif cmd == "grade": grade()
     elif cmd == "root": root(sys.argv[2])
+    elif cmd == "verify": verify(sys.argv[2])
     else: print(__doc__)

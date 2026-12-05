@@ -5,7 +5,7 @@ import IncidentCard from "../../../components/IncidentCard";
 import { band } from "../../../lib/calib.mjs";
 import { watchData } from "../../../lib/watch.mjs";
 
-export const revalidate = 300;
+export const dynamic = "force-dynamic";  // fresh on every visit; the data reads below are cached briefly
 export async function generateMetadata({ params }) {
   const { mint } = await params;
   return { title: `Launch read ${mint.slice(0, 6)}… - Setae` };
@@ -69,6 +69,9 @@ export default async function Token({ params }) {
         </section>
       )}
 
+      {r.launchDex === "pumpswap" && (
+        <p className="sheet mt-8 max-w-3xl p-4 text-sm"><span className="stamp solid mr-2">Creator-held liquidity</span> This launch began as a PumpSwap pool funded by its creator, who holds the pool&apos;s LP tokens and can withdraw all of its liquidity at any time. Most liquidity pulls Setae has recorded came from launches that began this way. The score below reads trading behaviour; it cannot see who can pull the pool.</p>
+      )}
       {!r.realLaunch ? (
         <Notice title="Too quiet to read">
           <p>In its first 30 minutes this launch had <span className="num text-ink">{f.n_trades}</span> trades from <span className="num text-ink">{f.n_wallets}</span> wallets.
