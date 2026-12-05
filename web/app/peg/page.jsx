@@ -1,86 +1,39 @@
 import rules from "../../data/peg_rules.json";
 import assets from "../../data/peg_assets.json";
 import { pegData } from "../../lib/peg.mjs";
+import PegList from "../../components/PegList";
 
 export const revalidate = 300;
 export const metadata = { title: "Peg watch - Setae" };
 const acct = (a) => `https://explorer.solana.com/address/${a}?cluster=devnet`;
-const short = (a) => `${a.slice(0, 6)}…${a.slice(-4)}`;
-const price = (v) => (v == null ? "-" : v < 2 ? `$${v.toFixed(4)}` : `$${v.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`);
-const usd0 = (v) => (v == null ? "-" : `$${Math.round(v).toLocaleString()}`);
-const gapS = (g) => `${g >= 0 ? "+" : ""}${(g * 100).toFixed(2)}%`;
 const when = (t) => new Date(t * 1000).toISOString().replace("T", " ").slice(0, 16) + " UTC";
 const KIND = { off_peg: "Off peg", price_drift: "Price drift", liquidity_drop: "Liquidity drop" };
-const GROUPS = [
-  ["stablecoin", "Stablecoins", "Should trade at $1.00 in their Solana pools.", "On peg", "Off peg"],
-  ["stock", "Tokenized stocks", "Should trade on Solana near CoinGecko's market price for the same token.", "In line", "Drifting"],
-  ["rwa", "Real-world assets", "Tokenized gold and treasuries, compared the same way.", "In line", "Drifting"],
-];
-
-// The gap over the last readings, with the alert band shaded.
-function Spark({ hist, limit }) {
-  if (!hist?.length) return <span className="text-quiet">-</span>;
-  const W = 120, H = 28, top = Math.max(limit * 1.6, ...hist.map((h) => Math.abs(h[1])));
-  const y = (g) => H / 2 - (g / top) * (H / 2 - 2);
-  const pts = hist.map((h, i) => `${(hist.length === 1 ? W : (i / (hist.length - 1)) * W).toFixed(1)},${y(h[1]).toFixed(1)}`).join(" ");
-  return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="h-7 w-28" aria-label={`Gap over the last ${hist.length} hours`}>
-      <rect x="0" y={y(limit)} width={W} height={y(-limit) - y(limit)} fill="var(--text)" fillOpacity=".07" />
-      <line x1="0" x2={W} y1={H / 2} y2={H / 2} stroke="var(--text)" strokeOpacity=".3" strokeDasharray="2 2" strokeWidth=".6" />
-      <polyline points={pts} fill="none" stroke="var(--text)" strokeWidth="1.2" />
-    </svg>
-  );
-}
 
 export default async function Peg() {
   const { latest, state, incidents } = await pegData();
   const byMint = Object.fromEntries(Object.entries(state).map(([m, s]) => [m, s]));
   const live = Object.values(state).filter((s) => s.onchain).length;
   const updated = latest.updated ? when(latest.updated) : null;
+  const rows = assets.map((a) => {
+    const row = latest.assets?.[a.id], r = row?.last, st = byMint[a.mint];
+    return { ...a, limit: a.class === "stablecoin" ? rules.stable_off_peg : rules.price_drift, price: r?.price ?? null, ref: r?.ref ?? null,
+      gap: r?.gap ?? null, reserve: r?.reserve ?? null, cost: r?.sell_cost ?? null, hist: row?.history || [],
+      alert: st?.onchain ? { attestation: st.onchain.attestation, reason: st.onchain.reason } : null };
+  });
   return (
     <div className="pt-16">
       <p className="label">Peg &amp; depth watch</p>
       <h1 className="mt-4 max-w-3xl">Is it what it says it is, on Solana?</h1>
       <p className="mt-6 max-w-2xl text-lg text-quiet">
-        Memecoins are not the only long tail. Every hour Setae checks {assets.length} stablecoins, tokenized stocks and real-world
-        assets on Solana: does the onchain price hold, how much liquidity is really there, and what would a $10,000 sell cost.
+        Memecoins are not the only long tail. Every hour Setae checks {assets.length} stablecoins, tokenized stocks and real-world assets on Solana, every xStock with
+        $100,000 or more of Solana liquidity included: does the onchain price hold, how much liquidity is really there, and what would a $10,000 sell cost.
         When a frozen rule trips, an alert goes on Solana.
       </p>
-      <p className="num mt-3 text-sm text-quiet">{updated ? `Last reading ${updated}` : "First reading on its way."} · {live} live alert{live === 1 ? "" : "s"} on Solana</p>
+      <p className="num mt-3 text-sm text-quiet">Stablecoins alert at {(rules.stable_off_peg * 100).toFixed(1)}% from $1.00; stocks and RWAs at {(rules.price_drift * 100).toFixed(0)}% from CoinGecko&apos;s market price. {updated ? `Last reading ${updated}` : "First reading on its way."} · {live} live alert{live === 1 ? "" : "s"} on Solana</p>
 
-      {GROUPS.map(([cls, title, about, okLabel, badLabel]) => {
-        const list = assets.filter((a) => a.class === cls);
-        const limit = cls === "stablecoin" ? rules.stable_off_peg : rules.price_drift;
-        return (
-          <section key={cls} className="mt-14">
-            <h2 className="text-2xl">{title}</h2>
-            <p className="mt-1 text-sm text-quiet">{about} Alert at {(limit * 100).toFixed(1)}% or more.</p>
-            <div className="sheet mt-5 overflow-x-auto">
-              <table className="w-full min-w-[820px] text-sm">
-                <thead><tr className="text-left">
-                  {["Asset", "Solana price", cls === "stablecoin" ? "Peg" : "Market price", "Gap", "Last 72h", "Solana liquidity", "$10k sell costs", "Solana alert"].map((h, i) =>
-                    <th key={h} className={`label px-4 py-3 font-normal ${i > 0 && i !== 4 && i !== 7 ? "text-right" : ""}`}>{h}</th>)}
-                </tr></thead>
-                <tbody>{list.map((a) => {
-                  const row = latest.assets?.[a.id], r = row?.last, st = byMint[a.mint];
-                  const bad = r && Math.abs(r.gap) >= limit;
-                  return (
-                    <tr key={a.id} className="border-t border-dashed border-line align-middle">
-                      <td className="px-4 py-3"><div className="font-display">{a.symbol}</div><div className="text-xs text-quiet">{a.name}</div></td>
-                      <td className="num px-4 py-3 text-right">{price(r?.price)}</td>
-                      <td className="num px-4 py-3 text-right text-quiet">{r ? price(r.ref) : "-"}</td>
-                      <td className="num whitespace-nowrap px-4 py-3 text-right">{r ? <><span className={bad ? "text-stamp" : ""}>{gapS(r.gap)}</span> <span className={`stamp ml-1 !text-[10px] ${bad ? "solid" : "ink"}`}>{bad ? badLabel : okLabel}</span></> : "-"}</td>
-                      <td className="px-4 py-3"><Spark hist={row?.history} limit={limit} /></td>
-                      <td className="num px-4 py-3 text-right">{usd0(r?.reserve)}</td>
-                      <td className="num px-4 py-3 text-right">{r?.sell_cost == null ? <span className="text-quiet">no quote</span> : `${(r.sell_cost * 100).toFixed(2)}%`}</td>
-                      <td className="px-4 py-3 text-xs">{st?.onchain ? <a href={acct(st.onchain.attestation)} className="text-stamp">● {st.onchain.reason.split(",").map((k) => KIND[k] || k).join(", ")}</a> : <span className="text-quiet">none</span>}</td>
-                    </tr>);
-                })}</tbody>
-              </table>
-            </div>
-          </section>
-        );
-      })}
+      <section className="mt-12">
+        <PegList rows={rows} />
+      </section>
 
       <section className="mt-16 grid gap-10 md:grid-cols-[1.4fr_1fr]">
         <div>
