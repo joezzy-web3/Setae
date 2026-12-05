@@ -9,6 +9,7 @@ MODELS = [m.strip() for m in os.environ.get("NEAR_AI_MODELS", "deepseek/deepseek
 SYSTEM = ("You write incident notes for Solana traders. Write 2 or 3 short plain sentences using only the facts given. "
           "Copy every number exactly as written in the facts. Do not add numbers, advice, predictions or opinions.")
 sha = lambda b: hashlib.sha256(b).hexdigest()
+LAST = []  # why the last attempt fell back, per model (no secrets), for debugging
 
 def _req(method, path, body=None, timeout=60):
     key = os.environ.get("NEAR_AI_API_KEY", "")
@@ -27,7 +28,8 @@ def _recover(text, signature):
 
 def write_note(facts):
     """Returns {"text", "source": "near-ai", "model", "verified": True, "proof": {...}} or None."""
-    if not os.environ.get("NEAR_AI_API_KEY"): return None
+    LAST.clear()
+    if not os.environ.get("NEAR_AI_API_KEY"): LAST.append(("-", "no NEAR_AI_API_KEY")); return None
     facts_text = json.dumps(facts, indent=1)
     allowed = numbers(facts_text) | {"2", "30", "48"}
     for model in MODELS:
@@ -42,24 +44,25 @@ def write_note(facts):
             raw = _req("POST", "/chat/completions", body)
             out = json.loads(raw)
             text = (out["choices"][0]["message"].get("content") or "").strip()
-            if not text or len(text) > 700: continue
+            if not text or len(text) > 700: LAST.append((model, "empty or overlong reply")); continue
             sig = None
             for _ in range(4):
                 try:
                     sig = json.loads(_req("GET", f"/signature/{out['id']}?" + urllib.parse.urlencode(
                         {"model": model, "signing_algo": "ecdsa"}))); break
                 except Exception: time.sleep(2)
-            if not sig: continue
+            if not sig: LAST.append((model, "signature not found")); continue
             parts = sig["text"].split(":")
             kind = sig.get("signature_kind") or ("provider_tee" if len(parts) == 3 else "gateway")
             hashes_ok = parts[-2:] == [sha(body), sha(raw)] and (len(parts) == 2 or parts[0] == model)
             expected = model_addrs if kind == "provider_tee" else {gateway_addr}
             signer = _recover(sig["text"], sig["signature"])
-            if not (hashes_ok and signer in expected): continue
-            if not numbers(text) <= allowed: continue
+            if not (hashes_ok and signer in expected):
+                LAST.append((model, f"signature check failed: hashes_ok={hashes_ok} signer_in_report={signer in expected} kind={kind}")); continue
+            if not numbers(text) <= allowed: LAST.append((model, f"unsupported numbers {sorted(numbers(text) - allowed)}")); continue
             return {"text": text, "source": "near-ai", "model": model, "verified": True, "proof": {
                 "chat_id": out["id"], "signed_text": sig["text"], "signature": sig["signature"], "signer": signer,
                 "signature_kind": kind, "attestation_nonce": nonce, "request_sha256": sha(body), "response_sha256": sha(raw)}}
-        except Exception:
-            continue
+        except Exception as e:
+            LAST.append((model, f"{type(e).__name__}: {str(e)[:120]}")); continue
     return None
