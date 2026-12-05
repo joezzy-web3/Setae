@@ -37,7 +37,7 @@ let registry = null, registryAt = 0;
 async function devRegistry() {
   if (registry && Date.now() - registryAt < 3600e3) return registry;
   try {
-    const r = await fetch("https://raw.githubusercontent.com/joezzy-web3/tailproof/main/data/forward/dev_registry.csv", { next: { revalidate: 3600 } });
+    const r = await fetch("https://raw.githubusercontent.com/joezzy-web3/Setae/main/data/forward/dev_registry.csv", { next: { revalidate: 3600 } });
     const reg = {};
     for (const line of (await r.text()).trim().split(/\r?\n/).slice(1)) { const [dev, t0] = line.split(","); (reg[dev] ||= []).push(Number(t0)); }
     registry = reg; registryAt = Date.now();

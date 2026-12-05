@@ -11,7 +11,7 @@ def load_env(path=".env"):
 load_env()
 BASE = os.environ.get("COINGECKO_BASE_URL", "https://pro-api.coingecko.com/api/v3")
 KEY = os.environ["COINGECKO_API_KEY"]
-HEADERS = {"x-cg-pro-api-key": KEY, "accept": "application/json", "User-Agent": "tailproof/0.1"}
+HEADERS = {"x-cg-pro-api-key": KEY, "accept": "application/json", "User-Agent": "setae/0.1"}
 
 def get(path, params=None, tries=3):
     url = BASE + path + ("?" + urllib.parse.urlencode(params) if params else "")

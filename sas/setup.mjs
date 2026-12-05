@@ -1,4 +1,4 @@
-// One-time setup on devnet: the Tailproof credential and its two schemas.
+// One-time setup on devnet: the Setae credential and its two schemas.
 // Safe to run again: anything that already exists is skipped.
 import fs from "node:fs";
 import {

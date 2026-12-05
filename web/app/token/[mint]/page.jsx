@@ -5,7 +5,7 @@ import MintSearch from "../../../components/MintSearch";
 export const revalidate = 300;
 export async function generateMetadata({ params }) {
   const { mint } = await params;
-  return { title: `Launch read ${mint.slice(0, 6)}… - Tailproof` };
+  return { title: `Launch read ${mint.slice(0, 6)}… - Setae` };
 }
 
 const SIGNALS = [
@@ -45,8 +45,8 @@ export default async function Token({ params }) {
   if (r.status === "invalid") return <>{head}<Notice title="That is not a Solana token address">Paste the token&apos;s mint address, the long base58 string.</Notice></>;
   if (r.status === "not_found") return <>{head}<Notice title="No pools found for this token">CoinGecko has no Solana trading pool for this address yet. New tokens can take a few minutes to appear.</Notice></>;
   if (r.status === "error") return <>{head}<Notice title="The read did not finish">{r.detail} Nothing was guessed. Try again in a minute.</Notice></>;
-  if (r.status === "too_early") return <>{head}<Notice title={`Come back in ${r.readyInMin} minute${r.readyInMin === 1 ? "" : "s"}`}>Tailproof reads the first 30 minutes after launch, and this launch is only {r.ageMin} minutes old. Reading it earlier would not be the test the model passed.</Notice></>;
-  if (r.status === "no_history") return <>{head}<Notice title="No trade history for the launch window">CoinGecko returned no trades for this token&apos;s first 30 minutes. Tailproof is built for recent launches; older tokens may fall outside the trade history that is kept.</Notice></>;
+  if (r.status === "too_early") return <>{head}<Notice title={`Come back in ${r.readyInMin} minute${r.readyInMin === 1 ? "" : "s"}`}>Setae reads the first 30 minutes after launch, and this launch is only {r.ageMin} minutes old. Reading it earlier would not be the test the model passed.</Notice></>;
+  if (r.status === "no_history") return <>{head}<Notice title="No trade history for the launch window">CoinGecko returned no trades for this token&apos;s first 30 minutes. Setae is built for recent launches; older tokens may fall outside the trade history that is kept.</Notice></>;
 
   const f = r.features;
   return (

@@ -2,8 +2,8 @@ import "./globals.css";
 import Link from "next/link";
 
 export const metadata = {
-  title: "Tailproof - which Solana launch signals hold up",
-  description: "Tailproof tests popular token-launch signals on real Solana launches with CoinGecko data, and grades itself in public on Solana.",
+  title: "Setae - which Solana launch signals hold up",
+  description: "Setae tests popular token-launch signals on real Solana launches with CoinGecko data, and grades itself in public on Solana.",
 };
 
 export default function RootLayout({ children }) {
@@ -16,11 +16,11 @@ export default function RootLayout({ children }) {
       </head>
       <body className="min-h-screen bg-paper text-ink">
         <header className="mx-auto flex max-w-6xl items-baseline justify-between px-6 pt-6 md:px-10">
-          <Link href="/" className="font-display text-lg no-underline hover:text-stamp">Tailproof</Link>
+          <Link href="/" className="font-display text-lg no-underline hover:text-stamp">Setae</Link>
           <nav className="flex gap-6 text-sm text-quiet">
             <Link href="/study" className="no-underline hover:text-stamp">Study</Link>
             <Link href="/forward" className="no-underline hover:text-stamp">Forward test</Link>
-            <a href="https://github.com/joezzy-web3/tailproof" className="no-underline hover:text-stamp">Code</a>
+            <a href="https://github.com/joezzy-web3/Setae" className="no-underline hover:text-stamp">Code</a>
           </nav>
         </header>
         <main className="mx-auto max-w-6xl px-6 md:px-10">{children}</main>

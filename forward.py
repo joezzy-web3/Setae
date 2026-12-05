@@ -1,4 +1,4 @@
-"""Tailproof forward test, run hourly by GitHub Actions.
+"""Setae forward test, run hourly by GitHub Actions.
   python forward.py score       score launches that are 1-2 hours old (first 30 minutes of trades only)
   python forward.py grade       grade scored launches whose day 2 has ended; update calibration
   python forward.py root DATE   Merkle root of one UTC day of scores (attested by sas/daily_root.mjs)

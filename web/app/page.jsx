@@ -16,7 +16,7 @@ export default function Home() {
           <p className="label mb-6">A study of {card.meta.tokens.toLocaleString()} Solana launches</p>
           <h1>Most launch checks were never tested. <span className="text-stamp">We tested them.</span></h1>
           <p className="mt-6 max-w-xl text-lg text-quiet">
-            Tailproof measures which signals from a token&apos;s first 30 minutes actually tell you whether anyone
+            Setae measures which signals from a token&apos;s first 30 minutes actually tell you whether anyone
             will still be trading it tomorrow, and publishes how often it is wrong.
           </p>
           {fresh && (
@@ -30,7 +30,13 @@ export default function Home() {
           )}
           <div className="mt-8 max-w-xl"><MintSearch /></div>
         </div>
-        <GeckoEngraving className="mx-auto w-full max-w-md fade-in" />
+        <figure className="fade-in">
+          <GeckoEngraving className="mx-auto w-full max-w-md" />
+          <figcaption className="mx-auto mt-2 max-w-sm text-center text-xs text-quiet">
+            <span className="text-ink">setae</span> (SEE-tee): the tiny hairs on a gecko&apos;s toes that let it grip.
+            A launch with grip is still trading on day two.
+          </figcaption>
+        </figure>
       </section>
 
       <section className="mt-24 grid grid-cols-2 gap-6 md:grid-cols-4">
@@ -50,7 +56,7 @@ export default function Home() {
       <section className="mt-24 grid gap-10 md:grid-cols-[1fr_2fr]">
         <h2 className="text-3xl">Proof, not vibes</h2>
         <div className="space-y-5 text-quiet">
-          <p>Rug checkers score tokens with weights someone chose. Tailproof learns nothing it cannot test: every signal is
+          <p>Rug checkers score tokens with weights someone chose. Setae learns nothing it cannot test: every signal is
             measured on launches the model never saw, and the verdicts that failed are shown, not hidden.</p>
           <p>Every day, the scores are committed on Solana before anyone knows how those tokens turned out. A day later the
             same scores are graded in public.</p>

@@ -1,4 +1,4 @@
-// Shared Solana Attestation Service helpers for Tailproof (devnet).
+// Shared Solana Attestation Service helpers for Setae (devnet).
 // The issuer key is read from the path in .env and never printed.
 import fs from "node:fs";
 import crypto from "node:crypto";
@@ -11,16 +11,16 @@ import {
   serializeAttestationData, deserializeAttestationData,
 } from "@solana/attestation";
 
-export const CREDENTIAL_NAME = "Tailproof";
+export const CREDENTIAL_NAME = "Setae";
 export const SCHEMAS = {
   daily: {
-    name: "tailproof-daily-root", version: 1,
-    description: "Merkle root of one UTC day of Tailproof launch scores, committed before outcomes are known",
+    name: "setae-daily-root", version: 1,
+    description: "Merkle root of one UTC day of Setae launch scores, committed before outcomes are known",
     fields: [["date", T.String], ["root", T.String], ["count", T.U32], ["formula_commit", T.String], ["report_card_hash", T.String]],
   },
   status: {
-    name: "tailproof-token-status", version: 1,
-    description: "Tailproof watcher status for one token; closing the attestation revokes it",
+    name: "setae-token-status", version: 1,
+    description: "Setae watcher status for one token; closing the attestation revokes it",
     fields: [["mint", T.String], ["status", T.String], ["reason", T.String], ["report_hash", T.String]],
   },
 };

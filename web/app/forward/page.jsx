@@ -4,7 +4,7 @@ import { forwardData } from "../../lib/forward.mjs";
 
 export const revalidate = 300;
 
-export const metadata = { title: "Forward test - Tailproof" };
+export const metadata = { title: "Forward test - Setae" };
 const tx = (s) => `https://explorer.solana.com/tx/${s}?cluster=devnet`;
 const acct = (a) => `https://explorer.solana.com/address/${a}?cluster=devnet`;
 

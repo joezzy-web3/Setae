@@ -2,7 +2,7 @@ import card from "../../data/report_card.json";
 import sel from "../../data/modelsel.json";
 import fresh from "../../data/fresh_result.json";
 
-export const metadata = { title: "The study - Tailproof" };
+export const metadata = { title: "The study - Setae" };
 
 const NAMES = {
   buy_share: ["Buy share", "Share of trades in the first 30 minutes that were buys"],
@@ -102,7 +102,7 @@ export default function Study() {
             <span className="text-ink"> {chosen.set} with boosted trees</span>, beat volume in every time-split
             (average lift <span className="num text-ink">+{chosen.mean_lift.toFixed(3)}</span>). It was then frozen in git
             before any fresh data existed.</p>}
-          <p><a href="https://github.com/joezzy-web3/tailproof/blob/main/prereg.md" className="text-ink">Read the pre-registration</a> (commit <span className="num">795771c</span>).</p>
+          <p><a href="https://github.com/joezzy-web3/Setae/blob/main/prereg.md" className="text-ink">Read the pre-registration</a> (commit <span className="num">795771c</span>). It was written under the project&apos;s earlier name, Tailproof, and is left unedited.</p>
           {fresh ? (
             <div className="sheet tilt-r p-5 text-ink">
               <p className="label">One-shot result on fresh launches</p>

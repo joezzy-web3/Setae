@@ -1,5 +1,5 @@
 // Reads the forward test straight from the public repo, refreshed every 5 minutes.
-const RAW = "https://raw.githubusercontent.com/joezzy-web3/tailproof/main/data/forward";
+const RAW = "https://raw.githubusercontent.com/joezzy-web3/Setae/main/data/forward";
 const get = async (path, kind = "json") => {
   try {
     const r = await fetch(`${RAW}/${path}`, { next: { revalidate: 300 } });
