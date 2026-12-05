@@ -1,0 +1,28 @@
+name: near-check
+# Manual check that NEAR AI notes work from Actions: one test prompt, signature verified.
+# Prints only the result, the model and the reason for any fallback; never the key.
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -q eth-account certifi
+      - name: Certificate chain NEAR sends (for diagnosis)
+        run: echo | openssl s_client -connect cloud-api.near.ai:443 -servername cloud-api.near.ai 2>/dev/null | grep -E "^ *[0-9]+ s:|^ +i:|Verify return code" || true
+      - name: Test note
+        env:
+          NEAR_AI_API_KEY: ${{ secrets.NEAR_AI_API_KEY }}
+          NEAR_AI_MODELS: deepseek/deepseek-v3.2,z-ai/glm-5.3-flash
+        run: |
+          python - <<'PY'
+          import near_ai
+          r = near_ai.write_note({"token": "TEST", "what_happened": "Test only", "liquidity_removed": "$1,000", "removals": "1", "hours_after_launch": "2.0"})
+          print("RESULT:", f"{r['source']} | verified {r['verified']} | {r['model']} | signer {r['proof']['signer']} | kind {r['proof']['signature_kind']}" if r else "fell back to template")
+          print(r["text"] if r else near_ai.LAST)
+          PY
