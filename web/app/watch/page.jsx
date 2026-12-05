@@ -3,7 +3,7 @@ import addresses from "../../data/addresses.json";
 import { watchData } from "../../lib/watch.mjs";
 import IncidentList from "../../components/IncidentList";
 
-export const revalidate = 300;
+export const revalidate = 60;
 export const metadata = { title: "Watcher - Setae" };
 const acct = (a) => `https://explorer.solana.com/address/${a}?cluster=devnet`;
 

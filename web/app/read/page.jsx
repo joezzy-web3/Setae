@@ -71,7 +71,7 @@ export default async function Read() {
             <p className="label">For bots and apps</p>
             <p className="mt-3">The same read as JSON, with any watcher flags and the Solana alert address:</p>
             <p className="num mt-2 break-all text-ink">GET /api/launch/&lt;mint&gt;</p>
-            <p className="mt-2">Reads are cached, and each visitor gets {30} fresh reads every 10 minutes.</p>
+            <p className="mt-2">Reads are cached, and each visitor gets {30} fresh reads every 10 minutes. A guard verdict, an MCP server and paper-trading results are on the <a href="/bots" className="text-ink">Bots</a> page.</p>
           </div>
         </aside>
       </section>

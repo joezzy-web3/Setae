@@ -1,7 +1,8 @@
 name: ticker
 # Backup clock for the hourly forward test. GitHub's own cron is best-effort: runs can start late
 # or be skipped. Every 10 minutes this checks when forward-test last started, and starts it if that
-# was over 65 minutes ago. One ticker run lasts about 5h45m, then starts the next ticker.
+# was over 65 minutes ago, and starts the fast lane every 10 minutes. One ticker run lasts about 5h45m, then
+# starts the next ticker.
 # Public repo: these minutes are free. To stop it, disable this workflow in the Actions tab.
 on:
   workflow_dispatch:
@@ -33,6 +34,7 @@ jobs:
                   && echo "$(date -u +%H:%M) started forward-test (last start ${age}s ago)"
               fi
             fi
+            gh api -X POST "repos/$REPO/actions/workflows/fast.yml/dispatches" -f ref=main >/dev/null 2>&1 || true   # fast lane, every 10 minutes
             sleep 600
           done
       - name: Hand over to the next ticker

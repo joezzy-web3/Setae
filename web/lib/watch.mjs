@@ -6,7 +6,7 @@ const get = async (path) => {
     try { return fs.readFileSync(`${process.env.WATCH_LOCAL_DIR}/${path}`, "utf8"); } catch { return null; }
   }
   try {
-    const r = await fetch(`${RAW}/${path}`, { next: { revalidate: 300 } });
+    const r = await fetch(`${RAW}/${path}`, { next: { revalidate: 60 } });
     return r.ok ? await r.text() : null;
   } catch { return null; }
 };

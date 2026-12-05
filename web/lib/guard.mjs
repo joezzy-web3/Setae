@@ -1,0 +1,38 @@
+// The guard: one verdict a bot can act on before buying, or while holding.
+// block: Setae has a flag on this token (watcher incident or fast liquidity flag) or it cannot be traded as tested.
+// caution: no tested read yet, a weak start, or Setae is not watching it right now.
+// ok: a tested read at or above the frozen min_score, watched by Setae, and no flags.
+import "server-only";
+import rules from "../data/paper_rules.json";
+import { readLaunch } from "./launch.mjs";
+import { watchData } from "./watch.mjs";
+import { fastState } from "./fastpaper.mjs";
+
+export async function guard(mint) {
+  const [r, w, fast] = await Promise.all([readLaunch(mint), watchData(), fastState()]);
+  if (r.status === "invalid") return { status: "invalid", mint };
+  const now = Math.floor(Date.now() / 1000);
+  const st = w.state[mint], f = fast[mint];
+  const incidents = w.incidents.filter((x) => x.mint === mint);
+  const flags = [...incidents.map((x) => ({ kind: x.kind, at: x.at, note: x.note.text })),
+    ...(f?.flag ? [{ kind: "fast_liquidity_drop", at: f.flag.at, note: `Solana liquidity fell from $${f.flag.before.toLocaleString()} to $${f.flag.after.toLocaleString()} between two fast checks.` }] : [])];
+  const watched = !!st && now < st.t0 + 48 * 3600;
+  const lastCheck = Math.max(st?.last_checked || 0, f?.at || 0) || null;
+  const reasons = []; let verdict = "ok";
+  const down = (v, why) => { reasons.push(why); if (v === "block" || (v === "caution" && verdict === "ok")) verdict = v; };
+  for (const x of flags) down("block", `Flagged: ${x.kind.replaceAll("_", " ")}. ${x.note}`);
+  if (r.status !== "ok") down("caution", r.status === "too_early" ? `Too early: the read needs 30 minutes of trading (${r.readyInMin} min to go).` : r.status === "not_found" ? "No Solana pool found on CoinGecko." : r.status === "no_history" ? "No trades found for the launch window." : "The read did not finish; try again shortly.");
+  else if (!r.realLaunch) down("caution", "Too quiet in its first 30 minutes for a tested read (under 20 trades or 10 wallets).");
+  else if (r.score < rules.min_score) down("caution", `Weak start: the model gives ${Math.round(r.score * 100)}%, under the ${Math.round(rules.min_score * 100)}% bar.`);
+  if (!watched) down("caution", "Setae is not watching this token now (only launches it scored, for 48 hours), so a rug would not be flagged here.");
+  else if (lastCheck && now - lastCheck > 75 * 60) down("caution", "The last liquidity check is over 75 minutes old.");
+  if (verdict === "ok") reasons.push(`Tested read ${Math.round(r.score * 100)}% (bar ${Math.round(rules.min_score * 100)}%), watched by Setae, no flags.`);
+  return {
+    status: "ok", mint, verdict, reasons, name: r.name || st?.name || null,
+    score: r.score ?? null, rank: r.rank ?? null, flags,
+    solana_alert: st?.onchain ? { attestation: st.onchain.attestation, reason: st.onchain.reason, expiry: st.onchain.expiry } : null,
+    watched_until: st ? st.t0 + 48 * 3600 : null, last_liquidity_check: lastCheck,
+    model: "prereg-795771c", rules_version: rules.version, checked_at: now,
+    disclaimer: "A measured read and live flags, not financial advice. Rugs that remove all liquidity at once cannot be escaped by any guard.",
+  };
+}

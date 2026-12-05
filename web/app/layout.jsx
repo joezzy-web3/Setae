@@ -23,6 +23,7 @@ export default function RootLayout({ children }) {
             <Link href="/forward" className="no-underline hover:text-stamp">Forward test</Link>
             <Link href="/watch" className="no-underline hover:text-stamp">Watcher</Link>
             <Link href="/peg" className="no-underline hover:text-stamp">Peg watch</Link>
+            <Link href="/bots" className="no-underline hover:text-stamp">Bots</Link>
             <a href="https://github.com/joezzy-web3/Setae" className="no-underline hover:text-stamp">Code</a>
           </nav>
         </header>
