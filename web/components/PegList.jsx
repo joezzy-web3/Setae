@@ -88,7 +88,7 @@ export default function PegList({ rows }) {
       <div className="sheet mt-3 hidden overflow-x-auto md:block">
         <table className="w-full min-w-[860px] text-sm">
           <thead><tr className="text-left">
-            {["Asset", "Solana price", "Reference", "Gap", "Last 72h", "Solana liquidity", "$10k sell costs", "Solana alert"].map((h, i) =>
+            {["Asset", "Solana sell price", "Reference", "Gap", "Last 72h", "Solana liquidity", "$10k sell costs", "Solana alert"].map((h, i) =>
               <th key={h} className={`label px-4 py-3 font-normal ${[1, 2, 3, 5, 6].includes(i) ? "text-right" : ""}`}>{h}</th>)}
           </tr></thead>
           <tbody>{visible.map((r) => (
@@ -114,7 +114,7 @@ export default function PegList({ rows }) {
               {status(r)}
             </div>
             <div className="num mt-2 grid grid-cols-2 gap-x-4 gap-y-1 text-xs">
-              <span className="text-quiet">Solana price</span><span className="text-right">{price(r.price)}</span>
+              <span className="text-quiet">Solana sell price</span><span className="text-right">{price(r.price)}</span>
               <span className="text-quiet">{r.class === "stablecoin" ? "Peg" : "Market price"}</span><span className="text-right">{r.class === "stablecoin" ? "$1.00" : price(r.ref)}</span>
               <span className="text-quiet">Gap</span><span className={`text-right ${r.gap != null && Math.abs(r.gap) >= r.limit ? "text-stamp" : ""}`}>{r.gap == null ? "-" : gapS(r.gap)}</span>
               <span className="text-quiet">Solana liquidity</span><span className="text-right">{usd0(r.reserve)}</span>

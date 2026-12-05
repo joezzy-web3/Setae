@@ -51,27 +51,26 @@ money = lambda v: f"${v:,.0f}"                                   # liquidity
 price_s = lambda v: f"${v:,.4f}" if v < 2 else f"${v:,.2f}"           # prices
 pctf = lambda v: f"{v * 100:+.2f}%"
 
-def sell_cost(mint, price, decimals, usd):
-    """Share of value lost selling `usd` worth into USDC (USDT for USDC) per a Jupiter quote; None if unavailable."""
+def quote(mint, price, decimals, usd):
+    """Jupiter quote for selling about `usd` worth into USDC (USDT for USDC): (tokens sold, dollars received) or None."""
     if not price or decimals is None: return None
     out_mint = USDT if mint == USDC else USDC
     amount = int(usd / price * 10 ** decimals)
     url = JUP + "?" + urllib.parse.urlencode({"inputMint": mint, "outputMint": out_mint, "amount": amount, "slippageBps": 300})
-    if time.time() - JUP_START > 150: return None   # at most ~2.5 minutes of quotes per run
+    if time.time() - JUP_START > 170: return None   # at most ~3 minutes of quotes per run
     try:
         time.sleep(2.2)   # keyless Jupiter access is 0.5 requests per second
         req = urllib.request.Request(url, headers={"User-Agent": "setae/0.1", "accept": "application/json"})
         with urllib.request.urlopen(req, timeout=10) as r: q = json.load(r)
-        got = int(q["outAmount"]) / 1e6
-        return round(max(0.0, 1 - got / usd), 6)
+        return amount / 10 ** decimals, int(q["outAmount"]) / 1e6
     except Exception as e:
         JUP_ERR.append(type(e).__name__ + ": " + str(e)[:80]); return None
 
 def note(kind, f):
     if kind == "off_peg":
-        return f"{f['asset']} traded at {f['solana_price']} in its Solana pools, {f['gap']} from its {f['reference']} peg. Its Solana liquidity was {f['solana_liquidity']}."
+        return f"Selling {f['asset']} on Solana fetched {f['solana_price']} per token, {f['gap']} from its {f['reference']} peg. Its Solana liquidity was {f['solana_liquidity']}."
     if kind == "price_drift":
-        return f"{f['asset']} traded at {f['solana_price']} on Solana, {f['gap']} away from CoinGecko's market price of {f['reference']}. Its Solana liquidity was {f['solana_liquidity']}."
+        return f"Selling {f['asset']} on Solana fetched {f['solana_price']} per token, {f['gap']} away from CoinGecko's market price of {f['reference']}. Its Solana liquidity was {f['solana_liquidity']}."
     return f"{f['asset']}'s Solana liquidity fell to {f['solana_liquidity']}, {f['drop']} below its recent typical level of {f['typical_liquidity']}."
 
 def run():
@@ -92,23 +91,27 @@ def run():
         price, reserve = f_(t.get("price_usd")), f_(t.get("total_reserve_in_usd"))
         refp = 1.0 if a["class"] == "stablecoin" else f_(((ref or {}).get(a["id"]) or {}).get("usd")) if s1 == 200 else None
         if not price or not refp: continue
-        cost = sell_cost(a["mint"], price, t.get("decimals"), R["sell_test_usd"])
-        r = {"t": now, "id": a["id"], "price": price, "ref": refp, "gap": round(price / refp - 1, 6), "reserve": round(reserve or 0),
+        small = quote(a["mint"], price, t.get("decimals"), R["small_test_usd"])
+        big = quote(a["mint"], price, t.get("decimals"), R["sell_test_usd"]) if small else None
+        exec_p = small[1] / small[0] if small and small[0] else None          # what $1,000 of selling really fetches, per token
+        cost = round(max(0.0, 1 - (big[1] / big[0]) / exec_p), 6) if big and big[0] and exec_p else None
+        r = {"t": now, "id": a["id"], "price": round(exec_p, 6) if exec_p else None, "cg_price": price, "ref": refp,
+             "gap": round(exec_p / refp - 1, 6) if exec_p else None, "reserve": round(reserve or 0),
              "vol24": round(f_((t.get("volume_usd") or {}).get("h24")) or 0), "sell_cost": cost}
         readings.append(r)
         h = (latest["assets"].get(a["id"]) or {}).get("history", [])
         base = [x[2] for x in h[-R["baseline_readings"]:]]
-        h = (h + [[now, r["gap"], r["reserve"], cost]])[-72:]
+        if r["gap"] is not None: h = (h + [[now, r["gap"], r["reserve"], cost]])[-72:]
         latest["assets"][a["id"]] = {**a, "last": r, "history": h}
         tripped = set()
         limit = R["stable_off_peg"] if a["class"] == "stablecoin" else R["price_drift"]
-        if abs(r["gap"]) >= limit: tripped.add("off_peg" if a["class"] == "stablecoin" else "price_drift")
+        if r["gap"] is not None and abs(r["gap"]) >= limit: tripped.add("off_peg" if a["class"] == "stablecoin" else "price_drift")
         typical = statistics.median(base) if len(base) >= R["min_baseline_readings"] else None
         if typical and r["reserve"] < (1 - R["liquidity_drop_share"]) * typical: tripped.add("liquidity_drop")
         st = state.setdefault(a["mint"], {"asset": a["id"], "active": {}, "desired": None, "onchain": None, "chain_log": [], "incidents": []})
         for k in tripped:
             if k in st["active"]: st["active"][k]["clear"] = 0; continue
-            f = {"asset": a["symbol"], "asset_name": a["name"], "class": a["class"], "solana_price": price_s(price),
+            f = {"asset": a["symbol"], "asset_name": a["name"], "class": a["class"], "solana_price": price_s(r["price"] or price),
                  "reference": "$1.00" if a["class"] == "stablecoin" else price_s(refp), "gap": pctf(r["gap"]), "solana_liquidity": money(r["reserve"])}
             if k == "liquidity_drop": f.update(typical_liquidity=money(typical), drop=f"{(1 - r['reserve'] / typical) * 100:.0f}%")
             n = write_note(f) or {"text": note(k, f), "source": "template", "verified": False}

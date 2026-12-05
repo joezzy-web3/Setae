@@ -40,39 +40,26 @@
   "onchain": null
  },
  "DEkqHyPN7GMRJ5cArtQFAWefqbZb33Hyf6s5iCwjEonT": {
-  "active": {
-   "off_peg": {
-    "clear": 0,
-    "report_hash": "ff7d5aff30625d64a02d8e7d6560ede0f9983ae0a64288802bf48477a7d1205b",
-    "since": 1796498254
-   }
-  },
+  "active": {},
   "asset": "ethena-usde",
   "chain_log": [
    {
     "action": "issued",
     "at": 1796498826,
     "attestation": "3T7KimXPHjT1ip9jzJLZ7vdLto2t3z6ZNKgxB7omofhQ",
-    "tx": "2bpc7cQvwZAPyiyw4LTRAaqK95vFo8VtNnwNGiykspMbqBiKXqW9wLgRLEGyxadvi6Aoo24SU6n23jb7g9PddoQs",
-    "reason": "off_peg"
+    "reason": "off_peg",
+    "tx": "2bpc7cQvwZAPyiyw4LTRAaqK95vFo8VtNnwNGiykspMbqBiKXqW9wLgRLEGyxadvi6Aoo24SU6n23jb7g9PddoQs"
    }
   ],
-  "desired": {
-   "expiry": 1797103054,
-   "reason": "off_peg",
-   "report_hash": "ff7d5aff30625d64a02d8e7d6560ede0f9983ae0a64288802bf48477a7d1205b",
-   "status": "alert"
-  },
-  "incidents": [
-   "off_peg"
-  ],
+  "desired": null,
+  "incidents": [],
   "onchain": {
+   "at": 1796498826,
    "attestation": "3T7KimXPHjT1ip9jzJLZ7vdLto2t3z6ZNKgxB7omofhQ",
+   "expiry": 1797103054,
    "reason": "off_peg",
    "report_hash": "ff7d5aff30625d64a02d8e7d6560ede0f9983ae0a64288802bf48477a7d1205b",
-   "expiry": 1797103054,
-   "tx": "2bpc7cQvwZAPyiyw4LTRAaqK95vFo8VtNnwNGiykspMbqBiKXqW9wLgRLEGyxadvi6Aoo24SU6n23jb7g9PddoQs",
-   "at": 1796498826
+   "tx": "2bpc7cQvwZAPyiyw4LTRAaqK95vFo8VtNnwNGiykspMbqBiKXqW9wLgRLEGyxadvi6Aoo24SU6n23jb7g9PddoQs"
   }
  },
  "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v": {
@@ -84,111 +71,72 @@
   "onchain": null
  },
  "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB": {
-  "active": {
-   "off_peg": {
-    "clear": 0,
-    "report_hash": "7d671637b274b71259f9ea52f494684d3bf80276ca99f010d37939428e4a8c68",
-    "since": 1796498254
-   }
-  },
+  "active": {},
   "asset": "tether",
   "chain_log": [
    {
     "action": "issued",
     "at": 1796498826,
     "attestation": "DDcnxe9U1nfFVdwPZVKWHJHokvcf1VeUXcq1SWJdgm5U",
-    "tx": "3V9eReF7NTqseqbp5h7p96XAmPdXNqiZhFByHa6sGT78rbP7kvhC46mEpgHDyc7cq5EGB2yjhzqDztmkC6o1zjy2",
-    "reason": "off_peg"
+    "reason": "off_peg",
+    "tx": "3V9eReF7NTqseqbp5h7p96XAmPdXNqiZhFByHa6sGT78rbP7kvhC46mEpgHDyc7cq5EGB2yjhzqDztmkC6o1zjy2"
    }
   ],
-  "desired": {
-   "expiry": 1797103054,
-   "reason": "off_peg",
-   "report_hash": "7d671637b274b71259f9ea52f494684d3bf80276ca99f010d37939428e4a8c68",
-   "status": "alert"
-  },
-  "incidents": [
-   "off_peg"
-  ],
+  "desired": null,
+  "incidents": [],
   "onchain": {
+   "at": 1796498826,
    "attestation": "DDcnxe9U1nfFVdwPZVKWHJHokvcf1VeUXcq1SWJdgm5U",
+   "expiry": 1797103054,
    "reason": "off_peg",
    "report_hash": "7d671637b274b71259f9ea52f494684d3bf80276ca99f010d37939428e4a8c68",
-   "expiry": 1797103054,
-   "tx": "3V9eReF7NTqseqbp5h7p96XAmPdXNqiZhFByHa6sGT78rbP7kvhC46mEpgHDyc7cq5EGB2yjhzqDztmkC6o1zjy2",
-   "at": 1796498826
+   "tx": "3V9eReF7NTqseqbp5h7p96XAmPdXNqiZhFByHa6sGT78rbP7kvhC46mEpgHDyc7cq5EGB2yjhzqDztmkC6o1zjy2"
   }
  },
  "USD1ttGY1N17NEEHLmELoaybftRBUSErhqYiQzvEmuB": {
-  "active": {
-   "off_peg": {
-    "clear": 0,
-    "report_hash": "468fa8950da4d0577b07e10b2bacbc0cd8f6c4bfc7419d3a3461f6b6eec5922d",
-    "since": 1796498254
-   }
-  },
+  "active": {},
   "asset": "usd1-wlfi",
   "chain_log": [
    {
     "action": "issued",
     "at": 1796498826,
     "attestation": "6FaCZTv75NB1XkG9ZPyQZ5JuQa45XaawLzdczh9EDyZm",
-    "tx": "6eZR957EMHEqPh3H9oHR4E5V5VDTEPqUbaQYuydkNoLY4RmYyCVr3XDqxVoqCsiZHCSG4DSgxB64ghMteeYbS75",
-    "reason": "off_peg"
+    "reason": "off_peg",
+    "tx": "6eZR957EMHEqPh3H9oHR4E5V5VDTEPqUbaQYuydkNoLY4RmYyCVr3XDqxVoqCsiZHCSG4DSgxB64ghMteeYbS75"
    }
   ],
-  "desired": {
-   "expiry": 1797103054,
-   "reason": "off_peg",
-   "report_hash": "468fa8950da4d0577b07e10b2bacbc0cd8f6c4bfc7419d3a3461f6b6eec5922d",
-   "status": "alert"
-  },
-  "incidents": [
-   "off_peg"
-  ],
+  "desired": null,
+  "incidents": [],
   "onchain": {
+   "at": 1796498826,
    "attestation": "6FaCZTv75NB1XkG9ZPyQZ5JuQa45XaawLzdczh9EDyZm",
+   "expiry": 1797103054,
    "reason": "off_peg",
    "report_hash": "468fa8950da4d0577b07e10b2bacbc0cd8f6c4bfc7419d3a3461f6b6eec5922d",
-   "expiry": 1797103054,
-   "tx": "6eZR957EMHEqPh3H9oHR4E5V5VDTEPqUbaQYuydkNoLY4RmYyCVr3XDqxVoqCsiZHCSG4DSgxB64ghMteeYbS75",
-   "at": 1796498826
+   "tx": "6eZR957EMHEqPh3H9oHR4E5V5VDTEPqUbaQYuydkNoLY4RmYyCVr3XDqxVoqCsiZHCSG4DSgxB64ghMteeYbS75"
   }
  },
  "Xs3eBt7uRfJX8QUs4suhyU8p2M6DoUDrJyWBa8LLZsg": {
-  "active": {
-   "price_drift": {
-    "clear": 0,
-    "report_hash": "3c5ca54d7d27de510a7049fd3612158ca8b8deba59af9c2bf17e35a5f82b7cfe",
-    "since": 1796498254
-   }
-  },
+  "active": {},
   "asset": "amazon-xstock",
   "chain_log": [
    {
     "action": "issued",
     "at": 1796498826,
     "attestation": "5vSBCsDdpop4UPcGpR2cqxJQuir7KqwkynFzCYUCKrDg",
-    "tx": "4uzQ5xTNN3tJsPHYn4K2Xd2iWbZXCixEz41wQzPc2jqjwD1pfBxNui5mLjAtjysM9JFUB4oxHkTejVT2oF9UnyXa",
-    "reason": "price_drift"
+    "reason": "price_drift",
+    "tx": "4uzQ5xTNN3tJsPHYn4K2Xd2iWbZXCixEz41wQzPc2jqjwD1pfBxNui5mLjAtjysM9JFUB4oxHkTejVT2oF9UnyXa"
    }
   ],
-  "desired": {
-   "expiry": 1797103054,
-   "reason": "price_drift",
-   "report_hash": "3c5ca54d7d27de510a7049fd3612158ca8b8deba59af9c2bf17e35a5f82b7cfe",
-   "status": "alert"
-  },
-  "incidents": [
-   "price_drift"
-  ],
+  "desired": null,
+  "incidents": [],
   "onchain": {
+   "at": 1796498826,
    "attestation": "5vSBCsDdpop4UPcGpR2cqxJQuir7KqwkynFzCYUCKrDg",
+   "expiry": 1797103054,
    "reason": "price_drift",
    "report_hash": "3c5ca54d7d27de510a7049fd3612158ca8b8deba59af9c2bf17e35a5f82b7cfe",
-   "expiry": 1797103054,
-   "tx": "4uzQ5xTNN3tJsPHYn4K2Xd2iWbZXCixEz41wQzPc2jqjwD1pfBxNui5mLjAtjysM9JFUB4oxHkTejVT2oF9UnyXa",
-   "at": 1796498826
+   "tx": "4uzQ5xTNN3tJsPHYn4K2Xd2iWbZXCixEz41wQzPc2jqjwD1pfBxNui5mLjAtjysM9JFUB4oxHkTejVT2oF9UnyXa"
   }
  },
  "Xs3oZwbHvqis4NYcf4YKWmEia2eC84wSiVrcYcTqpH8": {
@@ -208,39 +156,26 @@
   "onchain": null
  },
  "Xs78JED6PFZxWc2wCEPspZW9kL3Se5J7L5TChKgsidH": {
-  "active": {
-   "price_drift": {
-    "clear": 0,
-    "report_hash": "3408839dfd92efc94f9e163849041833d387a8e20406a3d5ca2ab506f054f67b",
-    "since": 1796498254
-   }
-  },
+  "active": {},
   "asset": "strategy-pp-variable-xstock",
   "chain_log": [
    {
     "action": "issued",
     "at": 1796498826,
     "attestation": "DBJCx7FrPQjXXutn7A3NBNthZcq1XQYbAzwHrMSthQuF",
-    "tx": "4LH1bX2JP7AwVyBVqaCAS2cypJcjxGb15cFXfr3kJr7qgHBt44tTeQR3Cy5vx6eQyS166oHJqCbqAUTAczoocM2g",
-    "reason": "price_drift"
+    "reason": "price_drift",
+    "tx": "4LH1bX2JP7AwVyBVqaCAS2cypJcjxGb15cFXfr3kJr7qgHBt44tTeQR3Cy5vx6eQyS166oHJqCbqAUTAczoocM2g"
    }
   ],
-  "desired": {
-   "expiry": 1797103054,
-   "reason": "price_drift",
-   "report_hash": "3408839dfd92efc94f9e163849041833d387a8e20406a3d5ca2ab506f054f67b",
-   "status": "alert"
-  },
-  "incidents": [
-   "price_drift"
-  ],
+  "desired": null,
+  "incidents": [],
   "onchain": {
+   "at": 1796498826,
    "attestation": "DBJCx7FrPQjXXutn7A3NBNthZcq1XQYbAzwHrMSthQuF",
+   "expiry": 1797103054,
    "reason": "price_drift",
    "report_hash": "3408839dfd92efc94f9e163849041833d387a8e20406a3d5ca2ab506f054f67b",
-   "expiry": 1797103054,
-   "tx": "4LH1bX2JP7AwVyBVqaCAS2cypJcjxGb15cFXfr3kJr7qgHBt44tTeQR3Cy5vx6eQyS166oHJqCbqAUTAczoocM2g",
-   "at": 1796498826
+   "tx": "4LH1bX2JP7AwVyBVqaCAS2cypJcjxGb15cFXfr3kJr7qgHBt44tTeQR3Cy5vx6eQyS166oHJqCbqAUTAczoocM2g"
   }
  },
  "Xs7ZdzSHLU9ftNJsii5fCeJhoRWSC32SQGzGQtePxNu": {
@@ -260,39 +195,26 @@
   "onchain": null
  },
  "XsCPL9dNWBMvFtTmwcCA5v3xWPSMEBCszbQdiLLq6aN": {
-  "active": {
-   "price_drift": {
-    "clear": 0,
-    "report_hash": "73ce3a0dae87c633a3170c52d8f2b3397c1a075ccc8d0c69e66fa93796f55d0f",
-    "since": 1796498254
-   }
-  },
+  "active": {},
   "asset": "alphabet-xstock",
   "chain_log": [
    {
     "action": "issued",
     "at": 1796498826,
     "attestation": "BDGpnKdu5eWyQrq5YBoYXEtxCq1U9Eu7iiT9BxTA2AVC",
-    "tx": "2weFCfTyZYoWuCHSdCNX4Hih2NQfzd1BBqfP8TJr2we9RWYXw5qPguv8eN6n1CHMeMjbyJFhJU1vSUuaZQ1Z5A2o",
-    "reason": "price_drift"
+    "reason": "price_drift",
+    "tx": "2weFCfTyZYoWuCHSdCNX4Hih2NQfzd1BBqfP8TJr2we9RWYXw5qPguv8eN6n1CHMeMjbyJFhJU1vSUuaZQ1Z5A2o"
    }
   ],
-  "desired": {
-   "expiry": 1797103054,
-   "reason": "price_drift",
-   "report_hash": "73ce3a0dae87c633a3170c52d8f2b3397c1a075ccc8d0c69e66fa93796f55d0f",
-   "status": "alert"
-  },
-  "incidents": [
-   "price_drift"
-  ],
+  "desired": null,
+  "incidents": [],
   "onchain": {
+   "at": 1796498826,
    "attestation": "BDGpnKdu5eWyQrq5YBoYXEtxCq1U9Eu7iiT9BxTA2AVC",
+   "expiry": 1797103054,
    "reason": "price_drift",
    "report_hash": "73ce3a0dae87c633a3170c52d8f2b3397c1a075ccc8d0c69e66fa93796f55d0f",
-   "expiry": 1797103054,
-   "tx": "2weFCfTyZYoWuCHSdCNX4Hih2NQfzd1BBqfP8TJr2we9RWYXw5qPguv8eN6n1CHMeMjbyJFhJU1vSUuaZQ1Z5A2o",
-   "at": 1796498826
+   "tx": "2weFCfTyZYoWuCHSdCNX4Hih2NQfzd1BBqfP8TJr2we9RWYXw5qPguv8eN6n1CHMeMjbyJFhJU1vSUuaZQ1Z5A2o"
   }
  },
  "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB": {
@@ -320,39 +242,26 @@
   "onchain": null
  },
  "XsaBXg8dU5cPM6ehmVctMkVqoiRG2ZjMo1cyBJ3AykQ": {
-  "active": {
-   "price_drift": {
-    "clear": 0,
-    "report_hash": "ee62e7e7486763508dd13f5aa75dd1e25b3fa30c4ebb0999d46c4e06c14b8e62",
-    "since": 1796498254
-   }
-  },
+  "active": {},
   "asset": "coca-cola-xstock",
   "chain_log": [
    {
     "action": "issued",
     "at": 1796498826,
     "attestation": "43V8qRk9nP2FX7sPaqjcJ6jJp4yefJLJP5CrJHAGoE89",
-    "tx": "5S78AE49Q4rmYBRv1Ya8phcrNvyJWa4bgkbTmZEi6iZept8pWcvQ53RkjKZbFMr2VGTyiBbFXyh8bk5jabjiSRgT",
-    "reason": "price_drift"
+    "reason": "price_drift",
+    "tx": "5S78AE49Q4rmYBRv1Ya8phcrNvyJWa4bgkbTmZEi6iZept8pWcvQ53RkjKZbFMr2VGTyiBbFXyh8bk5jabjiSRgT"
    }
   ],
-  "desired": {
-   "expiry": 1797103054,
-   "reason": "price_drift",
-   "report_hash": "ee62e7e7486763508dd13f5aa75dd1e25b3fa30c4ebb0999d46c4e06c14b8e62",
-   "status": "alert"
-  },
-  "incidents": [
-   "price_drift"
-  ],
+  "desired": null,
+  "incidents": [],
   "onchain": {
+   "at": 1796498826,
    "attestation": "43V8qRk9nP2FX7sPaqjcJ6jJp4yefJLJP5CrJHAGoE89",
+   "expiry": 1797103054,
    "reason": "price_drift",
    "report_hash": "ee62e7e7486763508dd13f5aa75dd1e25b3fa30c4ebb0999d46c4e06c14b8e62",
-   "expiry": 1797103054,
-   "tx": "5S78AE49Q4rmYBRv1Ya8phcrNvyJWa4bgkbTmZEi6iZept8pWcvQ53RkjKZbFMr2VGTyiBbFXyh8bk5jabjiSRgT",
-   "at": 1796498826
+   "tx": "5S78AE49Q4rmYBRv1Ya8phcrNvyJWa4bgkbTmZEi6iZept8pWcvQ53RkjKZbFMr2VGTyiBbFXyh8bk5jabjiSRgT"
   }
  },
  "XsbEhLAtcf6HdfpFZ5xEMdqW8nfAvcsP5bdudRLJzJp": {
@@ -444,39 +353,26 @@
   "onchain": null
  },
  "XsvNBAYkrDRNhA7wPHQfX3ZUXZyZLdnCQDfHZ56bzpg": {
-  "active": {
-   "price_drift": {
-    "clear": 0,
-    "report_hash": "8e235c611a5ec7862e37a63ddbee3fe1e072b79b99ce7a91de58c739133578a0",
-    "since": 1796498254
-   }
-  },
+  "active": {},
   "asset": "robinhood-xstock",
   "chain_log": [
    {
     "action": "issued",
     "at": 1796498826,
     "attestation": "6R1TRWdw8zkYrt1QtvDdh59rpkDxy9f4HDHqSREtpZwp",
-    "tx": "5qd1nUYwzwNUMS5ynJ49sFguFcozqMR5NzkCyKTbWhuczg3jidGH3KDBKuJUWVpZVrKpFSUs8Me6uvnzSJdMha3w",
-    "reason": "price_drift"
+    "reason": "price_drift",
+    "tx": "5qd1nUYwzwNUMS5ynJ49sFguFcozqMR5NzkCyKTbWhuczg3jidGH3KDBKuJUWVpZVrKpFSUs8Me6uvnzSJdMha3w"
    }
   ],
-  "desired": {
-   "expiry": 1797103054,
-   "reason": "price_drift",
-   "report_hash": "8e235c611a5ec7862e37a63ddbee3fe1e072b79b99ce7a91de58c739133578a0",
-   "status": "alert"
-  },
-  "incidents": [
-   "price_drift"
-  ],
+  "desired": null,
+  "incidents": [],
   "onchain": {
+   "at": 1796498826,
    "attestation": "6R1TRWdw8zkYrt1QtvDdh59rpkDxy9f4HDHqSREtpZwp",
+   "expiry": 1797103054,
    "reason": "price_drift",
    "report_hash": "8e235c611a5ec7862e37a63ddbee3fe1e072b79b99ce7a91de58c739133578a0",
-   "expiry": 1797103054,
-   "tx": "5qd1nUYwzwNUMS5ynJ49sFguFcozqMR5NzkCyKTbWhuczg3jidGH3KDBKuJUWVpZVrKpFSUs8Me6uvnzSJdMha3w",
-   "at": 1796498826
+   "tx": "5qd1nUYwzwNUMS5ynJ49sFguFcozqMR5NzkCyKTbWhuczg3jidGH3KDBKuJUWVpZVrKpFSUs8Me6uvnzSJdMha3w"
   }
  }
 }

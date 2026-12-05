@@ -51,15 +51,15 @@ export default async function Peg() {
           <div className="sheet tape p-6 text-quiet">
             <p className="label">The rules, frozen on {rules.frozen}</p>
             <ul className="mt-3 list-disc space-y-2 pl-5">
-              <li><span className="text-ink">Off peg:</span> a stablecoin&apos;s Solana price is {(rules.stable_off_peg * 100).toFixed(1)}% or more from $1.00.</li>
-              <li><span className="text-ink">Price drift:</span> a tokenized stock or RWA trades {(rules.price_drift * 100).toFixed(0)}% or more away from CoinGecko&apos;s market price.</li>
+              <li><span className="text-ink">Off peg:</span> a stablecoin&apos;s Solana sell price is {(rules.stable_off_peg * 100).toFixed(1)}% or more from $1.00.</li>
+              <li><span className="text-ink">Price drift:</span> a tokenized stock or RWA sells {(rules.price_drift * 100).toFixed(0)}% or more away from CoinGecko&apos;s market price.</li>
               <li><span className="text-ink">Liquidity drop:</span> Solana liquidity falls below half of its median over the last {rules.baseline_readings} readings.</li>
               <li>An alert closes after {rules.clear_after_readings} clean readings in a row, or after {rules.alert_max_days} days.</li>
             </ul>
           </div>
           <div className="sheet tilt-r p-6 text-quiet">
             <p className="label">Where the numbers come from</p>
-            <p className="mt-3">Solana price and liquidity: CoinGecko onchain data for each token&apos;s Solana pools. Market price: CoinGecko&apos;s price for the same token across all its markets. Sell cost: a live Jupiter quote for selling $10,000 into USDC, fees and price impact included. For a tokenized stock this is the token&apos;s market, not the exchange-listed share.</p>
+            <p className="mt-3">Solana sell price: what selling about $1,000 actually fetches, from a live Jupiter quote into USDC, so one odd trade cannot trip an alert. Market price: CoinGecko&apos;s price for the same token across all its markets. Liquidity: CoinGecko onchain data for the token&apos;s Solana pools. $10k sell cost: how much worse a $10,000 sell does than a $1,000 sell. For a tokenized stock this is the token&apos;s market, not the exchange-listed share.</p>
           </div>
         </aside>
       </section>
