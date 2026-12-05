@@ -13,14 +13,14 @@ USDC = "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
 USDT = "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB"
 f_ = lambda x: float(x) if x not in (None, "") else None
 
-def discover():
+def discover(only=None):
     s, cats = get("/coins/categories/list")
-    wanted = [c["category_id"] for c in (cats if isinstance(cats, list) else [])
+    wanted = [only] if only else [c["category_id"] for c in (cats if isinstance(cats, list) else [])
               if any(k in c["category_id"] for k in ("stablecoin", "tokenized-stock", "xstock", "real-world-assets", "tokenized-gold", "tokenized-treasury", "rwa"))]
     print("categories:", wanted)
     seen = {}
     for cat in wanted:
-        s, rows = get("/coins/markets", {"vs_currency": "usd", "category": cat, "order": "market_cap_desc", "per_page": 60, "page": 1})
+        s, rows = get("/coins/markets", {"vs_currency": "usd", "category": cat, "order": "market_cap_desc", "per_page": 100 if only else 60, "page": 1})
         for r in (rows if isinstance(rows, list) else []): seen.setdefault(r["id"], (cat, r["symbol"], r.get("market_cap") or 0))
     out = []
     for cid, (cat, sym, mc) in sorted(seen.items(), key=lambda kv: -kv[1][2])[:120]:
@@ -80,10 +80,12 @@ def run():
     now = int(time.time()); day = time.strftime("%Y-%m-%d", time.gmtime(now))
     latest = json.load(open(f"{P}/latest.json")) if os.path.exists(f"{P}/latest.json") else {"assets": {}}
     state = json.load(open(f"{P}/state.json")) if os.path.exists(f"{P}/state.json") else {}
-    s1, ref = get("/simple/price", {"ids": ",".join(a["id"] for a in assets), "vs_currencies": "usd"})
-    s2, multi = get(f"{S}/tokens/multi/{','.join(a['mint'] for a in assets)}")
-    if s2 != 200: print("peg: CoinGecko onchain read failed", s2); return
-    on = {d["attributes"]["address"]: d["attributes"] for d in multi.get("data", [])}
+    s1, ref = get("/simple/price", {"ids": ",".join(a["id"] for a in assets), "vs_currencies": "usd"})  # one call for all
+    on = {}
+    for i in range(0, len(assets), 30):   # the multi-token endpoint takes up to 30 addresses
+        s2, multi = get(f"{S}/tokens/multi/{','.join(a['mint'] for a in assets[i:i + 30])}")
+        if s2 != 200: print("peg: CoinGecko onchain read failed", s2); return
+        on.update({d["attributes"]["address"]: d["attributes"] for d in multi.get("data", [])})
     os.makedirs(f"{P}/readings", exist_ok=True); readings, new = [], []
     for a in assets:
         t = on.get(a["mint"]) or {}
@@ -139,5 +141,6 @@ def run():
 
 if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[1] == "run": run(); sys.exit()
+    if len(sys.argv) > 2 and sys.argv[1] == "category": discover(sys.argv[2]); sys.exit()
     if len(sys.argv) > 2 and sys.argv[1] == "resolve": resolve(sys.argv[2].split(",")); sys.exit()
     {"discover": discover}.get(sys.argv[1] if len(sys.argv) > 1 else "", lambda: print(__doc__))()

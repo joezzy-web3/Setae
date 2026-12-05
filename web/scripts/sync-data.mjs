@@ -6,7 +6,8 @@ const out = path.resolve(import.meta.dirname, "..", "data");
 fs.mkdirSync(out, { recursive: true });
 const files = { "data/study/report_card.json": "report_card.json", "data/study/modelsel.json": "modelsel.json",
   "data/study/fresh_result.json": "fresh_result.json", "sas/addresses.json": "addresses.json", "sas/selftest.json": "selftest.json",
-  "data/watch/rules.json": "watch_rules.json" };
+  "data/watch/rules.json": "watch_rules.json",
+  "data/peg/rules.json": "peg_rules.json", "data/peg/assets.json": "peg_assets.json" };
 for (const [src, dst] of Object.entries(files)) {
   const p = path.join(root, src);
   if (fs.existsSync(p)) fs.copyFileSync(p, path.join(out, dst));
