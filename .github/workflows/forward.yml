@@ -36,7 +36,7 @@ jobs:
       - name: Install
         if: steps.ready.outputs.ok == 'true'
         run: |
-          pip install -q scikit-learn numpy eth-account
+          pip install -q scikit-learn numpy eth-account certifi
           npm ci
       - name: Write runtime secrets (deleted at the end of the run)
         if: steps.ready.outputs.ok == 'true'

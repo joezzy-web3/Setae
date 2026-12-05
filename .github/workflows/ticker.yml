@@ -1,0 +1,40 @@
+name: ticker
+# Backup clock for the hourly forward test. GitHub's own cron is best-effort: runs can start late
+# or be skipped. Every 10 minutes this checks when forward-test last started, and starts it if that
+# was over 65 minutes ago. One ticker run lasts about 5h45m, then starts the next ticker.
+# Public repo: these minutes are free. To stop it, disable this workflow in the Actions tab.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "41 */6 * * *"
+permissions:
+  actions: write
+  contents: read
+concurrency:
+  group: ticker
+  cancel-in-progress: false
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+    steps:
+      - name: Keep the forward test on time
+        run: |
+          end=$(( $(date +%s) + 345 * 60 ))
+          while [ "$(date +%s)" -lt "$end" ]; do
+            last=$(gh api "repos/$REPO/actions/workflows/forward.yml/runs?per_page=1" --jq '.workflow_runs[0].created_at // "1970-01-01T00:00:00Z"' || echo "")
+            if [ -n "$last" ]; then
+              age=$(( $(date +%s) - $(date -d "$last" +%s) ))
+              if [ "$age" -ge 3900 ]; then
+                gh api -X POST "repos/$REPO/actions/workflows/forward.yml/dispatches" -f ref=main \
+                  && echo "$(date -u +%H:%M) started forward-test (last start ${age}s ago)"
+              fi
+            fi
+            sleep 600
+          done
+      - name: Hand over to the next ticker
+        if: ${{ !cancelled() }}
+        run: gh api -X POST "repos/$REPO/actions/workflows/ticker.yml/dispatches" -f ref=main

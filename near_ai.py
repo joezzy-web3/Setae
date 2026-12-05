@@ -2,7 +2,15 @@
 A note is used only if (1) NEAR's TEE signature over the exact request and response checks out
 and was made by a signing address from NEAR's attestation report, and (2) every number in the
 note appears in the facts we computed. Otherwise the caller falls back to a template note."""
-import hashlib, json, os, re, time, urllib.request, urllib.parse
+import hashlib, json, os, re, ssl, time, urllib.request, urllib.parse
+
+def _ssl():
+    try:
+        import certifi  # up-to-date certificate bundle; some local Pythons lack NEAR's issuer
+        return ssl.create_default_context(cafile=certifi.where())
+    except Exception:
+        return ssl.create_default_context()
+CTX = _ssl()
 
 BASE = os.environ.get("NEAR_AI_BASE_URL", "https://cloud-api.near.ai/v1").rstrip("/")
 MODELS = [m.strip() for m in os.environ.get("NEAR_AI_MODELS", "deepseek/deepseek-v3.2").split(",") if m.strip()]
@@ -15,7 +23,7 @@ def _req(method, path, body=None, timeout=60):
     key = os.environ.get("NEAR_AI_API_KEY", "")
     req = urllib.request.Request(BASE + path, data=body, method=method,
         headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json", "User-Agent": "setae/0.1"})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
+    with urllib.request.urlopen(req, timeout=timeout, context=CTX) as r:
         return r.read()
 
 def numbers(text):
