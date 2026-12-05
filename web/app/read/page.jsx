@@ -3,7 +3,7 @@ import MintSearch from "../../components/MintSearch";
 import { recentScores } from "../../lib/forward.mjs";
 import { watchData } from "../../lib/watch.mjs";
 
-export const revalidate = 300;
+export const dynamic = "force-dynamic";  // fresh on every visit; the data reads below are cached briefly
 export const metadata = { title: "Read a launch - Setae" };
 const pct = (x) => `${Math.round(x * 100)}%`;
 const ago = (t) => { const m = Math.max(1, Math.round((Date.now() / 1000 - t) / 60)); return m < 120 ? `${m} min ago` : `${Math.round(m / 60)} h ago`; };

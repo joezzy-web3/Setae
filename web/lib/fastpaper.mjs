@@ -1,11 +1,11 @@
-// Fast-lane flags and paper-trading record, read from the repo (refreshed every minute).
-const RAW = "https://raw.githubusercontent.com/joezzy-web3/Setae/main/data";
+// Fast-lane flags and paper-trading record, read from the repo at its latest commit.
+import { repoText } from "./repo.mjs";
 const get = async (path, ttl = 60) => {
   if (process.env.FAST_LOCAL_DIR) {
     const fs = await import("node:fs");
     try { return fs.readFileSync(`${process.env.FAST_LOCAL_DIR}/${path}`, "utf8"); } catch { return null; }
   }
-  try { const r = await fetch(`${RAW}/${path}`, { next: { revalidate: ttl } }); return r.ok ? await r.text() : null; } catch { return null; }
+  return repoText(`data/${path}`);
 };
 const parse = (t, d) => { try { return t ? JSON.parse(t) : d; } catch { return d; } };
 export async function fastState() { return parse(await get("fast/state.json"), {}); }

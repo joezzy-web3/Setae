@@ -2,7 +2,7 @@ import rules from "../../data/paper_rules.json";
 import addresses from "../../data/addresses.json";
 import { paperData } from "../../lib/fastpaper.mjs";
 
-export const revalidate = 60;
+export const dynamic = "force-dynamic";  // fresh on every visit; the data reads below are cached briefly
 export const metadata = { title: "Bots and agents - Setae" };
 const usd = (v) => `${v < 0 ? "-" : ""}$${Math.abs(v).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 const pct = (v) => (v == null ? "-" : `${v >= 0 ? "+" : ""}${(v * 100).toFixed(1)}%`);

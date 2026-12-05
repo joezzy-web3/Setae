@@ -8,7 +8,7 @@ import fresh from "../data/fresh_result.json";
 
 const count = (word) => Object.values(card.signals).filter((s) => s.verdict.startsWith(word)).length;
 
-export const revalidate = 300;
+export const dynamic = "force-dynamic";  // fresh on every visit; the data reads below are cached briefly
 
 // The launches being watched now (flagged ones first), as coins for the globe in the gecko's ring.
 async function globeCoins() {

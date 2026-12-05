@@ -3,7 +3,7 @@ import assets from "../../data/peg_assets.json";
 import { pegData } from "../../lib/peg.mjs";
 import PegList from "../../components/PegList";
 
-export const revalidate = 300;
+export const dynamic = "force-dynamic";  // fresh on every visit; the data reads below are cached briefly
 export const metadata = { title: "Peg watch - Setae" };
 const acct = (a) => `https://explorer.solana.com/address/${a}?cluster=devnet`;
 const when = (t) => new Date(t * 1000).toISOString().replace("T", " ").slice(0, 16) + " UTC";

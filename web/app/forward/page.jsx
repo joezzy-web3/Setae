@@ -2,7 +2,7 @@ import addresses from "../../data/addresses.json";
 import selftest from "../../data/selftest.json";
 import { forwardData } from "../../lib/forward.mjs";
 
-export const revalidate = 300;
+export const dynamic = "force-dynamic";  // fresh on every visit; the data reads below are cached briefly
 
 export const metadata = { title: "Forward test - Setae" };
 const tx = (s) => `https://explorer.solana.com/tx/${s}?cluster=devnet`;

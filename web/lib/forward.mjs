@@ -1,11 +1,10 @@
-// Reads the forward test straight from the public repo, refreshed every 5 minutes.
-const RAW = "https://raw.githubusercontent.com/joezzy-web3/Setae/main/data/forward";
+// Reads the forward test from the public repo at its latest commit.
+import { repoText } from "./repo.mjs";
 const get = async (path, kind = "json") => {
-  try {
-    const r = await fetch(`${RAW}/${path}`, { next: { revalidate: 300 } });
-    if (!r.ok) return null;
-    return kind === "json" ? await r.json() : await r.text();
-  } catch { return null; }
+  const t = await repoText(`data/forward/${path}`);
+  if (t == null) return null;
+  if (kind !== "json") return t;
+  try { return JSON.parse(t); } catch { return null; }
 };
 const days = () => {
   const out = [], start = Date.UTC(2026, 11, 5), now = Date.now();
