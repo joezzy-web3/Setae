@@ -1,16 +1,17 @@
 """Setae watcher, run hourly by GitHub Actions after scoring.
-Every scored launch is watched from minute 30 to hour 48 for two things, with frozen thresholds
-(data/watch/rules.json): the developer wallet selling, and liquidity being pulled from its pools.
+Every scored launch is watched from minute 30 to hour 48 with frozen thresholds (data/watch/rules.json):
+the developer wallet selling, wallets linked to the developer selling (the dev sent them this token, or
+paid for their first SOL), and liquidity being pulled from its pools.
 An incident gets a fact sheet computed here, a short note (NEAR AI if its signature checks out,
 else a template), and a status the sync step (sas/status_sync.mjs) puts on Solana."""
-import csv, glob, hashlib, json, os, time
+import csv, glob, hashlib, json, os, sys, threading, time, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from cg import get
 from tp_features import ts
 from forward import trades_window, rid, jl, S, REG
 from near_ai import write_note
 
-W = "data/watch"; STATE, INC = f"{W}/state.json", f"{W}/incidents.jsonl"
+W = "data/watch"; STATE, INC, FUND = f"{W}/state.json", f"{W}/incidents.jsonl", f"{W}/funders.json"
 R = json.load(open(f"{W}/rules.json"))
 LIQ_DEXES = {"pumpswap", "meteora-damm-v2"}
 usd = lambda x, k="volume_in_usd": float(x.get(k) or 0)
@@ -18,6 +19,60 @@ money = lambda v: f"${v:,.0f}"
 share = lambda v: f"{round(v * 100)}%"
 canon = lambda o: json.dumps(o, sort_keys=True, separators=(",", ":"))
 sha = lambda s: hashlib.sha256(s.encode()).hexdigest()
+
+RPC = os.environ.get("SOLANA_MAINNET_RPC", "https://api.mainnet-beta.solana.com")
+_lock, _last = threading.Lock(), [0.0]
+FUNDERS = json.load(open(FUND)) if os.path.exists(FUND) else {}
+
+def rpc(method, params):
+    """Solana mainnet JSON-RPC, paced for the public endpoint. None means unknown (try again later)."""
+    body = json.dumps({"jsonrpc": "2.0", "id": 1, "method": method, "params": params}).encode()
+    for i in range(4):
+        with _lock:
+            wait = _last[0] + 0.3 - time.time()
+            if wait > 0: time.sleep(wait)
+            _last[0] = time.time()
+        try:
+            req = urllib.request.Request(RPC, data=body, headers={"Content-Type": "application/json", "User-Agent": "setae/0.1"})
+            with urllib.request.urlopen(req, timeout=30) as r: out = json.load(r)
+            if "error" in out:
+                if i < 3: time.sleep(2 * (i + 1)); continue
+                return None
+            return out.get("result")
+        except Exception:
+            if i < 3: time.sleep(2 * (i + 1)); continue
+            return None
+
+def funder(wallet):
+    """Who paid for this wallet's first SOL: the system transfer in its first transaction (one hop).
+    Busy wallets (1,000+ transactions) are not fresh, so they are not traced."""
+    if wallet in FUNDERS: return FUNDERS[wallet]
+    sigs = rpc("getSignaturesForAddress", [wallet, {"limit": 1000}])
+    if sigs is None: return None
+    if len(sigs) >= 1000: res = {"by": None, "tx": None, "busy": True}
+    elif not sigs: res = {"by": None, "tx": None}
+    else:
+        first = sigs[-1]["signature"]
+        tx = rpc("getTransaction", [first, {"encoding": "jsonParsed", "maxSupportedTransactionVersion": 0}])
+        if tx is None: return None
+        ins = list(tx["transaction"]["message"]["instructions"])
+        for g in (tx.get("meta") or {}).get("innerInstructions") or []: ins += g["instructions"]
+        res = {"by": None, "tx": first}
+        for x in ins:
+            p = x.get("parsed")
+            if x.get("program") != "system" or not isinstance(p, dict): continue
+            info = p.get("info", {})
+            if (p.get("type") in ("transfer", "transferWithSeed") and info.get("destination") == wallet) or \
+               (p.get("type") in ("createAccount", "createAccountWithSeed") and info.get("newAccount") == wallet):
+                res = {"by": info.get("source"), "tx": first}; break
+    res["at"] = int(time.time()); FUNDERS[wallet] = res
+    return res
+
+def handoffs(dev, mint, start, end):
+    """Wallets the developer wallet sent this token to (CoinGecko wallet transfers)."""
+    s, d = get(f"{S}/wallets/{dev}/transfers", {"token": mint, "direction": "out", "from": start, "to": end, "per_page": 300})
+    if s != 200: return None
+    return {a["to_address"]: a.get("tx_hash") for a in (r["attributes"] for r in d.get("data", [])) if a.get("to_address") not in (None, dev)}
 
 def load_state():
     return json.load(open(STATE)) if os.path.exists(STATE) else {}
@@ -42,13 +97,29 @@ def check(mint, st, now):
     pools = [{"address": p["attributes"]["address"], "dex": rid(p, "dex"), "name": p["attributes"].get("name", ""),
               "reserve": usd(p["attributes"], "reserve_in_usd")} for p in rows]
     out = {"until": until, "name": (pools[0]["name"].split(" / ")[0] if pools else ""), "dev_usd": 0.0,
-           "dev_n": 0, "sell_usd": 0.0, "partial": False, "removed": [], "reserve": 0.0, "liq_pools": 0}
+           "dev_n": 0, "sell_usd": 0.0, "partial": False, "removed": [], "reserve": 0.0, "liq_pools": 0,
+           "linked_new": {}, "linked_sells": {}}
     if st.get("dev"):
         tr, code, complete = trades_window(mint, since, until, max_pages=5)
         if code != 200: return {"error": f"trades {code}"}
         sells = [x for x in tr if x.get("kind") == "sell" and since <= ts(x["block_timestamp"]) < until]
         mine = [x for x in sells if x.get("tx_from_address") == st["dev"]]
         out.update(dev_usd=sum(map(usd, mine)), dev_n=len(mine), sell_usd=sum(map(usd, sells)), partial=not complete)
+        others = {}
+        for x in sells:
+            w = x.get("tx_from_address")
+            if w and w != st["dev"]: o = others.setdefault(w, [0.0, 0]); o[0] += usd(x); o[1] += 1
+        known = dict(st.get("linked", {}))
+        if sum(v[0] for v in others.values()) >= R["link_check_min_usd"]:
+            h = handoffs(st["dev"], mint, st["t0"] - 60, until)
+            for w, tx in (h or {}).items():
+                if w not in known: known[w] = out["linked_new"][w] = {"how": "token", "tx": tx}
+            big = sorted((w for w, v in others.items() if w not in known and v[0] >= R["link_check_min_usd"]),
+                         key=lambda w: -others[w][0])[:R["link_checks_per_token_hour"]]
+            for w in big:
+                f = funder(w)
+                if f and f.get("by") == st["dev"]: known[w] = out["linked_new"][w] = {"how": "sol", "tx": f["tx"]}
+        out["linked_sells"] = {w: v for w, v in others.items() if w in known}
     for p in pools:
         if p["dex"] not in LIQ_DEXES: continue
         out["liq_pools"] += 1; out["reserve"] += p["reserve"]; cur = None
@@ -65,6 +136,12 @@ def check(mint, st, now):
     return out
 
 def note_for(kind, name, f):
+    if kind == "linked_sold":
+        return (f"Wallets linked to the developer of {name} sold {f['linked_wallets_sold']} across {f['linked_sells']} sells "
+                f"by hour {f['hours_after_launch']} after launch, {f['share_of_all_selling']} of all selling in that time. "
+                f"Of the {f['linked_wallets_that_sold']} wallets, {f['funded_with_sol_by_developer']} got their first SOL from the "
+                f"developer wallet and {f['received_token_from_developer']} received this token from it. "
+                f"Setae scored this launch {f['setae_score_at_minute_30']} at minute 30.")
     if kind == "dev_sold":
         return (f"The developer wallet of {name} sold {f['developer_sold']} across {f['developer_sells']} sell{'' if f['developer_sells'] == '1' else 's'} "
                 f"by hour {f['hours_after_launch']} after launch, {f['share_of_all_selling']} of all selling in that time. "
@@ -82,6 +159,14 @@ def incident(kind, mint, st, now):
         facts = {**base, "what_happened": "The launch's developer wallet sold tokens during the 48-hour watch",
                  "developer_sold": money(st["dev_usd"]), "developer_sells": str(st["dev_n"]),
                  "share_of_all_selling": share(st["dev_usd"] / st["sell_usd"]) if st["sell_usd"] else "100%"}
+    elif kind == "linked_sold":
+        sold = st.get("linked_sellers", [])
+        how = [st["linked"][w]["how"] for w in sold]
+        facts = {**base, "what_happened": "Wallets linked to the launch's developer sold tokens during the 48-hour watch",
+                 "linked_wallets_sold": money(st["linked_usd"]), "linked_sells": str(st["linked_n"]),
+                 "linked_wallets_that_sold": str(len(sold)), "funded_with_sol_by_developer": str(how.count("sol")),
+                 "received_token_from_developer": str(how.count("token")),
+                 "share_of_all_selling": share(st["linked_usd"] / st["sell_usd"]) if st["sell_usd"] else "100%"}
     else:
         pool_total = st["removed_usd"] + st["reserve"]
         facts = {**base, "what_happened": "Liquidity was removed from the launch's pools during the 48-hour watch",
@@ -91,6 +176,8 @@ def incident(kind, mint, st, now):
     note = write_note(facts) or {"text": note_for(kind, name, facts), "source": "template", "verified": False}
     rec = {"mint": mint, "kind": kind, "at": now, "rules_version": R["version"], "facts": facts, "note": note,
            "partial_coverage": bool(st.get("partial_hours"))}
+    if kind == "linked_sold":
+        rec["evidence"] = [{"wallet": w, "how": st["linked"][w]["how"], "tx": st["linked"][w]["tx"]} for w in st.get("linked_sellers", [])][:20]
     rec["report_hash"] = sha(canon(rec))
     return rec
 
@@ -113,7 +200,13 @@ def main():
         st["removed_usd"] += sum(x["usd"] for x in o["removed"]); st["removals"] += len(o["removed"])
         st["removed_by_dev"] = st["removed_by_dev"] or any(st["dev"] and x["by"] == st["dev"] for x in o["removed"])
         st["last_checked"] = o["until"]
+        st.setdefault("linked", {}).update(o["linked_new"])
+        if len(st["linked"]) > 200: st["linked"] = dict(list(st["linked"].items())[:200])
+        for w, (u, n) in o["linked_sells"].items():
+            st["linked_usd"] = st.get("linked_usd", 0.0) + u; st["linked_n"] = st.get("linked_n", 0) + n
+            if w not in st.setdefault("linked_sellers", []): st["linked_sellers"].append(w)
         kinds = []
+        if "linked_sold" not in st["incidents"] and st.get("linked_usd", 0) >= R["linked_sold_usd"]: kinds.append("linked_sold")
         if "dev_sold" not in st["incidents"] and st["dev_usd"] >= R["dev_sold_usd"]: kinds.append("dev_sold")
         pool_total = st["removed_usd"] + st["reserve"]
         if ("liquidity_pulled" not in st["incidents"] and st["removed_usd"] >= R["liquidity_removed_usd"]
@@ -132,9 +225,27 @@ def main():
         if m not in act and not st["incidents"]: del state[m]
         elif st["desired"] and st["desired"]["expiry"] <= now and not st["onchain"]: st["desired"] = None
     json.dump(state, open(STATE, "w"), indent=1, sort_keys=True)
+    old = now - 3 * 86400
+    json.dump({w: v for w, v in FUNDERS.items() if v.get("at", 0) >= old}, open(FUND, "w"), indent=0, sort_keys=True)
     watching = sum(1 for m in act if now < state[m]["t0"] + R["watch_hours"] * 3600)
     print(f"watch: {watching} launches watched | {len(todo)} checked | {errors} errors (retried next hour) | "
           f"{len(new)} new incidents: " + ", ".join(f"{r['kind']} {r['mint'][:6]} ({r['note']['source']})" for r in new))
 
+def probe(mint):
+    """Read-only check of one token (used by the watch-probe workflow): prints, writes nothing."""
+    now = int(time.time())
+    s, d = get(f"{S}/tokens/{mint}/pools", {"page": 1})
+    t0 = min(ts(p["attributes"]["pool_created_at"]) for p in d["data"])
+    _, info = get(f"{S}/tokens/{mint}/info")
+    dev = devs().get(mint) or ((info.get("data") or {}).get("attributes") or {}).get("developer_address")
+    print("t0", t0, "| age h", round((now - t0) / 3600, 1), "| dev", dev)
+    st = {"t0": t0, "dev": dev, "linked": {}}
+    o = check(mint, st, now)
+    if "error" in o: print("error", o); return
+    print(f"dev sold ${o['dev_usd']:,.0f} in {o['dev_n']} sells | all selling ${o['sell_usd']:,.0f} | partial {o['partial']}")
+    print("links found:", {w[:8]: v["how"] for w, v in o["linked_new"].items()} or "none")
+    print("linked wallets that sold:", {w[:8]: f"${u:,.0f} in {n}" for w, (u, n) in o["linked_sells"].items()} or "none")
+    print("funders traced this run:", {w[:8]: (v.get("by") or ("busy" if v.get("busy") else "unknown"))[:8] for w, v in FUNDERS.items()})
+
 if __name__ == "__main__":
-    main()
+    probe(sys.argv[2]) if len(sys.argv) > 2 and sys.argv[1] == "probe" else main()

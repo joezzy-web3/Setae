@@ -12,7 +12,7 @@ const SORTS = {
   fastest: ["Fastest after launch", (a, b) => num(a.facts.hours_after_launch) - num(b.facts.hours_after_launch)],
   name: ["Token name A–Z", (a, b) => a.facts.token.localeCompare(b.facts.token)],
 };
-const KINDS = [["all", "All"], ["liquidity_pulled", "Liquidity pulled"], ["dev_sold", "Developer sold"]];
+const KINDS = [["all", "All"], ["liquidity_pulled", "Liquidity pulled"], ["dev_sold", "Developer sold"], ["linked_sold", "Dev-linked wallets sold"]];
 const PAGES = [5, 10, 25, 0];
 const control = "sheet bg-surface px-3 py-2 text-sm outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-stamp";
 

@@ -1,0 +1,30 @@
+name: watch-probe
+# Manual, read-only check of one token: developer sells, wallets linked to the developer
+# (token handoffs via CoinGecko, first-SOL funding via Solana mainnet RPC), liquidity removals.
+on:
+  workflow_dispatch:
+    inputs:
+      mint:
+        description: "Solana token mint"
+        required: true
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -q scikit-learn numpy
+      - name: Probe
+        env:
+          CG_KEY: ${{ secrets.COINGECKO_API_KEY }}
+          MINT: ${{ inputs.mint }}
+        run: |
+          umask 077
+          printf 'COINGECKO_API_KEY=%s\nCOINGECKO_BASE_URL=https://pro-api.coingecko.com/api/v3\n' "$CG_KEY" > .env
+          case "$MINT" in *[!1-9A-HJ-NP-Za-km-z]*|"") echo "not a mint"; exit 1;; esac
+          python watch.py probe "$MINT"
+          rm -f .env

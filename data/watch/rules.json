@@ -1,11 +1,14 @@
 {
- "version": 1,
+ "version": 2,
  "frozen": "2026-12-05",
  "watch_hours": 48,
  "watch_starts_min": 30,
  "dev_sold_usd": 250,
+ "linked_sold_usd": 250,
  "liquidity_removed_usd": 1000,
  "liquidity_removed_share": 0.5,
  "alert_days": 7,
- "notes": "A launch is watched from minute 30 (after it is scored) until hour 48. dev_sold: the launch's developer wallet sold at least dev_sold_usd in total during the watch. liquidity_pulled: liquidity removals on PumpSwap or Meteora DAMM v2 pools add up to at least liquidity_removed_usd AND at least liquidity_removed_share of (removed + liquidity still in those pools). An alert stays on Solana for alert_days, then it is closed."
+ "link_check_min_usd": 50,
+ "link_checks_per_token_hour": 8,
+ "notes": "A launch is watched from minute 30 (after it is scored) until hour 48. dev_sold: the developer wallet sold at least dev_sold_usd in total during the watch. linked_sold: wallets linked to the developer sold at least linked_sold_usd in total; a wallet is linked if the developer wallet sent it this token (CoinGecko wallet transfers) or paid for its first SOL (its first Solana transaction, one hop). Only wallets that sold at least link_check_min_usd in an hour are checked for SOL funding, the biggest link_checks_per_token_hour first. liquidity_pulled: liquidity removals on PumpSwap or Meteora DAMM v2 pools add up to at least liquidity_removed_usd AND at least liquidity_removed_share of (removed + liquidity still in those pools). An alert stays on Solana for alert_days, then it is closed. Version 2 (same day) added linked_sold."
 }
