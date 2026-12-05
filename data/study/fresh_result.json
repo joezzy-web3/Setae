@@ -1,0 +1,110 @@
+{
+ "verdict": "PASS",
+ "rule": "PASS if the lower end of the 95% range of the 24h lift is above 0",
+ "code_commit": "b12d08636e252c16ad43f279f3f574d2a0563c5e",
+ "features": [
+  "vol_usd",
+  "buy_share",
+  "decay",
+  "fresh_late",
+  "net_flow",
+  "seller_buyer_ratio",
+  "median_trade_usd",
+  "max_block_buyers",
+  "dev_sell_ratio",
+  "dev_prior"
+ ],
+ "primary_24h": {
+  "target": "alive_24h_strict",
+  "n": 1232,
+  "base_rate": 0.491,
+  "auc_model": 0.843,
+  "auc_volume": 0.742,
+  "lift": 0.101,
+  "lift_95": [
+   0.072,
+   0.131
+  ],
+  "brier_model": 0.166,
+  "brier_volume": 0.22,
+  "calibration": [
+   {
+    "bucket": "0-20%",
+    "predicted": 0.119,
+    "actual": 0.147,
+    "n": 232
+   },
+   {
+    "bucket": "20-40%",
+    "predicted": 0.292,
+    "actual": 0.139,
+    "n": 209
+   },
+   {
+    "bucket": "40-60%",
+    "predicted": 0.507,
+    "actual": 0.34,
+    "n": 156
+   },
+   {
+    "bucket": "60-80%",
+    "predicted": 0.721,
+    "actual": 0.642,
+    "n": 268
+   },
+   {
+    "bucket": "80-100%",
+    "predicted": 0.879,
+    "actual": 0.864,
+    "n": 367
+   }
+  ]
+ },
+ "secondary_7d": {
+  "target": "alive_7d_strict",
+  "n": 1232,
+  "base_rate": 0.235,
+  "auc_model": 0.739,
+  "auc_volume": 0.667,
+  "lift": 0.071,
+  "lift_95": [
+   0.029,
+   0.111
+  ],
+  "brier_model": 0.166,
+  "brier_volume": 0.174,
+  "calibration": [
+   {
+    "bucket": "0-20%",
+    "predicted": 0.095,
+    "actual": 0.092,
+    "n": 467
+   },
+   {
+    "bucket": "20-40%",
+    "predicted": 0.299,
+    "actual": 0.22,
+    "n": 355
+   },
+   {
+    "bucket": "40-60%",
+    "predicted": 0.497,
+    "actual": 0.349,
+    "n": 255
+   },
+   {
+    "bucket": "60-80%",
+    "predicted": 0.675,
+    "actual": 0.497,
+    "n": 147
+   },
+   {
+    "bucket": "80-100%",
+    "predicted": 0.824,
+    "actual": 0.875,
+    "n": 8
+   }
+  ]
+ },
+ "source": "Data by Coingecko API"
+}
