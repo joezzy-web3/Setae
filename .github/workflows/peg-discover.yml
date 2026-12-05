@@ -1,6 +1,11 @@
 name: peg-discover
 # Manual, read-only: lists stablecoins, tokenized stocks and RWAs that live on Solana, from CoinGecko.
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      ids:
+        description: "Optional: CoinGecko coin ids to resolve, comma-separated"
+        required: false
 permissions:
   contents: read
 jobs:
@@ -14,8 +19,10 @@ jobs:
       - name: Discover
         env:
           CG_KEY: ${{ secrets.COINGECKO_API_KEY }}
+          IDS: ${{ inputs.ids }}
         run: |
           umask 077
           printf 'COINGECKO_API_KEY=%s\nCOINGECKO_BASE_URL=https://pro-api.coingecko.com/api/v3\n' "$CG_KEY" > .env
-          mkdir -p data/peg && python peg.py discover
+          mkdir -p data/peg
+          if [ -n "$IDS" ]; then case "$IDS" in *[!a-z0-9,-]*) echo bad ids; exit 1;; esac; python peg.py resolve "$IDS"; else python peg.py discover; fi
           rm -f .env

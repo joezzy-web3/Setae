@@ -34,5 +34,15 @@ def discover():
         print(f"{cat:28s} {sym.upper():8s} {cid:32s} mc ${mc/1e6:,.0f}M | solana liquidity ${res:,.0f} | {mint}")
     json.dump(out, open(f"{P}/candidates.json", "w"), indent=1)
 
+def resolve(ids):
+    for cid in ids:
+        s, c = get(f"/coins/{cid}", {"localization": "false", "tickers": "false", "market_data": "false", "community_data": "false", "developer_data": "false"})
+        mint = ((c or {}).get("platforms") or {}).get("solana") if s == 200 else None
+        a = {}
+        if mint:
+            _, t = get(f"{S}/tokens/{mint}"); a = (t.get("data") or {}).get("attributes", {}) if isinstance(t, dict) else {}
+        print(f"RESOLVE {cid} status {s} | {(c or {}).get('symbol', '?').upper() if isinstance(c, dict) else '?'} | mint {mint} | solana liquidity ${f_(a.get('total_reserve_in_usd')) or 0:,.0f}")
+
 if __name__ == "__main__":
+    if len(sys.argv) > 2 and sys.argv[1] == "resolve": resolve(sys.argv[2].split(",")); sys.exit()
     {"discover": discover}.get(sys.argv[1] if len(sys.argv) > 1 else "", lambda: print(__doc__))()
