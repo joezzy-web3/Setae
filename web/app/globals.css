@@ -91,3 +91,13 @@ body { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
 .reveal i:nth-child(odd) { transform-origin: right; }
 @keyframes blocks { to { transform: scaleX(0); } }
 @media (prefers-reduced-motion: reduce) { .reveal { display: none; } }
+
+/* Gecko: walks in on load, walks on hover/tap, blinks. Motion off for reduced-motion users. */
+.gecko { cursor: pointer; }
+.gk-turn { transition: transform 1.6s cubic-bezier(.45,.05,.3,1); }
+@keyframes gk-step { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(13deg); } 75% { transform: rotate(-13deg); } }
+.gk-walking .gk-leg-a { animation: gk-step .42s ease-in-out infinite; }
+.gk-walking .gk-leg-b { animation: gk-step .42s ease-in-out infinite reverse; }
+.gk-lid { transform-box: fill-box; transform-origin: center; transform: scaleY(0); animation: gk-blink 6.5s ease-in-out 2.2s infinite; }
+@keyframes gk-blink { 0%, 94%, 100% { transform: scaleY(0); } 96.5% { transform: scaleY(1); } }
+@media (prefers-reduced-motion: reduce) { .gk-turn { transition: none; } .gk-walking .gk-leg-a, .gk-walking .gk-leg-b, .gk-lid { animation: none; } }

@@ -1,3 +1,6 @@
+"use client";
+import { useEffect, useRef, useState } from "react";
+
 // Original illustration: a gecko curled into a loop, chasing its own tail,
 // drawn like a natural-history engraving (ink hatching, stipple, banded tail, slit pupils).
 // Fully deterministic so the server and browser render the same picture.
@@ -72,44 +75,73 @@ function bands() {
   return out;
 }
 
-function limb(s, side, front) {
-  const deg = START + s * SPAN, w = width(s) / 2;
-  const sh = pt(deg, R + side * (w - 4));
-  const el = pt(deg + (front ? -2 : 3), R + side * (w + 6));
-  const wr = pt(deg + (front ? -7 : 8), R + side * (w + 11));
-  const base = Math.atan2(wr[1] - el[1], wr[0] - el[0]);
-  const toes = [-74, -37, 0, 37, 74].map((t) => {
-    const dir = base + rad(t), len = t === 0 ? 7.5 : 6.5;
-    return { tip: [wr[0] + len * Math.cos(dir), wr[1] + len * Math.sin(dir)], dir };
+function tapered(points, widths) {
+  // Outline of a limb that narrows from shoulder to wrist, as one closed path.
+  const L = [], Rr = [];
+  points.forEach((p, i) => {
+    const prev = points[Math.max(0, i - 1)], next = points[Math.min(points.length - 1, i + 1)];
+    const dx = next[0] - prev[0], dy = next[1] - prev[1], n = Math.hypot(dx, dy) || 1;
+    const nx = -dy / n, ny = dx / n, h = widths[i] / 2;
+    L.push([p[0] + nx * h, p[1] + ny * h]); Rr.push([p[0] - nx * h, p[1] - ny * h]);
   });
-  return { path: `M${f(sh[0])} ${f(sh[1])}L${f(el[0])} ${f(el[1])}L${f(wr[0])} ${f(wr[1])}`, wr, toes };
+  const end = points.at(-1), r = widths.at(-1) / 2;
+  return `M${f(L[0][0])} ${f(L[0][1])}` + L.slice(1).map(([x, y]) => `L${f(x)} ${f(y)}`).join("") +
+    `A${f(r)} ${f(r)} 0 0 1 ${f(Rr.at(-1)[0])} ${f(Rr.at(-1)[1])}` + Rr.slice(0, -1).reverse().map(([x, y]) => `L${f(x)} ${f(y)}`).join("") + "Z";
+}
+
+function limb(s, side, front) {
+  const deg = START + s * SPAN, w = width(s) / 2, k = front ? 1 : 1.18;
+  const sh = pt(deg, R + side * (w - 6));
+  const el = pt(deg + (front ? -1 : 3) * k, R + side * (w + 7.5 * k));
+  const wr = pt(deg + (front ? -7.5 : 9.5) * k, R + side * (w + 13 * k));
+  const shape = tapered([sh, el, wr], [15 * k, 10 * k, 6.4 * k]);
+  const crease = `M${f(el[0] - 2)} ${f(el[1] - 2)}Q${f(el[0])} ${f(el[1])} ${f(el[0] + 2)} ${f(el[1] + 2)}`;
+  const base = Math.atan2(wr[1] - el[1], wr[0] - el[0]);
+  const toes = [-70, -34, 0, 34, 70].map((t) => {
+    const dir = base + rad(t), len = (t === 0 ? 9 : 7.8) * k;
+    const tip = [wr[0] + len * Math.cos(dir), wr[1] + len * Math.sin(dir)];
+    return { tip, dir, shape: tapered([wr, tip], [3.4 * k, 1.9 * k]) };
+  });
+  return { shape, crease, sh, wr, toes };
 }
 
 const HEAD = "M-9 -16 C4 -24 22 -26 34 -19 C46 -12 54 -6 54 0 C54 6 46 12 34 19 C22 26 4 24 -9 16 Q-15 0 -9 -16 Z";
 const HEAD_EDGE = "M-4 -19.5 C8 -25 23 -25.5 34 -19 C46 -12 54 -6 54 0 C54 6 46 12 34 19 C23 25.5 8 25 -4 19.5";
 
 export default function GeckoEngraving({ className = "" }) {
+  const [angle, setAngle] = useState(70);
+  const [walking, setWalking] = useState(false);
+  const busy = useRef(false);
+  const walk = (by) => {
+    if (busy.current) return;
+    busy.current = true; setWalking(true); setAngle((a) => a - by);
+    setTimeout(() => { setWalking(false); busy.current = false; }, 1700);
+  };
+  useEffect(() => { const t = setTimeout(() => walk(70), 250); return () => clearTimeout(t); }, []);
   const rand = rng(20261205);
   const body = outline(), hatch = hatching(rand), dots = stipple(rand), sp = spots(rand), bd = bands();
   const limbs = [limb(0.085, 1, true), limb(0.085, -1, true), limb(0.36, 1, false), limb(0.36, -1, false)];
   const [hx, hy] = pt(START, R), rot = START - 90;
   const ink = "var(--text)", paper = "var(--surface)";
   return (
-    <svg viewBox="0 0 420 420" className={className} role="img" aria-label="Engraving of a gecko curled into a loop, chasing its own tail">
+    <svg viewBox="0 0 420 420" className={`gecko ${walking ? "gk-walking" : ""} ${className}`} onMouseEnter={() => walk(40)} onClick={() => walk(40)} role="img" aria-label="Engraving of a gecko curled into a loop, chasing its own tail">
       <defs><clipPath id="gk-body"><path d={body} /></clipPath>
         <clipPath id="gk-head"><path d={HEAD} /></clipPath></defs>
+      <g className="gk-turn" style={{ transform: `rotate(${angle}deg)`, transformBox: "view-box", transformOrigin: "210px 210px" }}>
       {limbs.map((l, i) => (
-        <g key={i} fill="none" strokeLinecap="round" strokeLinejoin="round">
-          <path d={l.path} stroke={ink} strokeWidth="9.5" />
-          <path d={l.path} stroke={paper} strokeWidth="6.8" />
+        <g key={i} className={i === 0 || i === 3 ? "gk-leg-a" : "gk-leg-b"} style={{ transformBox: "view-box", transformOrigin: `${f(l.sh[0])}px ${f(l.sh[1])}px` }}>
           {l.toes.map((t, j) => (
             <g key={j}>
-              <path d={`M${f(l.wr[0])} ${f(l.wr[1])}L${f(t.tip[0])} ${f(t.tip[1])}`} stroke={ink} strokeWidth="3" />
-              <path d={`M${f(l.wr[0])} ${f(l.wr[1])}L${f(t.tip[0])} ${f(t.tip[1])}`} stroke={paper} strokeWidth="1.3" />
-              <ellipse cx={f(t.tip[0])} cy={f(t.tip[1])} rx="2.4" ry="1.9" transform={`rotate(${f((t.dir * 180) / Math.PI)} ${f(t.tip[0])} ${f(t.tip[1])})`} fill={paper} stroke={ink} strokeWidth="0.9" />
-              <path d={`M${f(t.tip[0] - 1.1 * Math.sin(t.dir))} ${f(t.tip[1] + 1.1 * Math.cos(t.dir))}l${f(2.2 * Math.sin(t.dir))} ${f(-2.2 * Math.cos(t.dir))}`} stroke={ink} strokeWidth="0.5" />
+              <path d={t.shape} fill={paper} stroke={ink} strokeWidth="0.9" strokeLinejoin="round" />
+              <ellipse cx={f(t.tip[0])} cy={f(t.tip[1])} rx="3" ry="2.4" transform={`rotate(${f((t.dir * 180) / Math.PI)} ${f(t.tip[0])} ${f(t.tip[1])})`} fill={paper} stroke={ink} strokeWidth="0.9" />
+              {[-0.8, 0.8].map((o) => <path key={o} d={`M${f(t.tip[0] + o * Math.cos(t.dir) - 1.5 * Math.sin(t.dir))} ${f(t.tip[1] + o * Math.sin(t.dir) + 1.5 * Math.cos(t.dir))}l${f(3 * Math.sin(t.dir))} ${f(-3 * Math.cos(t.dir))}`} stroke={ink} strokeWidth="0.45" />)}
             </g>
           ))}
+          <path d={l.shape} fill={paper} stroke={ink} strokeWidth="1.2" strokeLinejoin="round" />
+          <path d={l.crease} fill="none" stroke={ink} strokeWidth="0.6" />
+          {[0.22, 0.34, 0.46, 0.58, 0.7, 0.82].map((t) => { const x = l.sh[0] + (l.wr[0] - l.sh[0]) * t, y = l.sh[1] + (l.wr[1] - l.sh[1]) * t, a = Math.atan2(l.wr[1] - l.sh[1], l.wr[0] - l.sh[0]) + Math.PI / 2, h = 4.2 * (1 - t * 0.5);
+            return <path key={t} d={`M${f(x + Math.cos(a) * h * 0.2)} ${f(y + Math.sin(a) * h * 0.2)}L${f(x + Math.cos(a) * h)} ${f(y + Math.sin(a) * h)}`} stroke={ink} strokeWidth="0.45" opacity="0.75" />; })}
+          {[0.3, 0.5, 0.7].map((t) => <circle key={t} cx={f(l.sh[0] + (l.wr[0] - l.sh[0]) * t)} cy={f(l.sh[1] + (l.wr[1] - l.sh[1]) * t)} r="0.5" fill={ink} opacity="0.6" />)}
         </g>
       ))}
       <path d={body} fill={paper} stroke={ink} strokeWidth="1.5" strokeLinejoin="round" />
@@ -139,9 +171,11 @@ export default function GeckoEngraving({ className = "" }) {
             {Array.from({ length: 14 }, (_, k) => { const t = (k / 14) * Math.PI * 2; return <path key={k} d={`M${f(25 + 2.4 * Math.cos(t))} ${f(sd * 18 + 2.4 * Math.sin(t))}L${f(25 + 6.2 * Math.cos(t))} ${f(sd * 18 + 6.2 * Math.sin(t))}`} stroke={ink} strokeWidth="0.35" opacity="0.7" />; })}
             <ellipse cx="25" cy={sd * 18} rx="1.15" ry="5.4" fill={ink} />
             <circle cx="27.2" cy={sd * 18 - 2.6} r="1.1" fill={paper} />
+            <ellipse className="gk-lid" cx="25" cy={sd * 18} rx="8" ry="8" fill="var(--surface-2)" stroke={ink} strokeWidth="1" />
             <ellipse cx="50.5" cy={sd * 3.6} rx="1.3" ry="0.8" fill={ink} />
           </g>
         ))}
+      </g>
       </g>
     </svg>
   );
