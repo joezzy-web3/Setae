@@ -111,11 +111,20 @@ def check(mint, st, now):
             if w and w != st["dev"]: o = others.setdefault(w, [0.0, 0]); o[0] += usd(x); o[1] += 1
         known = dict(st.get("linked", {}))
         if sum(v[0] for v in others.values()) >= R["link_check_min_usd"]:
+            early = st.get("early")
+            if early is None:  # buyers in the first 5 minutes, once per token (12-char prefixes keep state small)
+                etr, ecode, _ = trades_window(mint, st["t0"], st["t0"] + 300, max_pages=3)
+                early = sorted({x["tx_from_address"][:12] for x in etr if x.get("kind") == "buy"
+                                and x.get("tx_from_address") != st["dev"]})[:300] if ecode == 200 else None
+                out["early"] = early
+            early = set(early or [])
             h = handoffs(st["dev"], mint, st["t0"] - 60, until)
             for w, tx in (h or {}).items():
                 if w not in known: known[w] = out["linked_new"][w] = {"how": "token", "tx": tx}
+            # early buyers first (dev-funded wallets usually snipe the launch), then the biggest other sellers
             big = sorted((w for w, v in others.items() if w not in known and v[0] >= R["link_check_min_usd"]),
-                         key=lambda w: -others[w][0])[:R["link_checks_per_token_hour"]]
+                         key=lambda w: (w[:12] not in early, -others[w][0]))[:R["link_checks_per_token_hour"]]
+            out["traced"] = [(w, w[:12] in early) for w in big]
             for w in big:
                 f = funder(w)
                 if f and f.get("by") == st["dev"]: known[w] = out["linked_new"][w] = {"how": "sol", "tx": f["tx"]}
@@ -201,6 +210,7 @@ def main():
         st["removed_by_dev"] = st["removed_by_dev"] or any(st["dev"] and x["by"] == st["dev"] for x in o["removed"])
         st["last_checked"] = o["until"]
         st.setdefault("linked", {}).update(o["linked_new"])
+        if o.get("early") is not None: st["early"] = o["early"]
         if len(st["linked"]) > 200: st["linked"] = dict(list(st["linked"].items())[:200])
         for w, (u, n) in o["linked_sells"].items():
             st["linked_usd"] = st.get("linked_usd", 0.0) + u; st["linked_n"] = st.get("linked_n", 0) + n
@@ -245,7 +255,10 @@ def probe(mint):
     print(f"dev sold ${o['dev_usd']:,.0f} in {o['dev_n']} sells | all selling ${o['sell_usd']:,.0f} | partial {o['partial']}")
     print("links found:", {w[:8]: v["how"] for w, v in o["linked_new"].items()} or "none")
     print("linked wallets that sold:", {w[:8]: f"${u:,.0f} in {n}" for w, (u, n) in o["linked_sells"].items()} or "none")
-    print("funders traced this run:", {w[:8]: (v.get("by") or ("busy" if v.get("busy") else "unknown"))[:8] for w, v in FUNDERS.items()})
+    print("early buyers (first 5 min):", len(o.get("early") or []))
+    for w, e in o.get("traced", []):
+        v = FUNDERS.get(w) or {}
+        print(f"  traced {w[:8]} early_buyer={e} -> " + ("busy wallet (1000+ txs)" if v.get("busy") else f"first SOL from {(v.get('by') or 'unknown')[:8]}" + (" = DEVELOPER" if v.get("by") == dev else "")))
 
 if __name__ == "__main__":
     probe(sys.argv[2]) if len(sys.argv) > 2 and sys.argv[1] == "probe" else main()
