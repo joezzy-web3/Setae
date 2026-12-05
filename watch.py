@@ -68,6 +68,15 @@ def funder(wallet):
     res["at"] = int(time.time()); FUNDERS[wallet] = res
     return res
 
+def busy(wallet):
+    """True if a wallet has 1,000+ transactions (an exchange or bot); None if unknown."""
+    key = "busy:" + wallet
+    if key in FUNDERS: return FUNDERS[key]["busy"]
+    sigs = rpc("getSignaturesForAddress", [wallet, {"limit": 1000}])
+    if sigs is None: return None
+    FUNDERS[key] = {"busy": len(sigs) >= 1000, "at": int(time.time())}
+    return FUNDERS[key]["busy"]
+
 def handoffs(dev, mint, start, end):
     """Wallets the developer wallet sent this token to (CoinGecko wallet transfers)."""
     s, d = get(f"{S}/wallets/{dev}/transfers", {"token": mint, "direction": "out", "from": start, "to": end, "per_page": 300})
@@ -125,9 +134,13 @@ def check(mint, st, now):
             big = sorted((w for w, v in others.items() if w not in known and v[0] >= R["link_check_min_usd"]),
                          key=lambda w: (w[:12] not in early, -others[w][0]))[:R["link_checks_per_token_hour"]]
             out["traced"] = [(w, w[:12] in early) for w in big]
+            dev_f = (funder(st["dev"]) or {}).get("by") if big else None
             for w in big:
                 f = funder(w)
-                if f and f.get("by") == st["dev"]: known[w] = out["linked_new"][w] = {"how": "sol", "tx": f["tx"]}
+                if not f or not f.get("by"): continue
+                if f["by"] == st["dev"]: known[w] = out["linked_new"][w] = {"how": "sol", "tx": f["tx"]}
+                elif dev_f and f["by"] == dev_f and busy(dev_f) is False:  # same private funder as the developer
+                    known[w] = out["linked_new"][w] = {"how": "shared_funder", "tx": f["tx"], "funder": dev_f}
         out["linked_sells"] = {w: v for w, v in others.items() if w in known}
     for p in pools:
         if p["dex"] not in LIQ_DEXES: continue
@@ -149,7 +162,8 @@ def note_for(kind, name, f):
         return (f"Wallets linked to the developer of {name} sold {f['linked_wallets_sold']} across {f['linked_sells']} sells "
                 f"by hour {f['hours_after_launch']} after launch, {f['share_of_all_selling']} of all selling in that time. "
                 f"Of the {f['linked_wallets_that_sold']} wallets, {f['funded_with_sol_by_developer']} got their first SOL from the "
-                f"developer wallet and {f['received_token_from_developer']} received this token from it. "
+                f"developer wallet, {f['funded_by_the_developers_funder']} from the same wallet that funded the developer, "
+                f"and {f['received_token_from_developer']} received this token from the developer. "
                 f"Setae scored this launch {f['setae_score_at_minute_30']} at minute 30.")
     if kind == "dev_sold":
         return (f"The developer wallet of {name} sold {f['developer_sold']} across {f['developer_sells']} sell{'' if f['developer_sells'] == '1' else 's'} "
@@ -174,6 +188,7 @@ def incident(kind, mint, st, now):
         facts = {**base, "what_happened": "Wallets linked to the launch's developer sold tokens during the 48-hour watch",
                  "linked_wallets_sold": money(st["linked_usd"]), "linked_sells": str(st["linked_n"]),
                  "linked_wallets_that_sold": str(len(sold)), "funded_with_sol_by_developer": str(how.count("sol")),
+                 "funded_by_the_developers_funder": str(how.count("shared_funder")),
                  "received_token_from_developer": str(how.count("token")),
                  "share_of_all_selling": share(st["linked_usd"] / st["sell_usd"]) if st["sell_usd"] else "100%"}
     else:
@@ -258,7 +273,10 @@ def probe(mint):
     print("early buyers (first 5 min):", len(o.get("early") or []))
     for w, e in o.get("traced", []):
         v = FUNDERS.get(w) or {}
-        print(f"  traced {w[:8]} early_buyer={e} -> " + ("busy wallet (1000+ txs)" if v.get("busy") else f"first SOL from {(v.get('by') or 'unknown')[:8]}" + (" = DEVELOPER" if v.get("by") == dev else "")))
+        df = (FUNDERS.get(dev) or {}).get("by")
+        print(f"  traced {w[:8]} early_buyer={e} -> " + ("busy wallet (1000+ txs)" if v.get("busy") else f"first SOL from {(v.get('by') or 'unknown')[:8]}"
+              + (" = DEVELOPER" if v.get("by") == dev else " = SAME FUNDER AS DEVELOPER" if df and v.get("by") == df else "")))
+    print("developer's own funder:", ((FUNDERS.get(dev) or {}).get("by") or "unknown")[:8])
 
 if __name__ == "__main__":
     probe(sys.argv[2]) if len(sys.argv) > 2 and sys.argv[1] == "probe" else main()

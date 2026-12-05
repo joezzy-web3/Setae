@@ -47,7 +47,7 @@ export default function IncidentCard({ inc, chain, showToken = true, open, onTog
             <p className="label">Linked wallets that sold</p>
             <ul className="num mt-2 space-y-1">{inc.evidence.map((e) => (
               <li key={e.wallet}><a href={main(e.wallet)} className="text-ink">{short(e.wallet)}</a>{" "}
-                <span className="text-quiet">{e.how === "sol" ? "got its first SOL from the developer" : "received this token from the developer"}</span>
+                <span className="text-quiet">{e.how === "sol" ? "got its first SOL from the developer" : e.how === "shared_funder" ? "got its first SOL from the same wallet that funded the developer" : "received this token from the developer"}</span>
                 {e.tx && <> · <a href={main(e.tx)} className="text-quiet underline">proof</a></>}</li>))}</ul>
           </div>
         )}
