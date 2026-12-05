@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Ready?
         id: ready
         env:
@@ -24,11 +24,11 @@ jobs:
         run: |
           if [ -f data/study/train_dev.csv ] && [ -n "$CG_KEY" ] && [ -n "$ISSUER" ]; then echo "ok=true" >> "$GITHUB_OUTPUT"
           else echo "Not ready yet (needs data/study/train_dev.csv and both secrets). Skipping."; fi
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         if: steps.ready.outputs.ok == 'true'
         with:
           python-version: "3.12"
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         if: steps.ready.outputs.ok == 'true'
         with:
           node-version: "22"
