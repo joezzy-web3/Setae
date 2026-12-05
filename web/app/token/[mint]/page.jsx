@@ -29,7 +29,7 @@ const fmt = (k, v) => k === "vol_usd" || k === "median_trade_usd" ? `$${Number(v
 const when = (t) => new Date(t * 1000).toISOString().replace("T", " ").slice(0, 16) + " UTC";
 
 function Notice({ title, children }) {
-  return <section className="sheet tape mt-10 max-w-2xl p-6"><h2 className="text-2xl">{title}</h2><div className="mt-3 space-y-3 text-quiet">{children}</div><div className="mt-6"><MintSearch /></div></section>;
+  return <section className="sheet tape mt-10 max-w-2xl p-6"><h2 className="text-2xl">{title}</h2><div className="mt-3 space-y-3 text-quiet">{children}</div></section>;
 }
 
 export default async function Token({ params }) {
@@ -37,11 +37,14 @@ export default async function Token({ params }) {
   let r;
   try { r = await readLaunch(mint); } catch (e) { r = { status: "error", mint, detail: "The reader could not reach CoinGecko." }; }
   const head = (
-    <header className="pt-16">
+    <header className="grid gap-8 pt-16 md:grid-cols-[1fr_minmax(300px,380px)] md:items-start">
+      <div className="min-w-0">
       <p className="label">Launch read</p>
       <h1 className="mt-3 break-words">{r.name || "Unknown token"}{r.symbol && r.symbol !== r.name ? <span className="text-quiet"> · {r.symbol}</span> : null}</h1>
       <p className="num mt-3 break-all text-sm text-quiet">{mint}</p>
       {r.t0 && <p className="mt-2 text-sm text-quiet">Launched {when(r.t0)}{r.launchDex ? ` on ${r.launchDex}` : ""} · {r.ageMin < 120 ? `${r.ageMin} minutes` : r.ageMin < 2880 ? `${Math.round(r.ageMin / 60)} hours` : `${Math.round(r.ageMin / 1440)} days`} ago</p>}
+      </div>
+      <div className="md:pt-6"><MintSearch label="Read another launch" compact /></div>
     </header>
   );
   if (r.status === "invalid") return <>{head}<Notice title="That is not a Solana token address">Paste the token&apos;s mint address, the long base58 string.</Notice></>;

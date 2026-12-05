@@ -1,8 +1,13 @@
 import { readLaunch } from "../../../../lib/launch.mjs";
 import { watchData } from "../../../../lib/watch.mjs";
+import { allow } from "../../../../lib/limit.mjs";
 
-export async function GET(_req, { params }) {
+export async function GET(req, { params }) {
   const { mint } = await params;
+  const ip = (req.headers.get("x-forwarded-for") || "").split(",")[0].trim() || "unknown";
+  const gate = allow(ip, mint);
+  if (!gate.ok) return Response.json({ status: "rate_limited", detail: "Too many different tokens read in 10 minutes. Try again shortly." },
+    { status: 429, headers: { "Retry-After": String(gate.retryAfter) } });
   try {
     const [r, w] = await Promise.all([readLaunch(mint), watchData()]);
     const st = w.state[mint];

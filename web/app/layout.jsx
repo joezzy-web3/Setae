@@ -17,7 +17,8 @@ export default function RootLayout({ children }) {
       <body className="min-h-screen bg-paper text-ink">
         <header className="mx-auto flex max-w-6xl items-baseline justify-between px-6 pt-6 md:px-10">
           <Link href="/" className="font-display text-lg no-underline hover:text-stamp">Setae</Link>
-          <nav className="flex gap-6 text-sm text-quiet">
+          <nav className="flex flex-wrap justify-end gap-x-5 gap-y-1 text-sm text-quiet">
+            <Link href="/read" className="no-underline hover:text-stamp">Read a launch</Link>
             <Link href="/study" className="no-underline hover:text-stamp">Study</Link>
             <Link href="/forward" className="no-underline hover:text-stamp">Forward test</Link>
             <Link href="/watch" className="no-underline hover:text-stamp">Watcher</Link>

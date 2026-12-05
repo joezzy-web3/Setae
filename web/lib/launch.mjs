@@ -45,11 +45,13 @@ async function devRegistry() {
   return registry;
 }
 
+// A finished time window never changes, so its trades are cached for 30 days.
+const FOREVER = 30 * 86400;
 async function tradesWindow(mint, from, to, maxPages = 15) {
   const out = []; let cursor = null;
   for (let i = 0; i < maxPages; i++) {
     const params = { from, to, per_page: 300, include_anomalous: "true", ...(cursor ? { cursor } : {}) };
-    const { status, body } = await cg(`${S}/tokens/${mint}/trades/range`, params, 3600);
+    const { status, body } = await cg(`${S}/tokens/${mint}/trades/range`, params, FOREVER);
     if (status !== 200) return { trades: out, ok: false, complete: false };
     out.push(...(body.data || []).map((d) => d.attributes));
     cursor = body.meta?.next_cursor;
@@ -61,7 +63,7 @@ async function tradesWindow(mint, from, to, maxPages = 15) {
 export async function readLaunch(mint) {
   if (!MINT.test(mint)) return { status: "invalid", mint };
   const now = Math.floor(Date.now() / 1000);
-  const pools = await cg(`${S}/tokens/${mint}/pools`, { page: 1 }, 600);
+  const pools = await cg(`${S}/tokens/${mint}/pools`, { page: 1 }, 3600);
   const list = pools.body?.data || [];
   if (pools.status === 404 || (pools.status === 200 && !list.length)) return { status: "not_found", mint };
   if (pools.status !== 200) return { status: "error", mint, detail: `CoinGecko answered ${pools.status}` };
@@ -71,7 +73,7 @@ export async function readLaunch(mint) {
   const base = { mint, name, launchDex: rid(first, "dex"), t0, ageMin: Math.floor((now - t0) / 60) };
   if (now < t0 + 1800) return { ...base, status: "too_early", readyInMin: Math.ceil((t0 + 1800 - now) / 60) };
 
-  const [tw, info] = await Promise.all([tradesWindow(mint, t0, t0 + 1800), cg(`${S}/tokens/${mint}/info`, {}, 3600)]);
+  const [tw, info] = await Promise.all([tradesWindow(mint, t0, t0 + 1800), cg(`${S}/tokens/${mint}/info`, {}, 86400)]);
   if (!tw.ok) return { ...base, status: "error", detail: "Could not read the launch trades from CoinGecko" };
   if (!tw.trades.length) return { ...base, status: "no_history" };
   const attrs = info.body?.data?.attributes || {};
@@ -85,7 +87,7 @@ export async function readLaunch(mint) {
     Object.assign(out, { score: p, volScore: pv, rank: rankIn(devScores, p), volRank: rankIn(devVol, pv), similar: similar(features) });
   }
   if (now >= t0 + 2 * 86400) {                                   // day 2 is over: show what actually happened
-    const { status, body } = await cg(`${S}/tokens/${mint}/trades/range`, { from: t0 + 86400, to: t0 + 172800, per_page: 300 }, 86400);
+    const { status, body } = await cg(`${S}/tokens/${mint}/trades/range`, { from: t0 + 86400, to: t0 + 172800, per_page: 300 }, FOREVER);
     if (status === 200) {
       const a = (body.data || []).map((d) => d.attributes);
       const w = new Set(a.map((x) => x.tx_from_address)).size;

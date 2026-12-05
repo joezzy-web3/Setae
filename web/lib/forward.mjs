@@ -24,3 +24,11 @@ export async function forwardData() {
   });
   return { calibration, rows };
 }
+
+// The newest launches the forward test scored (today and yesterday, UTC).
+export async function recentScores(n = 12) {
+  const d = days().slice(0, 2);
+  const texts = await Promise.all(d.map((x) => get(`scores/${x}.jsonl`, "text")));
+  return texts.flatMap((t) => (t || "").split("\n").filter(Boolean).map((l) => { try { return JSON.parse(l); } catch { return null; } }))
+    .filter(Boolean).sort((a, b) => b.scored_at - a.scored_at || b.t0 - a.t0).slice(0, n);
+}
