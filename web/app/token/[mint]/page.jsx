@@ -53,13 +53,15 @@ export default async function Token({ params }) {
   const f = r.features;
   const w = await watchData();
   const incs = w.incidents.filter((x) => x.mint === mint);
+  const ws = w.state[mint];
+  const chain = ws ? { live: ws.onchain ? { attestation: ws.onchain.attestation, expiry: ws.onchain.expiry } : null, closed: !ws.onchain && (ws.chain_log || []).length > 0 } : null;
   return (
     <>
       {head}
       {incs.length > 0 && (
         <section className="mt-10">
           <h2 className="text-2xl">Flagged by the watcher after the first 30 minutes</h2>
-          <div className="mt-6 grid gap-8 md:grid-cols-2">{incs.map((inc) => <IncidentCard key={inc.report_hash} inc={inc} chain={w.state[mint]} showToken={false} />)}</div>
+          <div className="mt-6 grid items-start gap-8 md:grid-cols-2">{incs.map((inc) => <IncidentCard key={inc.report_hash} inc={inc} chain={chain} showToken={false} open />)}</div>
         </section>
       )}
 

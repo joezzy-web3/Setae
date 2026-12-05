@@ -1,7 +1,7 @@
 import rules from "../../data/watch_rules.json";
 import addresses from "../../data/addresses.json";
 import { watchData } from "../../lib/watch.mjs";
-import IncidentCard from "../../components/IncidentCard";
+import IncidentList from "../../components/IncidentList";
 
 export const revalidate = 300;
 export const metadata = { title: "Watcher - Setae" };
@@ -12,6 +12,8 @@ export default async function Watch() {
   const now = Date.now() / 1000;
   const watching = Object.values(state).filter((s) => now < s.t0 + rules.watch_hours * 3600).length;
   const live = Object.values(state).filter((s) => s.onchain).length;
+  const chains = Object.fromEntries(Object.entries(state).filter(([, s]) => s.incidents?.length).map(([m, s]) =>
+    [m, { live: s.onchain ? { attestation: s.onchain.attestation, expiry: s.onchain.expiry } : null, closed: !s.onchain && (s.chain_log || []).length > 0 }]));
   return (
     <div className="pt-16">
       <p className="label">Watcher</p>
@@ -30,9 +32,8 @@ export default async function Watch() {
       <section className="mt-16 grid gap-8 md:grid-cols-[1.4fr_1fr]">
         <div>
           <h2 className="text-2xl">Incidents</h2>
-          <div className="mt-6 space-y-8">
-            {incidents.length ? incidents.map((inc, i) => <IncidentCard key={inc.report_hash} inc={inc} chain={state[inc.mint]} tilt={i % 2 === 1} />)
-              : <div className="sheet p-6 text-quiet">No incidents yet. The watcher checks every hour; when one happens it shows up here, with its numbers and its Solana record.</div>}
+          <div className="mt-6">
+            <IncidentList incidents={incidents} chains={chains} />
           </div>
         </div>
         <aside className="space-y-8">
