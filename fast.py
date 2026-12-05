@@ -13,6 +13,7 @@ JUP = os.environ.get("JUPITER_QUOTE_URL", "https://api.jup.ag/swap/v1/quote")
 R = json.load(open("data/paper/rules.json"))
 FAST, OPEN, TRADES, SUMMARY = "data/fast/state.json", "data/paper/open.json", "data/paper/trades.jsonl", "data/paper/summary.json"
 START = time.time()
+for d in ("data/fast", "data/paper"): os.makedirs(d, exist_ok=True)
 load = lambda p, d: json.load(open(p)) if os.path.exists(p) else d
 jl = lambda p: [json.loads(l) for l in open(p) if l.strip()] if os.path.exists(p) else []
 canon = lambda o: json.dumps(o, sort_keys=True, separators=(",", ":"))
