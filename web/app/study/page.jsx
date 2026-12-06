@@ -1,3 +1,4 @@
+import Link from "next/link";
 import card from "../../data/report_card.json";
 import sel from "../../data/modelsel.json";
 import fresh from "../../data/fresh_result.json";
@@ -122,8 +123,10 @@ export default function Study() {
           liquidity, which is what the watcher follows.
         </p>
         <p className="mt-3 text-sm text-quiet">
-          Volume scores 0.64 here and 0.74 in the one-shot test below. Same outcome, same measure, different launches: here it is
-          the newest launches of this study, held out from learning; below it is 1,232 launches collected after the model was frozen.
+          Volume scores 0.64 here and 0.74 in the one-shot test below. Same outcome (the trades-only Day 2 column), same measure,
+          different launches: here it is the newest launches of this study, held out from learning; below it is 1,232 older launches
+          collected after the model was frozen. The test compares model and volume on the same launches, so a sample where volume
+          does better raises the bar the model had to clear.
         </p>
       </section>
 
@@ -157,6 +160,17 @@ export default function Study() {
             <p className="rounded-[var(--radius-lg)] border border-dashed border-line-strong p-5">The one-shot test on fresh launches runs once; its result appears here unedited.</p>
           )}
         </div>
+      </section>
+
+      <section id="limits" className="mt-20 grid gap-10 md:grid-cols-[1fr_2fr]">
+        <h2 className="text-2xl">What this does not show</h2>
+        <ul className="list-disc space-y-3 pl-5 text-quiet">
+          <li><span className="text-ink">Trading, not safety.</span> The model predicts whether a launch is still traded on day 2. A launch can trade well for 30 minutes and still be pulled later, as CLAUDIA was at minute 69, which is why Setae keeps watching each launch for 48 hours.</li>
+          <li><span className="text-ink">Unseen, not yet future.</span> The fresh launches were collected after the freeze, but they had launched 31–46 days earlier, older than the study&apos;s. The <Link href="/forward" className="text-ink underline">forward test</Link> is the check on brand-new launches: it commits each score on Solana before the outcome exists, and its record is days old.</li>
+          <li><span className="text-ink">One outcome definition on the fresh set.</span> The fresh test uses the trades-only definition (10 trades from 5 wallets on day 2), the same as the model was chosen on. The second, dollar-based definition was not used there because CoinGecko&apos;s hourly candles reach back about 41 days. The pre-registration says so.</li>
+          <li><span className="text-ink">Dead launches are in the sample.</span> Launches were listed by pool age, and most had died: about half were not traded on day 2 and three in four were not traded on day 8, in both sets. A launch only counts if it had 20 trades from 10 wallets in its first 30 minutes, the kind of launch the model is meant for.</li>
+          <li><span className="text-ink">The study&apos;s own lift is optimistic.</span> +0.136 is the best of eight candidates; the fresh test&apos;s +0.101 is the number to quote.</li>
+        </ul>
       </section>
 
       <section id="data" className="mt-20 grid gap-10 md:grid-cols-[1fr_2fr]">
