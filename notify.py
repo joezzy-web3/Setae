@@ -50,6 +50,14 @@ def watch_items(now):
         chain = (state.get(m) or {}).get("onchain") or {}
         lines = [f"🚨 <b>{esc(title(r['kind'], f))}</b>", "", esc(r["note"]["text"]), "",
                  f'<a href="{SITE}/token/{m}">Setae read</a>']
+        ev = r.get("evidence") or []
+        if ev:   # linked-wallet incidents: show who sold, each linked to the transaction that proves the link
+            how = {"token": "got the token from the dev", "sol": "first SOL from the dev", "shared_funder": "same funder as the dev"}
+            rows = [f'• <a href="https://solscan.io/account/{e["wallet"]}">{e["wallet"][:4]}…{e["wallet"][-4:]}</a> {how.get(e["how"], e["how"])}'
+                    + (f' (<a href="https://solscan.io/tx/{e["tx"]}">proof</a>)' if e.get("tx") else "") for e in ev[:5]]
+            total = int(str(f.get("linked_wallets_that_sold", len(ev))).replace(",", "") or len(ev))
+            more = max(total, len(ev)) - len(rows)
+            lines[-1:-1] = ["<b>Linked wallets that sold</b>"] + rows + ([f"…and {more} more on Setae"] if more > 0 else []) + [""]
         if chain.get("attestation"):
             lines[-1] += f' · <a href="https://explorer.solana.com/address/{chain["attestation"]}?cluster=devnet">Solana alert</a>'
         yield f"{m}:{r['kind']}", r["at"], "\n".join(lines)
