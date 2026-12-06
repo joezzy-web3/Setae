@@ -1,3 +1,4 @@
+import CopyCode from "../../components/CopyCode";
 import rules from "../../data/paper_rules.json";
 import addresses from "../../data/addresses.json";
 import { paperData } from "../../lib/fastpaper.mjs";
@@ -10,7 +11,7 @@ const when = (t) => new Date(t * 1000).toISOString().replace("T", " ").slice(0, 
 const BOTS = [["guarded", "Guarded bot", `Buys a scored launch only if the model gave it ${Math.round(rules.min_score * 100)}% or more and Setae has no flag on it. Sells the moment any flag appears, else after ${rules.hold_hours} hours.`],
   ["careful", "Careful bot (added 6 Dec)", `The guarded bot's rules, and it also skips launches that began as a pool funded by their own creator, who can pull all of its liquidity. Its record starts on ${rules.careful_added}.`],
   ["everything", "Buy-everything bot", `Buys every scored launch and sells after ${rules.hold_hours} hours, whatever happens. The baseline.`]];
-const Code = ({ children }) => <pre className="num mt-3 overflow-x-auto whitespace-pre bg-surface-2 p-4 text-xs leading-relaxed">{children}</pre>;
+const Code = CopyCode;
 
 export default async function Bots() {
   const { summary, open, trades } = await paperData();
@@ -63,7 +64,7 @@ export default async function Bots() {
         <div className="sheet p-6">
           <p className="label">1 · Guard API</p>
           <p className="mt-3 text-sm text-quiet"><span className="text-ink">block</span>: a watcher incident or a fast liquidity flag. <span className="text-ink">caution</span>: no tested read yet, a weak start, or not watched now. <span className="text-ink">ok</span>: tested read at or above {Math.round(rules.min_score * 100)}%, watched, no flags so far. Not a safety guarantee: keep asking while you hold.</p>
-          <Code>{`GET https://setae.vercel.app/api/guard/<mint>
+          <Code copy="https://setae.vercel.app/api/guard/<mint>">{`GET https://setae.vercel.app/api/guard/<mint>
 
 { "verdict": "block",
   "meaning": "Setae has flagged this token: ...",
