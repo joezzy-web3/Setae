@@ -64,7 +64,7 @@ export default async function Forward() {
               </tr>))}</tbody>
           </table>
         </div>
-        <p className="mt-3 text-sm text-quiet">Each root commits to every score of that day before any of those launches reached day 2. Data by Coingecko API.</p>
+        <p className="mt-3 text-sm text-quiet">Each root commits to every score of that day before any of those launches reached day 2. Data provided by <a href="https://www.coingecko.com" target="_blank" rel="noopener" className="underline">CoinGecko</a>.</p>
       </section>
       {sha && rows.some((r) => r.scored) && (
         <section id="check" className="mt-16 scroll-mt-6">

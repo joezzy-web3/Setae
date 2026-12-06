@@ -162,7 +162,7 @@ export default async function Token({ params }) {
               </tr>))}</tbody>
           </table>
         </div>
-        <p className="mt-3 text-sm text-quiet">{f.n_trades} trades from {f.n_wallets} wallets in the first 30 minutes · only trades CoinGecko marks as normal are counted · Data by Coingecko API ·{" "}
+        <p className="mt-3 text-sm text-quiet">{f.n_trades} trades from {f.n_wallets} wallets in the first 30 minutes · only trades CoinGecko marks as normal are counted · Data provided by <a href="https://www.coingecko.com" target="_blank" rel="noopener" className="underline">CoinGecko</a> ·{" "}
           <a href={`/api/launch/${mint}`} className="text-ink">JSON for bots</a></p>
       </section>
     </>

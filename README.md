@@ -74,6 +74,8 @@ Each line names the file to open.
 
 ### How CoinGecko is used
 
+Every page of the site, the token pages and every API and MCP answer carry the attribution "Data provided by [CoinGecko](https://www.coingecko.com)", following CoinGecko's [attribution guide](https://brand.coingecko.com/resources/attribution-guide).
+
 CoinGecko's API is the only market data source for the study, the forward test, the watcher and the site. Every request carries the key in a header, server-side only (`cg.py`, `web/lib/cg.mjs`).
 
 | Endpoint | What Setae uses it for | Code |

@@ -22,7 +22,7 @@ export default function RootLayout({ children }) {
         </header>
         <main className="mx-auto max-w-6xl px-6 md:px-10">{children}</main>
         <footer className="mx-auto mt-24 flex max-w-6xl flex-wrap justify-between gap-4 px-6 pb-10 md:px-10">
-          <span className="label">Data by Coingecko API</span>
+          <span className="label">Data provided by <a href="https://www.coingecko.com" target="_blank" rel="noopener" className="underline">CoinGecko</a></span>
           <span className="label">Long Tail · Solana · @joezzyweb3</span>
         </footer>
       </body>

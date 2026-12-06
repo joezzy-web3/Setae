@@ -16,7 +16,7 @@ export async function GET(req, { params }) {
       ({ kind, at, facts, note: note.text, note_source: note.source, report_hash })),
       alert_on_solana: st?.onchain ? { attestation: st.onchain.attestation, reason: st.onchain.reason, expiry: st.onchain.expiry } : null };
     const code = r.status === "invalid" ? 400 : r.status === "not_found" ? 404 : r.status === "error" ? 502 : 200;
-    return Response.json({ ...r, watch, model: "prereg-795771c", source: "Data by Coingecko API" }, {
+    return Response.json({ ...r, watch, model: "prereg-795771c", source: "Data provided by CoinGecko (https://www.coingecko.com)" }, {
       status: code, headers: { "Cache-Control": "public, s-maxage=300, stale-while-revalidate=600" } });
   } catch {
     return Response.json({ status: "error", mint, detail: "reader failed" }, { status: 502 });

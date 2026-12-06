@@ -115,7 +115,7 @@ export default function Study() {
         </div>
         <p className="mt-3 text-sm text-quiet">
           "Still trading" means at least 10 trades from 5 different wallets during that day. A second, dollar-based definition was
-          run alongside; a signal only holds if it passes both. Data by Coingecko API.
+          run alongside; a signal only holds if it passes both. Data provided by <a href="https://www.coingecko.com" target="_blank" rel="noopener" className="underline">CoinGecko</a>.
         </p>
         <p className="mt-3 text-sm text-quiet">
           Mint and freeze authority: never set, because launchpads like pump.fun revoke both.

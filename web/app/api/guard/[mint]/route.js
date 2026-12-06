@@ -10,7 +10,7 @@ export async function GET(req, { params }) {
     { status: 429, headers: { "Retry-After": String(gate.retryAfter) } });
   try {
     const g = await guard(mint);
-    return Response.json({ ...g, source: "Data by Coingecko API" }, { status: g.status === "invalid" ? 400 : 200,
+    return Response.json({ ...g, source: "Data provided by CoinGecko (https://www.coingecko.com)" }, { status: g.status === "invalid" ? 400 : 200,
       headers: { "Cache-Control": "public, s-maxage=60, stale-while-revalidate=120", "Access-Control-Allow-Origin": "*" } });
   } catch {
     return Response.json({ status: "error", mint, detail: "guard failed" }, { status: 502 });
