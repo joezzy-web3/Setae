@@ -31,3 +31,5 @@ One known difference, stated rather than hidden: in the study, a developer's ear
 counted within each cohort; live, they are counted from a longer registry of launches seen since collection began.
 Live rows are therefore more often non-zero (about 22% vs 11%). The measured effect on scores is small (mean change
 0.023 on those rows).
+
+**6 December 2026:** the study scripts moved from the repository root into `study/` and the first-day probes into `scratch/`, with their content unchanged (`git log --follow study/<file>` shows each file's history). The frozen model file `web/model.json` and `prereg.md` were not touched.

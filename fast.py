@@ -70,7 +70,7 @@ def main():
             prev = st.get("reserve")
             if prev is not None and prev >= R["fast_min_reserve_usd"] and res <= (1 - R["fast_drop_share"]) * prev and not st["flag"]:
                 st["flag"] = {"at": now, "before": round(prev), "after": round(res)}; new_flags.append(m)
-            st.update(reserve=round(res, 2), at=now, decimals=a.get("decimals"))
+            st.update(reserve=round(res, 2), at=now, decimals=a.get("decimals"), price=float(a["price_usd"]) if a.get("price_usd") not in (None, "") else None)
     for m in list(fast):
         if m not in scores and not any(p["mint"] == m for p in open_pos) and now - fast[m].get("at", now) > 3 * 86400: del fast[m]
     flagged = flagged_by_watcher | {m for m, s in fast.items() if s.get("flag")}
@@ -108,6 +108,13 @@ def main():
     json.dump(still, open(OPEN, "w"), indent=0)
     json.dump(fast, open(FAST, "w"), indent=0, sort_keys=True)
 
+    def mark(p):
+        """An open trade at the current CoinGecko price, capped at half the pool's liquidity (a sale cannot take more than
+        the pool's quote side). Selling costs are not included. None when there is no reading from the last hour."""
+        st = fast.get(p["mint"], {})
+        if st.get("price") is None or st.get("decimals") is None or now - st.get("at", 0) > 3600: return None
+        return min(p["tokens_raw"] / 10 ** int(st["decimals"]) * st["price"], st.get("reserve", 0) / 2)
+
     trades = jl(TRADES); summ = {"updated": now, "rules_version": R["version"], "strategies": {}}
     for s in STRATS:
         t = [x for x in trades if x["strategy"] == s]; o = [x for x in still if x["strategy"] == s]
@@ -116,6 +123,12 @@ def main():
             "return": round(pnl / staked, 4) if staked else None, "wins": sum(1 for x in t if x["pnl"] > 0),
             "wiped_out": sum(1 for x in t if x["usd_out"] < 0.05 * x["usd_in"]),
             "next_close_at": min(x["entry_at"] for x in o) + R["hold_hours"] * 3600 if o else None}
+        marks = [(x, mark(x)) for x in o]; m = [(x, v) for x, v in marks if v is not None]
+        o_in = sum(x["usd_in"] for x, _ in m); o_val = sum(v for _, v in m)
+        summ["strategies"][s]["open_marked"] = {"count": len(m), "of": len(o), "staked": o_in, "value": round(o_val, 2)}
+        tot_in = staked + o_in
+        summ["strategies"][s]["all"] = {"staked": tot_in, "pnl": round(pnl + o_val - o_in, 2),
+            "return": round((pnl + o_val - o_in) / tot_in, 4) if tot_in else None}
     json.dump(summ, open(SUMMARY, "w"), indent=1)
     g, e = summ["strategies"]["guarded"], summ["strategies"]["everything"]
     print(f"fast: {round(time.time() - START)}s | {len(track)} tracked | {len(new_flags)} new fast flags {[m[:6] for m in new_flags]} | "

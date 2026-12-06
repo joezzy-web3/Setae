@@ -26,16 +26,27 @@ export default async function Bots() {
       <section className="mt-14">
         <h2 className="text-2xl">Trading on live quotes</h2>
         <p className="mt-2 max-w-2xl text-sm text-quiet">Three bots, ${rules.stake_usd} a trade. Every buy and every sell is priced from a live Jupiter quote: the amount Jupiter would have filled at that moment, price impact included. Only the transaction is not sent. Rules frozen on {rules.frozen}. {summary ? `Updated ${when(summary.updated)}.` : "First trades on their way."}</p>
+        <p className="mt-3 max-w-2xl text-sm text-quiet">How to read the totals: a trade closes early only when Setae flags the token, so until the 24-hour sales begin, the closed trades are the flagged ones, the losers by design. Each total therefore adds the open trades at today&apos;s CoinGecko price, capped at half the pool&apos;s liquidity because a sale cannot take more than the pool holds, before selling costs. The buy-everything bot is the baseline to compare against.</p>
         <div className="mt-6 grid gap-6 md:grid-cols-3">
           {BOTS.map(([k, title, about], i) => {
             const s = summary?.strategies?.[k];
             return (
               <div key={k} className={`sheet p-6 ${i ? "tilt-r" : "tape"}`}>
                 <p className="label">{title}</p>
-                <p className={`mt-2 font-display text-5xl ${s && s.closed && s.pnl < 0 ? "text-stamp" : ""}`}>{s && s.closed ? usd(s.pnl) : "-"}</p>
-                <p className="num mt-1 text-sm text-quiet">{!s ? "No trades yet"
-                  : s.closed ? `${pct(s.return)} on ${usd(s.staked)} staked · ${s.closed} closed · ${s.open} open · ${s.wins} wins · ${s.wiped_out} wiped out`
-                  : `No trade closed yet · ${s.open} open${s.next_close_at ? ` · first sale due ${when(s.next_close_at)}` : ""}`}</p>
+                {s?.all?.staked ? (<>
+                  <p className={`mt-2 font-display text-5xl ${s.all.pnl < 0 ? "text-stamp" : ""}`}>{usd(s.all.pnl)}</p>
+                  <p className="num mt-1 text-sm text-quiet">{pct(s.all.return)} on {usd(s.all.staked)} · every trade, open ones at today&apos;s price</p>
+                  <p className="num mt-3 border-t border-dashed border-line pt-3 text-xs text-quiet">
+                    Closed: {s.closed ? `${usd(s.pnl)} on ${s.closed} (${s.wins} wins · ${s.wiped_out} wiped out)` : "none yet"}
+                    <br />Open: {s.open_marked.count} worth {usd(s.open_marked.value)} for {usd(s.open_marked.staked)} paid{s.open_marked.of > s.open_marked.count ? ` · ${s.open_marked.of - s.open_marked.count} with no price reading` : ""}
+                    {s.next_close_at ? <><br />Next 24-hour sale due {when(s.next_close_at)}</> : null}
+                  </p>
+                </>) : (<>
+                  <p className={`mt-2 font-display text-5xl ${s && s.closed && s.pnl < 0 ? "text-stamp" : ""}`}>{s && s.closed ? usd(s.pnl) : "-"}</p>
+                  <p className="num mt-1 text-sm text-quiet">{!s ? "No trades yet"
+                    : s.closed ? `${pct(s.return)} on ${usd(s.staked)} staked · ${s.closed} closed · ${s.open} open · ${s.wins} wins · ${s.wiped_out} wiped out`
+                    : `No trade closed yet · ${s.open} open${s.next_close_at ? ` · first sale due ${when(s.next_close_at)}` : ""}`}</p>
+                </>)}
                 <p className="mt-3 text-sm text-quiet">{about}</p>
               </div>
             );
@@ -60,10 +71,11 @@ export default async function Bots() {
       <section className="mt-16 grid gap-8 md:grid-cols-2 [&>*]:min-w-0">
         <div className="sheet p-6">
           <p className="label">1 · Guard API</p>
-          <p className="mt-3 text-sm text-quiet"><span className="text-ink">block</span>: a watcher incident or a fast liquidity flag. <span className="text-ink">caution</span>: no tested read yet, a weak start, or not watched now. <span className="text-ink">ok</span>: tested read at or above {Math.round(rules.min_score * 100)}%, watched, no flags.</p>
+          <p className="mt-3 text-sm text-quiet"><span className="text-ink">block</span>: a watcher incident or a fast liquidity flag. <span className="text-ink">caution</span>: no tested read yet, a weak start, or not watched now. <span className="text-ink">ok</span>: tested read at or above {Math.round(rules.min_score * 100)}%, watched, no flags so far. The model predicts day-2 trading, not safety, so ok is never a safety guarantee: a launch can trade well for 30 minutes and still be pulled later, which is why Setae keeps watching for 48 hours and a bot should keep asking while it holds.</p>
           <Code>{`GET https://setae.vercel.app/api/guard/<mint>
 
 { "verdict": "block",
+  "meaning": "Setae has flagged this token: ...",
   "reasons": ["Flagged: liquidity pulled. ..."],
   "score": 0.88, "rank": 0.91,
   "flags": [{ "kind": "liquidity_pulled", ... }],

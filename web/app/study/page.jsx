@@ -24,6 +24,18 @@ function Score({ r }) {
   return <span className="num">{r.auc.toFixed(2)} <span className="text-quiet">({r.lo.toFixed(2)}-{r.hi.toFixed(2)})</span></span>;
 }
 
+const SOURCES = [
+  ["/onchain/pools/megafilter", "Finding new launches by pool age, venue and quote token: the study cohorts and the hourly forward test."],
+  ["/onchain/networks/solana/tokens/{mint}/trades/range", "Every trade of the first 30 minutes (the signals), of day 2 (the outcome) and of each watched hour (developer and linked-wallet selling). Trades CoinGecko marks anomalous are dropped."],
+  ["/onchain/networks/solana/tokens/{mint}/pools", "A token's first pool, which sets its launch time and launch venue, and its liquidity."],
+  ["/onchain/networks/solana/tokens/{mint}/info", "The developer wallet, and the mint and freeze authority checks in the study."],
+  ["/onchain/networks/solana/pools/{pool}/liquidity_events", "Liquidity removals on PumpSwap and Meteora DAMM v2 pools: the rule that caught CLAUDIA."],
+  ["/onchain/networks/solana/wallets/{wallet}/transfers", "Wallets the developer handed the token to, so their selling counts as developer-linked."],
+  ["/onchain/networks/solana/tokens/multi/{mints}", "Liquidity and price of 30 tokens per call: fast liquidity flags, open bot trades marked to market, the peg watch."],
+  ["/simple/price, /coins/markets, /coins/categories/list", "Market prices of tokenized stocks and real-world assets, and finding them on Solana from CoinGecko's own categories."],
+  ["/onchain/networks/solana/tokens/{mint}/ohlcv/hour", "The dollar-volume outcome, run alongside as a second definition of still trading."],
+];
+
 function Verdict({ text }) {
   const map = [
     ["HOLDS (24h and 7d)", "Holds everywhere", "stamp solid"],
@@ -31,7 +43,7 @@ function Verdict({ text }) {
     ["ARTIFACT", "Artifact", "stamp ink"],
     ["NO SIGNAL", "Coin flip", "stamp"],
     ["UNSTABLE", "Flips sides", "stamp"],
-    ["NEVER FIRES", "No authority reported", "stamp"],
+    ["NEVER FIRES", "Never set", "stamp"],
   ];
   const [, label, cls] = map.find(([k]) => text.startsWith(k)) || [null, text, "stamp ink"];
   return <span className={cls}>{label}</span>;
@@ -53,7 +65,7 @@ export default function Study() {
       <section className="mt-16">
         <div className="flex flex-wrap items-baseline justify-between gap-4">
           <h2 className="text-2xl">Signal report card</h2>
-          <p className="text-sm text-quiet">Score: 0.50 is a coin flip, 1.00 is perfect. Range: 95% confidence.</p>
+          <p className="text-sm text-quiet">Score: AUC, how well the signal ranks launches that kept trading above ones that did not. 0.50 is a coin flip, 1.00 is perfect. Range: 95% confidence.</p>
         </div>
         {/* Phones: one card per signal, so nothing scrolls sideways */}
         <ol className="sheet tape mt-8 md:hidden">
@@ -104,6 +116,15 @@ export default function Study() {
           "Still trading" means at least 10 trades from 5 different wallets during that day. A second, dollar-based definition was
           run alongside; a signal only holds if it passes both. Data by Coingecko API.
         </p>
+        <p className="mt-3 text-sm text-quiet">
+          Mint and freeze authority were set on none of these launches: launchpads like pump.fun revoke both when they create a
+          token, so the check most rug checkers lead with cannot tell these launches apart. The risk sits in who controls the
+          liquidity, which is what the watcher follows.
+        </p>
+        <p className="mt-3 text-sm text-quiet">
+          Volume scores 0.64 here and 0.74 in the one-shot test below. Same outcome, same measure, different launches: here it is
+          the newest launches of this study, held out from learning; below it is 1,232 launches collected after the model was frozen.
+        </p>
       </section>
 
       <section className="mt-20 grid gap-10 md:grid-cols-[1fr_2fr]">
@@ -128,7 +149,7 @@ export default function Study() {
               <p className="label">One-shot result on fresh launches</p>
               <p className="mt-2 font-display text-3xl">{fresh.verdict === "PASS" ? "Passed" : "Did not pass"}</p>
               <p className="num mt-2 text-sm text-quiet">
-                {fresh.primary_24h.n} launches · model {fresh.primary_24h.auc_model} vs volume {fresh.primary_24h.auc_volume} ·
+                {fresh.primary_24h.n} launches · AUC: model {fresh.primary_24h.auc_model} vs volume {fresh.primary_24h.auc_volume} ·
                 lift {fresh.primary_24h.lift >= 0 ? "+" : ""}{fresh.primary_24h.lift} ({fresh.primary_24h.lift_95[0]} to {fresh.primary_24h.lift_95[1]})
               </p>
             </div>
@@ -136,6 +157,21 @@ export default function Study() {
             <p className="rounded-[var(--radius-lg)] border border-dashed border-line-strong p-5">The one-shot test on fresh launches runs once; its result appears here unedited.</p>
           )}
         </div>
+      </section>
+
+      <section id="data" className="mt-20 grid gap-10 md:grid-cols-[1fr_2fr]">
+        <div>
+          <h2 className="text-2xl">Where the data comes from</h2>
+          <p className="mt-3 text-sm text-quiet">CoinGecko&apos;s API is Setae&apos;s only market data source: the study, the forward test, the watcher, the bots and this site. The key stays on the server.</p>
+        </div>
+        <ul className="sheet divide-y divide-dashed divide-line">
+          {SOURCES.map(([ep, what]) => (
+            <li key={ep} className="p-4">
+              <p className="num break-all text-xs text-ink">{ep}</p>
+              <p className="mt-1 text-sm text-quiet">{what}</p>
+            </li>
+          ))}
+        </ul>
       </section>
     </div>
   );

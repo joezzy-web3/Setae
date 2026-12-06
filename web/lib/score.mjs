@@ -1,5 +1,5 @@
-// Scores a launch with the frozen pre-registered model, exported from Python (tp_model.py export).
-// Same transforms as modelsel.py v(), same trees, same sigmoid: parity is checked by web/parity.mjs.
+// Scores a launch with the frozen pre-registered model, exported from Python (study/tp_model.py export).
+// Same transforms as study/modelsel.py v(), same trees, same sigmoid: parity is checked by web/parity.mjs.
 const sigmoid = (z) => 1 / (1 + Math.exp(-z));
 
 export function transform(model, name, x) {

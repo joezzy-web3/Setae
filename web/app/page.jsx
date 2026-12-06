@@ -68,10 +68,10 @@ export default async function Home() {
           [card.meta.tokens.toLocaleString(), "real launches studied, from first trade to day 8"],
           [String(holds), "signals that held up under every definition we tried"],
           [String(noise), "popular signals that were coin flips, unstable, or an artifact"],
-          ["0", `launches where CoinGecko reported a mint or freeze authority, out of ${card.meta.tokens.toLocaleString()}`],
+          ["0", `of ${card.meta.tokens.toLocaleString()} launches still had a mint or freeze authority: launchpads like pump.fun revoke both at creation, so this popular check cannot tell them apart.`],
         ].map(([n, text], i) => (
           <div key={text} className={`sheet ${i % 2 ? "tilt-r" : ""} ${i === 3 ? "tape" : ""} p-5`}>
-            <div className="font-display text-5xl text-ink">{n}</div>{i === 3 && <span className="stamp mt-3">No authority reported</span>}
+            <div className="font-display text-5xl text-ink">{n}</div>{i === 3 && <span className="stamp mt-3">Says nothing here</span>}
             <p className="mt-2 text-sm text-quiet">{text}</p>
           </div>
         ))}

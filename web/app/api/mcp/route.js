@@ -14,7 +14,7 @@ const MINT = { type: "string", description: "Solana token mint address (base58)"
 const LIMIT = { type: "integer", minimum: 1, maximum: 25, description: "How many to return (default 10)" };
 const TOOLS = [
   { name: "guard", title: "Guard a token before buying or while holding",
-    description: "One verdict for a Solana token: ok, caution or block, with reasons. Combines the pre-registered model's read of the first 30 minutes, the watcher's incidents (developer sells, developer-linked wallets selling, liquidity pulled) and the fast liquidity checks. Not financial advice.",
+    description: "One verdict for a Solana token: ok, caution or block, with reasons. ok means day-2 trading likely and nothing flagged so far, not that the token is safe. Combines the pre-registered model's read of the first 30 minutes, the watcher's incidents (developer sells, developer-linked wallets selling, liquidity pulled) and the fast liquidity checks. Not financial advice.",
     inputSchema: { type: "object", properties: { mint: MINT }, required: ["mint"] } },
   { name: "read_launch", title: "Read a launch's first 30 minutes",
     description: "The tested read of a Solana launch: the pre-registered model's score (a ranking; the guard tool adds how often that score band survived day 2 on the fresh test), its rank among 1,197 studied launches, the 60 most similar past launches, the 10 signals, and day 2's actual result once known.",
