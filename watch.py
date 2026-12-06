@@ -12,6 +12,7 @@ from forward import trades_window, rid, jl, S, REG
 from near_ai import write_note
 
 W = "data/watch"; STATE, INC, FUND = f"{W}/state.json", f"{W}/incidents.jsonl", f"{W}/funders.json"
+NAMES = f"{W}/names.json"
 R = json.load(open(f"{W}/rules.json"))
 LIQ_DEXES = {"pumpswap", "meteora-damm-v2"}
 usd = lambda x, k="volume_in_usd": float(x.get(k) or 0)
@@ -282,6 +283,9 @@ def main():
         if m not in act and not st["incidents"]: del state[m]
         elif st["desired"] and st["desired"]["expiry"] <= now and not st["onchain"]: st["desired"] = None
     json.dump(state, open(STATE, "w"), indent=1, sort_keys=True)
+    names = json.load(open(NAMES)) if os.path.exists(NAMES) else {}   # kept after the watch ends, for the site's launch list
+    names.update({m: s["name"] for m, s in state.items() if s.get("name")})
+    json.dump(names, open(NAMES, "w"), indent=0, sort_keys=True, ensure_ascii=False)
     old = now - 3 * 86400
     json.dump({w: v for w, v in FUNDERS.items() if v.get("at", 0) >= old}, open(FUND, "w"), indent=0, sort_keys=True)
     watching = sum(1 for m in act if now < state[m]["t0"] + R["watch_hours"] * 3600)
