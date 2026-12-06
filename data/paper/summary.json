@@ -1,6 +1,6 @@
 {
- "updated": 1796544722,
- "rules_version": 1,
+ "updated": 1796545323,
+ "rules_version": 2,
  "strategies": {
   "guarded": {
    "closed": 11,
@@ -9,7 +9,18 @@
    "pnl": -872.45,
    "return": -0.7931,
    "wins": 1,
-   "wiped_out": 10
+   "wiped_out": 10,
+   "next_close_at": 1796586997
+  },
+  "careful": {
+   "closed": 0,
+   "open": 0,
+   "staked": 0,
+   "pnl": 0,
+   "return": null,
+   "wins": 0,
+   "wiped_out": 0,
+   "next_close_at": null
   },
   "everything": {
    "closed": 0,
@@ -18,7 +29,8 @@
    "pnl": 0,
    "return": null,
    "wins": 0,
-   "wiped_out": 0
+   "wiped_out": 0,
+   "next_close_at": 1796586997
   }
  }
 }
