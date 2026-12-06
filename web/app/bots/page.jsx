@@ -8,6 +8,7 @@ const usd = (v) => `${v < 0 ? "-" : ""}$${Math.abs(v).toLocaleString(undefined, 
 const pct = (v) => (v == null ? "-" : `${v >= 0 ? "+" : ""}${(v * 100).toFixed(1)}%`);
 const when = (t) => new Date(t * 1000).toISOString().replace("T", " ").slice(0, 16) + " UTC";
 const BOTS = [["guarded", "Guarded bot", `Buys a scored launch only if the model gave it ${Math.round(rules.min_score * 100)}% or more and Setae has no flag on it. Sells the moment any flag appears, else after ${rules.hold_hours} hours.`],
+  ["careful", "Careful bot (added 6 Dec)", `The guarded bot's rules, and it also skips launches that began as a pool funded by their own creator, who can pull all of its liquidity. Its record starts on ${rules.careful_added}.`],
   ["everything", "Buy-everything bot", `Buys every scored launch and sells after ${rules.hold_hours} hours, whatever happens. The baseline.`]];
 const Code = ({ children }) => <pre className="num mt-3 overflow-x-auto whitespace-pre bg-surface-2 p-4 text-xs leading-relaxed">{children}</pre>;
 
@@ -24,15 +25,17 @@ export default async function Bots() {
 
       <section className="mt-14">
         <h2 className="text-2xl">Trading on live quotes</h2>
-        <p className="mt-2 max-w-2xl text-sm text-quiet">Two bots, ${rules.stake_usd} a trade. Every buy and every sell is priced from a live Jupiter quote: the amount Jupiter would have filled at that moment, price impact included. Only the transaction is not sent. Rules frozen on {rules.frozen}. {summary ? `Updated ${when(summary.updated)}.` : "First trades on their way."}</p>
-        <div className="mt-6 grid gap-6 md:grid-cols-2">
+        <p className="mt-2 max-w-2xl text-sm text-quiet">Three bots, ${rules.stake_usd} a trade. Every buy and every sell is priced from a live Jupiter quote: the amount Jupiter would have filled at that moment, price impact included. Only the transaction is not sent. Rules frozen on {rules.frozen}. {summary ? `Updated ${when(summary.updated)}.` : "First trades on their way."}</p>
+        <div className="mt-6 grid gap-6 md:grid-cols-3">
           {BOTS.map(([k, title, about], i) => {
             const s = summary?.strategies?.[k];
             return (
               <div key={k} className={`sheet p-6 ${i ? "tilt-r" : "tape"}`}>
                 <p className="label">{title}</p>
-                <p className={`mt-2 font-display text-5xl ${s && s.pnl < 0 ? "text-stamp" : ""}`}>{s ? usd(s.pnl) : "-"}</p>
-                <p className="num mt-1 text-sm text-quiet">{s ? `${pct(s.return)} on ${usd(s.staked)} staked · ${s.closed} closed · ${s.open} open · ${s.wins} wins · ${s.wiped_out} wiped out` : "No trades yet"}</p>
+                <p className={`mt-2 font-display text-5xl ${s && s.closed && s.pnl < 0 ? "text-stamp" : ""}`}>{s && s.closed ? usd(s.pnl) : "-"}</p>
+                <p className="num mt-1 text-sm text-quiet">{!s ? "No trades yet"
+                  : s.closed ? `${pct(s.return)} on ${usd(s.staked)} staked · ${s.closed} closed · ${s.open} open · ${s.wins} wins · ${s.wiped_out} wiped out`
+                  : `No trade closed yet · ${s.open} open${s.next_close_at ? ` · first sale due ${when(s.next_close_at)}` : ""}`}</p>
                 <p className="mt-3 text-sm text-quiet">{about}</p>
               </div>
             );
@@ -44,7 +47,7 @@ export default async function Bots() {
             <tbody>{trades.length ? trades.slice(0, 12).map((t) => (
               <tr key={`${t.strategy}${t.mint}`} className="border-t border-dashed border-line">
                 <td className="num px-4 py-2 text-quiet">{when(t.exit_at)}</td>
-                <td className="px-4 py-2">{t.strategy === "guarded" ? "Guarded" : "Everything"}</td>
+                <td className="px-4 py-2">{{ guarded: "Guarded", careful: "Careful", everything: "Everything" }[t.strategy] || t.strategy}</td>
                 <td className="px-4 py-2"><a href={`/token/${t.mint}`} className="text-ink">{t.name}</a></td>
                 <td className="num px-4 py-2">{Math.round(t.score * 100)}%</td>
                 <td className={`num px-4 py-2 ${t.pnl < 0 ? "text-stamp" : ""}`}>{usd(t.usd_out)}</td>

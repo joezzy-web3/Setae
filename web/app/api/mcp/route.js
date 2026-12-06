@@ -29,7 +29,7 @@ const TOOLS = [
     description: "Latest hourly reading for 32 Solana assets: executable sell price vs peg or market price, Solana liquidity, $10k sell cost, live alerts. Optional search by symbol or name, e.g. TSLA, gold, USDC.",
     inputSchema: { type: "object", properties: { query: { type: "string" } } } },
   { name: "paper_results", title: "Paper-trading results",
-    description: "How a guarded bot (buys only well-read, unflagged launches; sells on any flag) compares with a buy-everything bot, $100 a trade on live Jupiter quotes.",
+    description: "How a guarded bot (buys only well-read, unflagged launches; sells on any flag), a careful bot (the same, and skips launches whose creator holds the pool LP) and a buy-everything bot compare, $100 a trade on live Jupiter quotes.",
     inputSchema: { type: "object", properties: {} } },
 ];
 

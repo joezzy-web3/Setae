@@ -49,7 +49,7 @@ Built for the CoinGecko × Superteam **Long Tail** hackathon (1–15 December 20
 | [![Forward test: scores committed on Solana before the outcome exists](docs/screens/forward.jpg)](https://setae.vercel.app/forward) | [![Peg and depth watch: 32 stablecoins, tokenized stocks and RWAs on Solana](docs/screens/peg.jpg)](https://setae.vercel.app/peg) |
 | **The forward test.** Each day's scores become one Merkle root on Solana before any of those launches reaches day 2. | **Peg and depth watch.** STRCx sells about 9% above its market price on Solana, and a $10,000 sell costs about 31%. |
 
-[![Bots: two bots trading on live Jupiter quotes, the guard API and the MCP server](docs/screens/bots.jpg)](https://setae.vercel.app/bots)
+[![Bots: three bots trading on live Jupiter quotes, the guard API and the MCP server](docs/screens/bots.jpg)](https://setae.vercel.app/bots)
 
 *Screens captured from the live site on 5 December 2026; every number in them comes from the data committed in this repository.*
 
@@ -194,7 +194,7 @@ curl -s https://setae.vercel.app/api/mcp -H 'content-type: application/json' \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"guard","arguments":{"mint":"6N1Rj5Bhrv7NRuGGma8icdbgXrd8F9Tn5CVKHrrvxBcW"}}}'
 ```
 
-**Trading on live quotes** ([rules](data/paper/rules.json)): a guarded bot (buys only launches scored 50% or more with no flag, sells on any flag) and a buy-everything bot, $100 a trade. Every buy and sell is priced from a live Jupiter quote, the amount Jupiter would have filled at that moment; only the transaction is not sent. First result, published as it is: the guarded bot's first three closed trades were launches scored 88–90% whose developers pulled 100% of the liquidity within an hour, each a total loss. That is the limit no guard can beat, and it is what led to the creator-held liquidity caution.
+**Trading on live quotes** ([rules](data/paper/rules.json)): a guarded bot (buys only launches scored 50% or more with no flag, sells on any flag), a careful bot (added 6 December: the same rules, and it also skips launches that began as a pool funded by their own creator) and a buy-everything bot, $100 a trade. Every buy and sell is priced from a live Jupiter quote, the amount Jupiter would have filled at that moment; only the transaction is not sent. First result, published as it is: the guarded bot's first three closed trades were launches scored 88–90% whose developers pulled 100% of the liquidity within an hour, each a total loss. That is the limit no guard can beat once it has bought, and it is what led to the creator-held liquidity caution: 8 of the guarded bot's first 10 total losses were launches that began as creator-funded PumpSwap pools. The careful bot tests that caution live, from 6 December on.
 
 ## Claims and proof
 
@@ -246,7 +246,7 @@ flowchart LR
   W --> N[NEAR AI note, signature checked]
   CG --> PG[Peg and depth watch] -->|alerts| SOL
   JUP[(Jupiter quotes)] --> PG
-  JUP --> FL[Fast lane and two bots]
+  JUP --> FL[Fast lane and three bots]
   RPC[(Solana mainnet RPC)] --> W
   M --> SITE[setae.vercel.app]
   W --> G[Guard API and MCP server]

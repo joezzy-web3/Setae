@@ -33,6 +33,18 @@ def jupiter(inp, out, amount):
     except Exception:
         return None
 
+STRATS = ("guarded", "careful", "everything")
+GUARDED = ("guarded", "careful")   # these sell at once on any flag
+
+def wants_it(s, r, flagged):
+    """Which bots buy this scored launch. The careful bot (added 6 Dec, rules v2) also skips launches that began as a
+    pool funded by their own creator, who holds its LP tokens; it only buys launches scored after it was added."""
+    if s == "everything": return True
+    if r["score"] < R["min_score"] or r["mint"] in flagged: return False
+    if s == "careful":
+        return r["scored_at"] >= R.get("careful_from", 1e12) and r.get("launch_dex") not in R.get("careful_skip_launch_dex", [])
+    return True
+
 def main():
     now = int(time.time())
     scores = {}
@@ -67,7 +79,7 @@ def main():
     closed, still = [], []
     for p in open_pos:
         held = now - p["entry_at"] >= R["hold_hours"] * 3600
-        why = ("fast liquidity flag" if fast.get(p["mint"], {}).get("flag") else "watcher incident") if p["strategy"] == "guarded" and p["mint"] in flagged else ("held 24h" if held else None)
+        why = ("fast liquidity flag" if fast.get(p["mint"], {}).get("flag") else "watcher incident") if p["strategy"] in GUARDED and p["mint"] in flagged else ("held 24h" if held else None)
         if not why: still.append(p); continue
         got = jupiter(p["mint"], USDC, p["tokens_raw"])
         if got is None:   # unknown (rate limit, outage): not a no-route, so the no-route count starts over
@@ -83,8 +95,7 @@ def main():
     entered = {(p["strategy"], p["mint"]) for p in still + closed} | {(t["strategy"], t["mint"]) for t in jl(TRADES)}
     fresh = [r for r in scores.values() if now - r["scored_at"] <= R["entry_window_hours"] * 3600]
     for r in sorted(fresh, key=lambda r: r["scored_at"]):
-        wants = [s for s in ("guarded", "everything") if (s, r["mint"]) not in entered
-                 and (s == "everything" or (r["score"] >= R["min_score"] and r["mint"] not in flagged))]
+        wants = [s for s in STRATS if (s, r["mint"]) not in entered and wants_it(s, r, flagged)]
         if not wants: continue
         got = jupiter(USDC, r["mint"], R["stake_usd"] * 1e6)
         if not got: continue   # unknown or no route: try again next run while the window is open
@@ -98,12 +109,13 @@ def main():
     json.dump(fast, open(FAST, "w"), indent=0, sort_keys=True)
 
     trades = jl(TRADES); summ = {"updated": now, "rules_version": R["version"], "strategies": {}}
-    for s in ("guarded", "everything"):
+    for s in STRATS:
         t = [x for x in trades if x["strategy"] == s]; o = [x for x in still if x["strategy"] == s]
         pnl = sum(x["pnl"] for x in t); staked = sum(x["usd_in"] for x in t)
         summ["strategies"][s] = {"closed": len(t), "open": len(o), "staked": staked, "pnl": round(pnl, 2),
             "return": round(pnl / staked, 4) if staked else None, "wins": sum(1 for x in t if x["pnl"] > 0),
-            "wiped_out": sum(1 for x in t if x["usd_out"] < 0.05 * x["usd_in"])}
+            "wiped_out": sum(1 for x in t if x["usd_out"] < 0.05 * x["usd_in"]),
+            "next_close_at": min(x["entry_at"] for x in o) + R["hold_hours"] * 3600 if o else None}
     json.dump(summ, open(SUMMARY, "w"), indent=1)
     g, e = summ["strategies"]["guarded"], summ["strategies"]["everything"]
     print(f"fast: {round(time.time() - START)}s | {len(track)} tracked | {len(new_flags)} new fast flags {[m[:6] for m in new_flags]} | "
