@@ -55,7 +55,27 @@ export default function Study() {
           <h2 className="text-2xl">Signal report card</h2>
           <p className="text-sm text-quiet">Score: 0.50 is a coin flip, 1.00 is perfect. Range: 95% confidence.</p>
         </div>
-        <div className="sheet tape mt-8 overflow-x-auto">
+        {/* Phones: one card per signal, so nothing scrolls sideways */}
+        <ol className="sheet tape mt-8 md:hidden">
+          {ORDER.map((k) => {
+            const s = card.signals[k];
+            return (
+              <li key={k} className="border-t border-dashed border-line px-4 py-4 first:border-t-0">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0"><div className="text-ink">{NAMES[k][0]}</div><div className="text-xs text-quiet">{NAMES[k][1]}</div></div>
+                  <div className="shrink-0"><Verdict text={s.verdict} /></div>
+                </div>
+                {s.fires_on !== undefined
+                  ? <p className="num mt-2 text-xs text-quiet">Fired on {s.fires_on} of {s.of} launches</p>
+                  : <dl className="mt-2 grid grid-cols-2 gap-2 text-xs">
+                      <div><dt className="label">Day 2</dt><dd className="mt-1"><Score r={s.alive_24h_strict} /></dd></div>
+                      <div><dt className="label">Day 8</dt><dd className="mt-1"><Score r={s.alive_7d_strict} /></dd></div>
+                    </dl>}
+              </li>
+            );
+          })}
+        </ol>
+        <div className="sheet tape mt-8 hidden overflow-x-auto md:block">
           <table className="w-full min-w-[720px] border-collapse text-sm">
             <thead>
               <tr className="text-left">

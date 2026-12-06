@@ -110,3 +110,8 @@ body { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
 .coin:hover, .coin:focus-visible { background: var(--text); color: var(--surface); outline: none; }
 .coin-flagged { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 .coin-ticker { font-family: var(--font-mono, "Courier Prime", monospace); font-size: 3.7cqw; font-weight: 700; letter-spacing: -.02em; line-height: 1; }
+
+/* Side-scrolling boxes: only sideways, and never rotated. A tilted scroller can catch an up/down swipe on a phone
+   and stop the page from scrolling. */
+.overflow-x-auto { overflow-y: hidden; touch-action: pan-x pan-y; }
+.sheet.overflow-x-auto { transform: none; }
