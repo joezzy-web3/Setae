@@ -26,7 +26,7 @@ export default async function Bots() {
       <section className="mt-14">
         <h2 className="text-2xl">Trading on live quotes</h2>
         <p className="mt-2 max-w-2xl text-sm text-quiet">Three bots, ${rules.stake_usd} a trade. Every buy and every sell is priced from a live Jupiter quote: the amount Jupiter would have filled at that moment, price impact included. Only the transaction is not sent. Rules frozen on {rules.frozen}. {summary ? `Updated ${when(summary.updated)}.` : "First trades on their way."}</p>
-        <p className="mt-3 max-w-2xl text-sm text-quiet">How to read the totals: a trade closes early only when Setae flags the token, so until the first 24-hour sales close, every closed trade is a flagged launch, the losers by design, and the guarded bot&apos;s total says how much those flags cost, not how it does overall. Compare the bots once their 24-hour sales have closed, on the same launches: the buy-everything bot is the baseline and holds every one of them.</p>
+        <p className="mt-3 max-w-2xl text-sm text-quiet">Until the 24-hour sales close, the only closed trades are flagged launches, so the totals show what the flags cost, not overall results.</p>
         <div className="mt-6 grid gap-6 md:grid-cols-3">
           {BOTS.map(([k, title, about], i) => {
             const s = summary?.strategies?.[k];
@@ -62,7 +62,7 @@ export default async function Bots() {
       <section className="mt-16 grid gap-8 md:grid-cols-2 [&>*]:min-w-0">
         <div className="sheet p-6">
           <p className="label">1 · Guard API</p>
-          <p className="mt-3 text-sm text-quiet"><span className="text-ink">block</span>: a watcher incident or a fast liquidity flag. <span className="text-ink">caution</span>: no tested read yet, a weak start, or not watched now. <span className="text-ink">ok</span>: tested read at or above {Math.round(rules.min_score * 100)}%, watched, no flags so far. The model predicts day-2 trading, not safety, so ok is never a safety guarantee: a launch can trade well for 30 minutes and still be pulled later, which is why Setae keeps watching for 48 hours and a bot should keep asking while it holds.</p>
+          <p className="mt-3 text-sm text-quiet"><span className="text-ink">block</span>: a watcher incident or a fast liquidity flag. <span className="text-ink">caution</span>: no tested read yet, a weak start, or not watched now. <span className="text-ink">ok</span>: tested read at or above {Math.round(rules.min_score * 100)}%, watched, no flags so far. Not a safety guarantee: keep asking while you hold.</p>
           <Code>{`GET https://setae.vercel.app/api/guard/<mint>
 
 { "verdict": "block",

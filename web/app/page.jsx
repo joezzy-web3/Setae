@@ -36,9 +36,8 @@ export default async function Home() {
           <p className="label mb-6">A study of {card.meta.tokens.toLocaleString()} Solana launches</p>
           <h1>Most launch checks were never tested. <span className="text-stamp">We tested them.</span></h1>
           <p className="mt-6 max-w-xl text-lg text-quiet">
-            Of the first-30-minute signals traders and bots lean on, most failed. Setae scores every new
-            launch with the model that survived, commits each score on Solana before the outcome exists, and
-            publishes how often it is wrong.
+            Most first-30-minute signals failed. Setae scores every new launch with the model that survived,
+            and publishes how often it is wrong.
           </p>
           {fresh && (
             <div className="sheet tilt-r mt-8 max-w-xl p-4">
@@ -48,9 +47,7 @@ export default async function Home() {
                 the model scored <span className="num">{fresh.primary_24h.auc_model.toFixed(2)}</span> where plain volume scored <span className="num">{fresh.primary_24h.auc_volume.toFixed(2)}</span>.
               </p>
               <p className="mt-2 text-xs text-quiet">
-                AUC on day-2 trading; 0.50 is a coin flip. The fresh launches were unseen but older than the study&apos;s;
-                the <Link href="/forward" className="text-ink underline">forward test</Link> checks brand-new ones and is only days old.{" "}
-                <Link href="/study#limits" className="text-ink underline">What this does not show</Link>
+                AUC, where 0.50 is a coin flip. <Link href="/study#limits" className="text-ink underline">Limits</Link>
               </p>
             </div>
           )}
@@ -73,8 +70,8 @@ export default async function Home() {
         {[
           [card.meta.tokens.toLocaleString(), "real launches studied, from first trade to day 8"],
           [String(holds), "signals that held up under every definition we tried"],
-          [String(noise), `popular signals that were coin flips, unstable, or an artifact; ${count("HOLDS (24h only)")} more held on day 2 only`],
-          ["0", `of ${card.meta.tokens.toLocaleString()} launches still had a mint or freeze authority: launchpads like pump.fun revoke both at creation, so this popular check cannot tell them apart.`],
+          [String(noise), `popular signals that were coin flips, unstable or an artifact`],
+          ["0", `launches with a mint or freeze authority: launchpads revoke both, so the check says nothing`],
         ].map(([n, text], i) => (
           <div key={text} className={`sheet ${i % 2 ? "tilt-r" : ""} ${i === 3 ? "tape" : ""} p-5`}>
             <div className="font-display text-5xl text-ink">{n}</div>{i === 3 && <span className="stamp mt-3">Says nothing here</span>}

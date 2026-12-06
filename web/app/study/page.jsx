@@ -26,15 +26,15 @@ function Score({ r }) {
 }
 
 const SOURCES = [
-  ["/onchain/pools/megafilter", "Finding new launches by pool age, venue and quote token: the study cohorts and the hourly forward test."],
-  ["/onchain/networks/solana/tokens/{mint}/trades/range", "Every trade of the first 30 minutes (the signals), of day 2 (the outcome) and of each watched hour (developer and linked-wallet selling). Trades CoinGecko marks anomalous are dropped."],
-  ["/onchain/networks/solana/tokens/{mint}/pools", "A token's first pool, which sets its launch time and launch venue, and its liquidity."],
-  ["/onchain/networks/solana/tokens/{mint}/info", "The developer wallet, and the mint and freeze authority checks in the study."],
-  ["/onchain/networks/solana/pools/{pool}/liquidity_events", "Liquidity removals on PumpSwap and Meteora DAMM v2 pools: the rule that caught CLAUDIA."],
-  ["/onchain/networks/solana/wallets/{wallet}/transfers", "Wallets the developer handed the token to, so their selling counts as developer-linked."],
-  ["/onchain/networks/solana/tokens/multi/{mints}", "Liquidity and price of 30 tokens per call: fast liquidity flags and the peg watch."],
-  ["/simple/price, /coins/markets, /coins/categories/list", "Market prices of tokenized stocks and real-world assets, and finding them on Solana from CoinGecko's own categories."],
-  ["/onchain/networks/solana/tokens/{mint}/ohlcv/hour", "The dollar-volume outcome, run alongside as a second definition of still trading."],
+  ["/onchain/pools/megafilter", "Finding new launches"],
+  ["/onchain/networks/solana/tokens/{mint}/trades/range", "Every trade: the signals, the outcome, developer selling"],
+  ["/onchain/networks/solana/tokens/{mint}/pools", "Launch time, venue and liquidity"],
+  ["/onchain/networks/solana/tokens/{mint}/info", "The developer wallet"],
+  ["/onchain/networks/solana/pools/{pool}/liquidity_events", "Liquidity pulled"],
+  ["/onchain/networks/solana/wallets/{wallet}/transfers", "Wallets linked to the developer"],
+  ["/onchain/networks/solana/tokens/multi/{mints}", "Fast liquidity checks, peg watch"],
+  ["/simple/price, /coins/markets, /coins/categories/list", "Stock and RWA prices for the peg watch"],
+  ["/onchain/networks/solana/tokens/{mint}/ohlcv/hour", "The dollar outcome, as a second check"],
 ];
 
 function Verdict({ text }) {
@@ -66,7 +66,7 @@ export default function Study() {
       <section className="mt-16">
         <div className="flex flex-wrap items-baseline justify-between gap-4">
           <h2 className="text-2xl">Signal report card</h2>
-          <p className="text-sm text-quiet">Score: AUC, how well the signal ranks launches that kept trading above ones that did not. 0.50 is a coin flip, 1.00 is perfect. Range: 95% confidence.</p>
+          <p className="text-sm text-quiet">Score: AUC. 0.50 is a coin flip, 1.00 is perfect. Range: 95% confidence.</p>
         </div>
         {/* Phones: one card per signal, so nothing scrolls sideways */}
         <ol className="sheet tape mt-8 md:hidden">
@@ -118,15 +118,8 @@ export default function Study() {
           run alongside; a signal only holds if it passes both. Data by Coingecko API.
         </p>
         <p className="mt-3 text-sm text-quiet">
-          Mint and freeze authority were set on none of these launches: launchpads like pump.fun revoke both when they create a
-          token, so the check most rug checkers lead with cannot tell these launches apart. The risk sits in who controls the
-          liquidity, which is what the watcher follows.
-        </p>
-        <p className="mt-3 text-sm text-quiet">
-          Volume scores 0.64 here and 0.74 in the one-shot test below. Same outcome (the trades-only Day 2 column), same measure,
-          different launches: here it is the newest launches of this study, held out from learning; below it is 1,232 older launches
-          collected after the model was frozen. The test compares model and volume on the same launches, so a sample where volume
-          does better raises the bar the model had to clear.
+          Mint and freeze authority: never set, because launchpads like pump.fun revoke both.
+          Volume scores 0.64 here and 0.74 in the fresh test below: same measure, different launches.
         </p>
       </section>
 
@@ -163,20 +156,18 @@ export default function Study() {
       </section>
 
       <section id="limits" className="mt-20 grid gap-10 md:grid-cols-[1fr_2fr]">
-        <h2 className="text-2xl">What this does not show</h2>
-        <ul className="list-disc space-y-3 pl-5 text-quiet">
-          <li><span className="text-ink">Trading, not safety.</span> The model predicts whether a launch is still traded on day 2. A launch can trade well for 30 minutes and still be pulled later, as CLAUDIA was at minute 69, which is why Setae keeps watching each launch for 48 hours.</li>
-          <li><span className="text-ink">Unseen, not yet future.</span> The fresh launches were collected after the freeze, but they had launched 31–46 days earlier, older than the study&apos;s. The <Link href="/forward" className="text-ink underline">forward test</Link> is the check on brand-new launches: it commits each score on Solana before the outcome exists, and its record is days old.</li>
-          <li><span className="text-ink">One outcome definition on the fresh set.</span> The fresh test uses the trades-only definition (10 trades from 5 wallets on day 2), the same as the model was chosen on. The second, dollar-based definition was not used there because CoinGecko&apos;s hourly candles reach back about 41 days. The pre-registration says so.</li>
-          <li><span className="text-ink">Dead launches are in the sample.</span> Launches were listed by pool age, and most had died: about half were not traded on day 2 and three in four were not traded on day 8, in both sets. A launch only counts if it had 20 trades from 10 wallets in its first 30 minutes, the kind of launch the model is meant for.</li>
-          <li><span className="text-ink">The study&apos;s own lift is optimistic.</span> +0.136 is the best of eight candidates; the fresh test&apos;s +0.101 is the number to quote.</li>
+        <h2 className="text-2xl">Limits</h2>
+        <ul className="list-disc space-y-2 pl-5 text-quiet">
+          <li>It predicts trading, not safety: a strong start can still be pulled, so Setae watches for 48 hours.</li>
+          <li>The fresh launches were unseen but older; the <Link href="/forward" className="text-ink underline">forward test</Link> checks new ones.</li>
+          <li><a href="https://github.com/joezzy-web3/Setae#the-study" className="text-ink underline">More in the README</a></li>
         </ul>
       </section>
 
       <section id="data" className="mt-20 grid gap-10 md:grid-cols-[1fr_2fr]">
         <div>
           <h2 className="text-2xl">Where the data comes from</h2>
-          <p className="mt-3 text-sm text-quiet">CoinGecko&apos;s API is Setae&apos;s only market data source: the study, the forward test, the watcher, the bots and this site. The key stays on the server.</p>
+          <p className="mt-3 text-sm text-quiet">CoinGecko&apos;s API is Setae&apos;s only market data source.</p>
         </div>
         <ul className="sheet divide-y divide-dashed divide-line">
           {SOURCES.map(([ep, what]) => (
