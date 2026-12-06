@@ -1,0 +1,21 @@
+name: deploy-site
+# The website deploys only when the website itself changes. The hourly data commits are read live by the site,
+# so they never need a deploy (and on Vercel's free plan they would use up its 100 deployments a day).
+on:
+  push:
+    branches: [main]
+    paths: ["web/**"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ask Vercel to build and publish main
+        env:
+          HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then echo "VERCEL_DEPLOY_HOOK secret is not set"; exit 1; fi
+          curl -fsS -X POST "$HOOK" -o /dev/null && echo "Deploy requested"
