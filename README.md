@@ -41,7 +41,7 @@ Then Setae went live:
 
 **Problem:** launch checks are opinions with weights nobody tested; bots act on them anyway.
 **Insight:** of 11 popular first-30-minute signals, only buy share and activity holding up predicted day-2 trading on every outcome definition. A model of the signals that held up beat volume on fresh data: **AUC 0.843 vs 0.742, lift +0.101 (95% range +0.072 to +0.131)**.
-**New finding from the live watcher:** **22 of the 25 liquidity pulls** recorded on 5 December were launches that began as a PumpSwap pool funded by their creator (22 of the 75 such launches scored that day, 29%), against **1 of 93** pump.fun launches. A strong first 30 minutes cannot see who holds the pool's LP tokens; the guard now flags it.
+**New finding from the live watcher** (exploratory: one day, found after looking at the data, not pre-registered): **22 of the 25 liquidity pulls** recorded on 5 December were launches that began as a PumpSwap pool funded by their creator (22 of the 75 such launches scored that day, 29%), against **1 of 93** pump.fun launches. A strong first 30 minutes cannot see who holds the pool's LP tokens; the guard now flags it, and the careful bot tests the idea live from 6 December.
 **Proof:** [pre-registration](prereg.md) (commit `795771c`), the [fresh result](data/study/fresh_result.json), [daily roots](data/forward/roots/) attested on Solana devnet, every score and incident committed to this repository by the hourly workflow.
 **Status:** live since 5 December 2026 (warm-up day); the official forward test counts from 6 December. Every part runs unattended on GitHub Actions and Vercel.
 
@@ -222,7 +222,8 @@ curl -s https://setae.vercel.app/api/mcp -H 'content-type: application/json' \
 
 ## Claims and proof
 
-- **The frozen model is the model that scores.** *Where:* `frozen_model.py` loads `web/model.json`; `forward.py` never retrains. *Proof:* the exported trees reproduce all 295 committed forward scores of 5 December with a difference of 0.0 (model and volume baseline); every score records `model_sha`.
+- **The frozen model is the model that scores.** *Where:* `frozen_model.py` loads `web/model.json`; `forward.py` never retrains. *Proof:* `node web/forward_parity.mjs` rescores every committed forward score with the site's scorer and the exported trees: all 737 scores of 5–6 December match with a difference of 0.0 (model and volume baseline) on 6 December, and the script covers each new day as it is committed; every score records `model_sha`.
+- **The pre-registration came before the fresh data.** *Where:* GitHub's own server-side push record ([repository activity](https://github.com/joezzy-web3/Setae/activity)), which a commit date cannot backdate. *Proof:* `795771c` (pre-registration) was received by GitHub at 2026-12-05 13:58:48 UTC; `b12d086` (the last code change, the fresh test script) at 15:42:01 UTC; `e014ed5` (the fresh result) at 15:52:06 UTC. The fresh cohort was collected in between: `study/fresh_pipeline.sh` runs six parallel workers over CoinGecko's paid API, and each launch needs only a few calls (its pools, the trades of its first 30 minutes, its candles and liquidity events, then one page of trades for day 2 and one for day 8), so 1,232 launches take under two hours.
 - **Nothing in the study changed between the pre-registration and the fresh test.** *Where:* [`data/study/PREREG_CHECK.md`](data/study/PREREG_CHECK.md). *Proof:* `git diff --diff-filter=M --stat 795771c b12d086` lists only `.gitignore` (6 ignore rules); every other change in between is a new file.
 - **The fresh test ran once.** *Where:* `study/fresh_test.py` refuses to run if `data/study/fresh_result.json` exists; that file is committed, so a rerun would show in git.
 - **A day's scores cannot be edited after their root is attested without it showing.** *Where:* `forward.py` (`merkle`, leaf v2). *Proof:* changing one launch's `t0` by 60 seconds changes the root; `python forward.py verify <date>` and `node sas/verify_root.mjs <date>` compare scores, root file and chain.
@@ -333,7 +334,7 @@ Not adopted, with the reason: rejecting gateway-signed NEAR notes (it would turn
 | Date | Built |
 |---|---|
 | 4 Dec | Repository, CoinGecko endpoint tests, exchange coverage, trade pagination, first labelling |
-| 5 Dec | Study population and bias check; held-out signal test; kill rule; new signals; model selection; **pre-registration (14:58)**; Solana attestation setup and self-test; forward test on GitHub Actions; frozen model export with Python/JS parity; website; **fresh test PASS (16:52)**; launch read; rename to Setae; watcher with NEAR AI notes and Solana alerts; developer-linked wallets; Read a launch; peg and depth watch; guard API, MCP server, fast lane and bots; two external security reviews and fixes |
+| 5 Dec | Study population and bias check; held-out signal test; kill rule; new signals; model selection; **pre-registration (13:58 UTC)**; Solana attestation setup and self-test; forward test on GitHub Actions; frozen model export with Python/JS parity; website; **fresh test PASS (15:52 UTC)**; launch read; rename to Setae; watcher with NEAR AI notes and Solana alerts; developer-linked wallets; Read a launch; peg and depth watch; guard API, MCP server, fast lane and bots; two external security reviews and fixes |
 | 6 Dec | Official forward test begins; first daily root attested |
 
 Full history: `git log`. Data commits are made by `github-actions[bot]`.
