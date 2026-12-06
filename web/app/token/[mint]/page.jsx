@@ -8,6 +8,7 @@ import { forwardRecord } from "../../../lib/forward.mjs";
 import { headSha } from "../../../lib/repo.mjs";
 import addresses from "../../../data/addresses.json";
 import VerifyPrediction from "../../../components/VerifyPrediction";
+import CopyText from "../../../components/CopyText";
 
 export const dynamic = "force-dynamic";  // fresh on every visit; the data reads below are cached briefly
 export async function generateMetadata({ params }) {
@@ -99,7 +100,7 @@ export default async function Token({ params }) {
       <div className="min-w-0">
       <p className="label">Launch read</p>
       <h1 className="mt-3 break-words">{r.name || "Unknown token"}{r.symbol && r.symbol !== r.name ? <span className="text-quiet"> · {r.symbol}</span> : null}</h1>
-      <p className="num mt-3 break-all text-sm text-quiet">{mint}</p>
+      <p className="num mt-3 break-all text-sm text-quiet">{mint}<CopyText text={mint} /></p>
       {r.t0 && <p className="mt-2 text-sm text-quiet">Launched {when(r.t0)}{r.launchDex ? ` on ${r.launchDex}` : ""} · {r.ageMin < 120 ? `${r.ageMin} minutes` : r.ageMin < 2880 ? `${Math.round(r.ageMin / 60)} hours` : `${Math.round(r.ageMin / 1440)} days`} ago</p>}
       </div>
       <div className="md:pt-6"><MintSearch label="Read another launch" compact /></div>
