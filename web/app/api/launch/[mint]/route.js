@@ -17,7 +17,7 @@ export async function GET(req, { params }) {
       alert_on_solana: st?.onchain ? { attestation: st.onchain.attestation, reason: st.onchain.reason, expiry: st.onchain.expiry } : null };
     const code = r.status === "invalid" ? 400 : r.status === "not_found" ? 404 : r.status === "error" ? 502 : 200;
     return Response.json({ ...r, watch, model: "prereg-795771c", source: "Data provided by CoinGecko (https://www.coingecko.com)" }, {
-      status: code, headers: { "Cache-Control": "public, s-maxage=300, stale-while-revalidate=600" } });
+      status: code, headers: { "Cache-Control": code === 502 ? "no-store" : "public, s-maxage=300, stale-while-revalidate=600" } });   // never cache a failed read
   } catch {
     return Response.json({ status: "error", mint, detail: "reader failed" }, { status: 502 });
   }

@@ -8,9 +8,9 @@ export async function cg(path, params = {}, revalidate = 300) {
   if (!key) throw new Error("COINGECKO_API_KEY is not set on the server");
   const qs = new URLSearchParams(Object.entries(params).map(([k, v]) => [k, String(v)]));
   const url = `${BASE}${path}${qs.size ? `?${qs}` : ""}`;
-  for (let i = 0; i < 2; i++) {   // at most ~1.2 s of waiting per call: a serverless request must not sit on a rate-limited key
+  for (let i = 0; i < 4; i++) {   // up to ~6 s of waiting per call when the key is rate limited (the hourly jobs share it)
     const r = await fetch(url, { headers: { "x-cg-pro-api-key": key, accept: "application/json" }, next: { revalidate } });
-    if (r.status === 429) { await sleep(1200 * (i + 1)); continue; }
+    if (r.status === 429) { await sleep(1000 * (i + 1)); continue; }
     return { status: r.status, body: r.ok ? await r.json() : null };
   }
   return { status: 429, body: null };

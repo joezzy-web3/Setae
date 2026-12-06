@@ -56,7 +56,7 @@ async function tradesWindow(mint, from, to, maxPages = 15) {
   for (let i = 0; i < maxPages; i++) {
     const params = { from, to, per_page: 300, include_anomalous: "true", ...(cursor ? { cursor } : {}) };
     const { status, body } = await cg(`${S}/tokens/${mint}/trades/range`, params, ttlFor(to));
-    if (status !== 200) return { trades: out, ok: false, complete: false };
+    if (status !== 200) return { trades: out, ok: i > 0, complete: false };   // a later page failing still leaves a partial read, marked as such
     out.push(...(body.data || []).map((d) => d.attributes));
     cursor = body.meta?.next_cursor;
     if (!cursor) return { trades: out, ok: true, complete: true };
