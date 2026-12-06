@@ -1,5 +1,5 @@
 {
- "updated": 1796553145,
+ "updated": 1796553754,
  "rules_version": 2,
  "strategies": {
   "guarded": {
@@ -10,7 +10,18 @@
    "return": -0.8556,
    "wins": 1,
    "wiped_out": 15,
-   "next_close_at": 1796586997
+   "next_close_at": 1796586997,
+   "open_marked": {
+    "count": 167,
+    "of": 167,
+    "staked": 16700,
+    "value": 56665.67
+   },
+   "all": {
+    "staked": 18300,
+    "pnl": 38596.72,
+    "return": 2.1091
+   }
   },
   "careful": {
    "closed": 0,
@@ -20,7 +31,18 @@
    "return": null,
    "wins": 0,
    "wiped_out": 0,
-   "next_close_at": 1796633529
+   "next_close_at": 1796633529,
+   "open_marked": {
+    "count": 11,
+    "of": 11,
+    "staked": 1100,
+    "value": 360.59
+   },
+   "all": {
+    "staked": 1100,
+    "pnl": -739.41,
+    "return": -0.6722
+   }
   },
   "everything": {
    "closed": 0,
@@ -30,7 +52,18 @@
    "return": null,
    "wins": 0,
    "wiped_out": 0,
-   "next_close_at": 1796586997
+   "next_close_at": 1796586997,
+   "open_marked": {
+    "count": 636,
+    "of": 638,
+    "staked": 63600,
+    "value": 152638.39
+   },
+   "all": {
+    "staked": 63600,
+    "pnl": 89038.39,
+    "return": 1.4
+   }
   }
  }
 }
