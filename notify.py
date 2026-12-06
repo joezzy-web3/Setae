@@ -57,7 +57,7 @@ def watch_items(now):
                     + (f' (<a href="https://solscan.io/tx/{e["tx"]}">proof</a>)' if e.get("tx") else "") for e in ev[:5]]
             total = int(str(f.get("linked_wallets_that_sold", len(ev))).replace(",", "") or len(ev))
             more = max(total, len(ev)) - len(rows)
-            lines[-1:-1] = ["<b>Linked wallets that sold</b>"] + rows + ([f"…and {more} more on Setae"] if more > 0 else []) + [""]
+            lines[-1:-1] = ["<b>Linked wallets that sold</b>"] + rows + ([f"…and {more} more"] if more > 0 else []) + [""]
         if chain.get("attestation"):
             lines[-1] += f' · <a href="https://explorer.solana.com/address/{chain["attestation"]}?cluster=devnet">Solana alert</a>'
         yield f"{m}:{r['kind']}", r["at"], "\n".join(lines)
