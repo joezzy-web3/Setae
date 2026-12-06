@@ -33,6 +33,59 @@ const fmt = (k, v) => k === "vol_usd" || k === "median_trade_usd" ? `$${Number(v
   : ["decay", "seller_buyer_ratio", "dev_sell_ratio"].includes(k) ? `${Number(v).toFixed(2)}×` : String(v);
 const when = (t) => new Date(t * 1000).toISOString().replace("T", " ").slice(0, 16) + " UTC";
 
+// Plain-language reasons: each signal compared with the studied launches, read in the direction the study found.
+const SAY = {
+  fresh_late: [(v) => `new wallets still arriving (${fmt("fresh_late", v)} late on)`, (v) => Number(v) === 0 ? "no new wallets after minute 20" : `few new wallets late on (${fmt("fresh_late", v)})`],
+  net_flow: [(v) => `more buy dollars than sell dollars (${fmt("net_flow", v)})`, (v) => `more sell dollars than buy dollars (${fmt("net_flow", v)})`],
+  buy_share: [(v) => `buyers made ${fmt("buy_share", v)} of trades`, (v) => `only ${fmt("buy_share", v)} of trades were buys`],
+  decay: [(v) => `activity holding up (${fmt("decay", v)} late vs early)`, (v) => Number(v) < 0.01 ? "trading stopped by minute 20" : `activity fading (${fmt("decay", v)} late vs early)`],
+  vol_usd: [(v) => `strong volume (${fmt("vol_usd", v)})`, (v) => `thin volume (${fmt("vol_usd", v)})`],
+  seller_buyer_ratio: [(v) => `few sellers per buyer (${fmt("seller_buyer_ratio", v)})`, (v) => `many sellers per buyer (${fmt("seller_buyer_ratio", v)})`],
+  median_trade_usd: [(v) => `solid typical trade (${fmt("median_trade_usd", v)})`, (v) => `tiny typical trade (${fmt("median_trade_usd", v)})`],
+  max_block_buyers: [(v) => `a crowd buying at once (${v} in one block)`, (v) => `small buying crowd (at most ${v} in one block)`],
+  dev_sell_ratio: [null, (v) => `developer already selling (${fmt("dev_sell_ratio", v)} their buys)`],
+  dev_prior: [null, (v) => `developer has launched ${v} token${v === 1 ? "" : "s"} before`],
+};
+function reasons(r, f) {
+  const rows = SIGNALS.map(([k, , , dir]) => ({ k, v: f[k], good: dir === "better" ? r.percentiles[k] : 1 - r.percentiles[k] }))
+    .filter((x) => x.v != null && Number.isFinite(Number(x.v)));
+  const help = rows.filter((x) => x.good >= 0.7 && SAY[x.k][0]).sort((a, b) => b.good - a.good).slice(0, 3);
+  const hurt = rows.filter((x) => x.good <= 0.3 && !(x.k.startsWith("dev_") && Number(x.v) === 0)).sort((a, b) => a.good - b.good).slice(0, 3);
+  return { help: help.map((x) => SAY[x.k][0](x.v)), hurt: hurt.map((x) => SAY[x.k][1](x.v)) };
+}
+const KINDS = { liquidity_pulled: "liquidity pulled", dev_sold: "developer sold", linked_sold: "developer-linked wallets sold" };
+
+function TheRead({ r, f, incs, watched, watchEnd }) {
+  const b = r.realLaunch ? band(r.score) : null, rate = b?.actual;
+  const call = incs.length ? ["Flagged. Don't trust the score.", "stamp"]
+    : !r.realLaunch ? ["Too quiet to call.", "quiet"]
+    : rate >= 0.6 ? ["Likely still trading tomorrow.", "ink"] : rate >= 0.4 ? ["A coin flip for tomorrow.", "ink"] : ["Likely quiet by tomorrow.", "ink"];
+  const { help, hurt } = r.realLaunch ? reasons(r, f) : { help: [], hurt: [] };
+  const cant = [
+    ...(incs.length ? [["bad", `Watcher flag: ${[...new Set(incs.map((x) => KINDS[x.kind] || x.kind))].join(", ")}`]] : []),
+    ...(r.launchDex === "pumpswap" ? [["warn", "the creator funded the pool and can pull all of its liquidity"]] : []),
+    ...(!incs.length && watched ? [["ok", `no watcher flags so far · watching until ${when(watchEnd)}`]] : []),
+    ...(!incs.length && !watched ? [["warn", "not on Setae's watch, so no live flags"]] : []),
+  ];
+  const mark = { bad: "✗", warn: "⚠", ok: "✓" };
+  return (
+    <section className="sheet tape mt-8 max-w-3xl p-6">
+      <p className="label">The read</p>
+      <p className={`mt-2 font-display text-3xl leading-tight ${call[1] === "stamp" ? "text-stamp" : call[1] === "quiet" ? "text-quiet" : ""}`}>{call[0]}</p>
+      {rate != null && !incs.length && <p className="mt-1 text-quiet"><span className="num text-ink">{pct(rate)}</span> of launches with a score like this were still trading on day 2.</p>}
+      {(help.length > 0 || hurt.length > 0) && (
+        <dl className="mt-4 space-y-2 text-sm">
+          {help.length > 0 && <div><dt className="inline font-semibold text-blueink">Helping: </dt><dd className="inline">{help.join(" · ")}</dd></div>}
+          {hurt.length > 0 && <div><dt className="inline font-semibold text-stamp">Hurting: </dt><dd className="inline">{hurt.join(" · ")}</dd></div>}
+        </dl>
+      )}
+      <p className="mt-4 text-sm"><span className="font-semibold">The score can&apos;t see: </span></p>
+      <ul className="mt-1 space-y-1 text-sm">{cant.map(([k, t]) => <li key={t} className={k === "bad" ? "text-stamp" : k === "warn" ? "text-ink" : "text-quiet"}>{mark[k]} {t}</li>)}</ul>
+      <p className="mt-4 text-xs text-quiet">We predict trading activity, not price.</p>
+    </section>
+  );
+}
+
 function Notice({ title, children }) {
   return <section className="sheet tape mt-10 max-w-2xl p-6"><h2 className="text-2xl">{title}</h2><div className="mt-3 space-y-3 text-quiet">{children}</div></section>;
 }
@@ -80,6 +133,7 @@ export default async function Token({ params }) {
       <p className={`mt-6 max-w-3xl border-l-4 pl-3 text-sm ${watchLine[0] === "caution" ? "border-stamp text-ink" : "border-line text-quiet"}`}>
         <span className="label mr-2">Watcher</span>{watchLine[1]}
       </p>
+      <TheRead r={r} f={f} incs={incs} watched={!!(ws && now < watchEnd)} watchEnd={watchEnd} />
       {incs.length > 0 && (
         <section className="mt-10">
           <h2 className="text-2xl">Flagged by the watcher after the first 30 minutes</h2>
@@ -87,9 +141,6 @@ export default async function Token({ params }) {
         </section>
       )}
 
-      {r.launchDex === "pumpswap" && (
-        <p className="sheet mt-8 max-w-3xl p-4 text-sm"><span className="stamp solid mr-2">Creator-held liquidity</span> This launch began as a PumpSwap pool funded by its creator, who holds the pool&apos;s LP tokens and can withdraw all of its liquidity at any time. Most liquidity pulls Setae has recorded came from launches that began this way. The score below reads trading behaviour; it cannot see who can pull the pool.</p>
-      )}
       {!r.realLaunch ? (
         <Notice title="Too quiet to read">
           <p>In its first 30 minutes this launch had <span className="num text-ink">{f.n_trades}</span> trades from <span className="num text-ink">{f.n_wallets}</span> wallets.
