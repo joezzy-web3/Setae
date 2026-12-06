@@ -84,7 +84,7 @@ const flagged = (await fetchMaybeAttestation(rpc, pda)).exists;`}</Code>
         <h2 className="text-2xl text-ink">How it protects you, and where it stops</h2>
         <ul className="mt-4 list-disc space-y-2 pl-5">
           <li>Reads start at minute 30 by design: that is the window the model passed its fresh test on, so no bot acts on an untested signal.</li>
-          <li>Fast liquidity checks run about every 10 minutes on high-scoring launches and open trades; the full watcher runs hourly. A guard is only as fresh as its last check, so every answer carries its check time.</li>
+          <li>Fast liquidity checks run about every 20 minutes on high-scoring launches and open trades; the full watcher checks each launch hourly for its first 12 hours, then less often. A guard is only as fresh as its last check, so every answer carries its check time.</li>
           <li>A developer who removes all liquidity in one transaction leaves nothing to sell into. The guard protects against that by never buying a flagged token and by selling on slower drains and dumps; the paper results count the losses it could not avoid.</li>
           <li>The bots trade on live quotes without sending transactions, so their record is real market prices with no funds at risk. A live bot would also pay network fees (fractions of a cent) and could fill a little worse if the price moves between quote and send. Not financial advice.</li>
         </ul>

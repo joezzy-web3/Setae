@@ -69,7 +69,7 @@ def fast_items(now):
         fl = s.get("flag") or s.get("cleared")
         if not fl: continue
         drop = 1 - fl["after"] / fl["before"] if fl["before"] else 1
-        text = (f"⚡ <b>{esc(nm.get(m) or m[:6])}: liquidity down {drop:.0%} in 10 minutes, ${fl['before']:,} to ${fl['after']:,}</b>\n\n"
+        text = (f"⚡ <b>{esc(nm.get(m) or m[:6])}: liquidity down {drop:.0%} in minutes, ${fl['before']:,} to ${fl['after']:,}</b>\n\n"
                 f"A sharp drop in pool liquidity. The full watcher confirms within the hour.\n\n"
                 f'<a href="{SITE}/token/{m}">Setae read</a>')
         yield f"{m}:fast", fl["at"], text

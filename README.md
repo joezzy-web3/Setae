@@ -115,7 +115,7 @@ Public addresses (devnet): program `22zoJMtdu4tQc2PzL74ZUT7FrwgB1Udec8DdW4yw4BdG
 
 ### Execution
 
-Everything runs unattended: an hourly forward test (`.github/workflows/forward.yml`), a fast lane every ~10 minutes (`fast.yml`), and a backup clock (`ticker.yml`) because GitHub's own cron is best-effort. Each run commits its data to this repository, so every number on the site has a public history.
+Everything runs unattended: an hourly forward test (`.github/workflows/forward.yml`), a fast lane every ~20 minutes (`fast.yml`), and a backup clock (`ticker.yml`) because GitHub's own cron is best-effort. Each run commits its data to this repository, so every number on the site has a public history.
 
 ---
 
@@ -182,7 +182,7 @@ node sas/verify_root.mjs 2026-12-06      # read the attestation back from Solana
 
 ## The watcher
 
-Every scored launch is watched from minute 30 to hour 48 (`watch.py`), with rules frozen in [`data/watch/rules.json`](data/watch/rules.json):
+Every scored launch is watched from minute 30 to hour 48 (`watch.py`): every hour for the first 12 hours, when most pulls happen, then every 3 hours, and every 12 hours for launches with under $500 of pullable liquidity, plus a last check at hour 48. That schedule keeps the API budget for the whole hackathon and judging; the fast lane covers high-scoring launches in between. Rules are frozen in [`data/watch/rules.json`](data/watch/rules.json):
 
 | Incident | Rule |
 |---|---|
@@ -192,7 +192,7 @@ Every scored launch is watched from minute 30 to hour 48 (`watch.py`), with rule
 
 Each incident gets a fact sheet computed in code and a short note. The note comes from **NEAR AI** only if its signature over the exact request and reply recovers to a key listed in NEAR's attestation report for our fresh nonce, it contains no links or markup, and every number in it appears in the facts; otherwise a template note with the same numbers is used (`near_ai.py`). The site says which key signed (the model enclave's or NEAR AI's gateway). The incident then goes on Solana as a token status alert for 7 days.
 
-A **fast lane** (`fast.py`, every ~10 minutes) checks the liquidity of high-scoring launches and open paper trades, and flags a 50% drop between two checks at once.
+A **fast lane** (`fast.py`, every ~20 minutes) checks the liquidity of high-scoring launches and open paper trades, and flags a 50% drop between two checks at once. If the liquidity comes back (a pump.fun pool moving to PumpSwap can look like a drop), the flag is cleared and the record kept.
 
 ## Peg and depth watch
 

@@ -75,6 +75,12 @@ jobs:
         if: steps.ready.outputs.ok == 'true'
         continue-on-error: true
         run: node sas/status_sync.mjs
+      - name: API budget log
+        if: steps.ready.outputs.ok == 'true'
+        continue-on-error: true
+        env:
+          COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }}
+        run: python usage.py --log
       - name: Telegram alerts (new incidents)
         if: steps.ready.outputs.ok == 'true'
         continue-on-error: true
@@ -101,6 +107,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/forward data/watch data/peg
+          git add data/api_usage.jsonl 2>/dev/null || true
           git add data/notify 2>/dev/null || true
           if ! git diff --cached --quiet; then
             git commit -q -m "forward: $(date -u +%Y-%m-%dT%H:%MZ)"
