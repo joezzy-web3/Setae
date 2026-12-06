@@ -26,27 +26,18 @@ export default async function Bots() {
       <section className="mt-14">
         <h2 className="text-2xl">Trading on live quotes</h2>
         <p className="mt-2 max-w-2xl text-sm text-quiet">Three bots, ${rules.stake_usd} a trade. Every buy and every sell is priced from a live Jupiter quote: the amount Jupiter would have filled at that moment, price impact included. Only the transaction is not sent. Rules frozen on {rules.frozen}. {summary ? `Updated ${when(summary.updated)}.` : "First trades on their way."}</p>
-        <p className="mt-3 max-w-2xl text-sm text-quiet">How to read the totals: a trade closes early only when Setae flags the token, so until the 24-hour sales begin, the closed trades are the flagged ones, the losers by design. Each total therefore adds the open trades at today&apos;s CoinGecko price, capped at half the pool&apos;s liquidity because a sale cannot take more than the pool holds, before selling costs. The buy-everything bot is the baseline to compare against.</p>
+        <p className="mt-3 max-w-2xl text-sm text-quiet">How to read the totals: a trade closes early only when Setae flags the token, so until the first 24-hour sales close, every closed trade is a flagged launch, the losers by design, and the guarded bot&apos;s total says how much those flags cost, not how it does overall. Compare the bots once their 24-hour sales have closed, on the same launches: the buy-everything bot is the baseline and holds every one of them.</p>
         <div className="mt-6 grid gap-6 md:grid-cols-3">
           {BOTS.map(([k, title, about], i) => {
             const s = summary?.strategies?.[k];
             return (
               <div key={k} className={`sheet p-6 ${i ? "tilt-r" : "tape"}`}>
                 <p className="label">{title}</p>
-                {s?.all?.staked ? (<>
-                  <p className={`mt-2 font-display text-5xl ${s.all.pnl < 0 ? "text-stamp" : ""}`}>{usd(s.all.pnl)}</p>
-                  <p className="num mt-1 text-sm text-quiet">{pct(s.all.return)} on {usd(s.all.staked)} · every trade, open ones at today&apos;s price</p>
-                  <p className="num mt-3 border-t border-dashed border-line pt-3 text-xs text-quiet">
-                    Closed: {s.closed ? `${usd(s.pnl)} on ${s.closed} (${s.wins} wins · ${s.wiped_out} wiped out)` : "none yet"}
-                    <br />Open: {s.open_marked.count} worth {usd(s.open_marked.value)} for {usd(s.open_marked.staked)} paid{s.open_marked.of > s.open_marked.count ? ` · ${s.open_marked.of - s.open_marked.count} with no price reading` : ""}
-                    {s.next_close_at ? <><br />Next 24-hour sale due {when(s.next_close_at)}</> : null}
-                  </p>
-                </>) : (<>
-                  <p className={`mt-2 font-display text-5xl ${s && s.closed && s.pnl < 0 ? "text-stamp" : ""}`}>{s && s.closed ? usd(s.pnl) : "-"}</p>
-                  <p className="num mt-1 text-sm text-quiet">{!s ? "No trades yet"
-                    : s.closed ? `${pct(s.return)} on ${usd(s.staked)} staked · ${s.closed} closed · ${s.open} open · ${s.wins} wins · ${s.wiped_out} wiped out`
-                    : `No trade closed yet · ${s.open} open${s.next_close_at ? ` · first sale due ${when(s.next_close_at)}` : ""}`}</p>
-                </>)}
+                <p className={`mt-2 font-display text-5xl ${s && s.closed && s.pnl < 0 ? "text-stamp" : ""}`}>{s && s.closed ? usd(s.pnl) : "-"}</p>
+                <p className="num mt-1 text-sm text-quiet">{!s ? "No trades yet"
+                  : s.closed ? `${pct(s.return)} on ${usd(s.staked)} staked · ${s.closed} closed · ${s.wins} wins · ${s.wiped_out} wiped out`
+                  : "No trade closed yet"}</p>
+                {s && <p className="num mt-3 border-t border-dashed border-line pt-3 text-xs text-quiet">{s.open} open{s.next_close_at ? ` · next 24-hour sale due ${when(s.next_close_at)}` : ""}</p>}
                 <p className="mt-3 text-sm text-quiet">{about}</p>
               </div>
             );

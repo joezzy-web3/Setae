@@ -31,7 +31,7 @@ const SOURCES = [
   ["/onchain/networks/solana/tokens/{mint}/info", "The developer wallet, and the mint and freeze authority checks in the study."],
   ["/onchain/networks/solana/pools/{pool}/liquidity_events", "Liquidity removals on PumpSwap and Meteora DAMM v2 pools: the rule that caught CLAUDIA."],
   ["/onchain/networks/solana/wallets/{wallet}/transfers", "Wallets the developer handed the token to, so their selling counts as developer-linked."],
-  ["/onchain/networks/solana/tokens/multi/{mints}", "Liquidity and price of 30 tokens per call: fast liquidity flags, open bot trades marked to market, the peg watch."],
+  ["/onchain/networks/solana/tokens/multi/{mints}", "Liquidity and price of 30 tokens per call: fast liquidity flags and the peg watch."],
   ["/simple/price, /coins/markets, /coins/categories/list", "Market prices of tokenized stocks and real-world assets, and finding them on Solana from CoinGecko's own categories."],
   ["/onchain/networks/solana/tokens/{mint}/ohlcv/hour", "The dollar-volume outcome, run alongside as a second definition of still trading."],
 ];
