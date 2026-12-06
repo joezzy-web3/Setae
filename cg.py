@@ -13,7 +13,7 @@ BASE = os.environ.get("COINGECKO_BASE_URL", "https://pro-api.coingecko.com/api/v
 KEY = os.environ["COINGECKO_API_KEY"]
 HEADERS = {"x-cg-pro-api-key": KEY, "accept": "application/json", "User-Agent": "setae/0.1"}
 
-def get(path, params=None, tries=3):
+def get(path, params=None, tries=5):
     url = BASE + path + ("?" + urllib.parse.urlencode(params) if params else "")
     req = urllib.request.Request(url, headers=HEADERS)
     for i in range(tries):
@@ -22,7 +22,7 @@ def get(path, params=None, tries=3):
                 return r.status, json.load(r)
         except urllib.error.HTTPError as e:
             if e.code == 429 and i < tries - 1:
-                time.sleep(2 * (i + 1)); continue
+                time.sleep(3 * (i + 1)); continue   # rate limited: back off 3, 6, 9, 12 s
             try: body = json.load(e)
             except Exception: body = {"error": f"HTTP {e.code}"}
             return e.code, body

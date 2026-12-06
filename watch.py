@@ -243,12 +243,13 @@ def main():
         state.setdefault(m, {"t0": r["t0"], "score": r["score"], "dev": dev.get(m), "dev_usd": 0.0, "dev_n": 0,
             "sell_usd": 0.0, "removed_usd": 0.0, "removals": 0, "removed_by_dev": False, "reserve": 0.0,
             "partial_hours": 0, "incidents": [], "desired": None, "onchain": None, "chain_log": []})
-    todo = [m for m in act if state[m].get("last_checked", 0) < min(now, state[m]["t0"] + R["watch_hours"] * 3600)]
+    todo = sorted((m for m in act if state[m].get("last_checked", 0) < min(now, state[m]["t0"] + R["watch_hours"] * 3600)),
+                  key=lambda m: state[m].get("last_checked", 0))   # stalest first: a launch that failed last hour goes to the front
     with ThreadPoolExecutor(6) as ex: res = dict(zip(todo, ex.map(lambda m: check(m, state[m], now), todo)))
-    new, errors = [], 0
+    new, errors, why = [], 0, {}
     for m, o in res.items():
         if not o: continue
-        if "error" in o: errors += 1; continue
+        if "error" in o: errors += 1; why[o["error"]] = why.get(o["error"], 0) + 1; continue
         st = state[m]
         if o["name"]: st["name"] = o["name"]
         st["dev_usd"] += o["dev_usd"]; st["dev_n"] += o["dev_n"]; st["sell_usd"] += o["sell_usd"]
@@ -290,7 +291,7 @@ def main():
     json.dump({w: v for w, v in FUNDERS.items() if v.get("at", 0) >= old}, open(FUND, "w"), indent=0, sort_keys=True)
     watching = sum(1 for m in act if now < state[m]["t0"] + R["watch_hours"] * 3600)
     skipped = sum(1 for m in todo if res.get(m) is None and state.get(m, {}).get("last_checked", 0) < now - 3600)
-    print(f"watch: {round(time.time() - START)}s | {watching} launches watched | {len(todo) - skipped} checked, {skipped} carried to next hour | {errors} errors (retried next hour) | "
+    print(f"watch: {round(time.time() - START)}s | {watching} launches watched | {len(todo) - skipped} checked, {skipped} carried to next hour | {errors} errors (retried next hour{': ' + ', '.join(f'{k} x{v}' for k, v in sorted(why.items())) if why else ''}) | "
           f"{len(new)} new incidents: " + ", ".join(f"{r['kind']} {r['mint'][:6]} ({r['note']['source']})" for r in new))
 
 def probe(mint):
