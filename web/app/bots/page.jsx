@@ -1,3 +1,4 @@
+import ClosedTrades from "../../components/ClosedTrades";
 import CopyCode from "../../components/CopyCode";
 import rules from "../../data/paper_rules.json";
 import addresses from "../../data/addresses.json";
@@ -44,20 +45,9 @@ export default async function Bots() {
             );
           })}
         </div>
-        <div className="sheet mt-6 overflow-x-auto">
-          <table className="w-full min-w-[640px] text-sm">
-            <thead><tr className="text-left">{["Closed", "Bot", "Token", "Score", "Out of $" + rules.stake_usd, "Why it sold"].map((h) => <th key={h} className="label px-4 py-3 font-normal">{h}</th>)}</tr></thead>
-            <tbody>{trades.length ? trades.slice(0, 12).map((t) => (
-              <tr key={`${t.strategy}${t.mint}`} className="border-t border-dashed border-line">
-                <td className="num px-4 py-2 text-quiet">{when(t.exit_at)}</td>
-                <td className="px-4 py-2">{{ guarded: "Guarded", careful: "Careful", everything: "Everything" }[t.strategy] || t.strategy}</td>
-                <td className="px-4 py-2"><a href={`/token/${t.mint}`} className="text-ink">{t.name}</a></td>
-                <td className="num px-4 py-2">{Math.round(t.score * 100)}%</td>
-                <td className={`num px-4 py-2 ${t.pnl < 0 ? "text-stamp" : ""}`}>{usd(t.usd_out)}</td>
-                <td className="px-4 py-2 text-quiet">{t.exit_reason}</td>
-              </tr>)) : <tr><td colSpan={6} className="px-4 py-6 text-quiet">No closed trades yet: {open.length} open. Trades close on a flag or after {rules.hold_hours} hours.</td></tr>}</tbody>
-          </table>
-        </div>
+        <ClosedTrades stake={rules.stake_usd}
+          trades={trades.map(({ strategy, mint, name, score, usd_out, pnl, exit_at, exit_reason }) => ({ strategy, mint, name, score, usd_out, pnl, exit_at, exit_reason }))}
+          emptyText={`No closed trades yet: ${open.length} open. Trades close on a flag or after ${rules.hold_hours} hours.`} />
       </section>
 
       <section className="mt-16 grid gap-8 md:grid-cols-2 [&>*]:min-w-0">
