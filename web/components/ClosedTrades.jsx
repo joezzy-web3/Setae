@@ -41,7 +41,7 @@ export default function ClosedTrades({ trades, stake, emptyText }) {
       </div>
       <div className="sheet mt-3 overflow-x-auto">
         <table className="w-full min-w-[720px] text-sm">
-          <thead><tr className="text-left">{["Closed", "Bot", "Token", "Score", `Got back from $${stake}`, "Result", "Why it sold"].map((h) => <th key={h} className="label px-4 py-3 font-normal">{h}</th>)}</tr></thead>
+          <thead><tr className="text-left">{["Closed", "Bot", "Token", "Score", `What's left of $${stake}`, "Result", "Why it sold"].map((h) => <th key={h} className="label px-4 py-3 font-normal">{h}</th>)}</tr></thead>
           <tbody>{rows.length ? rows.slice(0, shown).map((t) => (
             <tr key={`${t.strategy}${t.mint}`} className="border-t border-dashed border-line">
               <td className="num px-4 py-2 text-quiet">{when(t.exit_at)}</td>
