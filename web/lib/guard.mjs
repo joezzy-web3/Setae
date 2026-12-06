@@ -22,7 +22,7 @@ export async function guard(mint) {
   const now = Math.floor(Date.now() / 1000);
   const st = w.state[mint], f = fast[mint];
   const incidents = w.incidents.filter((x) => x.mint === mint);
-  const flags = [...incidents.map((x) => ({ kind: x.kind, at: x.at, note: x.note.text })),
+  const flags = [...incidents.map((x) => ({ kind: x.kind, at: x.at, note: x.note.text, ...(x.evidence?.length ? { linked_wallets: x.evidence } : {}) })),
     ...(f?.flag ? [{ kind: "fast_liquidity_drop", at: f.flag.at, note: `Solana liquidity fell from $${f.flag.before.toLocaleString()} to $${f.flag.after.toLocaleString()} between two fast checks.` }] : [])];
   const watched = !!st && now < st.t0 + 48 * 3600;
   const lastCheck = Math.max(st?.last_checked || 0, f?.at || 0) || null;

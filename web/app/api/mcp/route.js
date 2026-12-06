@@ -23,7 +23,7 @@ const TOOLS = [
     description: "The newest Solana launches scored live by the frozen model, newest first.",
     inputSchema: { type: "object", properties: { limit: LIMIT } } },
   { name: "watcher_flags", title: "Latest watcher incidents",
-    description: "Recent incidents on watched launches: liquidity pulled, developer sold, developer-linked wallets sold. Each has its numbers, a note and its Solana alert if live.",
+    description: "Recent incidents on watched launches: liquidity pulled, developer sold, developer-linked wallets sold. Each has its numbers, a note and its Solana alert if live; linked-wallet incidents also list the wallets that sold, how each is linked to the developer and the transaction that proves it.",
     inputSchema: { type: "object", properties: { limit: LIMIT, kind: { type: "string", enum: ["liquidity_pulled", "dev_sold", "linked_sold"] } } } },
   { name: "peg_status", title: "Stablecoins, tokenized stocks and RWAs on Solana",
     description: "Latest hourly reading for 32 Solana assets: executable sell price vs peg or market price, Solana liquidity, $10k sell cost, live alerts. Optional search by symbol or name, e.g. TSLA, gold, USDC.",
@@ -40,7 +40,7 @@ async function call(name, args = {}) {
   if (name === "recent_launches") return (await recentScores(lim)).map((r) => ({ mint: r.mint, score: r.score, n_trades: r.n_trades, n_wallets: r.n_wallets, scored_at: r.scored_at }));
   if (name === "watcher_flags") {
     const w = await watchData();
-    return w.incidents.filter((x) => !args.kind || x.kind === args.kind).slice(0, lim).map((x) => ({ mint: x.mint, kind: x.kind, at: x.at, facts: x.facts, note: x.note.text,
+    return w.incidents.filter((x) => !args.kind || x.kind === args.kind).slice(0, lim).map((x) => ({ mint: x.mint, kind: x.kind, at: x.at, facts: x.facts, note: x.note.text, ...(x.evidence?.length ? { linked_wallets: x.evidence } : {}),
       solana_alert: w.state[x.mint]?.onchain?.attestation || null }));
   }
   if (name === "peg_status") {
