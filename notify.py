@@ -87,11 +87,51 @@ def main(source):
     json.dump(sorted(sent), open(path, "w"), indent=0)
     print(f"telegram: {n} sent ({source})")
 
+def auc(scores, y):
+    pos = [s for s, t in zip(scores, y) if t]; neg = [s for s, t in zip(scores, y) if not t]
+    if not pos or not neg: return None
+    return sum((p > q) + 0.5 * (p == q) for p in pos for q in neg) / (len(pos) * len(neg))
+
+def scorecard(now):
+    """Once a day, at the first run from 17:00 UTC: how the calls did for launches graded since the last card.
+    'Likely still trading' is a score of 60% or more, the bands where 64-86% of fresh-test launches kept trading,
+    matching the call on each launch page; below 60% the calls read 'likely quiet'."""
+    path = f"{D}/scorecard.json"
+    st = json.load(open(path)) if os.path.exists(path) else {}
+    day = time.strftime("%Y-%m-%d", time.gmtime(now))
+    if time.gmtime(now).tm_hour < 17 or st.get("last_day") == day: return None, st, path
+    since = st.get("last_at", now - 86400)
+    g = [x for x in jl("data/forward/grades.jsonl") if since < x.get("graded_at", 0) <= now]
+    sc = {r["mint"]: r for f in glob.glob("data/forward/scores/*.jsonl") for r in jl(f)}
+    rows = [(sc[x["mint"]], x["alive_24h_strict"]) for x in g if x["mint"] in sc]
+    if len(rows) < 20: return None, st, path
+    up = [(r, y) for r, y in rows if r["score"] >= 0.6]; dn = [(r, y) for r, y in rows if r["score"] < 0.6]
+    hu, hd = sum(y for _, y in up), sum(1 - y for _, y in dn)
+    am = auc([r["score"] for r, _ in rows], [y for _, y in rows]); av = auc([r["vol_score"] for r, _ in rows], [y for _, y in rows])
+    days = sorted({time.strftime("%d %b", time.gmtime(r["t0"])) for r, _ in rows})
+    p = lambda a, b: f"{a / b:.0%}" if b else "-"
+    lines = [f"📋 <b>Day-2 scorecard: {len(rows)} launches checked</b>", "",
+             f"Launched {' and '.join(days)}. Each call was committed on Solana before its day 2.", "",
+             f"Called <b>likely still trading</b>: {len(up)} · {hu} were ({p(hu, len(up))})",
+             f"Called <b>likely quiet</b>: {len(dn)} · {hd} went quiet ({p(hd, len(dn))})", ""]
+    if am is not None and av is not None:
+        lines += [f"Ranking (AUC): model {am:.2f} · volume alone {av:.2f} · 0.50 is a coin flip", ""]
+    if all(time.gmtime(r["t0"]).tm_mday == 5 and time.gmtime(r["t0"]).tm_mon == 12 for r, _ in rows):
+        lines += ["5 Dec was the warm-up day; the official test counts from 6 Dec.", ""]
+    lines += [f'<a href="{SITE}/forward">Every call, hits and misses</a>']
+    st.update(last_day=day, last_at=now)
+    return "\n".join(lines), st, path
+
 WELCOME = ("👋 <b>Setae alerts are live.</b>\n\nYou get a post here when Setae flags a new Solana launch: liquidity pulled, "
            "the developer selling, or wallets linked to the developer selling. Each post links to the launch on Setae and to its alert on Solana.\n\n"
            f'<a href="{SITE}">setae.vercel.app</a>')
 
-if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "welcome":
+if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "scorecard":
+    if not (TOKEN and CHAT): print("telegram: not configured, skipped"); sys.exit(0)
+    text, st, path = scorecard(int(time.time()))
+    if text and send(text): json.dump(st, open(path, "w"), indent=1); print("telegram: scorecard sent")
+    else: print("telegram: no scorecard this run")
+elif __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "welcome":
     if not (TOKEN and CHAT): print("telegram: not configured"); sys.exit(1)
     ok = send(WELCOME); print("telegram: welcome", "sent" if ok else "failed"); sys.exit(0 if ok else 1)
 elif __name__ == "__main__":

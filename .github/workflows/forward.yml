@@ -82,7 +82,9 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT: ${{ vars.TELEGRAM_CHAT }}
-        run: python notify.py watch
+        run: |
+          python notify.py watch
+          python notify.py scorecard
       - name: Peg and depth watch (stablecoins, tokenized stocks, RWAs)
         timeout-minutes: 10
         if: steps.ready.outputs.ok == 'true'
