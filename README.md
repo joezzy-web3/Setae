@@ -57,12 +57,10 @@ Built for the CoinGecko × Superteam **Long Tail** hackathon (1–15 December 20
 
 | | |
 |---|---|
-| [![CLAUDIA: scored 88% at minute 30, then 100% of its liquidity pulled; the watcher's flag sits above the score](docs/screens/claudia.jpg)](https://setae.vercel.app/token/6N1Rj5Bhrv7NRuGGma8icdbgXrd8F9Tn5CVKHrrvxBcW) | [![Watcher: incidents with sort, filter and search, and the frozen rules](docs/screens/watch.jpg)](https://setae.vercel.app/watch) |
-| **A launch read.** CLAUDIA looked strong at minute 30; the watcher's flag, its Solana alert and the creator-held liquidity warning come first. | **The watcher.** Every incident with its numbers, its note and its alert on Solana; the rules beside them were frozen before the first incident. |
-| [![Forward test: scores committed on Solana before the outcome exists](docs/screens/forward.jpg)](https://setae.vercel.app/forward) | [![Peg and depth watch: 32 stablecoins, tokenized stocks and RWAs on Solana](docs/screens/peg.jpg)](https://setae.vercel.app/peg) |
-| **The forward test.** Each day's scores become one Merkle root on Solana before any of those launches reaches day 2. | **Peg and depth watch.** STRCx sells about 9% above its market price on Solana, and a $10,000 sell costs about 31%. |
+| [![CLAUDIA: scored 88% at minute 30, then 100% of its liquidity pulled; the watcher's flag sits above the score](docs/screens/claudia.jpg)](https://setae.vercel.app/token/6N1Rj5Bhrv7NRuGGma8icdbgXrd8F9Tn5CVKHrrvxBcW) | [![Forward test: scores committed on Solana before the outcome exists](docs/screens/forward.jpg)](https://setae.vercel.app/forward) |
+| **A launch read.** CLAUDIA looked strong at minute 30; the watcher's flag, its Solana alert and the creator-held liquidity warning come first. | **The forward test.** Each day's scores become one Merkle root on Solana before any of those launches reaches day 2. |
 
-[![Bots: three bots trading on live Jupiter quotes, the guard API and the MCP server](docs/screens/bots.jpg)](https://setae.vercel.app/bots)
+More screens of the [watcher](docs/screens/watch.jpg), the [peg and depth watch](docs/screens/peg.jpg) and the [bots page](docs/screens/bots.jpg) are in `docs/screens/`.
 
 *Screens captured from the live site on 5 December 2026; every number in them comes from the data committed in this repository.*
 

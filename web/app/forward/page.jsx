@@ -10,6 +10,9 @@ export const metadata = { title: "Forward test - Setae" };
 const tx = (s) => `https://explorer.solana.com/tx/${s}?cluster=devnet`;
 const acct = (a) => `https://explorer.solana.com/address/${a}?cluster=devnet`;
 
+const PADS = { "pump-fun": "pump.fun", pumpswap: "PumpSwap", "meteora-dbc": "Meteora DBC", "meteora-damm-v2": "Meteora DAMM v2",
+  "bags-fm": "Bags", "raydium-launchlab": "Raydium LaunchLab", raydium: "Raydium", stonkfun: "stonk.fun" };
+
 export default async function Forward() {
   const [{ calibration: cal, rows }, sha] = await Promise.all([forwardData(), headSha()]);
   const total = rows.reduce((s, r) => s + r.scored, 0);
@@ -49,6 +52,25 @@ export default async function Forward() {
           )}
         </div>
       </section>
+
+      {cal?.by_launchpad?.length ? (
+        <section className="mt-16">
+          <h2 className="text-2xl">Still trading on day 2, by launchpad</h2>
+          <div className="sheet mt-6 overflow-x-auto">
+            <table className="num w-full text-sm">
+              <thead><tr className="text-left"><th className="label px-4 py-3 font-normal">Launchpad</th><th className="label px-4 py-3 text-right font-normal">Still trading</th><th className="label px-4 py-3 text-right font-normal">Model said</th><th className="label px-4 py-3 text-right font-normal">Launches</th></tr></thead>
+              <tbody>{cal.by_launchpad.map((b) => (
+                <tr key={b.launchpad} className="border-t border-dashed border-line">
+                  <td className="px-4 py-3">{PADS[b.launchpad] || b.launchpad}</td>
+                  <td className="px-4 py-3 text-right">{Math.round(b.still_trading * 100)}%</td>
+                  <td className="px-4 py-3 text-right text-quiet">{Math.round(b.mean_score * 100)}%</td>
+                  <td className="px-4 py-3 text-right">{b.n}</td>
+                </tr>))}</tbody>
+            </table>
+          </div>
+          <p className="mt-3 text-sm text-quiet">Graded launches only, grouped by where each launch started.</p>
+        </section>
+      ) : null}
 
       <section className="mt-16">
         <h2 className="text-2xl">Daily roots on Solana</h2>

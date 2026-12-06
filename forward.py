@@ -138,6 +138,12 @@ def calibration():
                                  "predicted": round(float(pm[k].mean()), 3), "actual": round(float(y[k].mean()), 3)}
                                 for a in (0, .2, .4, .6, .8)
                                 for k in [((pm >= a) & (pm < a + .2)) if a < .8 else (pm >= .8)] if k.sum()]})
+    # Still trading on day 2, by the venue each launch started on (a launchpad survival view). Venues with 10+ graded launches.
+    by = {}
+    for r in rows: by.setdefault(r.get("launch_dex") or "unknown", []).append(r)
+    out["by_launchpad"] = sorted(({"launchpad": k, "n": len(v), "still_trading": round(sum(grades[x["mint"]] for x in v) / len(v), 3),
+                                   "mean_score": round(sum(x["score"] for x in v) / len(v), 3)}
+                                  for k, v in by.items() if len(v) >= 10), key=lambda d: -d["n"])
     json.dump(out, open(CALIB, "w"), indent=1)
     print(f"calibration: {len(rows)} graded" + (f" | model {out['auc_model']} vs volume {out['auc_volume']}" if "auc_model" in out else ""))
 
