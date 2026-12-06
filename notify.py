@@ -64,5 +64,12 @@ def main(source):
     json.dump(sorted(sent), open(path, "w"), indent=0)
     print(f"telegram: {n} sent ({source})")
 
-if __name__ == "__main__":
+WELCOME = ("👋 <b>Setae alerts are live.</b>\n\nYou get a post here when Setae flags a new Solana launch: liquidity pulled, "
+           "the developer selling, or wallets linked to the developer selling. Each post links to the launch on Setae and to its alert on Solana.\n\n"
+           f'<a href="{SITE}">setae.vercel.app</a>')
+
+if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "welcome":
+    if not (TOKEN and CHAT): print("telegram: not configured"); sys.exit(1)
+    ok = send(WELCOME); print("telegram: welcome", "sent" if ok else "failed"); sys.exit(0 if ok else 1)
+elif __name__ == "__main__":
     main(sys.argv[1] if len(sys.argv) > 1 else "watch")
