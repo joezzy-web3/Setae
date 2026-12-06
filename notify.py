@@ -28,12 +28,27 @@ def names():
         for m, s in json.load(open("data/watch/state.json")).items(): out[m] = s.get("name") or out.get(m)
     return out
 
+def hours(h):
+    h = float(h)
+    if h < 1: return f"{round(h * 60)} minutes"
+    return "1 hour" if round(h, 1) == 1 else f"{h:.1f} hours".replace(".0 hours", " hours")
+
+def title(kind, f):
+    t, when = f.get("token", "?"), f"{hours(f['hours_after_launch'])} after launch"
+    if kind == "liquidity_pulled":
+        return f"{t}: {f['liquidity_removed']} pulled, {f['share_of_pool_liquidity_removed']} of the pool, {when}"
+    if kind == "dev_sold":
+        return f"{t}: developer sold {f['developer_sold']}, {f['share_of_all_selling']} of all selling, {when}"
+    if kind == "linked_sold":
+        return f"{t}: developer-linked wallets sold {f['linked_wallets_sold']}, {when}"
+    return f"{t}: {KIND.get(kind, kind)}"
+
 def watch_items(now):
     state = json.load(open("data/watch/state.json")) if os.path.exists("data/watch/state.json") else {}
     for r in jl("data/watch/incidents.jsonl"):
         f, m = r["facts"], r["mint"]
         chain = (state.get(m) or {}).get("onchain") or {}
-        lines = [f"🚨 <b>{esc(KIND.get(r['kind'], r['kind']))}: {esc(f.get('token', m[:6]))}</b>", "", esc(r["note"]["text"]), "",
+        lines = [f"🚨 <b>{esc(title(r['kind'], f))}</b>", "", esc(r["note"]["text"]), "",
                  f'<a href="{SITE}/token/{m}">Setae read</a>']
         if chain.get("attestation"):
             lines[-1] += f' · <a href="https://explorer.solana.com/address/{chain["attestation"]}?cluster=devnet">Solana alert</a>'
@@ -46,8 +61,8 @@ def fast_items(now):
         fl = s.get("flag")
         if not fl: continue
         drop = 1 - fl["after"] / fl["before"] if fl["before"] else 1
-        text = (f"⚡ <b>Liquidity dropping: {esc(nm.get(m) or m[:6])}</b>\n\nPool liquidity fell {drop:.0%} within 10 minutes, "
-                f"from ${fl['before']:,} to ${fl['after']:,}. The full watcher confirms within the hour.\n\n"
+        text = (f"⚡ <b>{esc(nm.get(m) or m[:6])}: liquidity down {drop:.0%} in 10 minutes, ${fl['before']:,} to ${fl['after']:,}</b>\n\n"
+                f"A sharp drop in pool liquidity. The full watcher confirms within the hour.\n\n"
                 f'<a href="{SITE}/token/{m}">Setae read</a>')
         yield f"{m}:fast", fl["at"], text
 
