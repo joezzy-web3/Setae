@@ -3,6 +3,7 @@ import selftest from "../../data/selftest.json";
 import { forwardData } from "../../lib/forward.mjs";
 import { headSha } from "../../lib/repo.mjs";
 import VerifyRoot from "../../components/VerifyRoot";
+import ScoredLaunches from "../../components/ScoredLaunches";
 
 export const dynamic = "force-dynamic";  // fresh on every visit; the data reads below are cached briefly
 
@@ -14,7 +15,7 @@ const PADS = { "pump-fun": "pump.fun", pumpswap: "PumpSwap", "meteora-dbc": "Met
   "bags-fm": "Bags", "raydium-launchlab": "Raydium LaunchLab", raydium: "Raydium", stonkfun: "stonk.fun" };
 
 export default async function Forward() {
-  const [{ calibration: cal, rows }, sha] = await Promise.all([forwardData(), headSha()]);
+  const [{ calibration: cal, rows, launches }, sha] = await Promise.all([forwardData(), headSha()]);
   const total = rows.reduce((s, r) => s + r.scored, 0);
   return (
     <div className="pt-16">
@@ -69,6 +70,13 @@ export default async function Forward() {
             </table>
           </div>
           <p className="mt-3 text-sm text-quiet">Graded launches only, grouped by where each launch started.</p>
+        </section>
+      ) : null}
+
+      {launches.length ? (
+        <section className="mt-16">
+          <h2 className="text-2xl">Every scored launch</h2>
+          <ScoredLaunches launches={launches} />
         </section>
       ) : null}
 

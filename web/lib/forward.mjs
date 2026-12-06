@@ -13,15 +13,24 @@ const days = () => {
 };
 export async function forwardData() {
   const dates = days();
-  const [calibration, ...perDay] = await Promise.all([
-    get("calibration.json"),
+  const [calibration, gradesText, namesText, incText, ...perDay] = await Promise.all([
+    get("calibration.json"), get("grades.jsonl", "text"),
+    repoText("data/watch/names.json"), repoText("data/watch/incidents.jsonl"),
     ...dates.flatMap((d) => [get(`scores/${d}.jsonl`, "text"), get(`roots/${d}.json`)]),
   ]);
+  const lines = (t) => (t || "").split("\n").filter(Boolean).map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean);
+  let names = {}; try { names = JSON.parse(namesText || "{}"); } catch { names = {}; }
+  const grades = Object.fromEntries(lines(gradesText).map((g) => [g.mint, g.alive_24h_strict]));
+  const flagged = new Set(lines(incText).map((x) => x.mint));
   const rows = dates.map((d, i) => {
     const text = perDay[i * 2], root = perDay[i * 2 + 1];
     return { date: d, scored: text ? text.trim().split("\n").filter(Boolean).length : 0, root };
   });
-  return { calibration, rows };
+  // Every scored launch, compact, for the browsable list on the forward page.
+  const launches = dates.flatMap((d, i) => lines(perDay[i * 2]).map((r) => ({
+    m: r.mint, n: names[r.mint] || null, s: r.score, t: r.n_trades, w: r.n_wallets, at: r.scored_at, d: r.launch_dex,
+    g: r.mint in grades ? grades[r.mint] : null, f: flagged.has(r.mint) ? 1 : 0 })));
+  return { calibration, rows, launches };
 }
 
 // The newest launches the forward test scored (today and yesterday, UTC).
