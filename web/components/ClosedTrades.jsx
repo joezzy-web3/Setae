@@ -40,17 +40,18 @@ export default function ClosedTrades({ trades, stake, emptyText }) {
         </label>
       </div>
       <div className="sheet mt-3 overflow-x-auto">
-        <table className="w-full min-w-[640px] text-sm">
-          <thead><tr className="text-left">{["Closed", "Bot", "Token", "Score", `Out of $${stake}`, "Why it sold"].map((h) => <th key={h} className="label px-4 py-3 font-normal">{h}</th>)}</tr></thead>
+        <table className="w-full min-w-[720px] text-sm">
+          <thead><tr className="text-left">{["Closed", "Bot", "Token", "Score", `Got back from $${stake}`, "Result", "Why it sold"].map((h) => <th key={h} className="label px-4 py-3 font-normal">{h}</th>)}</tr></thead>
           <tbody>{rows.length ? rows.slice(0, shown).map((t) => (
             <tr key={`${t.strategy}${t.mint}`} className="border-t border-dashed border-line">
               <td className="num px-4 py-2 text-quiet">{when(t.exit_at)}</td>
               <td className="px-4 py-2">{BOT[t.strategy] || t.strategy}</td>
               <td className="px-4 py-2"><a href={`/token/${t.mint}`} className="text-ink">{t.name}</a></td>
               <td className="num px-4 py-2">{Math.round(t.score * 100)}%</td>
-              <td className={`num px-4 py-2 ${t.pnl < 0 ? "text-stamp" : t.pnl > 0 ? "text-blueink" : ""}`}>{usd(t.usd_out)}</td>
+              <td className="num px-4 py-2">{usd(t.usd_out)}</td>
+              <td className={`num px-4 py-2 ${t.pnl < 0 ? "text-stamp" : t.pnl > 0 ? "text-blueink" : ""}`}>{t.pnl > 0 ? "+" : ""}{usd(t.pnl)}</td>
               <td className="px-4 py-2 text-quiet">{t.exit_reason}</td>
-            </tr>)) : <tr><td colSpan={6} className="px-4 py-6 text-quiet">None yet.</td></tr>}</tbody>
+            </tr>)) : <tr><td colSpan={7} className="px-4 py-6 text-quiet">None yet.</td></tr>}</tbody>
         </table>
       </div>
       {rows.length > shown && (
