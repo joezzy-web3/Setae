@@ -100,3 +100,14 @@ export async function readLaunch(mint) {
   }
   return { ...out, status: "ok" };
 }
+
+// Market cap and pool liquidity right now, for the line at the top of a launch page (cached 5 minutes).
+export async function marketNow(mint) {
+  try {
+    const { status, body } = await cg(`${S}/tokens/${mint}`, {}, 300);
+    if (status !== 200) return null;
+    const a = body?.data?.attributes || {}, n = (x) => (x == null || x === "" ? null : Number(x));
+    const mcap = n(a.market_cap_usd), fdv = n(a.fdv_usd), liq = n(a.total_reserve_in_usd);
+    return { value: mcap ?? fdv, diluted: mcap == null && fdv != null, liq };
+  } catch { return null; }
+}

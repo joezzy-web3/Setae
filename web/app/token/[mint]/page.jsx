@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { readLaunch } from "../../../lib/launch.mjs";
+import { readLaunch, marketNow } from "../../../lib/launch.mjs";
 import MintSearch from "../../../components/MintSearch";
 import IncidentCard from "../../../components/IncidentCard";
 import { band } from "../../../lib/calib.mjs";
@@ -30,6 +30,7 @@ const SIGNALS = [
   ["dev_prior", "Developer's earlier launches", "Launches by the same wallet seen before this one", "worse"],
 ];
 const pct = (x) => `${Math.round(x * 100)}%`;
+const money = (v) => v >= 1e9 ? `$${(v / 1e9).toFixed(1)}B` : v >= 1e6 ? `$${(v / 1e6).toFixed(1)}M` : v >= 1e3 ? `$${Math.round(v / 1e3)}K` : `$${Math.round(v)}`;
 const fmt = (k, v) => k === "vol_usd" || k === "median_trade_usd" ? `$${Number(v).toLocaleString(undefined, { maximumFractionDigits: 0 })}`
   : ["fresh_late", "buy_share"].includes(k) ? pct(v) : k === "net_flow" ? `${v > 0 ? "+" : ""}${Math.round(v * 100)}%`
   : ["decay", "seller_buyer_ratio", "dev_sell_ratio"].includes(k) ? `${Number(v).toFixed(2)}×` : String(v);
@@ -125,7 +126,7 @@ export default async function Token({ params }) {
   if (r.status === "no_history") return <>{head}<Notice title="No trade history for the launch window">CoinGecko returned no trades for this token&apos;s first 30 minutes. Setae is built for recent launches; older tokens may fall outside the trade history that is kept.</Notice></>;
 
   const f = r.features;
-  const [w, fwd, sha, fast] = await Promise.all([watchData(), forwardRecord(mint), headSha(), fastState().catch(() => ({}))]);
+  const [w, fwd, sha, fast, mkt] = await Promise.all([watchData(), forwardRecord(mint), headSha(), fastState().catch(() => ({})), marketNow(mint)]);
   const fastFlag = fast?.[mint]?.flag || null, fastCleared = fast?.[mint]?.cleared || null;
   const incs = w.incidents.filter((x) => x.mint === mint);
   const ws = w.state[mint];
@@ -144,6 +145,10 @@ export default async function Token({ params }) {
   return (
     <>
       {head}
+      {mkt?.value > 0 && mkt?.liq != null && (
+        <p className="num mt-4 text-sm"><span className="label mr-2">Now</span>{mkt.diluted ? "value (fully diluted)" : "market cap"} {money(mkt.value)} · liquidity {money(mkt.liq)}
+          {mkt.liq > 0 ? <> · <span className="text-ink">$1 in the pool for every ${Math.max(1, Math.round(mkt.value / mkt.liq)).toLocaleString()} of value</span></> : null}</p>
+      )}
       <p className={`mt-6 max-w-3xl border-l-4 pl-3 text-sm ${watchLine[0] === "caution" ? "border-stamp text-ink" : "border-line text-quiet"}`}>
         <span className="label mr-2">Watcher</span>{watchLine[1]}
       </p>

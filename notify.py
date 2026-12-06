@@ -19,6 +19,24 @@ def send(text):
     except Exception as e:  # never print the URL: it holds the token
         print("telegram: send failed:", type(e).__name__); return False
 
+def money(v):
+    return f"${v / 1e9:.1f}B" if v >= 1e9 else f"${v / 1e6:.1f}M" if v >= 1e6 else f"${round(v / 1e3)}K" if v >= 1e3 else f"${round(v)}"
+
+def market_line(mint):
+    """'Now: market cap · liquidity · $1 in the pool for every $N of value', one CoinGecko call per alert; empty if unavailable."""
+    if not os.environ.get("COINGECKO_API_KEY"): return ""
+    try:
+        from cg import get
+        st, d = get(f"/onchain/networks/solana/tokens/{mint}")
+        a = (d.get("data") or {}).get("attributes", {}) if st == 200 else {}
+        n = lambda x: float(x) if x not in (None, "") else None
+        val, liq = n(a.get("market_cap_usd")) or n(a.get("fdv_usd")), n(a.get("total_reserve_in_usd"))
+        if not val or liq is None: return ""
+        ratio = f" · $1 in the pool for every ${max(1, round(val / liq)):,} of value" if liq > 0 else ""
+        return f"Now: market cap {money(val)} · liquidity {money(liq)}{ratio}"
+    except Exception:
+        return ""
+
 def names():
     out = {}
     for r in jl("data/paper/trades.jsonl"): out[r["mint"]] = r.get("name")
@@ -90,6 +108,8 @@ def main(source):
     for key, at, text in sorted(items, key=lambda x: x[1]):
         if key in sent: continue
         if now - at > MAX_AGE: sent.add(key); continue   # too old to be news: record without sending
+        ml = market_line(key.split(":")[0])
+        if ml: text = text.replace("\n\n<a href=", f"\n\n{esc(ml)}\n\n<a href=", 1) if "\n\n<a href=" in text else text + "\n" + esc(ml)
         if send(text): sent.add(key); n += 1; time.sleep(1)
     json.dump(sorted(sent), open(path, "w"), indent=0)
     print(f"telegram: {n} sent ({source})")
