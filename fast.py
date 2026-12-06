@@ -71,6 +71,10 @@ def main():
             if prev is not None and prev >= R["fast_min_reserve_usd"] and res <= (1 - R["fast_drop_share"]) * prev and not st["flag"]:
                 st["flag"] = {"at": now, "before": round(prev), "after": round(res)}; new_flags.append(m)
             st.update(reserve=round(res, 2), at=now, decimals=a.get("decimals"))
+            # A drop that fully comes back (a pump.fun pool moving to PumpSwap does this) is not a pull: clear the flag,
+            # keep the record, unless the hourly watcher has recorded a real removal for this launch.
+            if st["flag"] and res >= 0.8 * st["flag"]["before"] and m not in flagged_by_watcher:
+                st["cleared"] = {**st["flag"], "cleared_at": now, "back_to": round(res)}; st["flag"] = None
     for m in list(fast):
         if m not in scores and not any(p["mint"] == m for p in open_pos) and now - fast[m].get("at", now) > 3 * 86400: del fast[m]
     flagged = flagged_by_watcher | {m for m, s in fast.items() if s.get("flag")}

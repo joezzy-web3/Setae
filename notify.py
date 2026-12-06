@@ -66,13 +66,20 @@ def fast_items(now):
     st = json.load(open("data/fast/state.json")) if os.path.exists("data/fast/state.json") else {}
     nm = names()
     for m, s in st.items():
-        fl = s.get("flag")
+        fl = s.get("flag") or s.get("cleared")
         if not fl: continue
         drop = 1 - fl["after"] / fl["before"] if fl["before"] else 1
         text = (f"⚡ <b>{esc(nm.get(m) or m[:6])}: liquidity down {drop:.0%} in 10 minutes, ${fl['before']:,} to ${fl['after']:,}</b>\n\n"
                 f"A sharp drop in pool liquidity. The full watcher confirms within the hour.\n\n"
                 f'<a href="{SITE}/token/{m}">Setae read</a>')
         yield f"{m}:fast", fl["at"], text
+    for m, s in st.items():
+        c = s.get("cleared")
+        if not c: continue
+        text = (f"✅ <b>{esc(nm.get(m) or m[:6])}: liquidity back to ${c['back_to']:,}</b>\n\nThe earlier drop (${c['before']:,} to ${c['after']:,}) "
+                f"came back, so the flag is cleared. Often a pool moving to a new venue.\n\n"
+                f'<a href="{SITE}/token/{m}">Setae read</a>')
+        yield f"{m}:cleared:{c['at']}", c["cleared_at"], text
 
 def main(source):
     if not (TOKEN and CHAT): print("telegram: not configured, skipped"); return

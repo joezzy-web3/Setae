@@ -29,6 +29,7 @@ export async function guard(mint) {
   const reasons = []; let verdict = "ok";
   const down = (v, why) => { reasons.push(why); if (v === "block" || (v === "caution" && verdict === "ok")) verdict = v; };
   for (const x of flags) down("block", `Flagged: ${x.kind.replaceAll("_", " ")}. ${x.note}`);
+  if (!flags.length && f?.cleared) down("caution", `Liquidity dipped from $${f.cleared.before.toLocaleString()} to $${f.cleared.after.toLocaleString()}, then came back to $${f.cleared.back_to.toLocaleString()}. Often a pool moving to a new venue; worth a look.`);
   if (!w.ok) down("caution", "The watcher record could not be read just now, so flags cannot be ruled out.");
   if (r.status !== "ok") down("caution", r.status === "too_early" ? `Too early: the read needs 30 minutes of trading (${r.readyInMin} min to go).` : r.status === "not_found" ? "No Solana pool found on CoinGecko." : r.status === "no_history" ? "No trades found for the launch window." : "The read did not finish; try again shortly.");
   else if (r.tradesComplete === false) down("caution", "The first 30 minutes were too busy to read in full; the model was only tested on complete windows.");

@@ -57,7 +57,7 @@ function reasons(r, f) {
 }
 const KINDS = { liquidity_pulled: "liquidity pulled", dev_sold: "developer sold", linked_sold: "developer-linked wallets sold" };
 
-function TheRead({ r, f, incs, fastFlag, watched, watchEnd }) {
+function TheRead({ r, f, incs, fastFlag, fastCleared, watched, watchEnd }) {
   const flagged = incs.length > 0 || !!fastFlag;
   const b = r.realLaunch ? band(r.score) : null, rate = b?.actual;
   const close = r.realLaunch && r.score >= 0.5 && r.score < 0.7;
@@ -72,6 +72,7 @@ function TheRead({ r, f, incs, fastFlag, watched, watchEnd }) {
   const cant = [
     ...(incs.length ? [["bad", `Watcher flag: ${[...new Set(incs.map((x) => KINDS[x.kind] || x.kind))].join(", ")}`]] : []),
     ...(fastFlag ? [["bad", `Liquidity fell from $${fastFlag.before.toLocaleString()} to $${fastFlag.after.toLocaleString()} in a fast check`]] : []),
+    ...(!fastFlag && fastCleared ? [["warn", `liquidity dipped from $${fastCleared.before.toLocaleString()} to $${fastCleared.after.toLocaleString()}, then came back to $${fastCleared.back_to.toLocaleString()}`]] : []),
     ...(r.launchDex === "pumpswap" ? [["warn", "the creator funded the pool and can pull all of its liquidity"]] : []),
     ...(!flagged && watched ? [["ok", `no watcher flags so far · watching until ${when(watchEnd)}`]] : []),
     ...(!flagged && !watched ? [["warn", "not on Setae's watch, so no live flags"]] : []),
@@ -110,7 +111,7 @@ export default async function Token({ params }) {
     <header className="grid gap-8 pt-16 md:grid-cols-[1fr_minmax(300px,380px)] md:items-start">
       <div className="min-w-0">
       <p className="label">Launch read</p>
-      <h1 className="mt-3 break-words">{r.name || "Unknown token"}{r.symbol && r.symbol !== r.name ? <span className="text-quiet"> · {r.symbol}</span> : null}</h1>
+      <h1 className="mt-3 break-words">{r.symbol || r.name || "Unknown token"}</h1>
       <p className="num mt-3 break-all text-sm text-quiet">{mint}<CopyText text={mint} /></p>
       {r.t0 && <p className="mt-2 text-sm text-quiet">Launched {when(r.t0)}{r.launchDex ? ` on ${r.launchDex}` : ""} · {r.ageMin < 120 ? `${r.ageMin} minutes` : r.ageMin < 2880 ? `${Math.round(r.ageMin / 60)} hours` : `${Math.round(r.ageMin / 1440)} days`} ago</p>}
       </div>
@@ -125,7 +126,7 @@ export default async function Token({ params }) {
 
   const f = r.features;
   const [w, fwd, sha, fast] = await Promise.all([watchData(), forwardRecord(mint), headSha(), fastState().catch(() => ({}))]);
-  const fastFlag = fast?.[mint]?.flag || null;
+  const fastFlag = fast?.[mint]?.flag || null, fastCleared = fast?.[mint]?.cleared || null;
   const incs = w.incidents.filter((x) => x.mint === mint);
   const ws = w.state[mint];
   const now = Date.now() / 1000, t0w = ws?.t0 || fwd?.rec?.t0 || r.t0, watchEnd = t0w ? t0w + 48 * 3600 : null;
@@ -146,7 +147,7 @@ export default async function Token({ params }) {
       <p className={`mt-6 max-w-3xl border-l-4 pl-3 text-sm ${watchLine[0] === "caution" ? "border-stamp text-ink" : "border-line text-quiet"}`}>
         <span className="label mr-2">Watcher</span>{watchLine[1]}
       </p>
-      <TheRead r={r} f={f} incs={incs} fastFlag={fastFlag} watched={!!(ws && now < watchEnd)} watchEnd={watchEnd} />
+      <TheRead r={r} f={f} incs={incs} fastFlag={fastFlag} fastCleared={fastCleared} watched={!!(ws && now < watchEnd)} watchEnd={watchEnd} />
       {incs.length > 0 && (
         <section className="mt-10">
           <h2 className="text-2xl">Flagged by the watcher after the first 30 minutes</h2>
