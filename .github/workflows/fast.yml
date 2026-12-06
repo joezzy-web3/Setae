@@ -24,11 +24,19 @@ jobs:
           printf 'COINGECKO_API_KEY=%s\nCOINGECKO_BASE_URL=https://pro-api.coingecko.com/api/v3\n' "$CG_KEY" > .env
           python fast.py || echo "fast lane failed; next run retries"
           rm -f .env
+      - name: Telegram alerts (fast liquidity flags)
+        continue-on-error: true
+        timeout-minutes: 2
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT: ${{ vars.TELEGRAM_CHAT }}
+        run: python notify.py fast
       - name: Commit results
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A data/fast data/paper 2>/dev/null || true
+          git add -A data/notify 2>/dev/null || true
           if ! git diff --cached --quiet; then
             git commit -q -m "fast: $(date -u +%Y-%m-%dT%H:%MZ)"
             pushed=0

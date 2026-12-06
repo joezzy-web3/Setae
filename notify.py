@@ -1,0 +1,68 @@
+"""Telegram alerts: posts each new watcher incident and each fast liquidity flag to the Setae alerts channel.
+Run after the watcher (python notify.py watch) and after the fast lane (python notify.py fast). Each source keeps its own
+sent list in data/notify/, so the two workflows never edit the same file. Nothing older than 3 hours is sent, so the
+first run, or a run after a pause, does not flood the channel. With no TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT set it does nothing."""
+import glob, html, json, os, sys, time, urllib.parse, urllib.request
+
+TOKEN, CHAT = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip(), os.environ.get("TELEGRAM_CHAT", "").strip()
+SITE, MAX_AGE = "https://setae.vercel.app", 3 * 3600
+D = "data/notify"; os.makedirs(D, exist_ok=True)
+jl = lambda p: [json.loads(l) for l in open(p) if l.strip()] if os.path.exists(p) else []
+esc = lambda s: html.escape(str(s), quote=False)
+KIND = {"liquidity_pulled": "Liquidity pulled", "dev_sold": "Developer selling", "linked_sold": "Linked wallets selling"}
+
+def send(text):
+    body = urllib.parse.urlencode({"chat_id": CHAT, "text": text, "parse_mode": "HTML", "disable_web_page_preview": "true"}).encode()
+    try:
+        with urllib.request.urlopen(f"https://api.telegram.org/bot{TOKEN}/sendMessage", body, timeout=20) as r:
+            return json.load(r).get("ok", False)
+    except Exception as e:  # never print the URL: it holds the token
+        print("telegram: send failed:", type(e).__name__); return False
+
+def names():
+    out = {}
+    for r in jl("data/paper/trades.jsonl"): out[r["mint"]] = r.get("name")
+    if os.path.exists("data/paper/open.json"):
+        for r in json.load(open("data/paper/open.json")): out[r["mint"]] = r.get("name")
+    if os.path.exists("data/watch/state.json"):
+        for m, s in json.load(open("data/watch/state.json")).items(): out[m] = s.get("name") or out.get(m)
+    return out
+
+def watch_items(now):
+    state = json.load(open("data/watch/state.json")) if os.path.exists("data/watch/state.json") else {}
+    for r in jl("data/watch/incidents.jsonl"):
+        f, m = r["facts"], r["mint"]
+        chain = (state.get(m) or {}).get("onchain") or {}
+        lines = [f"🚨 <b>{esc(KIND.get(r['kind'], r['kind']))}: {esc(f.get('token', m[:6]))}</b>", "", esc(r["note"]["text"]), "",
+                 f'<a href="{SITE}/token/{m}">Setae read</a>']
+        if chain.get("attestation"):
+            lines[-1] += f' · <a href="https://explorer.solana.com/address/{chain["attestation"]}?cluster=devnet">Solana alert</a>'
+        yield f"{m}:{r['kind']}", r["at"], "\n".join(lines)
+
+def fast_items(now):
+    st = json.load(open("data/fast/state.json")) if os.path.exists("data/fast/state.json") else {}
+    nm = names()
+    for m, s in st.items():
+        fl = s.get("flag")
+        if not fl: continue
+        drop = 1 - fl["after"] / fl["before"] if fl["before"] else 1
+        text = (f"⚡ <b>Liquidity dropping: {esc(nm.get(m) or m[:6])}</b>\n\nPool liquidity fell {drop:.0%} within 10 minutes, "
+                f"from ${fl['before']:,} to ${fl['after']:,}. The full watcher confirms within the hour.\n\n"
+                f'<a href="{SITE}/token/{m}">Setae read</a>')
+        yield f"{m}:fast", fl["at"], text
+
+def main(source):
+    if not (TOKEN and CHAT): print("telegram: not configured, skipped"); return
+    now, path = int(time.time()), f"{D}/sent_{source}.json"
+    sent = set(json.load(open(path))) if os.path.exists(path) else set()
+    items = list((watch_items if source == "watch" else fast_items)(now))
+    n = 0
+    for key, at, text in sorted(items, key=lambda x: x[1]):
+        if key in sent: continue
+        if now - at > MAX_AGE: sent.add(key); continue   # too old to be news: record without sending
+        if send(text): sent.add(key); n += 1; time.sleep(1)
+    json.dump(sorted(sent), open(path, "w"), indent=0)
+    print(f"telegram: {n} sent ({source})")
+
+if __name__ == "__main__":
+    main(sys.argv[1] if len(sys.argv) > 1 else "watch")
