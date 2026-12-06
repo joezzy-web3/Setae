@@ -9,6 +9,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  actions: read
 concurrency:
   group: forward-test
   cancel-in-progress: false
@@ -23,7 +24,12 @@ jobs:
         env:
           CG_KEY: ${{ secrets.COINGECKO_API_KEY }}
           ISSUER: ${{ secrets.ISSUER_KEYPAIR }}
+          GH_TOKEN: ${{ github.token }}
         run: |
+          # GitHub's cron and the backup ticker can both start this in the same hour; the second one would only redo the
+          # work (spending API calls) and then clash when committing. Skip if a run finished successfully in the last 40 minutes.
+          recent=$(gh api "repos/${{ github.repository }}/actions/workflows/forward.yml/runs?status=success&per_page=1" --jq '.workflow_runs[0].updated_at // ""' 2>/dev/null || echo "")
+          if [ -n "$recent" ] && [ $(( $(date +%s) - $(date -d "$recent" +%s) )) -lt 2400 ]; then echo "A run finished $(( ($(date +%s) - $(date -d "$recent" +%s)) / 60 )) min ago. Skipping."; exit 0; fi
           if [ -f data/study/train_dev.csv ] && [ -n "$CG_KEY" ] && [ -n "$ISSUER" ]; then echo "ok=true" >> "$GITHUB_OUTPUT"
           else echo "Not ready yet (needs data/study/train_dev.csv and both secrets). Skipping."; fi
       - uses: actions/setup-python@v6
