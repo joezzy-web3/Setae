@@ -1,0 +1,36 @@
+name: video-data
+# Manual: save one launch's real 1-minute price candles (CoinGecko) for the demo video.
+on:
+  workflow_dispatch:
+    inputs:
+      mint:
+        description: "Solana token mint (must be in the forward test)"
+        required: true
+permissions:
+  contents: write
+jobs:
+  candles:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Fetch candles
+        env:
+          CG_KEY: ${{ secrets.COINGECKO_API_KEY }}
+          MINT: ${{ inputs.mint }}
+        run: |
+          umask 077
+          printf 'COINGECKO_API_KEY=%s\nCOINGECKO_BASE_URL=https://pro-api.coingecko.com/api/v3\n' "$CG_KEY" > .env
+          case "$MINT" in *[!1-9A-HJ-NP-Za-km-z]*|"") echo "not a mint"; exit 1;; esac
+          python video_data.py "$MINT" 120
+          rm -f .env
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/video
+          git commit -m "video: candles for ${{ inputs.mint }}" || exit 0
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && exit 0; sleep 5; done; exit 1
