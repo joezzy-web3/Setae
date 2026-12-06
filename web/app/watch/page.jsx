@@ -23,6 +23,7 @@ export default async function Watch() {
         the developer funded, or its liquidity is pulled, the watcher writes up what happened in numbers and puts an alert for that token on Solana (devnet during the hackathon),
         where any app or bot can read it.
       </p>
+      <a href="https://t.me/setae_alerts" target="_blank" rel="noopener" className="mt-6 inline-block border border-[var(--text)] bg-surface px-4 py-2 text-sm no-underline shadow-[3px_3px_0_var(--text)] hover:-translate-y-px">Get alerts on Telegram ↗</a>
       <section className="mt-16 grid gap-8 md:grid-cols-3">
         <div className="sheet tape p-6"><p className="label">Watching now</p><p className="mt-2 font-display text-6xl">{watching}</p><p className="mt-2 text-sm text-quiet">launches under {rules.watch_hours} hours old</p></div>
         <div className="sheet tilt-r p-6"><p className="label">Incidents</p><p className="mt-2 font-display text-6xl">{incidents.length}</p><p className="mt-2 text-sm text-quiet">since 5 December</p></div>

@@ -34,6 +34,7 @@ Then Setae went live:
 |---|---|---|
 | **A trader** looking at a new launch | A read of its first 30 minutes with the observed day-2 rate for that score, and any watcher flag (developer selling, linked wallets selling, liquidity pulled) shown above the score | [Read a launch](https://setae.vercel.app/read) |
 | **A trading bot or AI agent** | One call that answers ok, caution or block with the reason, before it buys | `GET /api/guard/<mint>`, the [MCP server](https://setae.vercel.app/bots) |
+| **Anyone holding a new launch** | A phone alert the moment Setae flags a token: liquidity pulled, developer or linked wallets selling | [t.me/setae_alerts](https://t.me/setae_alerts) |
 | **A wallet, launchpad or aggregator** | Incident alerts on Solana that can be read from a token's mint alone, with no API and no trust in this site | `sas/` and the [watcher](https://setae.vercel.app/watch) |
 | **Anyone who builds launch checks** | Which popular signals actually predicted day-2 trading, with confidence intervals, and a public record to compare their own checks against | [The study](https://setae.vercel.app/study), [`data/study/`](data/study/) |
 
@@ -241,7 +242,7 @@ curl -s https://setae.vercel.app/api/mcp -H 'content-type: application/json' \
 |---|---|---|
 | `forward.py` | Hourly scoring with the frozen model, day-2 grading, daily Merkle roots | `python forward.py score` · `grade` · `root <date>` · `verify <date>` |
 | `watch.py`, `near_ai.py` | The 48-hour watcher and its NEAR AI incident notes | `python watch.py` · `python watch.py probe <mint>` |
-| `notify.py` | Telegram alerts: posts each new incident and fast liquidity flag to the Setae alerts channel | `python notify.py watch` · `fast` |
+| `notify.py` | Telegram alerts: posts each new incident and fast liquidity flag to [t.me/setae_alerts](https://t.me/setae_alerts) | `python notify.py watch` · `fast` |
 | `peg.py` | Peg and depth watch for stablecoins, tokenized stocks and RWAs | `python peg.py run` |
 | `fast.py` | Fast lane and the three paper-trading bots | `python fast.py` |
 | `cg.py`, `tp_features.py`, `frozen_model.py` | Shared CoinGecko client, signal code and the frozen model loader | imported |
