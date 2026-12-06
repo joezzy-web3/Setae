@@ -4,6 +4,7 @@ import MintSearch from "../../../components/MintSearch";
 import IncidentCard from "../../../components/IncidentCard";
 import { band } from "../../../lib/calib.mjs";
 import { watchData } from "../../../lib/watch.mjs";
+import { fastState } from "../../../lib/fastpaper.mjs";
 import { forwardRecord } from "../../../lib/forward.mjs";
 import { headSha } from "../../../lib/repo.mjs";
 import addresses from "../../../data/addresses.json";
@@ -56,24 +57,34 @@ function reasons(r, f) {
 }
 const KINDS = { liquidity_pulled: "liquidity pulled", dev_sold: "developer sold", linked_sold: "developer-linked wallets sold" };
 
-function TheRead({ r, f, incs, watched, watchEnd }) {
+function TheRead({ r, f, incs, fastFlag, watched, watchEnd }) {
+  const flagged = incs.length > 0 || !!fastFlag;
   const b = r.realLaunch ? band(r.score) : null, rate = b?.actual;
-  const call = incs.length ? ["Flagged. Don't trust the score.", "stamp"]
+  const close = r.realLaunch && r.score >= 0.5 && r.score < 0.7;
+  const other = close ? band(r.score < 0.6 ? 0.65 : 0.55)?.actual : null;   // the neighbouring band across the 60% line
+  const call = flagged ? ["Flagged. Don't trust the score.", "stamp"]
     : !r.realLaunch ? ["Too quiet to call.", "quiet"]
-    : rate >= 0.6 ? ["Likely still trading tomorrow.", "ink"] : rate >= 0.4 ? ["A coin flip for tomorrow.", "ink"] : ["Likely quiet by tomorrow.", "ink"];
+    : close ? ["A close call for tomorrow.", "ink"]
+    : rate >= 0.6 ? ["Likely still trading tomorrow.", "ink"] : ["Likely quiet by tomorrow.", "ink"];
+  const sim = r.similar?.alive24;
+  const disagree = !flagged && !close && sim != null && rate != null && Math.abs(sim - rate) >= 0.25;
   const { help, hurt } = r.realLaunch ? reasons(r, f) : { help: [], hurt: [] };
   const cant = [
     ...(incs.length ? [["bad", `Watcher flag: ${[...new Set(incs.map((x) => KINDS[x.kind] || x.kind))].join(", ")}`]] : []),
+    ...(fastFlag ? [["bad", `Liquidity fell from $${fastFlag.before.toLocaleString()} to $${fastFlag.after.toLocaleString()} in a fast check`]] : []),
     ...(r.launchDex === "pumpswap" ? [["warn", "the creator funded the pool and can pull all of its liquidity"]] : []),
-    ...(!incs.length && watched ? [["ok", `no watcher flags so far · watching until ${when(watchEnd)}`]] : []),
-    ...(!incs.length && !watched ? [["warn", "not on Setae's watch, so no live flags"]] : []),
+    ...(!flagged && watched ? [["ok", `no watcher flags so far · watching until ${when(watchEnd)}`]] : []),
+    ...(!flagged && !watched ? [["warn", "not on Setae's watch, so no live flags"]] : []),
   ];
   const mark = { bad: "✗", warn: "⚠", ok: "✓" };
   return (
     <section className="sheet tape mt-8 max-w-3xl p-6">
       <p className="label">The read</p>
       <p className={`mt-2 font-display text-3xl leading-tight ${call[1] === "stamp" ? "text-stamp" : call[1] === "quiet" ? "text-quiet" : ""}`}>{call[0]}</p>
-      {rate != null && !incs.length && <p className="mt-1 text-quiet"><span className="num text-ink">{pct(rate)}</span> of launches with a score like this were still trading on day 2.</p>}
+      {rate != null && !flagged && (close
+        ? <p className="mt-1 text-quiet">Launches scored near this kept trading on day 2 between <span className="num text-ink">{pct(Math.min(rate, other ?? rate))}</span> and <span className="num text-ink">{pct(Math.max(rate, other ?? rate))}</span> of the time.</p>
+        : <p className="mt-1 text-quiet"><span className="num text-ink">{pct(rate)}</span> of launches with a score like this were still trading on day 2.</p>)}
+      {disagree && <p className="mt-1 text-sm text-ink">Similar past launches did {sim > rate ? "better" : "worse"} ({pct(sim)}). Treat this as a close call.</p>}
       {(help.length > 0 || hurt.length > 0) && (
         <dl className="mt-4 space-y-2 text-sm">
           {help.length > 0 && <div><dt className="inline font-semibold text-blueink">Helping: </dt><dd className="inline">{help.join(" · ")}</dd></div>}
@@ -113,7 +124,8 @@ export default async function Token({ params }) {
   if (r.status === "no_history") return <>{head}<Notice title="No trade history for the launch window">CoinGecko returned no trades for this token&apos;s first 30 minutes. Setae is built for recent launches; older tokens may fall outside the trade history that is kept.</Notice></>;
 
   const f = r.features;
-  const [w, fwd, sha] = await Promise.all([watchData(), forwardRecord(mint), headSha()]);
+  const [w, fwd, sha, fast] = await Promise.all([watchData(), forwardRecord(mint), headSha(), fastState().catch(() => ({}))]);
+  const fastFlag = fast?.[mint]?.flag || null;
   const incs = w.incidents.filter((x) => x.mint === mint);
   const ws = w.state[mint];
   const now = Date.now() / 1000, t0w = ws?.t0 || fwd?.rec?.t0 || r.t0, watchEnd = t0w ? t0w + 48 * 3600 : null;
@@ -134,7 +146,7 @@ export default async function Token({ params }) {
       <p className={`mt-6 max-w-3xl border-l-4 pl-3 text-sm ${watchLine[0] === "caution" ? "border-stamp text-ink" : "border-line text-quiet"}`}>
         <span className="label mr-2">Watcher</span>{watchLine[1]}
       </p>
-      <TheRead r={r} f={f} incs={incs} watched={!!(ws && now < watchEnd)} watchEnd={watchEnd} />
+      <TheRead r={r} f={f} incs={incs} fastFlag={fastFlag} watched={!!(ws && now < watchEnd)} watchEnd={watchEnd} />
       {incs.length > 0 && (
         <section className="mt-10">
           <h2 className="text-2xl">Flagged by the watcher after the first 30 minutes</h2>
