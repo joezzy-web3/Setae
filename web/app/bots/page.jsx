@@ -14,6 +14,13 @@ const BOTS = [["guarded", "Guarded bot", `Buys a scored launch only if the model
   ["everything", "Buy-everything bot", `Buys every scored launch and sells after ${rules.hold_hours} hours, whatever happens. The baseline.`]];
 const Code = CopyCode;
 
+// The fair comparison: on launches both bots bought and have closed, what each got back.
+function sameLaunches(trades, bot) {
+  const base = new Map(trades.filter((t) => t.strategy === "everything").map((t) => [t.mint, t]));
+  const pairs = trades.filter((t) => t.strategy === bot && base.has(t.mint)).map((t) => [t, base.get(t.mint)]);
+  return { n: pairs.length, bot: pairs.reduce((a, [t]) => a + t.pnl, 0), base: pairs.reduce((a, [, b]) => a + b.pnl, 0) };
+}
+
 export default async function Bots() {
   const { summary, open, trades } = await paperData();
   return (
@@ -45,6 +52,18 @@ export default async function Bots() {
             );
           })}
         </div>
+        {(() => {
+          const rows = [["Guarded", sameLaunches(trades, "guarded")], ["Careful", sameLaunches(trades, "careful")]].filter(([, c]) => c.n > 0);
+          return rows.length ? (
+            <div className="sheet mt-6 p-5 text-sm">
+              <p className="label">Same launches, side by side</p>
+              {rows.map(([name, c]) => {
+                const d = c.bot - c.base;
+                return <p key={name} className="num mt-2">{name} {usd(c.bot)} · buy-everything {usd(c.base)} on the same {c.n} launch{c.n === 1 ? "" : "es"} · <span className={d >= 0 ? "text-blueink" : "text-stamp"}>{d >= 0 ? `saved ${usd(d)}` : `lost ${usd(-d)} more`}</span></p>;
+              })}
+            </div>
+          ) : null;
+        })()}
         <ClosedTrades stake={rules.stake_usd}
           trades={trades.map(({ strategy, mint, name, score, usd_out, pnl, exit_at, exit_reason }) => ({ strategy, mint, name, score, usd_out, pnl, exit_at, exit_reason }))}
           emptyText={`No closed trades yet: ${open.length} open. Trades close on a flag or after ${rules.hold_hours} hours.`} />
