@@ -241,6 +241,7 @@ curl -s https://setae.vercel.app/api/mcp -H 'content-type: application/json' \
 |---|---|---|
 | `forward.py` | Hourly scoring with the frozen model, day-2 grading, daily Merkle roots | `python forward.py score` · `grade` · `root <date>` · `verify <date>` |
 | `watch.py`, `near_ai.py` | The 48-hour watcher and its NEAR AI incident notes | `python watch.py` · `python watch.py probe <mint>` |
+| `notify.py` | Telegram alerts: posts each new incident and fast liquidity flag to the Setae alerts channel | `python notify.py watch` · `fast` |
 | `peg.py` | Peg and depth watch for stablecoins, tokenized stocks and RWAs | `python peg.py run` |
 | `fast.py` | Fast lane and the three paper-trading bots | `python fast.py` |
 | `cg.py`, `tp_features.py`, `frozen_model.py` | Shared CoinGecko client, signal code and the frozen model loader | imported |
