@@ -1,8 +1,61 @@
 {
- "updated_at": 1796652582,
- "graded": 1,
+ "updated_at": 1796656784,
+ "graded": 39,
  "model": "prereg-795771c",
  "outcome": "alive_24h_strict: >= 10 trades from >= 5 wallets during day 2",
  "source": "Data by Coingecko API",
- "by_launchpad": []
+ "base_rate": 0.026,
+ "auc_model": 0.289,
+ "auc_volume": 0.842,
+ "lift": -0.553,
+ "lift_95": [
+  -0.711,
+  -0.395
+ ],
+ "buckets": [
+  {
+   "bucket": "0-20%",
+   "n": 11,
+   "predicted": 0.102,
+   "actual": 0.0
+  },
+  {
+   "bucket": "20-40%",
+   "n": 3,
+   "predicted": 0.337,
+   "actual": 0.333
+  },
+  {
+   "bucket": "40-60%",
+   "n": 9,
+   "predicted": 0.475,
+   "actual": 0.0
+  },
+  {
+   "bucket": "60-80%",
+   "n": 11,
+   "predicted": 0.69,
+   "actual": 0.0
+  },
+  {
+   "bucket": "80-100%",
+   "n": 5,
+   "predicted": 0.865,
+   "actual": 0.0
+  }
+ ],
+ "by_launchpad": [
+  {
+   "launchpad": "pump-fun",
+   "n": 13,
+   "still_trading": 0.077,
+   "mean_score": 0.176
+  },
+  {
+   "launchpad": "meteora-damm-v2",
+   "n": 10,
+   "still_trading": 0.0,
+   "mean_score": 0.6
+  }
+ ]
 }
