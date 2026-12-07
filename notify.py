@@ -22,8 +22,14 @@ def send(text):
 def money(v):
     return f"${v / 1e9:.1f}B" if v >= 1e9 else f"${v / 1e6:.1f}M" if v >= 1e6 else f"${round(v / 1e3)}K" if v >= 1e3 else f"${round(v)}"
 
+_MKT = {}
 def market_line(mint):
-    """'Now: market cap · liquidity · $1 in the pool for every $N of value', one CoinGecko call per alert; empty if unavailable."""
+    """'Now: market cap · liquidity · $1 in the pool for every $N of value'. One CoinGecko call per token per run, so two
+    alerts about the same token in one run always show the same numbers; empty if unavailable."""
+    if mint not in _MKT: _MKT[mint] = _market_line(mint)
+    return _MKT[mint]
+
+def _market_line(mint):
     if not os.environ.get("COINGECKO_API_KEY"): return ""
     try:
         from cg import get
