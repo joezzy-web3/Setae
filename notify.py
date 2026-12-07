@@ -32,7 +32,8 @@ def market_line(mint):
         n = lambda x: float(x) if x not in (None, "") else None
         val, liq = n(a.get("market_cap_usd")) or n(a.get("fdv_usd")), n(a.get("total_reserve_in_usd"))
         if not val or liq is None: return ""
-        ratio = f" · $1 in the pool for every ${max(1, round(val / liq)):,} of value" if liq > 0 else ""
+        ratio = (f" · $1 in the pool for every ${max(1, round(val / liq)):,} of value" if liq >= 100
+                 else " · almost nothing left in the pool to sell into")
         return f"Now: market cap {money(val)} · liquidity {money(liq)}{ratio}"
     except Exception:
         return ""

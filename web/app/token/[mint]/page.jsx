@@ -147,7 +147,8 @@ export default async function Token({ params }) {
       {head}
       {mkt?.value > 0 && mkt?.liq != null && (
         <p className="num mt-4 text-sm"><span className="label mr-2">Now</span>{mkt.diluted ? "value (fully diluted)" : "market cap"} {money(mkt.value)} · liquidity {money(mkt.liq)}
-          {mkt.liq > 0 ? <> · <span className="text-ink">$1 in the pool for every ${Math.max(1, Math.round(mkt.value / mkt.liq)).toLocaleString()} of value</span></> : null}</p>
+          {mkt.liq >= 100 ? <> · <span className="text-ink">$1 in the pool for every ${Math.max(1, Math.round(mkt.value / mkt.liq)).toLocaleString()} of value</span></>
+            : <> · <span className="text-stamp">almost nothing left in the pool to sell into</span></>}</p>
       )}
       <p className={`mt-6 max-w-3xl border-l-4 pl-3 text-sm ${watchLine[0] === "caution" ? "border-stamp text-ink" : "border-line text-quiet"}`}>
         <span className="label mr-2">Watcher</span>{watchLine[1]}
