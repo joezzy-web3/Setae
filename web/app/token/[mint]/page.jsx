@@ -56,6 +56,14 @@ function reasons(r, f) {
   const hurt = rows.filter((x) => x.good <= 0.3 && !(x.k.startsWith("dev_") && Number(x.v) === 0)).sort((a, b) => a.good - b.good).slice(0, 3);
   return { help: help.map((x) => SAY[x.k][0](x.v)), hurt: hurt.map((x) => SAY[x.k][1](x.v)) };
 }
+// One line per watcher flag, with the numbers: how much, what share, when.
+function flagLine(x) {
+  const f = x.facts || {}, when = f.hours_after_launch ? `, ${f.hours_after_launch} h after launch` : "";
+  if (x.kind === "liquidity_pulled") return `liquidity pulled: ${f.liquidity_removed || "?"}, ${f.share_of_pool_liquidity_removed || "?"} of the pool${f.removed_by_developer === "yes" ? ", by the developer" : ""}${when}`;
+  if (x.kind === "dev_sold") return `developer sold ${f.developer_sold || "?"}${f.share_of_all_selling ? `, ${f.share_of_all_selling} of all selling` : ""}${when}`;
+  if (x.kind === "linked_sold") return `developer-linked wallets sold ${f.linked_wallets_sold || "?"}${f.linked_wallets_that_sold ? ` (${f.linked_wallets_that_sold} wallets)` : ""}${when}`;
+  return `watcher flag: ${x.kind.replaceAll("_", " ")}`;
+}
 const KINDS = { liquidity_pulled: "liquidity pulled", dev_sold: "developer sold", linked_sold: "developer-linked wallets sold" };
 
 function TheRead({ r, f, incs, fastFlag, fastCleared, watched, watchEnd }) {
@@ -71,7 +79,7 @@ function TheRead({ r, f, incs, fastFlag, fastCleared, watched, watchEnd }) {
   const disagree = !flagged && !close && sim != null && rate != null && Math.abs(sim - rate) >= 0.25;
   const { help, hurt } = r.realLaunch ? reasons(r, f) : { help: [], hurt: [] };
   const cant = [
-    ...(incs.length ? [["bad", `Watcher flag: ${[...new Set(incs.map((x) => KINDS[x.kind] || x.kind))].join(", ")}`]] : []),
+    ...incs.map((x) => ["bad", flagLine(x)]),
     ...(fastFlag ? [["bad", `Liquidity fell from $${fastFlag.before.toLocaleString()} to $${fastFlag.after.toLocaleString()} in a fast check`]] : []),
     ...(!fastFlag && fastCleared ? [["warn", `liquidity dipped from $${fastCleared.before.toLocaleString()} to $${fastCleared.after.toLocaleString()}, then came back to $${fastCleared.back_to.toLocaleString()}`]] : []),
     ...(r.launchDex === "pumpswap" ? [["warn", "rug risk: the creator owns the pool's money and can take it all out at any time"]] : []),
