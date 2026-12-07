@@ -82,7 +82,7 @@ function TheRead({ r, f, incs, fastFlag, fastCleared, watched, watchEnd }) {
     ...incs.map((x) => ["bad", flagLine(x)]),
     ...(fastFlag ? [["bad", `Liquidity fell from $${fastFlag.before.toLocaleString()} to $${fastFlag.after.toLocaleString()} in a fast check`]] : []),
     ...(!fastFlag && fastCleared ? [["warn", `liquidity dipped from $${fastCleared.before.toLocaleString()} to $${fastCleared.after.toLocaleString()}, then came back to $${fastCleared.back_to.toLocaleString()}`]] : []),
-    ...(Number.isFinite(r.devHolds) ? [r.devHolds >= 5 ? ["warn", `developer still holds ${r.devHolds.toFixed(1)}% of the supply`] : ["ok", `developer holds ${r.devHolds < 0.1 ? "almost none" : `${r.devHolds.toFixed(1)}%`} of the supply`]] : []),
+    ...(Number.isFinite(r.devHolds) ? [r.devHolds >= 5 ? ["warn", `developer ${r.launchDex === "pumpswap" ? "controls" : "still holds"} ${r.devHolds.toFixed(1)}% of the supply`] : ["ok", `developer holds ${r.devHolds < 0.1 ? "almost none" : `${r.devHolds.toFixed(1)}%`} of the supply`]] : []),
     ...(r.launchDex === "pumpswap" ? [["warn", "rug risk: the creator owns the pool's money and can take it all out at any time"]] : []),
     ...(!flagged && watched ? [["ok", `nothing bad seen yet · Setae keeps watching until ${when(watchEnd)}`]] : []),
     ...(!flagged && !watched ? [["warn", "Setae isn't watching this one, so no live warnings"]] : []),
