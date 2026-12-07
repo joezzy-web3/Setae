@@ -8,7 +8,7 @@
 "usd_in": 100,
 "tokens_raw": 776101295180102,
 "unknown": 0,
-"no_route": 1
+"no_route": 2
 },
 {
 "strategy": "everything",
@@ -19,7 +19,7 @@
 "usd_in": 100,
 "tokens_raw": 61764675637618,
 "unknown": 0,
-"no_route": 1
+"no_route": 2
 },
 {
 "strategy": "everything",
@@ -30,7 +30,7 @@
 "usd_in": 100,
 "tokens_raw": 1244031498551914,
 "unknown": 0,
-"no_route": 1
+"no_route": 2
 },
 {
 "strategy": "everything",
@@ -41,7 +41,7 @@
 "usd_in": 100,
 "tokens_raw": 1313233005244,
 "unknown": 0,
-"no_route": 1
+"no_route": 2
 },
 {
 "strategy": "everything",
@@ -52,7 +52,7 @@
 "usd_in": 100,
 "tokens_raw": 7299,
 "unknown": 0,
-"no_route": 1
+"no_route": 2
 },
 {
 "strategy": "everything",
@@ -63,7 +63,7 @@
 "usd_in": 100,
 "tokens_raw": 77941804643,
 "unknown": 0,
-"no_route": 1
+"no_route": 2
 },
 {
 "strategy": "guarded",
@@ -74,7 +74,7 @@
 "usd_in": 100,
 "tokens_raw": 3888,
 "unknown": 0,
-"no_route": 1
+"no_route": 2
 },
 {
 "strategy": "everything",
@@ -85,7 +85,7 @@
 "usd_in": 100,
 "tokens_raw": 3888,
 "unknown": 0,
-"no_route": 1
+"no_route": 2
 },
 {
 "strategy": "everything",
@@ -96,7 +96,7 @@
 "usd_in": 100,
 "tokens_raw": 80074712204,
 "unknown": 0,
-"no_route": 1
+"no_route": 2
 },
 {
 "strategy": "everything",
@@ -107,7 +107,7 @@
 "usd_in": 100,
 "tokens_raw": 17812,
 "unknown": 0,
-"no_route": 1
+"no_route": 2
 },
 {
 "strategy": "guarded",
@@ -118,7 +118,7 @@
 "usd_in": 100,
 "tokens_raw": 172749281047948,
 "unknown": 0,
-"no_route": 1
+"no_route": 2
 },
 {
 "strategy": "careful",
@@ -129,7 +129,7 @@
 "usd_in": 100,
 "tokens_raw": 172749281047948,
 "unknown": 0,
-"no_route": 1
+"no_route": 2
 },
 {
 "strategy": "everything",
@@ -140,7 +140,7 @@
 "usd_in": 100,
 "tokens_raw": 172749281047948,
 "unknown": 0,
-"no_route": 1
+"no_route": 2
 },
 {
 "strategy": "everything",
@@ -8519,7 +8519,9 @@
 "score": 0.663559,
 "entry_at": 1796636286,
 "usd_in": 100,
-"tokens_raw": 2062182341726
+"tokens_raw": 2062182341726,
+"unknown": 0,
+"no_route": 1
 },
 {
 "strategy": "everything",
@@ -8529,17 +8531,6 @@
 "entry_at": 1796636286,
 "usd_in": 100,
 "tokens_raw": 2062182341726
-},
-{
-"strategy": "guarded",
-"mint": "1f3a2nWL27r56LubvJcw9amFLtH96h6RguV2bcTFg7x",
-"name": "AMC",
-"score": 0.722299,
-"entry_at": 1796636286,
-"usd_in": 100,
-"tokens_raw": 2347854761755,
-"unknown": 0,
-"no_route": 2
 },
 {
 "strategy": "everything",
