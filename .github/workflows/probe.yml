@@ -1,0 +1,21 @@
+name: probe
+on:
+  workflow_dispatch:
+    inputs:
+      mint:
+        description: token address
+        required: true
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - env:
+          COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }}
+          MINT: ${{ inputs.mint }}
+        run: python probe_holders.py "$MINT"
