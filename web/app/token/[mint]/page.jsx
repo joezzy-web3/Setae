@@ -66,7 +66,7 @@ function flagLine(x) {
 }
 const KINDS = { liquidity_pulled: "liquidity pulled", dev_sold: "developer sold", linked_sold: "developer-linked wallets sold" };
 
-function TheRead({ r, f, incs, fastFlag, fastCleared, watched, watchEnd }) {
+function TheRead({ r, f, incs, fastFlag, fastCleared, watched, watchedBefore, watchEnd }) {
   const flagged = incs.length > 0 || !!fastFlag;
   const b = r.realLaunch ? band(r.score) : null, rate = b?.actual;
   const close = r.realLaunch && r.score >= 0.5 && r.score < 0.7;
@@ -85,7 +85,8 @@ function TheRead({ r, f, incs, fastFlag, fastCleared, watched, watchEnd }) {
     ...(Number.isFinite(r.devHolds) ? [r.devHolds >= 5 ? ["warn", `developer ${r.launchDex === "pumpswap" ? "controls" : "still holds"} ${r.devHolds.toFixed(1)}% of the supply`] : ["ok", `developer holds ${r.devHolds < 0.1 ? "almost none" : `${r.devHolds.toFixed(1)}%`} of the supply`]] : []),
     ...(r.launchDex === "pumpswap" ? [["warn", "rug risk: the creator owns the pool's money and can take it all out at any time"]] : []),
     ...(!flagged && watched ? [["ok", `nothing bad seen yet · Setae keeps watching until ${when(watchEnd)}`]] : []),
-    ...(!flagged && !watched ? [["warn", "Setae isn't watching this one, so no live warnings"]] : []),
+    ...(!flagged && watchedBefore ? [["ok", "Setae watched it for its first 48 hours: nothing bad seen"]] : []),
+    ...(!flagged && !watched && !watchedBefore ? [["warn", "no live alerts: Setae only watches launches from its own hourly scan"]] : []),
   ];
   const mark = { bad: "✗", warn: "⚠", ok: "✓" };
   return (
@@ -161,7 +162,7 @@ export default async function Token({ params }) {
       <p className={`mt-6 max-w-3xl border-l-4 pl-3 text-sm ${watchLine[0] === "caution" ? "border-stamp text-ink" : "border-line text-quiet"}`}>
         <span className="label mr-2">Watcher</span>{watchLine[1]}
       </p>
-      <TheRead r={r} f={f} incs={incs} fastFlag={fastFlag} fastCleared={fastCleared} watched={!!(ws && now < watchEnd)} watchEnd={watchEnd} />
+      <TheRead r={r} f={f} incs={incs} fastFlag={fastFlag} fastCleared={fastCleared} watched={!!(ws && now < watchEnd)} watchedBefore={!!ws && now >= watchEnd} watchEnd={watchEnd} />
       {incs.length > 0 && (
         <section className="mt-10">
           <h2 className="text-2xl">Flagged by the watcher after the first 30 minutes</h2>
