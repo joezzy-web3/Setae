@@ -24,7 +24,7 @@ def money(v):
 
 _MKT = {}
 def market_line(mint):
-    """'Now: market cap · liquidity · $1 in the pool for every $N of value'. One CoinGecko call per token per run, so two
+    """'Now: market cap · liquidity · developer holding'. One CoinGecko call per token per run, so two
     alerts about the same token in one run always show the same numbers; empty if unavailable."""
     if mint not in _MKT: _MKT[mint] = _market_line(mint)
     return _MKT[mint]
@@ -38,9 +38,13 @@ def _market_line(mint):
         n = lambda x: float(x) if x not in (None, "") else None
         val, liq = n(a.get("market_cap_usd")) or n(a.get("fdv_usd")), n(a.get("total_reserve_in_usd"))
         if not val or liq is None: return ""
-        ratio = (f" · $1 in the pool for every ${max(1, round(val / liq)):,} of value" if liq >= 100
-                 else " · almost nothing left in the pool to sell into")
-        return f"Now: market cap {money(val)} · liquidity {money(liq)}{ratio}"
+        empty = " · almost nothing left in the pool to sell into" if liq < 100 else ""
+        dev = ""
+        st2, d2 = get(f"/onchain/networks/solana/tokens/{mint}/info")
+        if st2 == 200:
+            h = ((d2.get("data") or {}).get("attributes") or {}).get("developer_holding_percentage")
+            if h not in (None, ""): dev = f" · developer holds {float(h):.1f}%"
+        return f"Now: market cap {money(val)} · liquidity {money(liq)}{empty}{dev}"
     except Exception:
         return ""
 

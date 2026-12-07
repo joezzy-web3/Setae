@@ -84,7 +84,8 @@ export async function readLaunch(mint) {
   const dev = attrs.developer_address || null;
   const features = compute(t0, tw.trades, dev);
   features.dev_prior = devPrior(await devRegistry(), dev, t0);
-  const out = { ...base, symbol: attrs.symbol ? clean(attrs.symbol) : null, dev, features, tradesComplete: tw.complete, realLaunch: !!features.real_launch,
+  const devHolds = attrs.developer_holding_percentage == null || attrs.developer_holding_percentage === "" ? null : Number(attrs.developer_holding_percentage);
+  const out = { ...base, symbol: attrs.symbol ? clean(attrs.symbol) : null, dev, devHolds, features, tradesComplete: tw.complete, realLaunch: !!features.real_launch,
     percentiles: Object.fromEntries(F.map((k) => [k, percentile(k, features[k])])) };
   if (out.realLaunch) {
     const p = score(model, features), pv = volumeScore(model, features.vol_usd);

@@ -82,6 +82,7 @@ function TheRead({ r, f, incs, fastFlag, fastCleared, watched, watchEnd }) {
     ...incs.map((x) => ["bad", flagLine(x)]),
     ...(fastFlag ? [["bad", `Liquidity fell from $${fastFlag.before.toLocaleString()} to $${fastFlag.after.toLocaleString()} in a fast check`]] : []),
     ...(!fastFlag && fastCleared ? [["warn", `liquidity dipped from $${fastCleared.before.toLocaleString()} to $${fastCleared.after.toLocaleString()}, then came back to $${fastCleared.back_to.toLocaleString()}`]] : []),
+    ...(Number.isFinite(r.devHolds) ? [r.devHolds >= 5 ? ["warn", `developer still holds ${r.devHolds.toFixed(1)}% of the supply`] : ["ok", `developer holds ${r.devHolds < 0.1 ? "almost none" : `${r.devHolds.toFixed(1)}%`} of the supply`]] : []),
     ...(r.launchDex === "pumpswap" ? [["warn", "rug risk: the creator owns the pool's money and can take it all out at any time"]] : []),
     ...(!flagged && watched ? [["ok", `nothing bad seen yet · Setae keeps watching until ${when(watchEnd)}`]] : []),
     ...(!flagged && !watched ? [["warn", "Setae isn't watching this one, so no live warnings"]] : []),
@@ -155,8 +156,7 @@ export default async function Token({ params }) {
       {head}
       {mkt?.value > 0 && mkt?.liq != null && (
         <p className="num mt-4 text-sm"><span className="label mr-2">Now</span>{mkt.diluted ? "value (fully diluted)" : "market cap"} {money(mkt.value)} · liquidity {money(mkt.liq)}
-          {mkt.liq >= 100 ? <> · <span className="text-ink">$1 in the pool for every ${Math.max(1, Math.round(mkt.value / mkt.liq)).toLocaleString()} of value</span></>
-            : <> · <span className="text-stamp">almost nothing left in the pool to sell into</span></>}</p>
+          {mkt.liq < 100 ? <> · <span className="text-stamp">almost nothing left in the pool to sell into</span></> : null}</p>
       )}
       <p className={`mt-6 max-w-3xl border-l-4 pl-3 text-sm ${watchLine[0] === "caution" ? "border-stamp text-ink" : "border-line text-quiet"}`}>
         <span className="label mr-2">Watcher</span>{watchLine[1]}
