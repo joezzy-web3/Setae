@@ -157,8 +157,11 @@ def scorecard(now):
              f"Called <b>likely still trading</b>: {len(up)} · {hu} were ({p(hu, len(up))})",
              f"Called <b>likely quiet</b>: {len(dn)} · {hd} went quiet ({p(hd, len(dn))})",
              f"Called <b>a close call</b>: {len(mid)} · {hm} kept trading ({p(hm, len(mid))})", ""]
-    if am is not None and av is not None:
+    alive = sum(y for _, y in rows)
+    if am is not None and av is not None and alive >= 5 and len(rows) - alive >= 5:
         lines += [f"Ranking (AUC): model {am:.2f} · volume alone {av:.2f} · 0.50 is a coin flip", ""]
+    else:   # AUC from one or two survivors only says where those few ranked
+        lines += [f"{alive} of {len(rows)} kept trading: too few survivors to rank the calls yet.", ""]
     if all(time.gmtime(r["t0"]).tm_mday == 5 and time.gmtime(r["t0"]).tm_mon == 12 for r, _ in rows):
         lines += ["5 Dec was the warm-up day; the official test counts from 6 Dec.", ""]
     lines += [f'<a href="{SITE}/forward">Every call, hits and misses</a>']

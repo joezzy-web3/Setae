@@ -14,6 +14,10 @@ const acct = (a) => `https://explorer.solana.com/address/${a}?cluster=devnet`;
 const PADS = { "pump-fun": "pump.fun", pumpswap: "PumpSwap", "meteora-dbc": "Meteora DBC", "meteora-damm-v2": "Meteora DAMM v2",
   "bags-fm": "Bags", "raydium-launchlab": "Raydium LaunchLab", raydium: "Raydium", stonkfun: "stonk.fun" };
 
+// AUC needs launches on both sides; from one or two survivors it only says where those few ranked.
+const alive = (c) => Math.round(c.base_rate * c.graded);
+const canRank = (c) => alive(c) >= 5 && c.graded - alive(c) >= 5;
+
 export default async function Forward() {
   const [{ calibration: cal, rows, launches }, sha] = await Promise.all([forwardData(), headSha()]);
   const total = rows.reduce((s, r) => s + r.scored, 0);
@@ -41,8 +45,17 @@ export default async function Forward() {
           <p className="label">Graded so far</p>
           {cal && cal.auc_model !== undefined ? (
             <>
-              <p className="mt-2 font-display text-4xl">{cal.auc_model.toFixed(2)} <span className="text-quiet">vs volume</span> {cal.auc_volume.toFixed(2)}</p>
-              <p className="num mt-2 text-sm text-quiet">{cal.graded} graded · lift {cal.lift >= 0 ? "+" : ""}{cal.lift} ({cal.lift_95[0]} to {cal.lift_95[1]}) · base rate {Math.round(cal.base_rate * 100)}%</p>
+              {canRank(cal) ? (
+                <>
+                  <p className="mt-2 font-display text-4xl">{cal.auc_model.toFixed(2)} <span className="text-quiet">vs volume</span> {cal.auc_volume.toFixed(2)}</p>
+                  <p className="num mt-2 text-sm text-quiet">{cal.graded} graded · lift {cal.lift >= 0 ? "+" : ""}{cal.lift} ({cal.lift_95[0]} to {cal.lift_95[1]}) · base rate {Math.round(cal.base_rate * 100)}%</p>
+                </>
+              ) : (
+                <>
+                  <p className="mt-2 font-display text-4xl">{alive(cal)} <span className="text-quiet">of</span> {cal.graded} <span className="text-quiet">kept trading</span></p>
+                  <p className="mt-2 text-sm text-quiet">Too few survivors to rank the calls yet. The ranking score (AUC) shows from 5.</p>
+                </>
+              )}
               <table className="num mt-4 w-full text-sm">
                 <thead><tr className="text-left text-quiet"><th className="font-normal">Model said</th><th className="text-right font-normal">Actually traded day 2</th><th className="text-right font-normal">Launches</th></tr></thead>
                 <tbody>{cal.buckets.map((b) => <tr key={b.bucket} className="border-t border-dashed border-line"><td className="py-1">{b.bucket}</td><td className="text-right">{Math.round(b.actual * 100)}%</td><td className="text-right">{b.n}</td></tr>)}</tbody>
