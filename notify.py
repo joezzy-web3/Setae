@@ -58,8 +58,11 @@ def hours(h):
     if h < 1: return f"{round(h * 60)} minutes"
     return "1 hour" if round(h, 1) == 1 else f"{h:.1f} hours".replace(".0 hours", " hours")
 
+short = lambda m: f"{m[:4]}…{m[-4:]}"
+
 def title(kind, f):
-    t, when = f.get("token", "?"), f"{hours(f['hours_after_launch'])} after launch"
+    t = f"{f.get('token', '?')} ({short(f['mint'])})" if f.get("mint") else f.get("token", "?")   # many tokens share a name
+    when = f"{hours(f['hours_after_launch'])} after launch"
     if kind == "liquidity_pulled":
         return f"{t}: {f['liquidity_removed']} pulled, {f['share_of_pool_liquidity_removed']} of the pool, {when}"
     if kind == "dev_sold":
@@ -94,14 +97,14 @@ def fast_items(now):
         fl = s.get("flag") or s.get("cleared")
         if not fl: continue
         drop = 1 - fl["after"] / fl["before"] if fl["before"] else 1
-        text = (f"⚡ <b>{esc(nm.get(m) or m[:6])}: liquidity down {drop:.0%} in minutes, ${fl['before']:,} to ${fl['after']:,}</b>\n\n"
+        text = (f"⚡ <b>{esc(nm.get(m) or "?")} ({short(m)}): liquidity down {drop:.0%} in minutes, ${fl['before']:,} to ${fl['after']:,}</b>\n\n"
                 f"A sharp drop in pool liquidity. The full watcher confirms within the hour.\n\n"
                 f'<a href="{SITE}/token/{m}">Setae read</a>')
         yield f"{m}:fast", fl["at"], text
     for m, s in st.items():
         c = s.get("cleared")
         if not c: continue
-        text = (f"✅ <b>{esc(nm.get(m) or m[:6])}: liquidity back to ${c['back_to']:,}</b>\n\nThe earlier drop (${c['before']:,} to ${c['after']:,}) "
+        text = (f"✅ <b>{esc(nm.get(m) or "?")} ({short(m)}): liquidity back to ${c['back_to']:,}</b>\n\nThe earlier drop (${c['before']:,} to ${c['after']:,}) "
                 f"came back, so the flag is cleared. Often a pool moving to a new venue.\n\n"
                 f'<a href="{SITE}/token/{m}">Setae read</a>')
         yield f"{m}:cleared:{c['at']}", c["cleared_at"], text
