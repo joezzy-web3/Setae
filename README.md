@@ -182,7 +182,7 @@ node sas/verify_root.mjs 2026-12-06      # read the attestation back from Solana
 
 ## The watcher
 
-Every scored launch is watched from minute 30 to hour 48 (`watch.py`): every hour for the first 12 hours, when most pulls happen, then every 3 hours, and every 12 hours for launches with under $500 of pullable liquidity, plus a last check at hour 48. That schedule keeps the API budget for the whole hackathon and judging; the fast lane covers high-scoring launches in between. Rules are frozen in [`data/watch/rules.json`](data/watch/rules.json):
+Every scored launch is watched from minute 30 to hour 48 (`watch.py`): every hour for the first 12 hours, when most pulls happen, then every 3 hours, and every 12 hours for launches with under $500 of pullable liquidity, plus a last check at hour 48. From 15 December (judging), it eases to hourly for the first 6 hours, then every 6 hours, and the fast lane to hourly, so the API budget lasts past the 22 December results; the fast lane covers high-scoring launches in between. Rules are frozen in [`data/watch/rules.json`](data/watch/rules.json):
 
 | Incident | Rule |
 |---|---|

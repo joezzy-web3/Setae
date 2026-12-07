@@ -45,8 +45,12 @@ def wants_it(s, r, flagged):
         return r["scored_at"] >= R.get("careful_from", 1e12) and r.get("launch_dex") not in R.get("careful_skip_launch_dex", [])
     return True
 
+JUDGING_FROM = 1797292800   # 2026-12-15 00:00 UTC: judging mode, lighter schedule so the API budget lasts past the 22 Dec results
+
 def main():
     now = int(time.time())
+    if now >= JUDGING_FROM and now - load(SUMMARY, {}).get("updated", 0) < 3300:
+        print("fast: judging mode, runs hourly; skipped"); return
     scores = {}
     for f in sorted(glob.glob("data/forward/scores/*.jsonl"))[-3:]:
         for r in jl(f): scores[r["mint"]] = r

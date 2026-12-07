@@ -243,12 +243,14 @@ def main():
         state.setdefault(m, {"t0": r["t0"], "score": r["score"], "dev": dev.get(m), "dev_usd": 0.0, "dev_n": 0,
             "sell_usd": 0.0, "removed_usd": 0.0, "removals": 0, "removed_by_dev": False, "reserve": 0.0,
             "partial_hours": 0, "incidents": [], "desired": None, "onchain": None, "chain_log": []})
+    judging = now >= 1797292800   # 2026-12-15 00:00 UTC: judging mode (see fast.py JUDGING_FROM)
     def due(m):
         # Hourly for the first 12 hours, when most pulls happen; every 3 hours after that, every 12 for launches with under
         # $500 of pullable liquidity; always once more at the end of the 48 hours. Keeps the API budget for the whole hackathon.
         st = state[m]; end = st["t0"] + R["watch_hours"] * 3600; last = st.get("last_checked", 0)
         if last >= min(now, end): return False
-        age = now - st["t0"]; every = 3600 if age < 12 * 3600 else (12 * 3600 if st.get("last_checked") and st.get("reserve", 0) < 500 else 3 * 3600)
+        age = now - st["t0"]; low = st.get("last_checked") and st.get("reserve", 0) < 500
+        every = (3600 if age < 6 * 3600 else (12 if low else 6) * 3600) if judging else (3600 if age < 12 * 3600 else (12 if low else 3) * 3600)
         return now - last >= every - 600 or now >= end
     todo = sorted((m for m in act if due(m)), key=lambda m: state[m].get("last_checked", 0))   # stalest first
     with ThreadPoolExecutor(6) as ex: res = dict(zip(todo, ex.map(lambda m: check(m, state[m], now), todo)))
