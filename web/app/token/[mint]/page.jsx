@@ -74,9 +74,9 @@ function TheRead({ r, f, incs, fastFlag, fastCleared, watched, watchEnd }) {
     ...(incs.length ? [["bad", `Watcher flag: ${[...new Set(incs.map((x) => KINDS[x.kind] || x.kind))].join(", ")}`]] : []),
     ...(fastFlag ? [["bad", `Liquidity fell from $${fastFlag.before.toLocaleString()} to $${fastFlag.after.toLocaleString()} in a fast check`]] : []),
     ...(!fastFlag && fastCleared ? [["warn", `liquidity dipped from $${fastCleared.before.toLocaleString()} to $${fastCleared.after.toLocaleString()}, then came back to $${fastCleared.back_to.toLocaleString()}`]] : []),
-    ...(r.launchDex === "pumpswap" ? [["warn", "the creator funded the pool and can pull all of its liquidity"]] : []),
-    ...(!flagged && watched ? [["ok", `no watcher flags so far · watching until ${when(watchEnd)}`]] : []),
-    ...(!flagged && !watched ? [["warn", "not on Setae's watch, so no live flags"]] : []),
+    ...(r.launchDex === "pumpswap" ? [["warn", "rug risk: the creator owns the pool's money and can take it all out at any time"]] : []),
+    ...(!flagged && watched ? [["ok", `nothing bad seen yet · Setae keeps watching until ${when(watchEnd)}`]] : []),
+    ...(!flagged && !watched ? [["warn", "Setae isn't watching this one, so no live warnings"]] : []),
   ];
   const mark = { bad: "✗", warn: "⚠", ok: "✓" };
   return (
@@ -93,7 +93,7 @@ function TheRead({ r, f, incs, fastFlag, fastCleared, watched, watchEnd }) {
           {hurt.length > 0 && <div><dt className="inline font-semibold text-stamp">Hurting: </dt><dd className="inline">{hurt.join(" · ")}</dd></div>}
         </dl>
       )}
-      <p className="mt-4 text-sm"><span className="font-semibold">The score can&apos;t see: </span></p>
+      <p className="mt-4 text-sm"><span className="font-semibold">Also check: </span></p>
       <ul className="mt-1 space-y-1 text-sm">{cant.map(([k, t]) => <li key={t} className={k === "bad" ? "text-stamp" : k === "warn" ? "text-ink" : "text-quiet"}>{mark[k]} {t}</li>)}</ul>
       <p className="mt-4 text-xs text-quiet">We predict trading activity, not price.</p>
     </section>
