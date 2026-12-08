@@ -55,3 +55,8 @@ export async function forwardRecord(mint) {
   }
   return null;
 }
+
+// Live day-2 rates by launchpad group and score band (complete reads), from the hourly calibration.
+export async function liveRates() {
+  return (await get("calibration.json"))?.live_rates || null;
+}

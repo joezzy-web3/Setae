@@ -144,6 +144,15 @@ def calibration():
     out["by_launchpad"] = sorted(({"launchpad": k, "n": len(v), "still_trading": round(sum(grades[x["mint"]] for x in v) / len(v), 3),
                                    "mean_score": round(sum(x["score"] for x in v) / len(v), 3)}
                                   for k, v in by.items() if len(v) >= 10), key=lambda d: -d["n"])
+    # Live day-2 rate by launchpad group and score band, complete reads only (what each launch page shows beside the study's rate).
+    live = {}
+    for r in rows:
+        if not r.get("trades_complete", True): continue
+        v = r.get("launch_dex") if r.get("launch_dex") in ("pump-fun", "pumpswap") else "other"
+        b = "60+" if r["score"] >= 0.6 else "40-60" if r["score"] >= 0.4 else "0-40"
+        for key in (f"{v}|{b}", f"all|{b}"):
+            c = live.setdefault(key, {"n": 0, "alive": 0}); c["n"] += 1; c["alive"] += grades[r["mint"]]
+    out["live_rates"] = live
     json.dump(out, open(CALIB, "w"), indent=1)
     print(f"calibration: {len(rows)} graded" + (f" | model {out['auc_model']} vs volume {out['auc_volume']}" if "auc_model" in out else ""))
 

@@ -1,5 +1,5 @@
 {
- "updated_at": 1796727780,
+ "updated_at": 1796731243,
  "graded": 783,
  "model": "prereg-795771c",
  "outcome": "alive_24h_strict: >= 10 trades from >= 5 wallets during day 2",
@@ -75,5 +75,55 @@
    "still_trading": 0.0,
    "mean_score": 0.42
   }
- ]
+ ],
+ "live_rates": {
+  "pump-fun|0-40": {
+   "n": 197,
+   "alive": 2
+  },
+  "all|0-40": {
+   "n": 370,
+   "alive": 3
+  },
+  "pumpswap|60+": {
+   "n": 80,
+   "alive": 0
+  },
+  "all|60+": {
+   "n": 164,
+   "alive": 12
+  },
+  "other|60+": {
+   "n": 63,
+   "alive": 2
+  },
+  "other|40-60": {
+   "n": 133,
+   "alive": 2
+  },
+  "all|40-60": {
+   "n": 221,
+   "alive": 5
+  },
+  "pump-fun|60+": {
+   "n": 21,
+   "alive": 10
+  },
+  "pumpswap|40-60": {
+   "n": 74,
+   "alive": 1
+  },
+  "other|0-40": {
+   "n": 119,
+   "alive": 1
+  },
+  "pump-fun|40-60": {
+   "n": 14,
+   "alive": 2
+  },
+  "pumpswap|0-40": {
+   "n": 54,
+   "alive": 0
+  }
+ }
 }
