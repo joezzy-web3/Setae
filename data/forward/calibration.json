@@ -1,73 +1,73 @@
 {
- "updated_at": 1796700096,
- "graded": 559,
+ "updated_at": 1796704303,
+ "graded": 591,
  "model": "prereg-795771c",
  "outcome": "alive_24h_strict: >= 10 trades from >= 5 wallets during day 2",
  "source": "Data by Coingecko API",
  "base_rate": 0.029,
- "auc_model": 0.705,
- "auc_volume": 0.652,
- "lift": 0.053,
+ "auc_model": 0.718,
+ "auc_volume": 0.655,
+ "lift": 0.063,
  "lift_95": [
-  -0.096,
-  0.192
+  -0.084,
+  0.201
  ],
  "buckets": [
   {
    "bucket": "0-20%",
-   "n": 164,
+   "n": 176,
    "predicted": 0.1,
-   "actual": 0.012
+   "actual": 0.011
   },
   {
    "bucket": "20-40%",
-   "n": 103,
+   "n": 108,
    "predicted": 0.319,
    "actual": 0.019
   },
   {
    "bucket": "40-60%",
-   "n": 160,
+   "n": 169,
    "predicted": 0.497,
-   "actual": 0.019
+   "actual": 0.018
   },
   {
    "bucket": "60-80%",
-   "n": 108,
-   "predicted": 0.683,
-   "actual": 0.065
+   "n": 113,
+   "predicted": 0.684,
+   "actual": 0.071
   },
   {
    "bucket": "80-100%",
-   "n": 24,
-   "predicted": 0.863,
-   "actual": 0.083
+   "n": 25,
+   "predicted": 0.862,
+   "actual": 0.08
   }
  ],
  "by_launchpad": [
   {
    "launchpad": "pump-fun",
-   "n": 171,
-   "still_trading": 0.064,
-   "mean_score": 0.182
+   "n": 182,
+   "still_trading": 0.066,
+   "mean_score": 0.183
   },
   {
    "launchpad": "pumpswap",
-   "n": 153,
-   "still_trading": 0.007,
-   "mean_score": 0.568
+   "n": 162,
+   "still_trading": 0.006,
+   "mean_score": 0.564
   },
   {
    "launchpad": "meteora-dbc",
-   "n": 118,
+   "n": 127,
    "still_trading": 0.0,
-   "mean_score": 0.443
+   "mean_score": 0.437
   },
   {
    "launchpad": "meteora-damm-v2",
-   "n": 105,
-   "still_trading": 0.01,
-   "mean_score": 0.455
+   "n": 107,
+   "still_trading": 0.009,
+   "mean_score": 0.461
   }
  ]
 }
