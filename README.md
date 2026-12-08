@@ -11,7 +11,15 @@
 > **Judges: 3 minutes, no wallet, no install.**
 > 1. Open the **[study](https://setae.vercel.app/study)**. Of 11 popular launch signals, 2 held up on every outcome; trade count and wallet count were coin flips; the mint/freeze authority check was never even set on 1,197 launches.
 > 2. Open the **[launch read for CLAUDIA](https://setae.vercel.app/token/6N1Rj5Bhrv7NRuGGma8icdbgXrd8F9Tn5CVKHrrvxBcW)**. A strong first 30 minutes (model score 88%), then 1.4 hours after launch the developer pulled **all $28,957 of liquidity in one transaction**. The watcher's flag sits above the score, with its alert on Solana.
-> 3. Ask the guard the same question a trading bot would: `curl https://setae.vercel.app/api/guard/6N1Rj5Bhrv7NRuGGma8icdbgXrd8F9Tn5CVKHrrvxBcW` → `"verdict": "block"`, with the reason and the Solana alert address.
+> 3. Ask the guard the same question a trading bot would, then check its answer on Solana without trusting this site:
+>    ```bash
+>    curl -s https://setae.vercel.app/api/guard/6N1Rj5Bhrv7NRuGGma8icdbgXrd8F9Tn5CVKHrrvxBcW
+>    # "verdict": "block"
+>    # "reasons": ["Flagged: liquidity pulled. ... A total of $28,957, representing 100% of the pool liquidity,
+>    #              was removed in 1 transaction by the developer.", ...]
+>    node sas/read_alert.mjs 6N1Rj5Bhrv7NRuGGma8icdbgXrd8F9Tn5CVKHrrvxBcW   # reads the alert from Solana by the mint alone
+>    ```
+>    Alerts close after 7 days so the chain only holds live warnings; the [issuing transaction](https://explorer.solana.com/tx/x5PaoL7kNwbGj3HBZ1ZUdwuhWgArDzMDnwtfDCiGgyho8yzyovktYsxrpSJWpVbZ2tY3cnYWsuJYiAMVf9gALES?cluster=devnet) stays on chain for good.
 > 4. Open the **[forward test](https://setae.vercel.app/forward)**: every score of the day is hashed into one Merkle root and attested on Solana devnet before any of those launches reaches day 2. Anyone can recompute it (`python forward.py verify <date>`) and read it back from the chain (`node sas/verify_root.mjs <date>`).
 
 ## In plain words
@@ -163,6 +171,7 @@ The model is read as a **score**, not a probability. On the fresh test, launches
 - **Volume scores 0.64 on the study page and 0.74 in the fresh test** because they are different samples: the study figure is volume alone on the newest of the 1,197 dev launches (10–15 days old at collection, held out from learning), the fresh figure is the 1,232 launches collected after the freeze. Both use the same trades-only day-2 outcome and the same measure (AUC). The pass rule compares model and volume on the same launches, so a sample where volume does better raises the bar the model had to clear.
 - **The fresh test uses the trades-only outcome**, the definition the model was chosen on and the report card's Day 2 column. The dollar rule was not used on the fresh set because CoinGecko's hourly candles reach back about 41 days; the pre-registration says so before the data existed.
 - **Dead launches are in the sample.** Launches were listed by pool age and most had died: about half were not traded on day 2 and three in four were not traded on day 8, in both the dev and fresh sets. Only launches with 20 trades from 10 wallets in their first 30 minutes count, the population the model is meant for.
+- **The forward test checks the study's percentages, not just its ranking.** In the first graded live launches (5–6 December), fewer kept trading on day 2 than in the study, at every score; higher scores still kept trading more often. The model stays frozen, and every launch page shows the live rate for its own launchpad and score beside the study's, so a trader sees both. Live numbers update hourly on the [forward page](https://setae.vercel.app/forward).
 - **The dev result (+0.136) is optimistic**, since it is the best of eight candidates; the fresh test (+0.101) is the number to quote.
 
 ## The forward test
@@ -172,6 +181,8 @@ Every hour (`forward.py score`): the newest pools on pump.fun, PumpSwap and Mete
 Every day (first run after 00:00 UTC): `forward.py root` builds the Merkle root of the day's scores (leaf v2 commits the mint, launch time, venue, score, volume score, scoring time, completeness, model, model file and a hash of the features), and `sas/daily_root.mjs` attests it. It reads the chain first, so a retried run never creates a second record.
 
 Grading (`forward.py grade`): when a launch's day 2 ends, the same activity rule as the study grades it; `calibration.json` and the [forward page](https://setae.vercel.app/forward) show model AUC against volume and the observed rate per score band, misses included.
+
+**Pre-registration 2: the launchpad at the same score** ([prereg_venue.md](prereg_venue.md), committed 8 December before any 7 December launch was graded). In the first graded launches, pump.fun launches scored 60% or more kept trading on day 2 10 of 21 times; PumpSwap launches at the same scores, 0 of 80. That split was found after looking, so it is tested on launches from 7 to 12 December only, with pass rules fixed in advance: `python3 study/venue_check.py`. What comes next either way is in the [v2 plan](docs/v2_plan.md).
 
 **Verify a day yourself.** On the [forward page](https://setae.vercel.app/forward#check), *Verify in my browser* downloads the day's scores from GitHub, rebuilds the root in the visitor's browser (`web/lib/rootcheck.mjs`, byte-for-byte the same leaves as `forward.py`), and reads the attestation from Solana devnet (`web/lib/chainroot.mjs`); Setae's server is not involved. A *Try tampering* button moves one launch's start time by a minute and shows the root change. From the command line:
 
@@ -247,7 +258,7 @@ curl -s https://setae.vercel.app/api/mcp -H 'content-type: application/json' \
 | `fast.py` | Fast lane and the three paper-trading bots | `python fast.py` |
 | `cg.py`, `tp_features.py`, `frozen_model.py` | Shared CoinGecko client, signal code and the frozen model loader | imported |
 | `video_data.py` | 1-minute candles saved for the demo video | `python video_data.py <mint>` |
-| `sas/` | Solana Attestation Service scripts: schema setup, daily roots, alerts, read-back | `node sas/verify_root.mjs <date>` |
+| `sas/` | Solana Attestation Service scripts: schema setup, daily roots, alerts, read-back | `node sas/verify_root.mjs <date>`, `node sas/read_alert.mjs <mint>` |
 | `web/` | The Next.js site, guard API and MCP server | `cd web && npm run dev` |
 | `study/` | The research pipeline, in run order | [`study/README.md`](study/README.md) |
 | `data/` | Everything the system produced: study results, daily scores and roots, incidents, bots | committed by the workflows |
