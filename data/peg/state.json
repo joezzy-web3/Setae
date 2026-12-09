@@ -328,8 +328,8 @@
     "action": "issued",
     "at": 1796835490,
     "attestation": "43V8qRk9nP2FX7sPaqjcJ6jJp4yefJLJP5CrJHAGoE89",
-    "tx": "2BN2hq2z5aJeBix7XRn8yzw8KY1e6rmh8RfKH6JUh7wSofSPTyGxrn7qg1bvpQruTvRVqDWNNS8Gs9cGEc31ynu",
-    "reason": "price_drift"
+    "reason": "price_drift",
+    "tx": "2BN2hq2z5aJeBix7XRn8yzw8KY1e6rmh8RfKH6JUh7wSofSPTyGxrn7qg1bvpQruTvRVqDWNNS8Gs9cGEc31ynu"
    }
   ],
   "desired": {
@@ -345,12 +345,12 @@
    "price_drift"
   ],
   "onchain": {
+   "at": 1796835490,
    "attestation": "43V8qRk9nP2FX7sPaqjcJ6jJp4yefJLJP5CrJHAGoE89",
+   "expiry": 1797440130,
    "reason": "price_drift",
    "report_hash": "1fde5159d498d9fb22d43d65d8c87203f541028db862acdd54db542fcba612f2",
-   "expiry": 1797440130,
-   "tx": "2BN2hq2z5aJeBix7XRn8yzw8KY1e6rmh8RfKH6JUh7wSofSPTyGxrn7qg1bvpQruTvRVqDWNNS8Gs9cGEc31ynu",
-   "at": 1796835490
+   "tx": "2BN2hq2z5aJeBix7XRn8yzw8KY1e6rmh8RfKH6JUh7wSofSPTyGxrn7qg1bvpQruTvRVqDWNNS8Gs9cGEc31ynu"
   }
  },
  "XsbEhLAtcf6HdfpFZ5xEMdqW8nfAvcsP5bdudRLJzJp": {
@@ -370,13 +370,7 @@
   "onchain": null
  },
  "Xsf9mBktVB9BSU5kf4nHxPq5hCBJ2j2ui3ecFGxPRGc": {
-  "active": {
-   "price_drift": {
-    "clear": 2,
-    "report_hash": "73ce34768b4a82eb0a4b36e35b012eed16ed7f903e538b068dc48f9c4a88b200",
-    "since": 1796826597
-   }
-  },
+  "active": {},
   "asset": "gamestop-xstock",
   "chain_log": [
    {
@@ -398,26 +392,20 @@
     "attestation": "FfKLuqgupLmosFJhMRjv5rUJsZJzQf1QUpjdH453GMwz",
     "reason": "price_drift",
     "tx": "3KRRtGrE5BdStQRfrpCbvZh4WdFY76euWVQG2v4TKQXX8NGBJtpXA48Q8JNfi21kbSGsgWuSYkEccYJyiDBhaQ7F"
+   },
+   {
+    "action": "closed",
+    "at": 1796839988,
+    "attestation": "FfKLuqgupLmosFJhMRjv5rUJsZJzQf1QUpjdH453GMwz",
+    "tx": "GEj6XAR2Q2CVUwMQSuXzn2ZTPsWEJ74Hb6E7gZkohzjo3tCzSVt4ptHBf88gE1o3jdmuiUW5FGyRoPJBEoUsqbQ"
    }
   ],
-  "desired": {
-   "expiry": 1797431397,
-   "reason": "price_drift",
-   "report_hash": "73ce34768b4a82eb0a4b36e35b012eed16ed7f903e538b068dc48f9c4a88b200",
-   "status": "alert"
-  },
+  "desired": null,
   "incidents": [
    "price_drift",
    "price_drift"
   ],
-  "onchain": {
-   "at": 1796826762,
-   "attestation": "FfKLuqgupLmosFJhMRjv5rUJsZJzQf1QUpjdH453GMwz",
-   "expiry": 1797431397,
-   "reason": "price_drift",
-   "report_hash": "73ce34768b4a82eb0a4b36e35b012eed16ed7f903e538b068dc48f9c4a88b200",
-   "tx": "3KRRtGrE5BdStQRfrpCbvZh4WdFY76euWVQG2v4TKQXX8NGBJtpXA48Q8JNfi21kbSGsgWuSYkEccYJyiDBhaQ7F"
-  }
+  "onchain": null
  },
  "XsgSaSvNSqLTtFuyWPBhK9196Xb9Bbdyjj4fH3cPJGo": {
   "active": {},
