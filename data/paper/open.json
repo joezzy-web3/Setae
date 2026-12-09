@@ -8,7 +8,7 @@
 "usd_in": 100,
 "tokens_raw": 480962346503004,
 "unknown": 0,
-"no_route": 1
+"no_route": 2
 },
 {
 "strategy": "everything",
@@ -19,7 +19,7 @@
 "usd_in": 100,
 "tokens_raw": 781144540805768,
 "unknown": 0,
-"no_route": 1
+"no_route": 2
 },
 {
 "strategy": "everything",
@@ -30,7 +30,7 @@
 "usd_in": 100,
 "tokens_raw": 756987685966871,
 "unknown": 0,
-"no_route": 1
+"no_route": 2
 },
 {
 "strategy": "everything",
@@ -41,7 +41,7 @@
 "usd_in": 100,
 "tokens_raw": 6820,
 "unknown": 0,
-"no_route": 1
+"no_route": 2
 },
 {
 "strategy": "everything",
@@ -52,7 +52,7 @@
 "usd_in": 100,
 "tokens_raw": 3790,
 "unknown": 0,
-"no_route": 1
+"no_route": 2
 },
 {
 "strategy": "everything",
@@ -63,7 +63,7 @@
 "usd_in": 100,
 "tokens_raw": 6,
 "unknown": 0,
-"no_route": 1
+"no_route": 2
 },
 {
 "strategy": "everything",
@@ -74,7 +74,7 @@
 "usd_in": 100,
 "tokens_raw": 329782389401,
 "unknown": 0,
-"no_route": 1
+"no_route": 2
 },
 {
 "strategy": "everything",
@@ -85,7 +85,7 @@
 "usd_in": 100,
 "tokens_raw": 422515513815,
 "unknown": 0,
-"no_route": 1
+"no_route": 2
 },
 {
 "strategy": "everything",
@@ -7000,17 +7000,6 @@
 "tokens_raw": 1790133889555785
 },
 {
-"strategy": "guarded",
-"mint": "LSMMa2dvH5gLySNjUmFv5j6uCEsELJmqHB1imvQ2sxQ",
-"name": "NVDAx",
-"score": 0.682036,
-"entry_at": 1796818566,
-"usd_in": 100,
-"tokens_raw": 3868025840441,
-"unknown": 0,
-"no_route": 2
-},
-{
 "strategy": "everything",
 "mint": "LSMMa2dvH5gLySNjUmFv5j6uCEsELJmqHB1imvQ2sxQ",
 "name": "NVDAx",
@@ -7641,15 +7630,6 @@
 "tokens_raw": 53161198022318
 },
 {
-"strategy": "guarded",
-"mint": "4xaQ37FoYKRZbrFSB9tqqfE1eG2PgaoyKm3PPMYSJtZu",
-"name": "\u6881\u6770\u8d22",
-"score": 0.748189,
-"entry_at": 1796826983,
-"usd_in": 100,
-"tokens_raw": 1575597777612
-},
-{
 "strategy": "everything",
 "mint": "4xaQ37FoYKRZbrFSB9tqqfE1eG2PgaoyKm3PPMYSJtZu",
 "name": "\u6881\u6770\u8d22",
@@ -7683,7 +7663,9 @@
 "score": 0.773912,
 "entry_at": 1796826983,
 "usd_in": 100,
-"tokens_raw": 1793312668757
+"tokens_raw": 1793312668757,
+"unknown": 0,
+"no_route": 1
 },
 {
 "strategy": "everything",
