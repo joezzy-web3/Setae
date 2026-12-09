@@ -181,7 +181,7 @@ def check(mint, st, now):
                 k = ekey({**a, "kind": "remove"})
                 if since <= ts(a["block_timestamp"]) < until and k not in seen:
                     fresh.append([ts(a["block_timestamp"]), k])
-                    out["removed"].append({"usd": usd(a), "by": a.get("tx_from_address"), "tx": a.get("tx_hash")})
+                    out["removed"].append({"usd": usd(a), "by": a.get("tx_from_address"), "tx": a.get("tx_hash"), "at": ts(a["block_timestamp"])})
             cur = (d.get("meta") or {}).get("next_cursor")
             if not ev or not cur or min(ts(a["block_timestamp"]) for a in ev) < since: break
     out["seen_tx"] = fresh
@@ -263,6 +263,8 @@ def main():
         st["dev_usd"] += o["dev_usd"]; st["dev_n"] += o["dev_n"]; st["sell_usd"] += o["sell_usd"]
         st["partial_hours"] += int(o["partial"]); st["reserve"] = o["reserve"]; st["liq_pools"] = o["liq_pools"]
         st["removed_usd"] += sum(x["usd"] for x in o["removed"]); st["removals"] += len(o["removed"])
+        if o["removed"]:   # when the first pull actually happened on chain, not when the watcher noticed it
+            st["first_removal_at"] = min([x["at"] for x in o["removed"]] + ([st["first_removal_at"]] if st.get("first_removal_at") else []))
         st["removed_by_dev"] = st["removed_by_dev"] or any(st["dev"] and x["by"] == st["dev"] for x in o["removed"])
         st["last_checked"] = o["until"]
         st["seen_tx"] = [e for e in st.get("seen_tx", []) + o.get("seen_tx", []) if e[0] >= o["until"] - 2 * LAG]
