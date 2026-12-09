@@ -4,12 +4,6 @@
 "class": "stock",
 "history": [
 [
-1796522114,
--0.000537,
-1213062,
-0.000803
-],
-[
 1796526648,
 0.000634,
 1212004,
@@ -434,19 +428,25 @@
 -0.000963,
 1371495,
 0.003819
+],
+[
+1796826597,
+-0.000737,
+1404335,
+0.003071
 ]
 ],
 "id": "alphabet-xstock",
 "last": {
-"cg_price": 284.4742910527,
-"gap": -0.000963,
+"cg_price": 284.9264548413,
+"gap": -0.000737,
 "id": "alphabet-xstock",
-"price": 284.435762,
-"ref": 284.71,
-"reserve": 1371495,
-"sell_cost": 0.003819,
-"t": 1796822375,
-"vol24": 1245757
+"price": 285.109598,
+"ref": 285.32,
+"reserve": 1404335,
+"sell_cost": 0.003071,
+"t": 1796826597,
+"vol24": 1280530
 },
 "mint": "XsCPL9dNWBMvFtTmwcCA5v3xWPSMEBCszbQdiLLq6aN",
 "name": "Alphabet xStock",
@@ -455,12 +455,6 @@
 "amazon-xstock": {
 "class": "stock",
 "history": [
-[
-1796522114,
--0.001472,
-520306,
-0.000625
-],
 [
 1796526648,
 -3.9e-05,
@@ -886,19 +880,25 @@
 -0.001165,
 480313,
 0.001761
+],
+[
+1796826597,
+1.4e-05,
+471234,
+0.00289
 ]
 ],
 "id": "amazon-xstock",
 "last": {
-"cg_price": 259.4799519588,
-"gap": -0.001165,
+"cg_price": 260.4242298072,
+"gap": 1.4e-05,
 "id": "amazon-xstock",
-"price": 258.498553,
-"ref": 258.8,
-"reserve": 480313,
-"sell_cost": 0.001761,
-"t": 1796822375,
-"vol24": 764193
+"price": 259.793635,
+"ref": 259.79,
+"reserve": 471234,
+"sell_cost": 0.00289,
+"t": 1796826597,
+"vol24": 797880
 },
 "mint": "Xs3eBt7uRfJX8QUs4suhyU8p2M6DoUDrJyWBa8LLZsg",
 "name": "Amazon xStock",
@@ -907,12 +907,6 @@
 "apple-xstock": {
 "class": "stock",
 "history": [
-[
-1796522114,
-0.001144,
-448450,
-0.000694
-],
 [
 1796526648,
 0.000144,
@@ -1338,19 +1332,25 @@
 6.4e-05,
 410433,
 0.002411
+],
+[
+1796826597,
+-0.00258,
+407896,
+0.001946
 ]
 ],
 "id": "apple-xstock",
 "last": {
-"cg_price": 355.3199420137,
-"gap": 6.4e-05,
+"cg_price": 355.3977206221,
+"gap": -0.00258,
 "id": "apple-xstock",
-"price": 353.722511,
-"ref": 353.7,
-"reserve": 410433,
-"sell_cost": 0.002411,
-"t": 1796822375,
-"vol24": 588322
+"price": 352.897067,
+"ref": 353.81,
+"reserve": 407896,
+"sell_cost": 0.001946,
+"t": 1796826597,
+"vol24": 578731
 },
 "mint": "XsbEhLAtcf6HdfpFZ5xEMdqW8nfAvcsP5bdudRLJzJp",
 "name": "Apple xStock",
@@ -1359,12 +1359,6 @@
 "berkshire-hathaway-xstock": {
 "class": "stock",
 "history": [
-[
-1796522114,
-0.000707,
-150352,
-0.002139
-],
 [
 1796526648,
 0.000177,
@@ -1790,19 +1784,25 @@
 -0.001064,
 144955,
 0.006098
+],
+[
+1796826597,
+-0.00375,
+144912,
+0.005251
 ]
 ],
 "id": "berkshire-hathaway-xstock",
 "last": {
-"cg_price": 575.4692023519,
-"gap": -0.001064,
+"cg_price": 576.4600437361,
+"gap": -0.00375,
 "id": "berkshire-hathaway-xstock",
-"price": 575.717042,
-"ref": 576.33,
-"reserve": 144955,
-"sell_cost": 0.006098,
-"t": 1796822375,
-"vol24": 224622
+"price": 573.939586,
+"ref": 576.1,
+"reserve": 144912,
+"sell_cost": 0.005251,
+"t": 1796826597,
+"vol24": 223872
 },
 "mint": "Xs6B6zawENwAbWVi7w92rjazLuAr5Az59qgWKcNb45x",
 "name": "Berkshire Hathaway xStock",
@@ -1811,12 +1811,6 @@
 "broadcom-xstock": {
 "class": "stock",
 "history": [
-[
-1796522114,
--0.010319,
-276180,
-0.008673
-],
 [
 1796526648,
 0.005169,
@@ -2242,19 +2236,25 @@
 -0.015308,
 268923,
 0.00616
+],
+[
+1796826597,
+0.000453,
+263348,
+0.011647
 ]
 ],
 "id": "broadcom-xstock",
 "last": {
-"cg_price": 313.1168966517,
-"gap": -0.015308,
+"cg_price": 316.1963997694,
+"gap": 0.000453,
 "id": "broadcom-xstock",
-"price": 306.505226,
-"ref": 311.27,
-"reserve": 268923,
-"sell_cost": 0.00616,
-"t": 1796822375,
-"vol24": 110052
+"price": 313.58213,
+"ref": 313.44,
+"reserve": 263348,
+"sell_cost": 0.011647,
+"t": 1796826597,
+"vol24": 89454
 },
 "mint": "XsgSaSvNSqLTtFuyWPBhK9196Xb9Bbdyjj4fH3cPJGo",
 "name": "Broadcom xStock",
@@ -2263,12 +2263,6 @@
 "circle-xstock": {
 "class": "stock",
 "history": [
-[
-1796522114,
--0.000955,
-2421052,
-0.000955
-],
 [
 1796526648,
 0.000161,
@@ -2694,19 +2688,25 @@
 -0.000898,
 2457576,
 0.001033
+],
+[
+1796826597,
+0.017032,
+2445495,
+0.002896
 ]
 ],
 "id": "circle-xstock",
 "last": {
-"cg_price": 48.2111290394,
-"gap": -0.000898,
+"cg_price": 48.5438162008,
+"gap": 0.017032,
 "id": "circle-xstock",
-"price": 48.326578,
-"ref": 48.37,
-"reserve": 2457576,
-"sell_cost": 0.001033,
-"t": 1796822375,
-"vol24": 2541052
+"price": 49.47863,
+"ref": 48.65,
+"reserve": 2445495,
+"sell_cost": 0.002896,
+"t": 1796826597,
+"vol24": 2633744
 },
 "mint": "XsueG8BtpquVJX9LVLLEGuViXUungE6WmK5YZ3p3bd1",
 "name": "Circle xStock",
@@ -2715,12 +2715,6 @@
 "coca-cola-xstock": {
 "class": "stock",
 "history": [
-[
-1796517910,
-0.0192,
-114282,
-0.011517
-],
 [
 1796522114,
 0.020921,
@@ -3146,19 +3140,25 @@
 0.018633,
 93647,
 0.012799
+],
+[
+1796826597,
+0.018958,
+93938,
+0.011926
 ]
 ],
 "id": "coca-cola-xstock",
 "last": {
 "cg_price": 100.1128730292,
-"gap": 0.018633,
+"gap": 0.018958,
 "id": "coca-cola-xstock",
-"price": 99.276001,
-"ref": 97.46,
-"reserve": 93647,
-"sell_cost": 0.012799,
-"t": 1796822375,
-"vol24": 36550
+"price": 99.134431,
+"ref": 97.29,
+"reserve": 93938,
+"sell_cost": 0.011926,
+"t": 1796826597,
+"vol24": 36538
 },
 "mint": "XsaBXg8dU5cPM6ehmVctMkVqoiRG2ZjMo1cyBJ3AykQ",
 "name": "Coca-Cola xStock",
@@ -3167,12 +3167,6 @@
 "coinbase-xstock": {
 "class": "stock",
 "history": [
-[
-1796522114,
-0.000418,
-259337,
-0.002698
-],
 [
 1796526648,
 0.00071,
@@ -3598,19 +3592,25 @@
 -0.002365,
 561988,
 0.007318
+],
+[
+1796826597,
+0.016914,
+575836,
+0.008447
 ]
 ],
 "id": "coinbase-xstock",
 "last": {
-"cg_price": 103.0178976398,
-"gap": -0.002365,
+"cg_price": 103.6138285158,
+"gap": 0.016914,
 "id": "coinbase-xstock",
-"price": 102.716498,
-"ref": 102.96,
-"reserve": 561988,
-"sell_cost": 0.007318,
-"t": 1796822375,
-"vol24": 819939
+"price": 105.148878,
+"ref": 103.4,
+"reserve": 575836,
+"sell_cost": 0.008447,
+"t": 1796826597,
+"vol24": 817934
 },
 "mint": "Xs7ZdzSHLU9ftNJsii5fCeJhoRWSC32SQGzGQtePxNu",
 "name": "Coinbase xStock",
@@ -3619,12 +3619,6 @@
 "ethena-usde": {
 "class": "stablecoin",
 "history": [
-[
-1796522114,
--0.001101,
-3340148,
-9e-06
-],
 [
 1796526648,
 -0.001096,
@@ -4050,19 +4044,25 @@
 -0.000325,
 4380695,
 2e-06
+],
+[
+1796826597,
+-0.000326,
+4378071,
+7e-06
 ]
 ],
 "id": "ethena-usde",
 "last": {
-"cg_price": 1.0352516624,
-"gap": -0.000325,
+"cg_price": 1.0369504525,
+"gap": -0.000326,
 "id": "ethena-usde",
-"price": 0.999675,
+"price": 0.999674,
 "ref": 1.0,
-"reserve": 4380695,
-"sell_cost": 2e-06,
-"t": 1796822375,
-"vol24": 423405
+"reserve": 4378071,
+"sell_cost": 7e-06,
+"t": 1796826597,
+"vol24": 428046
 },
 "mint": "DEkqHyPN7GMRJ5cArtQFAWefqbZb33Hyf6s5iCwjEonT",
 "name": "Ethena USDe",
@@ -4071,12 +4071,6 @@
 "gamestop-xstock": {
 "class": "stock",
 "history": [
-[
-1796522114,
-0.004613,
-484745,
-0.000544
-],
 [
 1796526648,
 0.005307,
@@ -4502,19 +4496,25 @@
 0.003728,
 401701,
 0.015365
+],
+[
+1796826597,
+0.032949,
+405814,
+0.020593
 ]
 ],
 "id": "gamestop-xstock",
 "last": {
-"cg_price": 24.0929765871,
-"gap": 0.003728,
+"cg_price": 24.5633653191,
+"gap": 0.032949,
 "id": "gamestop-xstock",
-"price": 24.119583,
-"ref": 24.03,
-"reserve": 401701,
-"sell_cost": 0.015365,
-"t": 1796822375,
-"vol24": 1251415
+"price": 24.759783,
+"ref": 23.97,
+"reserve": 405814,
+"sell_cost": 0.020593,
+"t": 1796826597,
+"vol24": 1233162
 },
 "mint": "Xsf9mBktVB9BSU5kf4nHxPq5hCBJ2j2ui3ecFGxPRGc",
 "name": "GameStop xStock",
@@ -4523,12 +4523,6 @@
 "global-dollar": {
 "class": "stablecoin",
 "history": [
-[
-1796522114,
-0.000179,
-15435837,
-1.2e-05
-],
 [
 1796526648,
 0.000203,
@@ -4954,19 +4948,25 @@
 3.9e-05,
 17730250,
 1e-06
+],
+[
+1796826597,
+2.3e-05,
+17821706,
+1e-06
 ]
 ],
 "id": "global-dollar",
 "last": {
-"cg_price": 0.9979947601,
-"gap": 3.9e-05,
+"cg_price": 1.000647154,
+"gap": 2.3e-05,
 "id": "global-dollar",
-"price": 1.000039,
+"price": 1.000023,
 "ref": 1.0,
-"reserve": 17730250,
+"reserve": 17821706,
 "sell_cost": 1e-06,
-"t": 1796822375,
-"vol24": 17171872
+"t": 1796826597,
+"vol24": 17513515
 },
 "mint": "2u1tszSeqZ3qBWF3uNGPFc8TzMk2tdiwknnRMWGWjGWH",
 "name": "Global Dollar",
@@ -4975,12 +4975,6 @@
 "gold-xstock": {
 "class": "stock",
 "history": [
-[
-1796522114,
-0.000823,
-885340,
-0.00119
-],
 [
 1796526648,
 0.000239,
@@ -5406,19 +5400,25 @@
 -0.000577,
 965716,
 0.001233
+],
+[
+1796826597,
+0.001045,
+974198,
+0.001779
 ]
 ],
 "id": "gold-xstock",
 "last": {
-"cg_price": 347.5767202923,
-"gap": -0.000577,
+"cg_price": 347.2069094352,
+"gap": 0.001045,
 "id": "gold-xstock",
-"price": 346.040071,
-"ref": 346.24,
-"reserve": 965716,
-"sell_cost": 0.001233,
-"t": 1796822375,
-"vol24": 1240438
+"price": 346.581882,
+"ref": 346.22,
+"reserve": 974198,
+"sell_cost": 0.001779,
+"t": 1796826597,
+"vol24": 1021196
 },
 "mint": "Xsv9hRk1z5ystj9MhnA7Lq4vjSsLwzL2nxrwmwtD3re",
 "name": "Gold ETF xStock",
@@ -5427,12 +5427,6 @@
 "intel-xstock": {
 "class": "stock",
 "history": [
-[
-1796522114,
--0.000547,
-147437,
-0.015668
-],
 [
 1796526648,
 -0.005864,
@@ -5858,19 +5852,25 @@
 0.001764,
 140119,
 0.033448
+],
+[
+1796826597,
+0.016657,
+139332,
+0.028492
 ]
 ],
 "id": "intel-xstock",
 "last": {
-"cg_price": 54.8740252639,
-"gap": 0.001764,
+"cg_price": 54.5975431842,
+"gap": 0.016657,
 "id": "intel-xstock",
-"price": 54.385751,
-"ref": 54.29,
-"reserve": 140119,
-"sell_cost": 0.033448,
-"t": 1796822375,
-"vol24": 53638
+"price": 55.448494,
+"ref": 54.54,
+"reserve": 139332,
+"sell_cost": 0.028492,
+"t": 1796826597,
+"vol24": 51873
 },
 "mint": "XshPgPdXFRWB8tP1j82rebb2Q9rPgGX37RuqzohmArM",
 "name": "Intel xStock",
@@ -5879,12 +5879,6 @@
 "mcdonald-s-xstock": {
 "class": "stock",
 "history": [
-[
-1796522114,
-0.006697,
-425747,
-0.003601
-],
 [
 1796526648,
 0.003769,
@@ -6310,19 +6304,25 @@
 0.010724,
 449302,
 0.004871
+],
+[
+1796826597,
+0.002242,
+446724,
+0.003367
 ]
 ],
 "id": "mcdonald-s-xstock",
 "last": {
-"cg_price": 290.5142976538,
-"gap": 0.010724,
+"cg_price": 291.1566028161,
+"gap": 0.002242,
 "id": "mcdonald-s-xstock",
-"price": 290.906595,
-"ref": 287.82,
-"reserve": 449302,
-"sell_cost": 0.004871,
-"t": 1796822375,
-"vol24": 331920
+"price": 288.825995,
+"ref": 288.18,
+"reserve": 446724,
+"sell_cost": 0.003367,
+"t": 1796826597,
+"vol24": 333128
 },
 "mint": "XsqE9cRRpzxcGKDXj1BJ7Xmg4GRhZoyY1KpmGSxAWT2",
 "name": "McDonald's xStock",
@@ -6331,12 +6331,6 @@
 "meta-xstock": {
 "class": "stock",
 "history": [
-[
-1796522114,
--0.000476,
-906276,
-0.002366
-],
 [
 1796526648,
 0.000773,
@@ -6762,19 +6756,25 @@
 -0.002628,
 780147,
 0.002428
+],
+[
+1796826597,
+0.000226,
+772040,
+0.003556
 ]
 ],
 "id": "meta-xstock",
 "last": {
-"cg_price": 658.6072614204,
-"gap": -0.002628,
+"cg_price": 664.3369462772,
+"gap": 0.000226,
 "id": "meta-xstock",
-"price": 656.90915,
-"ref": 658.64,
-"reserve": 780147,
-"sell_cost": 0.002428,
-"t": 1796822375,
-"vol24": 1882434
+"price": 660.919396,
+"ref": 660.77,
+"reserve": 772040,
+"sell_cost": 0.003556,
+"t": 1796826597,
+"vol24": 1854278
 },
 "mint": "Xsa62P5mvPszXL1krVUnU5ar38bBSVcWAB6fmPCo5Zu",
 "name": "Meta xStock",
@@ -6783,12 +6783,6 @@
 "microsoft-xstock": {
 "class": "stock",
 "history": [
-[
-1796522114,
-0.006414,
-641738,
-0.0
-],
 [
 1796526648,
 0.004616,
@@ -7214,19 +7208,25 @@
 0.005533,
 620268,
 0.002388
+],
+[
+1796826597,
+0.016318,
+621388,
+0.003533
 ]
 ],
 "id": "microsoft-xstock",
 "last": {
-"cg_price": 466.1868874586,
-"gap": 0.005533,
+"cg_price": 470.3092203537,
+"gap": 0.016318,
 "id": "microsoft-xstock",
-"price": 466.838755,
-"ref": 464.27,
-"reserve": 620268,
-"sell_cost": 0.002388,
-"t": 1796822375,
-"vol24": 769767
+"price": 472.303421,
+"ref": 464.72,
+"reserve": 621388,
+"sell_cost": 0.003533,
+"t": 1796826597,
+"vol24": 754451
 },
 "mint": "XspzcW1PRtgf6Wj92HCiZdjzKCyFekVD8P5Ueh3dRMX",
 "name": "Microsoft xStock",
@@ -7235,12 +7235,6 @@
 "microstrategy-xstock": {
 "class": "stock",
 "history": [
-[
-1796522114,
--0.002922,
-634258,
-0.018654
-],
 [
 1796526648,
 0.007113,
@@ -7666,19 +7660,25 @@
 -0.00163,
 930959,
 0.003786
+],
+[
+1796826597,
+0.007949,
+930839,
+0.004654
 ]
 ],
 "id": "microstrategy-xstock",
 "last": {
-"cg_price": 67.3304867523,
-"gap": -0.00163,
+"cg_price": 67.9588100693,
+"gap": 0.007949,
 "id": "microstrategy-xstock",
-"price": 67.449864,
-"ref": 67.56,
-"reserve": 930959,
-"sell_cost": 0.003786,
-"t": 1796822375,
-"vol24": 739844
+"price": 68.167593,
+"ref": 67.63,
+"reserve": 930839,
+"sell_cost": 0.004654,
+"t": 1796826597,
+"vol24": 757402
 },
 "mint": "XsP7xzNPvEHS1m6qfanPUGjNmdnmsLKEoNAnHjdxxyZ",
 "name": "Strategy xStock",
@@ -7687,12 +7687,6 @@
 "nasdaq-xstock": {
 "class": "stock",
 "history": [
-[
-1796522114,
-0.002295,
-1740524,
-0.000859
-],
 [
 1796526648,
 0.003365,
@@ -8118,19 +8112,25 @@
 0.002091,
 1765508,
 0.000911
+],
+[
+1796826597,
+0.002439,
+1770566,
+0.000348
 ]
 ],
 "id": "nasdaq-xstock",
 "last": {
-"cg_price": 648.0099472104,
-"gap": 0.002091,
+"cg_price": 652.19055699,
+"gap": 0.002439,
 "id": "nasdaq-xstock",
-"price": 648.943849,
-"ref": 647.59,
-"reserve": 1765508,
-"sell_cost": 0.000911,
-"t": 1796822375,
-"vol24": 998103
+"price": 648.868827,
+"ref": 647.29,
+"reserve": 1770566,
+"sell_cost": 0.000348,
+"t": 1796826597,
+"vol24": 1009462
 },
 "mint": "Xs8S1uUs1zvS2p7iwtsG3b6fkhpvmwz4GYU3gWAmWHZ",
 "name": "Nasdaq xStock",
@@ -8139,12 +8139,6 @@
 "nvidia-xstock": {
 "class": "stock",
 "history": [
-[
-1796522114,
--0.000245,
-3691664,
-0.0
-],
 [
 1796526648,
 0.003824,
@@ -8570,19 +8564,25 @@
 0.000931,
 4100859,
 0.001
+],
+[
+1796826597,
+-0.002477,
+4102428,
+0.000221
 ]
 ],
 "id": "nvidia-xstock",
 "last": {
-"cg_price": 132.2676525839,
-"gap": 0.000931,
+"cg_price": 131.0212931572,
+"gap": -0.002477,
 "id": "nvidia-xstock",
-"price": 132.65343,
-"ref": 132.53,
-"reserve": 4100859,
-"sell_cost": 0.001,
-"t": 1796822375,
-"vol24": 9499316
+"price": 130.216608,
+"ref": 130.54,
+"reserve": 4102428,
+"sell_cost": 0.000221,
+"t": 1796826597,
+"vol24": 9778813
 },
 "mint": "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh",
 "name": "NVIDIA xStock",
@@ -8591,12 +8591,6 @@
 "ondo-us-dollar-yield": {
 "class": "rwa",
 "history": [
-[
-1796522114,
-0.001668,
-852195,
-3.3e-05
-],
 [
 1796526648,
 0.001666,
@@ -9022,19 +9016,25 @@
 0.002474,
 741269,
 3.3e-05
+],
+[
+1796826597,
+-0.006168,
+739387,
+3.3e-05
 ]
 ],
 "id": "ondo-us-dollar-yield",
 "last": {
-"cg_price": 1.1536954502,
-"gap": 0.002474,
+"cg_price": 1.1574014296,
+"gap": -0.006168,
 "id": "ondo-us-dollar-yield",
 "price": 1.152846,
-"ref": 1.15,
-"reserve": 741269,
+"ref": 1.16,
+"reserve": 739387,
 "sell_cost": 3.3e-05,
-"t": 1796822375,
-"vol24": 77138
+"t": 1796826597,
+"vol24": 76806
 },
 "mint": "A1KLoBrKBde8Ty9qtNQUtq3C2ortoC3u7twggz7sEto6",
 "name": "Ondo US Dollar Yield",
@@ -9043,12 +9043,6 @@
 "palantir-xstock": {
 "class": "stock",
 "history": [
-[
-1796522114,
-0.00599,
-228815,
-0.002042
-],
 [
 1796526648,
 0.006779,
@@ -9474,19 +9468,25 @@
 0.001854,
 227906,
 0.009269
+],
+[
+1796826597,
+0.003721,
+228016,
+0.009557
 ]
 ],
 "id": "palantir-xstock",
 "last": {
-"cg_price": 181.3038406969,
-"gap": 0.001854,
+"cg_price": 184.0817064425,
+"gap": 0.003721,
 "id": "palantir-xstock",
-"price": 182.086879,
-"ref": 181.75,
-"reserve": 227906,
-"sell_cost": 0.009269,
-"t": 1796822375,
-"vol24": 204186
+"price": 182.446413,
+"ref": 181.77,
+"reserve": 228016,
+"sell_cost": 0.009557,
+"t": 1796826597,
+"vol24": 184297
 },
 "mint": "XsoBhf2ufR8fTyNSjqfU71DYGaE6Z3SUGAidpzriAA4",
 "name": "Palantir xStock",
@@ -9495,12 +9495,6 @@
 "pax-gold": {
 "class": "rwa",
 "history": [
-[
-1796522114,
--0.002285,
-173213,
-0.005036
-],
 [
 1796526648,
 -0.001744,
@@ -9926,19 +9920,25 @@
 7e-06,
 203210,
 0.002678
+],
+[
+1796826597,
+0.000644,
+201105,
+0.002984
 ]
 ],
 "id": "pax-gold",
 "last": {
-"cg_price": 3757.7232889847,
-"gap": 7e-06,
+"cg_price": 3778.3180976678,
+"gap": 0.000644,
 "id": "pax-gold",
-"price": 3755.034507,
-"ref": 3755.01,
-"reserve": 203210,
-"sell_cost": 0.002678,
-"t": 1796822375,
-"vol24": 177472
+"price": 3762.843279,
+"ref": 3760.42,
+"reserve": 201105,
+"sell_cost": 0.002984,
+"t": 1796826597,
+"vol24": 171742
 },
 "mint": "5GgRAEmv8ZxF2PR5hY72Qs5x1bnQ6UK2RbTPoqJ3wSwW",
 "name": "PAX Gold",
@@ -9947,12 +9947,6 @@
 "paypal-usd": {
 "class": "stablecoin",
 "history": [
-[
-1796522114,
-0.000142,
-16432426,
-3e-06
-],
 [
 1796526648,
 0.000139,
@@ -10378,19 +10372,25 @@
 0.00012,
 15325434,
 1e-06
+],
+[
+1796826597,
+0.000119,
+15307457,
+1e-06
 ]
 ],
 "id": "paypal-usd",
 "last": {
-"cg_price": 0.998004657,
-"gap": 0.00012,
+"cg_price": 1.0018942711,
+"gap": 0.000119,
 "id": "paypal-usd",
-"price": 1.00012,
+"price": 1.000119,
 "ref": 1.0,
-"reserve": 15325434,
+"reserve": 15307457,
 "sell_cost": 1e-06,
-"t": 1796822375,
-"vol24": 10815676
+"t": 1796826597,
+"vol24": 10847625
 },
 "mint": "2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo",
 "name": "PayPal USD",
@@ -10399,12 +10399,6 @@
 "robinhood-xstock": {
 "class": "stock",
 "history": [
-[
-1796522114,
--0.004219,
-345859,
-0.009869
-],
 [
 1796526648,
 -0.001154,
@@ -10830,19 +10824,25 @@
 -0.004102,
 656827,
 0.012652
+],
+[
+1796826597,
+0.002123,
+695209,
+0.011742
 ]
 ],
 "id": "robinhood-xstock",
 "last": {
-"cg_price": 70.3716666293,
-"gap": -0.004102,
+"cg_price": 69.9060677198,
+"gap": 0.002123,
 "id": "robinhood-xstock",
-"price": 70.639043,
-"ref": 70.93,
-"reserve": 656827,
-"sell_cost": 0.012652,
-"t": 1796822375,
-"vol24": 253140
+"price": 71.050489,
+"ref": 70.9,
+"reserve": 695209,
+"sell_cost": 0.011742,
+"t": 1796826597,
+"vol24": 267291
 },
 "mint": "XsvNBAYkrDRNhA7wPHQfX3ZUXZyZLdnCQDfHZ56bzpg",
 "name": "Robinhood xStock",
@@ -10851,12 +10851,6 @@
 "sp500-xstock": {
 "class": "stock",
 "history": [
-[
-1796522114,
-0.007147,
-2586045,
-0.000397
-],
 [
 1796526648,
 0.008133,
@@ -11282,19 +11276,25 @@
 0.007426,
 2582995,
 0.00097
+],
+[
+1796826597,
+0.006671,
+2579988,
+0.000665
 ]
 ],
 "id": "sp500-xstock",
 "last": {
-"cg_price": 731.6098562295,
-"gap": 0.007426,
+"cg_price": 731.2141102366,
+"gap": 0.006671,
 "id": "sp500-xstock",
-"price": 727.875383,
-"ref": 722.51,
-"reserve": 2582995,
-"sell_cost": 0.00097,
-"t": 1796822375,
-"vol24": 4651026
+"price": 727.651982,
+"ref": 722.83,
+"reserve": 2579988,
+"sell_cost": 0.000665,
+"t": 1796826597,
+"vol24": 4816008
 },
 "mint": "XsoCS1TfEyfFhfvj8EtZ528L3CaKBDBRqRapnBbDF2W",
 "name": "S&P 500 xStock",
@@ -11303,12 +11303,6 @@
 "spacex-xstocks": {
 "class": "stock",
 "history": [
-[
-1796522114,
--0.001802,
-2183892,
-0.000435
-],
 [
 1796526648,
 0.000275,
@@ -11734,19 +11728,25 @@
 -0.002094,
 2116449,
 0.000215
+],
+[
+1796826597,
+-0.003175,
+2098329,
+0.003933
 ]
 ],
 "id": "spacex-xstocks",
 "last": {
-"cg_price": 133.4562325635,
-"gap": -0.002094,
+"cg_price": 131.6877842649,
+"gap": -0.003175,
 "id": "spacex-xstocks",
-"price": 132.72154,
-"ref": 133.0,
-"reserve": 2116449,
-"sell_cost": 0.000215,
-"t": 1796822375,
-"vol24": 2687671
+"price": 132.308554,
+"ref": 132.73,
+"reserve": 2098329,
+"sell_cost": 0.003933,
+"t": 1796826597,
+"vol24": 2627622
 },
 "mint": "Xs3oZwbHvqis4NYcf4YKWmEia2eC84wSiVrcYcTqpH8",
 "name": "SpaceX xStock",
@@ -11755,12 +11755,6 @@
 "strategy-pp-variable-xstock": {
 "class": "stock",
 "history": [
-[
-1796522114,
-0.098313,
-111485,
-0.310761
-],
 [
 1796526648,
 0.101738,
@@ -12186,19 +12180,25 @@
 0.072847,
 165508,
 0.016648
+],
+[
+1796826597,
+0.105861,
+171895,
+0.009701
 ]
 ],
 "id": "strategy-pp-variable-xstock",
 "last": {
-"cg_price": 101.8790830316,
-"gap": 0.072847,
+"cg_price": 102.397484048,
+"gap": 0.105861,
 "id": "strategy-pp-variable-xstock",
-"price": 101.866858,
-"ref": 94.95,
-"reserve": 165508,
-"sell_cost": 0.016648,
-"t": 1796822375,
-"vol24": 84077
+"price": 102.380593,
+"ref": 92.58,
+"reserve": 171895,
+"sell_cost": 0.009701,
+"t": 1796826597,
+"vol24": 94335
 },
 "mint": "Xs78JED6PFZxWc2wCEPspZW9kL3Se5J7L5TChKgsidH",
 "name": "Strategy STRC xStock",
@@ -12207,12 +12207,6 @@
 "tesla-xstock": {
 "class": "stock",
 "history": [
-[
-1796522114,
--0.000808,
-1801541,
-0.000791
-],
 [
 1796526648,
 0.001706,
@@ -12638,19 +12632,25 @@
 -0.000955,
 2029920,
 0.000572
+],
+[
+1796826597,
+-0.001693,
+2025459,
+0.00088
 ]
 ],
 "id": "tesla-xstock",
 "last": {
-"cg_price": 359.0970927514,
-"gap": -0.000955,
+"cg_price": 359.6370626929,
+"gap": -0.001693,
 "id": "tesla-xstock",
-"price": 359.626213,
-"ref": 359.97,
-"reserve": 2029920,
-"sell_cost": 0.000572,
-"t": 1796822375,
-"vol24": 3814341
+"price": 359.420301,
+"ref": 360.03,
+"reserve": 2025459,
+"sell_cost": 0.00088,
+"t": 1796826597,
+"vol24": 3780761
 },
 "mint": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
 "name": "Tesla xStock",
@@ -12659,12 +12659,6 @@
 "tether": {
 "class": "stablecoin",
 "history": [
-[
-1796522114,
--0.001031,
-90227840,
-5e-06
-],
 [
 1796526648,
 -0.000953,
@@ -13090,19 +13084,25 @@
 -0.000424,
 90803376,
 5e-06
+],
+[
+1796826597,
+-0.000448,
+90776876,
+1.1e-05
 ]
 ],
 "id": "tether",
 "last": {
-"cg_price": 0.9970205481,
-"gap": -0.000424,
+"cg_price": 1.0021972579,
+"gap": -0.000448,
 "id": "tether",
-"price": 0.999576,
+"price": 0.999552,
 "ref": 1.0,
-"reserve": 90803376,
-"sell_cost": 5e-06,
-"t": 1796822375,
-"vol24": 26850756
+"reserve": 90776876,
+"sell_cost": 1.1e-05,
+"t": 1796826597,
+"vol24": 26072261
 },
 "mint": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
 "name": "Tether USD",
@@ -13111,12 +13111,6 @@
 "tether-gold-tokens": {
 "class": "rwa",
 "history": [
-[
-1796522114,
-0.002086,
-721283,
-0.003264
-],
 [
 1796526648,
 -0.000222,
@@ -13542,19 +13536,25 @@
 -0.001077,
 885541,
 0.002141
+],
+[
+1796826597,
+7.8e-05,
+887555,
+0.002667
 ]
 ],
 "id": "tether-gold-tokens",
 "last": {
-"cg_price": 3779.9831367728,
-"gap": -0.001077,
+"cg_price": 3769.5464849012,
+"gap": 7.8e-05,
 "id": "tether-gold-tokens",
-"price": 3753.914406,
-"ref": 3757.96,
-"reserve": 885541,
-"sell_cost": 0.002141,
-"t": 1796822375,
-"vol24": 617324
+"price": 3762.352348,
+"ref": 3762.06,
+"reserve": 887555,
+"sell_cost": 0.002667,
+"t": 1796826597,
+"vol24": 604709
 },
 "mint": "AymATz4TCL9sWNEEV9Kvyz45CHVhDZ6kUgjTJPzLpU9P",
 "name": "Tether Gold",
@@ -13563,12 +13563,6 @@
 "usd-coin": {
 "class": "stablecoin",
 "history": [
-[
-1796522114,
-0.001027,
-295884496,
-4e-06
-],
 [
 1796526648,
 0.00095,
@@ -13994,19 +13988,25 @@
 0.00042,
 301801770,
 6e-06
+],
+[
+1796826597,
+0.000543,
+301579988,
+0.000105
 ]
 ],
 "id": "usd-coin",
 "last": {
-"cg_price": 0.9991261637,
-"gap": 0.00042,
+"cg_price": 0.9993619268,
+"gap": 0.000543,
 "id": "usd-coin",
-"price": 1.00042,
+"price": 1.000543,
 "ref": 1.0,
-"reserve": 301801770,
-"sell_cost": 6e-06,
-"t": 1796822375,
-"vol24": 499044832
+"reserve": 301579988,
+"sell_cost": 0.000105,
+"t": 1796826597,
+"vol24": 503942668
 },
 "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
 "name": "USD Coin",
@@ -14015,12 +14015,6 @@
 "usd1-wlfi": {
 "class": "stablecoin",
 "history": [
-[
-1796522114,
--0.001458,
-17810657,
-1e-06
-],
 [
 1796526648,
 -0.001364,
@@ -14446,24 +14440,30 @@
 -0.000945,
 24748943,
 9.6e-05
+],
+[
+1796826597,
+-0.001055,
+24786038,
+1e-06
 ]
 ],
 "id": "usd1-wlfi",
 "last": {
-"cg_price": 0.99663961,
-"gap": -0.000945,
+"cg_price": 1.0015117993,
+"gap": -0.001055,
 "id": "usd1-wlfi",
-"price": 0.999055,
+"price": 0.998945,
 "ref": 1.0,
-"reserve": 24748943,
-"sell_cost": 9.6e-05,
-"t": 1796822375,
-"vol24": 2806921
+"reserve": 24786038,
+"sell_cost": 1e-06,
+"t": 1796826597,
+"vol24": 2712484
 },
 "mint": "USD1ttGY1N17NEEHLmELoaybftRBUSErhqYiQzvEmuB",
 "name": "USD1",
 "symbol": "USD1"
 }
 },
-"updated": 1796822375
+"updated": 1796826597
 }
