@@ -265,7 +265,7 @@
  "XsaBXg8dU5cPM6ehmVctMkVqoiRG2ZjMo1cyBJ3AykQ": {
   "active": {
    "price_drift": {
-    "clear": 0,
+    "clear": 1,
     "report_hash": "6d6121a1261bd569003de30d7f439890fccd2b3a373308087af8b6106c6b4bef",
     "since": 1796666554
    }
@@ -406,13 +406,7 @@
   "onchain": null
  },
  "XsqE9cRRpzxcGKDXj1BJ7Xmg4GRhZoyY1KpmGSxAWT2": {
-  "active": {
-   "price_drift": {
-    "clear": 2,
-    "report_hash": "7b6004fa7c6960d0d2baaab6920b5bc5f847a6b6afc41c7961cdc2d21534e1b3",
-    "since": 1796770127
-   }
-  },
+  "active": {},
   "asset": "mcdonald-s-xstock",
   "chain_log": [
    {
@@ -434,26 +428,20 @@
     "attestation": "9LiLWW7nSF6adjf3mqsTe1EtkwnERrzkt7vuSUaCoCYq",
     "reason": "price_drift",
     "tx": "44zUMzYrNbAR7FE1S3H9o8H5QpyQSGP6GizGKUs9eRStfDYoMcbSYJBsPGfDoogai7okHZR1yaEKedotVZ7Ytco"
+   },
+   {
+    "action": "closed",
+    "at": 1796797237,
+    "attestation": "9LiLWW7nSF6adjf3mqsTe1EtkwnERrzkt7vuSUaCoCYq",
+    "tx": "53PQnjy3hL9GSRMVcKzC8RZwzxhwwPU92o5c1QXBPrevhAtcrRYDoe8Khahzh8n2XxX1MqpDXwiLvfGoYoXLk8LS"
    }
   ],
-  "desired": {
-   "expiry": 1797374927,
-   "reason": "price_drift",
-   "report_hash": "7b6004fa7c6960d0d2baaab6920b5bc5f847a6b6afc41c7961cdc2d21534e1b3",
-   "status": "alert"
-  },
+  "desired": null,
   "incidents": [
    "price_drift",
    "price_drift"
   ],
-  "onchain": {
-   "at": 1796770279,
-   "attestation": "9LiLWW7nSF6adjf3mqsTe1EtkwnERrzkt7vuSUaCoCYq",
-   "expiry": 1797374927,
-   "reason": "price_drift",
-   "report_hash": "7b6004fa7c6960d0d2baaab6920b5bc5f847a6b6afc41c7961cdc2d21534e1b3",
-   "tx": "44zUMzYrNbAR7FE1S3H9o8H5QpyQSGP6GizGKUs9eRStfDYoMcbSYJBsPGfDoogai7okHZR1yaEKedotVZ7Ytco"
-  }
+  "onchain": null
  },
  "XsueG8BtpquVJX9LVLLEGuViXUungE6WmK5YZ3p3bd1": {
   "active": {},
