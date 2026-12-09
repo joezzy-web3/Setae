@@ -135,8 +135,8 @@ def auc(scores, y):
 
 def scorecard(now):
     """Once a day, at the first run from 17:00 UTC: how the calls did for launches graded since the last card.
-    Same calls as each launch page: 'likely still trading' from a score of 70%, 'likely quiet' below 50%,
-    and 'a close call' in between, where the fresh test's day-2 rate jumps from 34% to 64%."""
+    Score groups as on each launch page: 70% and up (a stronger start than most), under 50% ('likely quiet'), and the
+    close calls in between. Scores rank launches; they are not chances. Headline population only (forward.official)."""
     path = f"{D}/scorecard.json"
     st = json.load(open(path)) if os.path.exists(path) else {}
     day = time.strftime("%Y-%m-%d", time.gmtime(now))
@@ -144,7 +144,8 @@ def scorecard(now):
     since = st.get("last_at", now - 86400)
     g = [x for x in jl("data/forward/grades.jsonl") if since < x.get("graded_at", 0) <= now]
     sc = {r["mint"]: r for f in glob.glob("data/forward/scores/*.jsonl") for r in jl(f)}
-    rows = [(sc[x["mint"]], x["alive_24h_strict"]) for x in g if x["mint"] in sc]
+    official = lambda r: r["t0"] >= 1796515200 and bool(r.get("trades_complete"))   # same rule as forward.official
+    rows = [(sc[x["mint"]], x["alive_24h_strict"]) for x in g if x["mint"] in sc and official(sc[x["mint"]])]
     if len(rows) < 20: return None, st, path
     up = [(r, y) for r, y in rows if r["score"] >= 0.7]; dn = [(r, y) for r, y in rows if r["score"] < 0.5]
     mid = [(r, y) for r, y in rows if 0.5 <= r["score"] < 0.7]
@@ -154,7 +155,7 @@ def scorecard(now):
     p = lambda a, b: f"{a / b:.0%}" if b else "-"
     lines = [f"📋 <b>Day-2 scorecard: {len(rows)} launches checked</b>", "",
              f"Launched {' and '.join(days)}. Each call was committed on Solana before its day 2.", "",
-             f"Called <b>likely still trading</b>: {len(up)} · {hu} were ({p(hu, len(up))})",
+             f"Scored <b>70% or more</b>: {len(up)} · {hu} kept trading ({p(hu, len(up))})",
              f"Called <b>likely quiet</b>: {len(dn)} · {hd} went quiet ({p(hd, len(dn))})",
              f"Called <b>a close call</b>: {len(mid)} · {hm} kept trading ({p(hm, len(mid))})", ""]
     alive = sum(y for _, y in rows)

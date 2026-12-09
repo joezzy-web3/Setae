@@ -11,7 +11,7 @@ import { fastState } from "./fastpaper.mjs";
 import { band } from "./calib.mjs";
 
 const MEANING = {
-  ok: "Day-2 trading likely and nothing flagged so far. Not a safety guarantee: a developer can still pull liquidity later, so keep asking while you hold.",
+  ok: "A stronger start than most launches and nothing flagged so far. The score ranks day-2 trading against other launches; it is not a chance of survival and not a safety guarantee: most launches stop trading, and a developer can still pull liquidity later, so keep asking while you hold.",
   caution: "Setae cannot give a tested, watched read right now, or the launch has a known risk. See reasons.",
   block: "Setae has flagged this token: developer selling, linked wallets selling or liquidity pulled. See reasons.",
 };
@@ -40,7 +40,7 @@ export async function guard(mint) {
   if (r.launchDex === "pumpswap") down("caution", "This launch began as a PumpSwap pool funded by its creator, who holds the pool's LP tokens and can withdraw all of its liquidity at any time. Most liquidity pulls Setae has recorded came from launches that began this way (see the Watcher page).");
   if (watched && !st.dev) down("caution", "CoinGecko has no developer wallet for this token, so developer and linked-wallet selling cannot be watched.");
   const b = r.score != null ? band(r.score) : null;
-  if (verdict === "ok") reasons.push(`Model score ${Math.round(r.score * 100)}% (bar ${Math.round(rules.min_score * 100)}%), watched by Setae, no flags so far. The score predicts day-2 trading, not safety: keep asking while you hold.`);
+  if (verdict === "ok") reasons.push(`Model score ${Math.round(r.score * 100)}% (bar ${Math.round(rules.min_score * 100)}%), watched by Setae, no flags so far. The score ranks day-2 trading against other launches; it is not a chance of survival or safety: keep asking while you hold.`);
   return {
     status: "ok", mint, verdict, meaning: MEANING[verdict], reasons, name: r.name || st?.name || null,
     score: r.score ?? null, rank: r.rank ?? null, trades_complete: r.tradesComplete ?? null,

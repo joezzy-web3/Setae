@@ -1,46 +1,38 @@
 {
- "launches": 1536,
- "still_trading": 36,
- "auc_model": 0.786,
- "auc_volume": 0.65,
- "lift": 0.136,
+ "launches": 1123,
+ "still_trading": 28,
+ "auc_model": 0.765,
+ "auc_volume": 0.667,
+ "lift": 0.097,
  "ranges_95": {
   "launches (plain)": {
    "range": [
-    0.048,
-    0.229
+    -0.004,
+    0.204
    ],
-   "clusters": 1536
+   "clusters": 1123
   },
   "launch day": {
-   "range": [
-    0.051,
-    0.278
-   ],
-   "clusters": 3
+   "range": null,
+   "clusters": 2,
+   "note": "fewer than 5 clusters: not resampled"
   },
   "launchpad": {
    "range": [
-    -0.1,
-    0.309
+    -0.123,
+    0.226
    ],
    "clusters": 8
   },
   "launchpad x day": {
    "range": [
-    0.01,
-    0.296
+    -0.062,
+    0.274
    ],
-   "clusters": 22
+   "clusters": 15
   }
  },
  "by_day": {
-  "2026-12-05": {
-   "launches": 413,
-   "still_trading": 8,
-   "auc_model": 0.858,
-   "auc_volume": 0.587
-  },
   "2026-12-06": {
    "launches": 733,
    "still_trading": 22,
@@ -56,34 +48,34 @@
  },
  "by_launchpad": {
   "bags-fm": {
-   "launches": 26,
+   "launches": 23,
    "still_trading": 1,
-   "auc_model": 0.32,
-   "auc_volume": 0.2
+   "auc_model": 0.318,
+   "auc_volume": 0.182
   },
   "meteora-damm-v2": {
-   "launches": 269,
-   "still_trading": 1,
-   "auc_model": 0.504,
-   "auc_volume": 0.004
+   "launches": 183,
+   "still_trading": 0,
+   "auc_model": null,
+   "auc_volume": null
   },
   "meteora-dbc": {
-   "launches": 337,
+   "launches": 257,
    "still_trading": 2,
-   "auc_model": 0.379,
-   "auc_volume": 0.576
+   "auc_model": 0.38,
+   "auc_volume": 0.578
   },
   "pump-fun": {
-   "launches": 413,
-   "still_trading": 25,
-   "auc_model": 0.918,
-   "auc_volume": 0.873
+   "launches": 284,
+   "still_trading": 19,
+   "auc_model": 0.899,
+   "auc_volume": 0.868
   },
   "pumpswap": {
-   "launches": 477,
+   "launches": 368,
    "still_trading": 3,
-   "auc_model": 0.726,
-   "auc_volume": 0.897
+   "auc_model": 0.749,
+   "auc_volume": 0.903
   },
   "raydium": {
    "launches": 1,
@@ -92,16 +84,16 @@
    "auc_volume": null
   },
   "raydium-launchlab": {
-   "launches": 6,
+   "launches": 2,
    "still_trading": 1,
    "auc_model": 1.0,
    "auc_volume": 1.0
   },
   "stonkfun": {
-   "launches": 7,
-   "still_trading": 3,
-   "auc_model": 0.667,
-   "auc_volume": 0.75
+   "launches": 5,
+   "still_trading": 2,
+   "auc_model": 0.5,
+   "auc_volume": 0.833
   }
  }
 }

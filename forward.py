@@ -121,11 +121,26 @@ def grade(limit=1500):
     print(f"grade: {len(res)} newly graded of {len(todo)} due")
     calibration()
 
+OFFICIAL_FROM = 1796515200   # 2026-12-06 00:00 UTC: 5 December was announced as a warm-up day before any launch was graded
+
+def official(r):
+    """The forward test's headline population, as stated before the first grade (7 December): launched from 6 December,
+    and read in full (partial reads are not scored since the 5 December 20:25 UTC fix; 28 earlier ones are kept but excluded)."""
+    return r["t0"] >= OFFICIAL_FROM and bool(r.get("trades_complete"))
+
 def calibration():
     grades = {g["mint"]: g["alive_24h_strict"] for g in jl(GRADES)}
-    rows = [r for f in sorted(glob.glob(f"{F}/scores/*.jsonl")) for r in jl(f) if r["mint"] in grades]
+    graded = [r for f in sorted(glob.glob(f"{F}/scores/*.jsonl")) for r in jl(f) if r["mint"] in grades]
+    rows = [r for r in graded if official(r)]
     out = {"updated_at": int(time.time()), "graded": len(rows), "model": f"prereg-{PREREG}",
+           "population": "launched from 2026-12-06 00:00 UTC, complete first-30-minute reads",
+           "excluded": {"warm_up_5_dec": sum(1 for r in graded if r["t0"] < OFFICIAL_FROM),
+                        "partial_reads": sum(1 for r in graded if not r.get("trades_complete"))},
            "outcome": "alive_24h_strict: >= 10 trades from >= 5 wallets during day 2", "source": "Data by Coingecko API"}
+    ya = np.array([grades[r["mint"]] for r in graded])
+    if 0 < ya.sum() < len(ya):   # every graded record, warm-up and partial reads included, shown beside the headline
+        out["all_graded"] = {"graded": len(graded), "auc_model": round(roc_auc_score(ya, [r["score"] for r in graded]), 3),
+                             "auc_volume": round(roc_auc_score(ya, [r["vol_score"] for r in graded]), 3)}
     y = np.array([grades[r["mint"]] for r in rows])
     if len(rows) >= 30 and 0 < y.sum() < len(y):
         pm = np.array([r["score"] for r in rows]); pb = np.array([r["vol_score"] for r in rows])
@@ -146,10 +161,9 @@ def calibration():
     out["by_launchpad"] = sorted(({"launchpad": k, "n": len(v), "still_trading": round(sum(grades[x["mint"]] for x in v) / len(v), 3),
                                    "mean_score": round(sum(x["score"] for x in v) / len(v), 3)}
                                   for k, v in by.items() if len(v) >= 10), key=lambda d: -d["n"])
-    # Live day-2 rate by launchpad group and score band, complete reads only (what each launch page shows beside the study's rate).
+    # Live day-2 rate by launchpad group and score band, headline population (what each launch page shows beside the study's rate).
     live = {}
     for r in rows:
-        if not r.get("trades_complete", True): continue
         v = r.get("launch_dex") if r.get("launch_dex") in ("pump-fun", "pumpswap") else "other"
         b = "60+" if r["score"] >= 0.6 else "40-60" if r["score"] >= 0.4 else "0-40"
         for key in (f"{v}|{b}", f"all|{b}"):

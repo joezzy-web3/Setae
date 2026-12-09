@@ -85,7 +85,7 @@ function TheRead({ r, f, incs, fastFlag, fastCleared, watched, watchedBefore, wa
   const call = flagged ? ["Flagged. Don't trust the score.", "stamp"]
     : !r.realLaunch ? ["Too quiet to call.", "quiet"]
     : close ? ["A close call for tomorrow.", "ink"]
-    : rate >= 0.6 ? ["Likely still trading tomorrow.", "ink"] : ["Likely quiet by tomorrow.", "ink"];
+    : rate >= 0.6 ? ["A stronger start than most.", "ink"] : ["Likely quiet by tomorrow.", "ink"];
   const sim = r.similar?.alive24;
   const disagree = !flagged && !close && sim != null && rate != null && Math.abs(sim - rate) >= 0.25;
   const { help, hurt } = r.realLaunch ? reasons(r, f) : { help: [], hurt: [] };

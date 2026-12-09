@@ -49,6 +49,7 @@ export default async function Forward() {
                 <>
                   <p className="mt-2 font-display text-4xl">{cal.auc_model.toFixed(2)} <span className="text-quiet">vs volume</span> {cal.auc_volume.toFixed(2)}</p>
                   <p className="num mt-2 text-sm text-quiet">{cal.graded} graded · lift {cal.lift >= 0 ? "+" : ""}{cal.lift} ({cal.lift_95[0]} to {cal.lift_95[1]}) · base rate {Math.round(cal.base_rate * 100)}%</p>
+                  {cal.all_graded && <p className="num mt-1 text-xs text-quiet">From 6 Dec, full reads. All {cal.all_graded.graded} graded: {cal.all_graded.auc_model.toFixed(2)} vs {cal.all_graded.auc_volume.toFixed(2)}.</p>}
                 </>
               ) : (
                 <>
@@ -57,7 +58,7 @@ export default async function Forward() {
                 </>
               )}
               <table className="num mt-4 w-full text-sm">
-                <thead><tr className="text-left text-quiet"><th className="font-normal">Model said</th><th className="text-right font-normal">Actually traded day 2</th><th className="text-right font-normal">Launches</th></tr></thead>
+                <thead><tr className="text-left text-quiet"><th className="font-normal">Score</th><th className="text-right font-normal">Actually traded day 2</th><th className="text-right font-normal">Launches</th></tr></thead>
                 <tbody>{cal.buckets.map((b) => <tr key={b.bucket} className="border-t border-dashed border-line"><td className="py-1">{b.bucket}</td><td className="text-right">{Math.round(b.actual * 100)}%</td><td className="text-right">{b.n}</td></tr>)}</tbody>
               </table>
             </>
@@ -72,7 +73,7 @@ export default async function Forward() {
           <h2 className="text-2xl">Still trading on day 2, by launchpad</h2>
           <div className="sheet mt-6 overflow-x-auto">
             <table className="num w-full text-sm">
-              <thead><tr className="text-left"><th className="label px-4 py-3 font-normal">Launchpad</th><th className="label px-4 py-3 text-right font-normal">Still trading</th><th className="label px-4 py-3 text-right font-normal">Model said</th><th className="label px-4 py-3 text-right font-normal">Launches</th></tr></thead>
+              <thead><tr className="text-left"><th className="label px-4 py-3 font-normal">Launchpad</th><th className="label px-4 py-3 text-right font-normal">Still trading</th><th className="label px-4 py-3 text-right font-normal">Avg score</th><th className="label px-4 py-3 text-right font-normal">Launches</th></tr></thead>
               <tbody>{cal.by_launchpad.map((b) => (
                 <tr key={b.launchpad} className="border-t border-dashed border-line">
                   <td className="px-4 py-3">{PADS[b.launchpad] || b.launchpad}</td>
@@ -82,7 +83,7 @@ export default async function Forward() {
                 </tr>))}</tbody>
             </table>
           </div>
-          <p className="mt-3 text-sm text-quiet">Graded launches only, grouped by where each launch started.</p>
+          <p className="mt-3 text-sm text-quiet">Graded launches from 6 Dec, grouped by where each launch started. Scores rank launches; they are not chances.</p>
         </section>
       ) : null}
 

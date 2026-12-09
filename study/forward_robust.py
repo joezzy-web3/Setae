@@ -1,7 +1,10 @@
 """Robustness of the forward test: does the model still beat volume alone when launches are not treated as independent?
 Launches from the same day or the same launchpad share market conditions, so plain bootstrap ranges can be too narrow.
 Resamples whole clusters (launch day, launchpad, or launchpad x day) instead of single launches, and reports every
-cluster's own AUCs, deterioration included. Complete reads only, the population the model was tested on.
+cluster's own AUCs, deterioration included. Same population as the forward page's headline (forward.official):
+launched from 6 December, complete reads. With few clusters these ranges are rough: a range is only reported when
+there are at least 5 clusters, and launchpad x day groups are nested inside launchpads and days, so they are not
+independent evidence of generalisation.
 Usage: python3 study/forward_robust.py   (writes data/forward/robust.json)
 """
 import glob, json, time
@@ -9,8 +12,10 @@ import numpy as np
 
 jl = lambda p: [json.loads(l) for l in open(p) if l.strip()]
 grades = {g["mint"]: g["alive_24h_strict"] for g in jl("data/forward/grades.jsonl")}
-rows = [r for f in sorted(glob.glob("data/forward/scores/*.jsonl")) for r in jl(f)
-        if r["mint"] in grades and r.get("trades_complete")]
+import sys; sys.path.insert(0, ".")
+from forward import official
+rows = [r for f in sorted(glob.glob("data/forward/scores/*.jsonl")) for r in jl(f) if r["mint"] in grades and official(r)]
+MIN_CLUSTERS = 5
 y = np.array([grades[r["mint"]] for r in rows], bool)
 pm = np.array([r["score"] for r in rows]); pv = np.array([r["vol_score"] for r in rows])
 day = np.array([time.strftime("%Y-%m-%d", time.gmtime(r["t0"])) for r in rows])
@@ -40,7 +45,8 @@ allidx = np.arange(len(y))
 res = {"launches": len(y), "still_trading": int(y.sum()), "auc_model": round(auc(y, pm), 3), "auc_volume": round(auc(y, pv), 3),
        "lift": round(lift(allidx), 3), "ranges_95": {}}
 for name, g in [("launches (plain)", allidx), ("launch day", day), ("launchpad", pad), ("launchpad x day", np.char.add(pad, day))]:
-    rng_, k = boot(g); res["ranges_95"][name] = {"range": rng_, "clusters": int(k)}
+    k = len(np.unique(g))
+    res["ranges_95"][name] = {"range": boot(g)[0], "clusters": int(k)} if k >= MIN_CLUSTERS else {"range": None, "clusters": int(k), "note": f"fewer than {MIN_CLUSTERS} clusters: not resampled"}
 res["by_day"] = {d: {"launches": int((day == d).sum()), "still_trading": int(y[day == d].sum()),
                      "auc_model": (lambda a: a and round(a, 3))(auc(y[day == d], pm[day == d])),
                      "auc_volume": (lambda a: a and round(a, 3))(auc(y[day == d], pv[day == d]))} for d in sorted(set(day))}
@@ -49,5 +55,6 @@ res["by_launchpad"] = {p: {"launches": int((pad == p).sum()), "still_trading": i
                            "auc_volume": (lambda a: a and round(a, 3))(auc(y[pad == p], pv[pad == p]))} for p in sorted(set(pad))}
 json.dump(res, open("data/forward/robust.json", "w"), indent=1)
 print(f"{res['launches']} graded launches, {res['still_trading']} still trading; model {res['auc_model']} vs volume {res['auc_volume']}, lift {res['lift']:+}")
-for k, v in res["ranges_95"].items(): print(f"  95% range, resampling {k} ({v['clusters']} clusters): {v['range'][0]:+} to {v['range'][1]:+}")
+for k, v in res["ranges_95"].items():
+    print(f"  95% range, resampling {k} ({v['clusters']} clusters): " + (f"{v['range'][0]:+} to {v['range'][1]:+}" if v["range"] else v["note"]))
 for k, v in {**res["by_day"], **res["by_launchpad"]}.items(): print(f"  {k}: {v}")
