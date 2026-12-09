@@ -36,7 +36,7 @@ export default async function Home() {
           <p className="label mb-6">A study of {card.meta.tokens.toLocaleString()} Solana launches</p>
           <h1>Most launch checks were never tested. <span className="text-stamp">We tested them.</span></h1>
           <p className="mt-6 max-w-xl text-lg text-quiet">
-            Most first-30-minute signals failed. Setae scores every new launch with the model that survived,
+            Most first-30-minute signals failed. Every hour Setae scores new launches with the model that survived,
             and publishes how often it is wrong.
           </p>
           {fresh && (

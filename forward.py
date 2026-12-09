@@ -110,8 +110,10 @@ def grade(limit=1500):
         if st != 200: return None
         a = [x["attributes"] for x in d.get("data", [])]
         n, w = len(a), len({x["tx_from_address"] for x in a})
+        # One page of 300 trades, as in the study (study/strict.py). The cap cannot flip the outcome: 10 trades from
+        # 5 wallets already counts as still trading. d2_capped marks the page being full, so counts are lower bounds.
         return {"mint": r["mint"], "t0": r["t0"], "d2_trades": n, "d2_wallets": w,
-                "alive_24h_strict": int(n >= 10 and w >= 5), "graded_at": now}
+                "alive_24h_strict": int(n >= 10 and w >= 5), "graded_at": now, "d2_capped": int(n >= 300)}
 
     with ThreadPoolExecutor(6) as ex: res = [x for x in ex.map(one, todo) if x]
     with open(GRADES, "a") as g:

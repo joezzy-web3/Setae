@@ -1,6 +1,6 @@
 # Setae
 
-**Setae tests which signals from a Solana launch's first 30 minutes predict real trading on day 2, commits its predictions on Solana before the outcome exists, and watches whether the evidence proves it wrong.**
+**Setae discovers which Solana launch signals actually predict trading, proves its predictions before outcomes exist, and gives bots independently verifiable warnings when things go wrong.**
 
 *Most launch checks were never tested. Setae tested them on 1,197 launches, pre-registered a model, passed a one-shot test on 1,232 fresh launches, and now grades itself in public every hour.*
 
@@ -9,8 +9,8 @@
 ![forward-test](https://github.com/joezzy-web3/Setae/actions/workflows/forward.yml/badge.svg) ![Solana](https://img.shields.io/badge/Solana-devnet-9945FF) ![Data](https://img.shields.io/badge/data-CoinGecko%20API-8DC63F) ![Track](https://img.shields.io/badge/Long%20Tail-Analytics%2C%20Data%20%26%20Media-1F1810)
 
 > **Judges: 3 minutes, no wallet, no install.**
-> 1. Open the **[study](https://setae.vercel.app/study)**. Of 11 popular launch signals, 2 held up on every outcome; trade count and wallet count were coin flips; the mint/freeze authority check was never even set on 1,197 launches.
-> 2. Open the **[launch read for CLAUDIA](https://setae.vercel.app/token/6N1Rj5Bhrv7NRuGGma8icdbgXrd8F9Tn5CVKHrrvxBcW)**. A strong first 30 minutes (model score 88%), then 1.4 hours after launch the developer pulled **all $28,957 of liquidity in one transaction**. The watcher's flag sits above the score, with its alert on Solana.
+> 1. Open the **[launch read for CLAUDIA](https://setae.vercel.app/token/6N1Rj5Bhrv7NRuGGma8icdbgXrd8F9Tn5CVKHrrvxBcW)**. A strong first 30 minutes: model score 88%, 219 wallets, $41,844 traded, buyers 57% of trades and activity still at 85% of its opening pace. Then 1.4 hours after launch the developer pulled **all $28,957 of liquidity in one transaction**. The watcher's flag sits above the score, with its alert on Solana.
+> 2. Open the **[study](https://setae.vercel.app/study)** to see why it scored 88%. Of 11 popular launch signals, only two held up on every outcome, buy share and activity holding up, and CLAUDIA was strong on both; trade count and wallet count were coin flips, and the mint/freeze authority check was never even set on 1,197 launches. The score reads trading, not who can pull the pool, which is why the watcher runs for 48 hours after every score.
 > 3. Ask the guard the same question a trading bot would, then check its answer on Solana without trusting this site:
 >    ```bash
 >    curl -s https://setae.vercel.app/api/guard/6N1Rj5Bhrv7NRuGGma8icdbgXrd8F9Tn5CVKHrrvxBcW
@@ -50,7 +50,7 @@ Then Setae went live:
 
 **Problem:** launch checks are opinions with weights nobody tested; bots act on them anyway.
 **Insight:** of 11 popular first-30-minute signals, only buy share and activity holding up predicted day-2 trading on every outcome definition. A model of the signals that held up beat volume on fresh data: **AUC 0.843 vs 0.742, lift +0.101 (95% range +0.072 to +0.131)**.
-**New finding from the live watcher** (exploratory: one day, found after looking at the data, not pre-registered): **22 of the 25 liquidity pulls** recorded on 5 December were launches that began as a PumpSwap pool funded by their creator (22 of the 75 such launches scored that day, 29%), against **1 of 93** pump.fun launches. A strong first 30 minutes cannot see who holds the pool's LP tokens; the guard now flags it, and the careful bot tests the idea live from 6 December.
+**New finding from the live record:** at the same score, the launchpad matters. Among launches scored 60% or more on 5–6 December, pump.fun launches kept trading on day 2 10 of 21 times; PumpSwap launches, usually funded by their creator who can pull the pool, 0 of 80. It was found after looking, so it is [pre-registered](prereg_venue.md) and tested on later launches only, with the result due before 15 December. The guard and every launch page already flag a creator-funded pool.
 **Proof:** [pre-registration](prereg.md) (commit `795771c`), the [fresh result](data/study/fresh_result.json), [daily roots](data/forward/roots/) attested on Solana devnet, every score and incident committed to this repository by the hourly workflow.
 **Status:** live since 5 December 2026 (warm-up day); the official forward test counts from 6 December. Every part runs unattended on GitHub Actions and Vercel.
 
@@ -172,6 +172,7 @@ The model is read as a **score**, not a probability. On the fresh test, launches
 - **The fresh test uses the trades-only outcome**, the definition the model was chosen on and the report card's Day 2 column. The dollar rule was not used on the fresh set because CoinGecko's hourly candles reach back about 41 days; the pre-registration says so before the data existed.
 - **Dead launches are in the sample.** Launches were listed by pool age and most had died: about half were not traded on day 2 and three in four were not traded on day 8, in both the dev and fresh sets. Only launches with 20 trades from 10 wallets in their first 30 minutes count, the population the model is meant for.
 - **The forward test checks the study's percentages, not just its ranking.** In the first graded live launches (5–6 December), fewer kept trading on day 2 than in the study, at every score; higher scores still kept trading more often. The model stays frozen, and every launch page shows the live rate for its own launchpad and score beside the study's, so a trader sees both. Live numbers update hourly on the [forward page](https://setae.vercel.app/forward).
+- **The live lift survives clustering, except across whole launchpads.** Launches from the same day or launchpad share conditions, so `study/forward_robust.py` resamples whole groups instead of single launches ([result](data/forward/robust.json)). On 1,536 graded live launches (5–7 December, complete reads) the model beats volume, AUC 0.786 against 0.650: the 95% range stays above zero when resampling launches (+0.048 to +0.229) or launchpad × day groups (+0.010 to +0.296), and crosses zero when resampling the 8 launchpads (−0.100 to +0.309), because most launches that kept trading came from one of them. Inside it, pump.fun (25 still trading), the model beats volume 0.918 to 0.873; the other launchpads had 3 or fewer each, too few to rank. More days narrow these ranges; `python3 study/forward_robust.py` recomputes them from the live record.
 - **The dev result (+0.136) is optimistic**, since it is the best of eight candidates; the fresh test (+0.101) is the number to quote.
 
 ## The forward test
@@ -180,7 +181,7 @@ Every hour (`forward.py score`): the newest pools on pump.fun, PumpSwap and Mete
 
 Every day (first run after 00:00 UTC): `forward.py root` builds the Merkle root of the day's scores (leaf v2 commits the mint, launch time, venue, score, volume score, scoring time, completeness, model, model file and a hash of the features), and `sas/daily_root.mjs` attests it. It reads the chain first, so a retried run never creates a second record.
 
-Grading (`forward.py grade`): when a launch's day 2 ends, the same activity rule as the study grades it; `calibration.json` and the [forward page](https://setae.vercel.app/forward) show model AUC against volume and the observed rate per score band, misses included.
+Grading (`forward.py grade`): when a launch's day 2 ends, the same activity rule as the study grades it (10 trades from 5 wallets during day 2, read from one page of up to 300 trades, as in the study; a full page is marked `d2_capped`, and cannot change the outcome because it is already above the rule); `calibration.json` and the [forward page](https://setae.vercel.app/forward) show model AUC against volume and the observed rate per score band, misses included.
 
 **Pre-registration 2: the launchpad at the same score** ([prereg_venue.md](prereg_venue.md), committed 8 December before any 7 December launch was graded). In the first graded launches, pump.fun launches scored 60% or more kept trading on day 2 10 of 21 times; PumpSwap launches at the same scores, 0 of 80. That split was found after looking, so it is tested on launches from 7 to 12 December only, with pass rules fixed in advance: `python3 study/venue_check.py`. What comes next either way is in the [v2 plan](docs/v2_plan.md).
 

@@ -17,5 +17,8 @@ Run every script from the repository root with `PYTHONPATH=.` (they share `cg.py
 | 9. Fresh cohort, collected after the freeze | `fresh_pipeline.sh` | `data/study/fresh*.csv` |
 | 10. One-shot fresh test (refuses to run twice) | `fresh_test.py` | `data/study/fresh_result.json` |
 | 11. Export the frozen trees for the site and the forward test; parity checks | `tp_model.py`, `export_train.py`, `parity.py`, `dump_feature_check.py` | `web/model.json` |
+| 12. Forward test robustness: clustered ranges by day and launchpad | `forward_robust.py` | `data/forward/robust.json` |
+| 13. Pre-registration 2: launchpad at the same score | `venue_check.py` | printed |
+| 14. Pre-registration 3: Model B (rug risk), built then frozen | `model_b_train.py`, `model_b_check.py` | `model_b.json`, printed |
 
 Example: `PYTHONPATH=. python study/report_card.py`

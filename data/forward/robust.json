@@ -1,0 +1,107 @@
+{
+ "launches": 1536,
+ "still_trading": 36,
+ "auc_model": 0.786,
+ "auc_volume": 0.65,
+ "lift": 0.136,
+ "ranges_95": {
+  "launches (plain)": {
+   "range": [
+    0.048,
+    0.229
+   ],
+   "clusters": 1536
+  },
+  "launch day": {
+   "range": [
+    0.051,
+    0.278
+   ],
+   "clusters": 3
+  },
+  "launchpad": {
+   "range": [
+    -0.1,
+    0.309
+   ],
+   "clusters": 8
+  },
+  "launchpad x day": {
+   "range": [
+    0.01,
+    0.296
+   ],
+   "clusters": 22
+  }
+ },
+ "by_day": {
+  "2026-12-05": {
+   "launches": 413,
+   "still_trading": 8,
+   "auc_model": 0.858,
+   "auc_volume": 0.587
+  },
+  "2026-12-06": {
+   "launches": 733,
+   "still_trading": 22,
+   "auc_model": 0.714,
+   "auc_volume": 0.663
+  },
+  "2026-12-07": {
+   "launches": 390,
+   "still_trading": 6,
+   "auc_model": 0.96,
+   "auc_volume": 0.682
+  }
+ },
+ "by_launchpad": {
+  "bags-fm": {
+   "launches": 26,
+   "still_trading": 1,
+   "auc_model": 0.32,
+   "auc_volume": 0.2
+  },
+  "meteora-damm-v2": {
+   "launches": 269,
+   "still_trading": 1,
+   "auc_model": 0.504,
+   "auc_volume": 0.004
+  },
+  "meteora-dbc": {
+   "launches": 337,
+   "still_trading": 2,
+   "auc_model": 0.379,
+   "auc_volume": 0.576
+  },
+  "pump-fun": {
+   "launches": 413,
+   "still_trading": 25,
+   "auc_model": 0.918,
+   "auc_volume": 0.873
+  },
+  "pumpswap": {
+   "launches": 477,
+   "still_trading": 3,
+   "auc_model": 0.726,
+   "auc_volume": 0.897
+  },
+  "raydium": {
+   "launches": 1,
+   "still_trading": 0,
+   "auc_model": null,
+   "auc_volume": null
+  },
+  "raydium-launchlab": {
+   "launches": 6,
+   "still_trading": 1,
+   "auc_model": 1.0,
+   "auc_volume": 1.0
+  },
+  "stonkfun": {
+   "launches": 7,
+   "still_trading": 3,
+   "auc_model": 0.667,
+   "auc_volume": 0.75
+  }
+ }
+}
