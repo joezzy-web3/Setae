@@ -263,13 +263,7 @@
   "onchain": null
  },
  "XsaBXg8dU5cPM6ehmVctMkVqoiRG2ZjMo1cyBJ3AykQ": {
-  "active": {
-   "price_drift": {
-    "clear": 2,
-    "report_hash": "6d6121a1261bd569003de30d7f439890fccd2b3a373308087af8b6106c6b4bef",
-    "since": 1796666554
-   }
-  },
+  "active": {},
   "asset": "coca-cola-xstock",
   "chain_log": [
    {
@@ -304,26 +298,20 @@
     "attestation": "43V8qRk9nP2FX7sPaqjcJ6jJp4yefJLJP5CrJHAGoE89",
     "reason": "price_drift",
     "tx": "rhx8XgDhPrZ2xzoMQbToWt9ost5JSpbekjm1WB7G91wpEpX8d6pc545SzGfu849YnBPFPtsdeE3VcSBBRHoRBzU"
+   },
+   {
+    "action": "closed",
+    "at": 1796805708,
+    "attestation": "43V8qRk9nP2FX7sPaqjcJ6jJp4yefJLJP5CrJHAGoE89",
+    "tx": "5aUoPUGwUT2KAQJFTh3zyYMLfPxNEXTHzdEbM2vmhVfWeo6pWbk51EejsW3xouyBJLTUG6F65RDfbDBVcn65EdHr"
    }
   ],
-  "desired": {
-   "expiry": 1797271354,
-   "reason": "price_drift",
-   "report_hash": "6d6121a1261bd569003de30d7f439890fccd2b3a373308087af8b6106c6b4bef",
-   "status": "alert"
-  },
+  "desired": null,
   "incidents": [
    "price_drift",
    "price_drift"
   ],
-  "onchain": {
-   "at": 1796666717,
-   "attestation": "43V8qRk9nP2FX7sPaqjcJ6jJp4yefJLJP5CrJHAGoE89",
-   "expiry": 1797271354,
-   "reason": "price_drift",
-   "report_hash": "6d6121a1261bd569003de30d7f439890fccd2b3a373308087af8b6106c6b4bef",
-   "tx": "rhx8XgDhPrZ2xzoMQbToWt9ost5JSpbekjm1WB7G91wpEpX8d6pc545SzGfu849YnBPFPtsdeE3VcSBBRHoRBzU"
-  }
+  "onchain": null
  },
  "XsbEhLAtcf6HdfpFZ5xEMdqW8nfAvcsP5bdudRLJzJp": {
   "active": {},
