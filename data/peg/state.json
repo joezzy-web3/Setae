@@ -362,13 +362,7 @@
   "onchain": null
  },
  "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh": {
-  "active": {
-   "price_drift": {
-    "clear": 2,
-    "report_hash": "89bc1e4222242429475c6f3c19b46ec8e704e6bc64caa10ecc79c60ffeda9927",
-    "since": 1796852526
-   }
-  },
+  "active": {},
   "asset": "nvidia-xstock",
   "chain_log": [
    {
@@ -377,25 +371,19 @@
     "attestation": "26Q39BAZwgmRm2aPJe4Rn1dWhqvTmEfW5C6V2cvfn4tb",
     "reason": "price_drift",
     "tx": "3xo3R3qrm9VgTc4Zco5Ldr4cdoyAM8LEB1Q9dJM38SGRekGQ9o3KkfPKarHetNnH4dFG11V8uAXWDgy998QuBnfj"
+   },
+   {
+    "action": "closed",
+    "at": 1796865301,
+    "attestation": "26Q39BAZwgmRm2aPJe4Rn1dWhqvTmEfW5C6V2cvfn4tb",
+    "tx": "Mv87oHizY8kYRSmiM9ZCkYi4ocuG7MHtzBZVFxNxVnn7GaLxBjKdwXPzXTKmxcRBjaWjuHDGZE2hemm2ADQXQZm"
    }
   ],
-  "desired": {
-   "expiry": 1797457326,
-   "reason": "price_drift",
-   "report_hash": "89bc1e4222242429475c6f3c19b46ec8e704e6bc64caa10ecc79c60ffeda9927",
-   "status": "alert"
-  },
+  "desired": null,
   "incidents": [
    "price_drift"
   ],
-  "onchain": {
-   "at": 1796852690,
-   "attestation": "26Q39BAZwgmRm2aPJe4Rn1dWhqvTmEfW5C6V2cvfn4tb",
-   "expiry": 1797457326,
-   "reason": "price_drift",
-   "report_hash": "89bc1e4222242429475c6f3c19b46ec8e704e6bc64caa10ecc79c60ffeda9927",
-   "tx": "3xo3R3qrm9VgTc4Zco5Ldr4cdoyAM8LEB1Q9dJM38SGRekGQ9o3KkfPKarHetNnH4dFG11V8uAXWDgy998QuBnfj"
-  }
+  "onchain": null
  },
  "Xsf9mBktVB9BSU5kf4nHxPq5hCBJ2j2ui3ecFGxPRGc": {
   "active": {},
