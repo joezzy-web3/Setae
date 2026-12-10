@@ -9,6 +9,7 @@ import { readLaunch } from "./launch.mjs";
 import { watchData } from "./watch.mjs";
 import { fastState } from "./fastpaper.mjs";
 import { band } from "./calib.mjs";
+import { rugRisk, rugLevel } from "./modelb.mjs";
 
 const MEANING = {
   ok: "A stronger start than most launches and nothing flagged so far. The score ranks day-2 trading against other launches; it is not a chance of survival and not a safety guarantee: most launches stop trading, and a developer can still pull liquidity later, so keep asking while you hold.",
@@ -45,6 +46,8 @@ export async function guard(mint) {
     status: "ok", mint, verdict, meaning: MEANING[verdict], reasons, name: r.name || st?.name || null,
     score: r.score ?? null, rank: r.rank ?? null, trades_complete: r.tradesComplete ?? null,
     fresh_test_day2_rate: b ? { score_band: b.bucket, still_trading_day2: b.actual, launches: b.n } : null, flags,
+    rug_risk: r.status === "ok" && r.realLaunch ? { level: rugLevel(rugRisk(r)), model: "setae-model-b-1", status: "on trial until 2026-12-15; not used in the verdict",
+      prereg: "https://github.com/joezzy-web3/Setae/blob/main/prereg_model_b.md" } : null,
     solana_alert: st?.onchain ? { attestation: st.onchain.attestation, reason: st.onchain.reason, expiry: st.onchain.expiry } : null,
     watched_until: st ? st.t0 + 48 * 3600 : null, last_liquidity_check: lastCheck,
     model: "prereg-795771c", rules_version: rules.version, checked_at: now,

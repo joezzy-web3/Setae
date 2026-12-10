@@ -1,6 +1,6 @@
 import addresses from "../../data/addresses.json";
 import selftest from "../../data/selftest.json";
-import { forwardData } from "../../lib/forward.mjs";
+import { forwardData, modelBLive } from "../../lib/forward.mjs";
 import { headSha } from "../../lib/repo.mjs";
 import VerifyRoot from "../../components/VerifyRoot";
 import ScoredLaunches from "../../components/ScoredLaunches";
@@ -19,7 +19,7 @@ const alive = (c) => Math.round(c.base_rate * c.graded);
 const canRank = (c) => alive(c) >= 5 && c.graded - alive(c) >= 5;
 
 export default async function Forward() {
-  const [{ calibration: cal, rows, launches }, sha] = await Promise.all([forwardData(), headSha()]);
+  const [{ calibration: cal, rows, launches }, sha, mb] = await Promise.all([forwardData(), headSha(), modelBLive().catch(() => null)]);
   const total = rows.reduce((s, r) => s + r.scored, 0);
   return (
     <div className="pt-16">
@@ -67,6 +67,18 @@ export default async function Forward() {
           )}
         </div>
       </section>
+
+      {mb?.early_6h?.auc_model_b != null ? (
+        <section className="mt-16">
+          <h2 className="text-2xl">Model B: rug risk <span className="text-quiet">· on trial until 15 Dec</span></h2>
+          <div className="sheet mt-6 p-6">
+            <p className="label">Early look, 6 hours after launch</p>
+            <p className="mt-2 font-display text-4xl">{mb.early_6h.auc_model_b.toFixed(2)} <span className="text-quiet">vs launchpad alone</span> {mb.early_6h.auc_launchpad.toFixed(2)}</p>
+            <p className="num mt-2 text-sm text-quiet">{mb.early_6h.launches} test launches · {mb.early_6h.rugs} rugs{mb.full_48h?.launches ? ` · 48-hour result so far: ${mb.full_48h.auc_model_b?.toFixed(2) ?? "-"} vs ${mb.full_48h.auc_launchpad?.toFixed(2) ?? "-"} (${mb.full_48h.launches} launches)` : ""}</p>
+            <p className="mt-3 text-sm text-quiet">Frozen 9 Dec, tested only on later launches. Pass or fail on 15 Dec, <a href="https://github.com/joezzy-web3/Setae/blob/main/prereg_model_b.md" target="_blank" rel="noopener" className="underline">rules set in advance</a>.</p>
+          </div>
+        </section>
+      ) : null}
 
       {cal?.by_launchpad?.length ? (
         <section className="mt-16">

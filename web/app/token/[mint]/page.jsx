@@ -6,6 +6,7 @@ import { band } from "../../../lib/calib.mjs";
 import { watchData } from "../../../lib/watch.mjs";
 import { fastState } from "../../../lib/fastpaper.mjs";
 import { forwardRecord, liveRates } from "../../../lib/forward.mjs";
+import { rugRisk, rugLevel } from "../../../lib/modelb.mjs";
 import { headSha } from "../../../lib/repo.mjs";
 import addresses from "../../../data/addresses.json";
 import VerifyPrediction from "../../../components/VerifyPrediction";
@@ -77,7 +78,15 @@ function liveLine(r, rates) {
   return all?.n >= 10 ? { ...all, who: "Launches" } : null;
 }
 
-function TheRead({ r, f, incs, fastFlag, fastCleared, watched, watchedBefore, watchEnd, live }) {
+// Model B reads the committed forward record when there is one (what its live test scores), else this page's own read.
+function rugLine(r, rec) {
+  if (!r.realLaunch) return null;
+  const p = rugRisk(rec ? { launchDex: rec.launch_dex, features: rec.features, tradesComplete: rec.trades_complete, score: rec.score } : r);
+  return rugLevel(p);
+}
+const RUG_TONE = { high: "text-stamp", medium: "text-ink", low: "text-quiet" };
+
+function TheRead({ r, f, incs, fastFlag, fastCleared, watched, watchedBefore, watchEnd, live, rug }) {
   const flagged = incs.length > 0 || !!fastFlag;
   const b = r.realLaunch ? band(r.score) : null, rate = b?.actual;
   const close = r.realLaunch && r.score >= 0.5 && r.score < 0.7;
@@ -107,6 +116,7 @@ function TheRead({ r, f, incs, fastFlag, fastCleared, watched, watchedBefore, wa
       {rate != null && !flagged && (close
         ? <p className="mt-1 text-quiet">Launches scored near this kept trading on day 2 between <span className="num text-ink">{pct(Math.min(rate, other ?? rate))}</span> and <span className="num text-ink">{pct(Math.max(rate, other ?? rate))}</span> of the time.</p>
         : <p className="mt-1 text-quiet"><span className="num text-ink">{pct(rate)}</span> of launches with a score like this were still trading on day 2.</p>)}
+      {rug && <p className="mt-1 text-sm text-ink">Rug risk: <span className={`font-semibold ${RUG_TONE[rug]}`}>{rug}</span> <span className="text-quiet">· Model B, <a href="https://github.com/joezzy-web3/Setae/blob/main/prereg_model_b.md" target="_blank" rel="noopener" className="underline">on trial</a> until 15 Dec</span></p>}
       {live && <p className="mt-1 text-sm text-ink">Live so far: {live.who} scored like this kept trading <span className="num font-semibold">{live.alive} of {live.n}</span>.</p>}
       {disagree && <p className="mt-1 text-sm text-ink">Similar past launches did {sim > rate ? "better" : "worse"} ({pct(sim)}). Treat this as a close call.</p>}
       {(help.length > 0 || hurt.length > 0) && (
@@ -174,7 +184,7 @@ export default async function Token({ params }) {
       <p className={`mt-6 max-w-3xl border-l-4 pl-3 text-sm ${watchLine[0] === "caution" ? "border-stamp text-ink" : "border-line text-quiet"}`}>
         <span className="label mr-2">Watcher</span>{watchLine[1]}
       </p>
-      <TheRead r={r} f={f} incs={incs} fastFlag={fastFlag} fastCleared={fastCleared} watched={!!(ws && now < watchEnd)} watchedBefore={!!ws && now >= watchEnd} watchEnd={watchEnd} live={liveLine(r, rates)} />
+      <TheRead r={r} f={f} incs={incs} fastFlag={fastFlag} fastCleared={fastCleared} watched={!!(ws && now < watchEnd)} watchedBefore={!!ws && now >= watchEnd} watchEnd={watchEnd} live={liveLine(r, rates)} rug={rugLine(r, fwd?.rec)} />
       {incs.length > 0 && (
         <section className="mt-10">
           <h2 className="text-2xl">Flagged by the watcher after the first 30 minutes</h2>

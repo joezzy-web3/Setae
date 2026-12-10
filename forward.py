@@ -170,6 +170,9 @@ def calibration():
             c = live.setdefault(key, {"n": 0, "alive": 0}); c["n"] += 1; c["alive"] += grades[r["mint"]]
     out["live_rates"] = live
     json.dump(out, open(CALIB, "w"), indent=1)
+    try:   # Model B's live test status for the site; it never stops the forward run
+        import model_b_live; model_b_live.status()
+    except Exception as e: print(f"model_b_live: skipped ({e})")
     print(f"calibration: {len(rows)} graded" + (f" | model {out['auc_model']} vs volume {out['auc_volume']}" if "auc_model" in out else ""))
 
 def merkle(recs):

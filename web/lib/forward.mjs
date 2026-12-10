@@ -60,3 +60,8 @@ export async function forwardRecord(mint) {
 export async function liveRates() {
   return (await get("calibration.json"))?.live_rates || null;
 }
+
+// Model B's live test status (model_b_live.py, hourly).
+export async function modelBLive() {
+  return await get("model_b_live.json");
+}
