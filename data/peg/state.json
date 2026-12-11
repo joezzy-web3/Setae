@@ -386,13 +386,7 @@
   "onchain": null
  },
  "Xsf9mBktVB9BSU5kf4nHxPq5hCBJ2j2ui3ecFGxPRGc": {
-  "active": {
-   "price_drift": {
-    "clear": 2,
-    "report_hash": "deecb877859d2e3b96d2ae9d251674267a33b11a628f667e6d2c6f4e04f7f581",
-    "since": 1796940926
-   }
-  },
+  "active": {},
   "asset": "gamestop-xstock",
   "chain_log": [
    {
@@ -427,27 +421,21 @@
     "attestation": "FfKLuqgupLmosFJhMRjv5rUJsZJzQf1QUpjdH453GMwz",
     "reason": "price_drift",
     "tx": "4Y2CQFzf93NoDzninxP1dc6231Q8mjrnd3oerqVysHxKBHHH8h4jKX52meLF3ErWJXJ1BPYXJGeMDGEWRBveM9uP"
+   },
+   {
+    "action": "closed",
+    "at": 1796953052,
+    "attestation": "FfKLuqgupLmosFJhMRjv5rUJsZJzQf1QUpjdH453GMwz",
+    "tx": "3NxH3w4G9FKZcdP1f2UveWxvHcfZwrMqV3Y5i7o6mSCuiREDEgp2o9G9ShtwWw3EGPPCGrqpYfTsSeNP49ZbWSQb"
    }
   ],
-  "desired": {
-   "expiry": 1797545726,
-   "reason": "price_drift",
-   "report_hash": "deecb877859d2e3b96d2ae9d251674267a33b11a628f667e6d2c6f4e04f7f581",
-   "status": "alert"
-  },
+  "desired": null,
   "incidents": [
    "price_drift",
    "price_drift",
    "price_drift"
   ],
-  "onchain": {
-   "at": 1796941077,
-   "attestation": "FfKLuqgupLmosFJhMRjv5rUJsZJzQf1QUpjdH453GMwz",
-   "expiry": 1797545726,
-   "reason": "price_drift",
-   "report_hash": "deecb877859d2e3b96d2ae9d251674267a33b11a628f667e6d2c6f4e04f7f581",
-   "tx": "4Y2CQFzf93NoDzninxP1dc6231Q8mjrnd3oerqVysHxKBHHH8h4jKX52meLF3ErWJXJ1BPYXJGeMDGEWRBveM9uP"
-  }
+  "onchain": null
  },
  "XsgSaSvNSqLTtFuyWPBhK9196Xb9Bbdyjj4fH3cPJGo": {
   "active": {},
