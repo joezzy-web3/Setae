@@ -3,17 +3,20 @@
  "status": "on trial",
  "result_due": "2026-12-15",
  "prereg": "prereg_model_b.md",
- "test_scored": 1344,
- "updated_at": 1796990644,
+ "test_scored": 1375,
+ "updated_at": 1796994873,
  "early_6h": {
-  "launches": 1157,
-  "rugs": 79,
-  "auc_model_b": 0.957,
-  "auc_launchpad": 0.785,
+  "launches": 1193,
+  "rugs": 82,
+  "auc_model_b": 0.954,
+  "auc_launchpad": 0.78,
   "auc_model_b_pumpswap": 0.946
  },
  "full_48h": {
-  "launches": 0,
-  "rugs": 0
+  "launches": 3,
+  "rugs": 1,
+  "auc_model_b": 1.0,
+  "auc_launchpad": 0.5,
+  "auc_model_b_pumpswap": null
  }
 }
