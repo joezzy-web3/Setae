@@ -87,6 +87,17 @@ function rugLine(r, rec) {
 }
 const RUG_TONE = { high: "text-stamp", medium: "text-ink", low: "text-quiet" };
 
+// One at-a-glance row: small label, the number big, the explanation quiet beside it.
+function Glance({ label, value, note }) {
+  return (
+    <div className="flex flex-wrap items-baseline gap-x-4 gap-y-0.5 border-b border-dashed border-line/30 py-2.5">
+      <span className="label w-36 shrink-0">{label}</span>
+      <span className="num text-xl font-semibold">{value}</span>
+      {note && <span className="text-sm text-quiet">{note}</span>}
+    </div>
+  );
+}
+
 function TheRead({ r, f, incs, fastFlag, fastCleared, watched, watchedBefore, watchEnd, live, rug, mint }) {
   const flagged = incs.length > 0 || !!fastFlag;
   const b = r.realLaunch ? band(r.score) : null, rate = b?.actual;
@@ -117,9 +128,12 @@ function TheRead({ r, f, incs, fastFlag, fastCleared, watched, watchedBefore, wa
       {rate != null && !flagged && (close
         ? <p className="mt-1 text-quiet">Launches scored near this kept trading on day 2 between <span className="num text-ink">{pct(Math.min(rate, other ?? rate))}</span> and <span className="num text-ink">{pct(Math.max(rate, other ?? rate))}</span> of the time.</p>
         : <p className="mt-1 text-quiet"><span className="num text-ink">{pct(rate)}</span> of launches with a score like this were still trading on day 2.</p>)}
-      {rug && <p className="mt-1 text-sm text-ink">Rug risk: <span className={`font-semibold ${RUG_TONE[rug]}`}>{rug}</span> <span className="text-quiet">· Model B, <a href="https://github.com/joezzy-web3/Setae/blob/main/prereg_model_b.md" target="_blank" rel="noopener" className="underline">on trial</a> until 15 Dec</span></p>}
-      <ExitTest mint={mint} />
-      {live && <p className="mt-1 text-sm text-ink">Live so far: {live.who} scored like this kept trading <span className="num font-semibold">{live.alive} of {live.n}</span>.</p>}
+      <div className="mt-5 border-t border-dashed border-line/30">
+        {rug && <Glance label="Rug risk" value={<span className={RUG_TONE[rug]}>{rug}</span>}
+          note={<>Model B, <a href="https://github.com/joezzy-web3/Setae/blob/main/prereg_model_b.md" target="_blank" rel="noopener" className="underline">on trial</a> until 15 Dec</>} />}
+        <ExitTest mint={mint} />
+        {live && <Glance label="Live, day 2" value={`${live.alive} of ${live.n}`} note={`${live.who} scored like this kept trading`} />}
+      </div>
       {disagree && <p className="mt-1 text-sm text-ink">Similar past launches did {sim > rate ? "better" : "worse"} ({pct(sim)}). Treat this as a close call.</p>}
       {(help.length > 0 || hurt.length > 0) && (
         <dl className="mt-4 space-y-2 text-sm">
