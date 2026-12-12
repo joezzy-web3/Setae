@@ -180,25 +180,19 @@
     "attestation": "DBJCx7FrPQjXXutn7A3NBNthZcq1XQYbAzwHrMSthQuF",
     "reason": "price_drift",
     "tx": "2hurgJNsfAfSqBAeaemQZJUThG1ozvTbtkDDdPd8RC3HDc5UiQ9ncSsrSj3QxEHDyzkfBXkC6Zkaaixw8spvusmt"
+   },
+   {
+    "action": "closed",
+    "at": 1797107596,
+    "attestation": "DBJCx7FrPQjXXutn7A3NBNthZcq1XQYbAzwHrMSthQuF",
+    "tx": "59pJoQXbgsza8HZVLxP1GXAwAffdWkyBouzUFaB6PM7KD6pZWE3DTeJCrv33gMbx9BM79i8d9UKHPU9eCnBextm2"
    }
   ],
-  "desired": {
-   "expiry": 1797104341,
-   "reason": "price_drift",
-   "report_hash": "eba4e6bc8752e934928c42c0c5f3e13a432bd470119e20481c8c42d6256247cd",
-   "status": "alert"
-  },
+  "desired": null,
   "incidents": [
    "price_drift"
   ],
-  "onchain": {
-   "at": 1796499709,
-   "attestation": "DBJCx7FrPQjXXutn7A3NBNthZcq1XQYbAzwHrMSthQuF",
-   "expiry": 1797104341,
-   "reason": "price_drift",
-   "report_hash": "eba4e6bc8752e934928c42c0c5f3e13a432bd470119e20481c8c42d6256247cd",
-   "tx": "2hurgJNsfAfSqBAeaemQZJUThG1ozvTbtkDDdPd8RC3HDc5UiQ9ncSsrSj3QxEHDyzkfBXkC6Zkaaixw8spvusmt"
-  }
+  "onchain": null
  },
  "Xs7ZdzSHLU9ftNJsii5fCeJhoRWSC32SQGzGQtePxNu": {
   "active": {},
@@ -263,7 +257,13 @@
   "onchain": null
  },
  "XsaBXg8dU5cPM6ehmVctMkVqoiRG2ZjMo1cyBJ3AykQ": {
-  "active": {},
+  "active": {
+   "price_drift": {
+    "clear": 0,
+    "report_hash": "23796e1b7882ccc14b050347739e32eee5554aab123c1ed9d96c14c13dd98ccd",
+    "since": 1797107444
+   }
+  },
   "asset": "coca-cola-xstock",
   "chain_log": [
    {
@@ -343,17 +343,37 @@
     "at": 1797090768,
     "attestation": "43V8qRk9nP2FX7sPaqjcJ6jJp4yefJLJP5CrJHAGoE89",
     "tx": "5TZVJrqas5F3bwcaEXQR9yJnkz8H9d8sZKmPafFwC8Ko5bqa5GeL91PDfH7kcn9DobCrxxwE6zJRBk3emd6SHNDg"
+   },
+   {
+    "action": "issued",
+    "at": 1797107596,
+    "attestation": "43V8qRk9nP2FX7sPaqjcJ6jJp4yefJLJP5CrJHAGoE89",
+    "tx": "5Y1cFTXBKv8VGXMDqoRcpQLTExqor8rWRxU5c16tzKKaCFnBq3HuFrmh4CPok4zBahAnRU1HeGWfkAjAH3gVkfdv",
+    "reason": "price_drift"
    }
   ],
-  "desired": null,
+  "desired": {
+   "expiry": 1797712244,
+   "reason": "price_drift",
+   "report_hash": "23796e1b7882ccc14b050347739e32eee5554aab123c1ed9d96c14c13dd98ccd",
+   "status": "alert"
+  },
   "incidents": [
+   "price_drift",
    "price_drift",
    "price_drift",
    "price_drift",
    "price_drift",
    "price_drift"
   ],
-  "onchain": null
+  "onchain": {
+   "attestation": "43V8qRk9nP2FX7sPaqjcJ6jJp4yefJLJP5CrJHAGoE89",
+   "reason": "price_drift",
+   "report_hash": "23796e1b7882ccc14b050347739e32eee5554aab123c1ed9d96c14c13dd98ccd",
+   "expiry": 1797712244,
+   "tx": "5Y1cFTXBKv8VGXMDqoRcpQLTExqor8rWRxU5c16tzKKaCFnBq3HuFrmh4CPok4zBahAnRU1HeGWfkAjAH3gVkfdv",
+   "at": 1797107596
+  }
  },
  "XsbEhLAtcf6HdfpFZ5xEMdqW8nfAvcsP5bdudRLJzJp": {
   "active": {},
