@@ -4,7 +4,7 @@
 
 *Most launch checks were never tested. Setae tested them on 1,197 launches, pre-registered a model, passed a one-shot test on 1,232 fresh launches, and now grades itself in public every hour.*
 
-**[Live site](https://setae.vercel.app)** · **[Read a launch](https://setae.vercel.app/read)** · **[The study](https://setae.vercel.app/study)** · **[Forward test](https://setae.vercel.app/forward)** · **[Watcher](https://setae.vercel.app/watch)** · **[Peg watch](https://setae.vercel.app/peg)** · **[Bots and MCP](https://setae.vercel.app/bots)** · [Pre-registration](prereg.md) · [Pre-registration check](data/study/PREREG_CHECK.md) · [@joezzyweb3](https://x.com/joezzyweb3)
+**[Live site](https://setae.vercel.app)** · **[Read a launch](https://setae.vercel.app/read)** · **[The study](https://setae.vercel.app/study)** · **[Forward test](https://setae.vercel.app/forward)** · **[Watcher](https://setae.vercel.app/watch)** · **[Peg watch](https://setae.vercel.app/peg)** · **[Bots and MCP](https://setae.vercel.app/bots)** · [Pre-registration](prereg.md) · [Pre-registration check](data/study/PREREG_CHECK.md) · **[Demo video (2:46)](https://x.com/joezzyweb3/status/2131104228747718701)** · [Telegram alerts](https://t.me/setae_alerts) · [@joezzyweb3](https://x.com/joezzyweb3)
 
 ![forward-test](https://github.com/joezzy-web3/Setae/actions/workflows/forward.yml/badge.svg) ![Solana](https://img.shields.io/badge/Solana-devnet-9945FF) ![Data](https://img.shields.io/badge/data-CoinGecko%20API-8DC63F) ![Track](https://img.shields.io/badge/Long%20Tail-Analytics%2C%20Data%20%26%20Media-1F1810)
 
