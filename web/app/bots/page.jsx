@@ -81,6 +81,20 @@ export default async function Bots() {
   "score": 0.88, "rank": 0.91,
   "flags": [{ "kind": "liquidity_pulled", ... }],
   "solana_alert": { "attestation": "8Ao4...", ... } }`}</Code>
+          <p className="mt-4 text-sm text-quiet">Check before you buy, in Python:</p>
+          <Code>{`import requests
+
+def setae_ok(mint):
+    g = requests.get(f"https://setae.vercel.app/api/guard/{mint}", timeout=10).json()
+    if g.get("verdict") == "block":
+        print("skip:", g["reasons"][0])
+    return g.get("verdict") == "ok"`}</Code>
+          <p className="mt-4 text-sm text-quiet">Or JavaScript:</p>
+          <Code>{`async function setaeOk(mint) {
+  const g = await (await fetch(\`https://setae.vercel.app/api/guard/\${mint}\`)).json();
+  if (g.verdict === "block") console.log("skip:", g.reasons[0]);
+  return g.verdict === "ok";
+}`}</Code>
         </div>
         <div className="sheet tilt-r p-6">
           <p className="label">2 · MCP server for AI agents</p>

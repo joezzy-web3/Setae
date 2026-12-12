@@ -230,8 +230,33 @@ Frozen rules ([`data/peg/rules.json`](data/peg/rules.json)): off peg at 0.5%, pr
 |---|---|---|
 | `GET /api/guard/<mint>` | **ok / caution / block** with reasons: watcher incidents and fast flags block; a partial read, a weak score, a token Setae is not watching, a missing developer wallet, creator-held PumpSwap liquidity or unreadable watcher data mean caution. Includes the fresh-test day-2 rate for the token's score band | `web/lib/guard.mjs` |
 | `GET /api/launch/<mint>` | The full launch read as JSON, with watcher data | `web/app/api/launch/[mint]/route.js` |
+| `GET /api/exit/<mint>` | Live $100 round-trip quote: buy $100 with USDC and sell straight back, two Jupiter quotes, no trade | `web/lib/exitquote.mjs` |
 | **MCP server** `https://setae.vercel.app/api/mcp` | Six tools for AI agents: `guard`, `read_launch`, `recent_launches`, `watcher_flags`, `peg_status`, `paper_results` (Streamable HTTP, stateless) | `web/app/api/mcp/route.js` |
 | **Straight from Solana** | A token's alert, found from its mint with `deriveAttestationPda` | [Bots page](https://setae.vercel.app/bots) |
+
+Check before you buy, in Python:
+
+```python
+import requests
+
+def setae_ok(mint):
+    g = requests.get(f"https://setae.vercel.app/api/guard/{mint}", timeout=10).json()
+    if g.get("verdict") == "block":
+        print("skip:", g["reasons"][0])
+    return g.get("verdict") == "ok"
+```
+
+Or JavaScript:
+
+```js
+async function setaeOk(mint) {
+  const g = await (await fetch(`https://setae.vercel.app/api/guard/${mint}`)).json();
+  if (g.verdict === "block") console.log("skip:", g.reasons[0]);
+  return g.verdict === "ok";
+}
+```
+
+The MCP server, from the command line:
 
 ```bash
 curl -s https://setae.vercel.app/api/mcp -H 'content-type: application/json' \

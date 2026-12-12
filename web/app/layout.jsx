@@ -3,6 +3,7 @@ import Link from "next/link";
 import SiteNav from "../components/SiteNav";
 
 export const metadata = {
+  metadataBase: new URL("https://setae.vercel.app"),
   title: "Setae - which Solana launch signals hold up",
   description: "Setae tests popular token-launch signals on real Solana launches with CoinGecko data, and grades itself in public on Solana.",
 };

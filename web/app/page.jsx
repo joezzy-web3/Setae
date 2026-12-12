@@ -2,6 +2,7 @@ import Link from "next/link";
 import GeckoEngraving from "../components/GeckoEngraving";
 import MintSearch from "../components/MintSearch";
 import CoinGlobe from "../components/CoinGlobe";
+import LiveFeed from "../components/LiveFeed";
 import { watchData } from "../lib/watch.mjs";
 import card from "../data/report_card.json";
 import fresh from "../data/fresh_result.json";
@@ -65,6 +66,8 @@ export default async function Home() {
           </figcaption>
         </figure>
       </section>
+
+      <LiveFeed />
 
       <section className="mt-24 grid grid-cols-2 gap-6 md:grid-cols-4">
         {[

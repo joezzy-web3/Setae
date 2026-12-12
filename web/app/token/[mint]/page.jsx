@@ -16,7 +16,9 @@ import CopyText from "../../../components/CopyText";
 export const dynamic = "force-dynamic";  // fresh on every visit; the data reads below are cached briefly
 export async function generateMetadata({ params }) {
   const { mint } = await params;
-  return { title: `Launch read ${mint.slice(0, 6)}… - Setae` };
+  return { title: `Launch read ${mint.slice(0, 6)}… - Setae`,
+    description: "Setae's read of this Solana launch: score, rug risk, live $100 round-trip quote and any watcher flags.",
+    twitter: { card: "summary_large_image" } };
 }
 
 const SIGNALS = [
