@@ -15,7 +15,7 @@ export default function ForwardScoreboard({ cal, compact = false }) {
     ["Predictions sealed", fmt(p.official), "before the outcome, on Solana"],
     ["Matured", fmt(p.matured), "day 2 over, graded in public"],
     ["Waiting", fmt(p.waiting), "day 2 not over yet"],
-    ["Model vs volume", `${cal.auc_model.toFixed(2)} / ${cal.auc_volume.toFixed(2)}`, "ranking day-2 trading (0.50 = coin flip)"],
+    ["Model ranks day 2", cal.auc_model.toFixed(2), `vs ${cal.auc_volume.toFixed(2)} for volume alone (0.50 = coin flip)`],
   ];
   return (
     <section className={compact ? "mt-20" : "mt-12"}>
