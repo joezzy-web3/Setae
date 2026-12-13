@@ -325,6 +325,12 @@ def probe(mint):
         print(f"  traced {w[:8]} early_buyer={e} -> " + (f"busy wallet ({FRESH_MAX}+ txs)" if v.get("busy") else f"first SOL from {(v.get('by') or 'unknown')[:8]}"
               + (" = DEVELOPER" if v.get("by") == dev else " = SAME FUNDER AS DEVELOPER" if df and v.get("by") == df else "")))
     print("developer's own funder:", ((FUNDERS.get(dev) or {}).get("by") or "unknown")[:8])
+    for p in d["data"]:   # raw removal events as CoinGecko returns them, to check their dollar values
+        a = p["attributes"]; dex = p["relationships"]["dex"]["data"]["id"]
+        print("pool", a["address"][:8], dex, "| reserve_in_usd", a.get("reserve_in_usd"), "| base price", a.get("base_token_price_usd"))
+        if dex not in LIQ_DEXES: continue
+        _, ev = get(f"{S}/pools/{a['address']}/liquidity_events", {"kind": "remove", "per_page": 5})
+        for e in ev.get("data", [])[:5]: print("   remove", json.dumps(e["attributes"])[:600])
 
 if __name__ == "__main__":
     probe(sys.argv[2]) if len(sys.argv) > 2 and sys.argv[1] == "probe" else main()
