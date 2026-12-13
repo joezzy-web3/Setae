@@ -16,6 +16,14 @@ NAMES = f"{W}/names.json"
 R = json.load(open(f"{W}/rules.json"))
 LIQ_DEXES = {"pumpswap", "meteora-damm-v2"}
 usd = lambda x, k="volume_in_usd": float(x.get(k) or 0)
+
+def removal_usd(a):
+    """Dollar value of one liquidity removal. CoinGecko values both sides of the pool, but a brand-new token's price can be
+    absurd (one removal of 479 SOL came back as $160 million). The SOL or USDC side is what was actually taken out, and a
+    pool holds equal value on both sides, so when the total is over 4x the quote side, the value is twice the quote side."""
+    v = usd(a)
+    q = float(a.get("quote_token_amount") or 0) * float(a.get("quote_token_price_in_usd") or 0)
+    return 2 * q if q > 0 and v > 4 * q else v
 clean_name = lambda s: "".join(c for c in str(s or "") if c.isalnum() or c in " .$_-")[:24].strip()   # token names are attacker-controlled text: letters of any language, no links or markup
 money = lambda v: f"${v:,.0f}"
 share = lambda v: f"{round(v * 100)}%"
@@ -181,7 +189,7 @@ def check(mint, st, now):
                 k = ekey({**a, "kind": "remove"})
                 if since <= ts(a["block_timestamp"]) < until and k not in seen:
                     fresh.append([ts(a["block_timestamp"]), k])
-                    out["removed"].append({"usd": usd(a), "by": a.get("tx_from_address"), "tx": a.get("tx_hash"), "at": ts(a["block_timestamp"])})
+                    out["removed"].append({"usd": removal_usd(a), "by": a.get("tx_from_address"), "tx": a.get("tx_hash"), "at": ts(a["block_timestamp"])})
             cur = (d.get("meta") or {}).get("next_cursor")
             if not ev or not cur or min(ts(a["block_timestamp"]) for a in ev) < since: break
     out["seen_tx"] = fresh
@@ -332,5 +340,42 @@ def probe(mint):
         _, ev = get(f"{S}/pools/{a['address']}/liquidity_events", {"kind": "remove", "per_page": 5})
         for e in ev.get("data", [])[:5]: print("   remove", json.dumps(e["attributes"])[:600])
 
+def revalue(mints):
+    """One-off correction (13 Dec): re-values liquidity_pulled incidents whose dollar amount came from an absurd token price.
+    Re-reads every removal in the 48-hour watch, values it with removal_usd, rewrites that incident with the corrected
+    figure (keeping the old figure and old report hash in the record), and updates the alert so the next sync re-seals it."""
+    state = json.load(open(STATE)); recs = [json.loads(l) for l in open(INC) if l.strip()]
+    for mint in mints:
+        st = state.get(mint); old = next((r for r in recs if r["mint"] == mint and r["kind"] == "liquidity_pulled"), None)
+        if not st or not old: print(mint[:8], "no liquidity_pulled incident in the record"); continue
+        s, d = get(f"{S}/tokens/{mint}/pools", {"page": 1})
+        if s != 200: print(mint[:8], "pools", s); continue
+        total, n = 0.0, 0
+        for p in d["data"]:
+            if p["relationships"]["dex"]["data"]["id"] not in LIQ_DEXES: continue
+            s, ev = get(f"{S}/pools/{p['attributes']['address']}/liquidity_events", {"kind": "remove", "per_page": 50})
+            for e in (ev or {}).get("data", []):
+                a = e["attributes"]
+                if st["t0"] <= ts(a["block_timestamp"]) < st["t0"] + 48 * 3600: total += removal_usd(a); n += 1
+        if not n: print(mint[:8], "no removals found"); continue
+        before = st["removed_usd"]
+        if abs(total - before) <= 0.01 * before: print(f"{mint[:8]} {st.get('name')}: ${before:,.0f} stands, no correction"); continue
+        st["removed_usd"] = total; st["removals"] = n
+        rec = incident("liquidity_pulled", mint, st, old["at"])
+        rec["note"] = {"text": note_for("liquidity_pulled", st.get("name") or mint[:6], rec["facts"]), "source": "template", "verified": False}
+        rec["correction"] = {"at": int(time.time()), "previous_liquidity_removed": old["facts"]["liquidity_removed"], "previous_report_hash": old["report_hash"],
+                             "why": "CoinGecko priced the new token absurdly, so the removal's dollar value was wrong; it now uses the SOL/USDC side of the pool"}
+        del rec["report_hash"]; rec["report_hash"] = sha(canon(rec))
+        recs = [rec if r is old else r for r in recs]
+        st["reports"] = [rec["report_hash"] if h == old["report_hash"] else h for h in st.get("reports", [])]
+        if st.get("desired"):
+            st["desired"]["report_hash"] = st["reports"][0] if len(st["reports"]) == 1 else sha("|".join(st["reports"]))
+        print(f"{mint[:8]} {st.get('name')}: ${before:,.0f} -> ${total:,.0f} in {n} removal(s)")
+    with open(INC, "w") as f:
+        for r in recs: f.write(canon(r) + "\n")
+    json.dump(state, open(STATE, "w"), indent=1, sort_keys=True)
+
 if __name__ == "__main__":
-    probe(sys.argv[2]) if len(sys.argv) > 2 and sys.argv[1] == "probe" else main()
+    if len(sys.argv) > 2 and sys.argv[1] == "probe": probe(sys.argv[2])
+    elif len(sys.argv) > 2 and sys.argv[1] == "revalue": revalue(sys.argv[2:])
+    else: main()
