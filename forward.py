@@ -130,13 +130,26 @@ def official(r):
 
 def calibration():
     grades = {g["mint"]: g["alive_24h_strict"] for g in jl(GRADES)}
-    graded = [r for f in sorted(glob.glob(f"{F}/scores/*.jsonl")) for r in jl(f) if r["mint"] in grades]
+    scored = [r for f in sorted(glob.glob(f"{F}/scores/*.jsonl")) for r in jl(f)]
+    graded = [r for r in scored if r["mint"] in grades]
     rows = [r for r in graded if official(r)]
     out = {"updated_at": int(time.time()), "graded": len(rows), "model": f"prereg-{PREREG}",
            "population": "launched from 2026-12-06 00:00 UTC, complete first-30-minute reads",
            "excluded": {"warm_up_5_dec": sum(1 for r in graded if r["t0"] < OFFICIAL_FROM),
                         "partial_reads": sum(1 for r in graded if not r.get("trades_complete"))},
            "outcome": "alive_24h_strict: >= 10 trades from >= 5 wallets during day 2", "source": "Data by Coingecko API"}
+    off = [r for r in scored if official(r)]
+    out["predictions"] = {"made": len(scored), "official": len(off), "matured": len(rows), "waiting": len(off) - len(rows)}
+    # Is it holding up? Model against volume, one launch day at a time (UTC), for days with at least 3 launches still trading.
+    days = {}
+    for r in rows: days.setdefault(time.strftime("%Y-%m-%d", time.gmtime(r["t0"])), []).append(r)
+    out["by_day"] = []
+    for d in sorted(days):
+        yd = np.array([grades[r["mint"]] for r in days[d]])
+        if yd.sum() >= 3 and yd.sum() < len(yd):
+            out["by_day"].append({"day": d, "graded": len(yd), "still_trading": int(yd.sum()),
+                                  "auc_model": round(roc_auc_score(yd, [r["score"] for r in days[d]]), 3),
+                                  "auc_volume": round(roc_auc_score(yd, [r["vol_score"] for r in days[d]]), 3)})
     ya = np.array([grades[r["mint"]] for r in graded])
     if 0 < ya.sum() < len(ya):   # every graded record, warm-up and partial reads included, shown beside the headline
         out["all_graded"] = {"graded": len(graded), "auc_model": round(roc_auc_score(ya, [r["score"] for r in graded]), 3),

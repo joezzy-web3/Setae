@@ -65,3 +65,8 @@ export async function liveRates() {
 export async function modelBLive() {
   return await get("model_b_live.json");
 }
+
+// The hourly calibration summary (forward.py calibration): predictions made, matured, model vs volume, by day.
+export async function calibrationData() {
+  return await get("calibration.json");
+}

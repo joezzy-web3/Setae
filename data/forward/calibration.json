@@ -1,5 +1,5 @@
 {
- "updated_at": 1797190884,
+ "updated_at": 1797193248,
  "graded": 4033,
  "model": "prereg-795771c",
  "population": "launched from 2026-12-06 00:00 UTC, complete first-30-minute reads",
@@ -9,6 +9,56 @@
  },
  "outcome": "alive_24h_strict: >= 10 trades from >= 5 wallets during day 2",
  "source": "Data by Coingecko API",
+ "predictions": {
+  "made": 5768,
+  "official": 5327,
+  "matured": 4033,
+  "waiting": 1294
+ },
+ "by_day": [
+  {
+   "day": "2026-12-06",
+   "graded": 733,
+   "still_trading": 22,
+   "auc_model": 0.714,
+   "auc_volume": 0.663
+  },
+  {
+   "day": "2026-12-07",
+   "graded": 762,
+   "still_trading": 11,
+   "auc_model": 0.974,
+   "auc_volume": 0.738
+  },
+  {
+   "day": "2026-12-08",
+   "graded": 650,
+   "still_trading": 11,
+   "auc_model": 0.708,
+   "auc_volume": 0.647
+  },
+  {
+   "day": "2026-12-09",
+   "graded": 686,
+   "still_trading": 8,
+   "auc_model": 0.92,
+   "auc_volume": 0.553
+  },
+  {
+   "day": "2026-12-10",
+   "graded": 667,
+   "still_trading": 13,
+   "auc_model": 0.719,
+   "auc_volume": 0.657
+  },
+  {
+   "day": "2026-12-11",
+   "graded": 535,
+   "still_trading": 16,
+   "auc_model": 0.765,
+   "auc_volume": 0.625
+  }
+ ],
  "all_graded": {
   "graded": 4474,
   "auc_model": 0.767,

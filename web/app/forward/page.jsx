@@ -1,6 +1,7 @@
 import addresses from "../../data/addresses.json";
 import selftest from "../../data/selftest.json";
 import { forwardData, modelBLive } from "../../lib/forward.mjs";
+import ForwardScoreboard from "../../components/ForwardScoreboard";
 import { headSha } from "../../lib/repo.mjs";
 import VerifyRoot from "../../components/VerifyRoot";
 import ScoredLaunches from "../../components/ScoredLaunches";
@@ -35,6 +36,8 @@ export default async function Forward() {
         Which launches: every hour, the newest pools on pump.fun, PumpSwap and Meteora DAMM v2 (about 20 per venue) paired with SOL or USDC,
         1 to 2 hours old, with at least 20 trades from 10 wallets in their first 30 minutes. A launch too busy to read in full is logged, not scored,
         because the model was only tested on complete windows. The root commits each score with its launch time, venue, features and model file.</p>
+      <ForwardScoreboard cal={cal} />
+
       <section className="mt-16 grid gap-8 md:grid-cols-[1fr_1.4fr]">
         <div className="sheet tape p-6">
           <p className="label">Scored so far</p>

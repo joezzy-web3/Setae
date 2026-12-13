@@ -3,6 +3,8 @@ import GeckoEngraving from "../components/GeckoEngraving";
 import MintSearch from "../components/MintSearch";
 import CoinGlobe from "../components/CoinGlobe";
 import LiveFeed from "../components/LiveFeed";
+import ForwardScoreboard from "../components/ForwardScoreboard";
+import { calibrationData } from "../lib/forward.mjs";
 import { watchData } from "../lib/watch.mjs";
 import card from "../data/report_card.json";
 import fresh from "../data/fresh_result.json";
@@ -66,6 +68,8 @@ export default async function Home() {
           </figcaption>
         </figure>
       </section>
+
+      <ForwardScoreboard cal={await calibrationData().catch(() => null)} compact />
 
       <LiveFeed />
 
