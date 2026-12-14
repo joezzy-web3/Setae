@@ -516,7 +516,7 @@
  "XsqE9cRRpzxcGKDXj1BJ7Xmg4GRhZoyY1KpmGSxAWT2": {
   "active": {
    "price_drift": {
-    "clear": 0,
+    "clear": 1,
     "report_hash": "8f1eee094069de331bd9c40d7a706e4f5ad79b7d0ba438cea424d2e39097ad1c",
     "since": 1797220545
    }
@@ -553,8 +553,8 @@
     "action": "issued",
     "at": 1797220697,
     "attestation": "9LiLWW7nSF6adjf3mqsTe1EtkwnERrzkt7vuSUaCoCYq",
-    "tx": "2tYbRpsAeLLdtN57MGwZ79XVEobj5Go2ShLzZV1kB91Y9eXjfMF18HPuH4wsBDbGDepHvhrcHKpKz2J7SdZ3kx9W",
-    "reason": "price_drift"
+    "reason": "price_drift",
+    "tx": "2tYbRpsAeLLdtN57MGwZ79XVEobj5Go2ShLzZV1kB91Y9eXjfMF18HPuH4wsBDbGDepHvhrcHKpKz2J7SdZ3kx9W"
    }
   ],
   "desired": {
@@ -569,12 +569,12 @@
    "price_drift"
   ],
   "onchain": {
+   "at": 1797220697,
    "attestation": "9LiLWW7nSF6adjf3mqsTe1EtkwnERrzkt7vuSUaCoCYq",
+   "expiry": 1797825345,
    "reason": "price_drift",
    "report_hash": "8f1eee094069de331bd9c40d7a706e4f5ad79b7d0ba438cea424d2e39097ad1c",
-   "expiry": 1797825345,
-   "tx": "2tYbRpsAeLLdtN57MGwZ79XVEobj5Go2ShLzZV1kB91Y9eXjfMF18HPuH4wsBDbGDepHvhrcHKpKz2J7SdZ3kx9W",
-   "at": 1797220697
+   "tx": "2tYbRpsAeLLdtN57MGwZ79XVEobj5Go2ShLzZV1kB91Y9eXjfMF18HPuH4wsBDbGDepHvhrcHKpKz2J7SdZ3kx9W"
   }
  },
  "XsueG8BtpquVJX9LVLLEGuViXUungE6WmK5YZ3p3bd1": {
