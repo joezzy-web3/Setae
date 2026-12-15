@@ -202,7 +202,7 @@ node sas/verify_root.mjs 2026-12-06      # read the attestation back from Solana
 
 ## The watcher
 
-Every scored launch is watched from minute 30 to hour 48 (`watch.py`): every hour for the first 12 hours, when most pulls happen, then every 3 hours, and every 12 hours for launches with under $500 of pullable liquidity, plus a last check at hour 48. From 15 December (judging), it eases to hourly for the first 4 hours, then every 24 hours plus the check at hour 48, the fast lane to hourly and the peg watch to every 3 hours, so the API budget lasts past the 22 December results. The choice is data-led: 89% of the 602 recorded incidents were caught by hour 4. A later pull is still caught and sealed on Solana, up to a day after it happens; the hourly fast lane keeps watching the liquidity of high-scoring launches in between, and the round-trip quote on each launch page shows an emptied pool at once. Rules are frozen in [`data/watch/rules.json`](data/watch/rules.json):
+Every scored launch is watched from minute 30 to hour 48 (`watch.py`): every hour for the first 12 hours, when most pulls happen, then every 3 hours, and every 12 hours for launches with under $500 of pullable liquidity, plus a last check at hour 48. From 15 December, checks follow the risk: hourly for the first 4 hours, when 89% of the 602 recorded incidents were caught, then a daily sweep and a last check at hour 48. In between, the hourly fast lane watches the liquidity of high-scoring launches, and each launch page's $100 round-trip quote shows an emptied pool the moment it happens. Rules are frozen in [`data/watch/rules.json`](data/watch/rules.json):
 
 | Incident | Rule |
 |---|---|
@@ -216,7 +216,7 @@ A **fast lane** (`fast.py`, every ~20 minutes) checks the liquidity of high-scor
 
 ## Peg and depth watch
 
-Hourly (`peg.py`), for **6 stablecoins, 23 tokenized stocks (every xStock with $100,000+ of Solana liquidity) and 3 real-world assets**, listed by CoinGecko's own categories ([`data/peg/assets.json`](data/peg/assets.json)):
+Every 3 hours (`peg.py`; hourly until 15 December), for **6 stablecoins, 23 tokenized stocks (every xStock with $100,000+ of Solana liquidity) and 3 real-world assets**, listed by CoinGecko's own categories ([`data/peg/assets.json`](data/peg/assets.json)):
 
 - **Solana sell price:** what selling about $1,000 actually fetches, from a live Jupiter quote, so one odd trade cannot trip an alert.
 - **Gap:** from $1.00 for stablecoins; from CoinGecko's market price for stocks and RWAs.
@@ -383,7 +383,7 @@ Not adopted, with the reason: rejecting gateway-signed NEAR notes (it would turn
 | 4 Dec | Repository, CoinGecko endpoint tests, exchange coverage, trade pagination, first labelling |
 | 5 Dec | Study population and bias check; held-out signal test; kill rule; new signals; model selection; **pre-registration (13:58 UTC)**; Solana attestation setup and self-test; forward test on GitHub Actions; frozen model export with Python/JS parity; website; **fresh test PASS (15:52 UTC)**; launch read; rename to Setae; watcher with NEAR AI notes and Solana alerts; developer-linked wallets; Read a launch; peg and depth watch; guard API, MCP server, fast lane and bots; two external security reviews and fixes |
 | 6 Dec | Official forward test begins; first daily root attested; guard and Telegram alerts with linked wallets; bots side by side |
-| 7 Dec | Developer holding on reads and alerts; judging-mode API budget |
+| 7 Dec | Developer holding on reads and alerts; judging-week schedule |
 | 8 Dec | **Pre-registration 2** (launchpad at the same score); live day-2 rate on launch pages; `sas/read_alert.mjs` |
 | 9 Dec | **Pre-registration 3** (Model B, rug risk) frozen 08:05 UTC; one headline population; clustered ranges |
 | 10–12 Dec | Model B shown on the site (not in any verdict); $100 round-trip quote; homepage live feed; share cards for X and Telegram |
