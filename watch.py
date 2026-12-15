@@ -116,11 +116,13 @@ def load_state():
 def devs():
     return {r["mint"]: r["dev"] for r in csv.DictReader(open(REG))} if os.path.exists(REG) else {}
 
+FINAL_GRACE = 3 * 3600   # a launch stays on the list 3 hours past its 48th hour, so its final check (through hour 48) runs
+
 def active(now):
     out = {}
     for f in sorted(glob.glob("data/forward/scores/*.jsonl"))[-4:]:
         for r in jl(f):
-            if now - R["watch_hours"] * 3600 <= r["t0"]: out[r["mint"]] = r
+            if now - R["watch_hours"] * 3600 - FINAL_GRACE <= r["t0"]: out[r["mint"]] = r
     return out
 
 LAG = 1200   # re-read the last 20 minutes every hour: CoinGecko can index trades and liquidity events late
@@ -258,9 +260,10 @@ def main():
         st = state[m]; end = st["t0"] + R["watch_hours"] * 3600; last = st.get("last_checked", 0)
         if last >= min(now, end): return False
         age = now - st["t0"]; low = st.get("last_checked") and st.get("reserve", 0) < 500
-        # Judging (from 15 Dec): hourly for the first 4 hours (89% of recorded incidents were caught by hour 4), then every
-        # 24 hours plus the check at hour 48, so the API budget lasts past the 22 Dec results.
-        every = (3600 if age < 4 * 3600 else 24 * 3600) if judging else (3600 if age < 12 * 3600 else (12 if low else 3) * 3600)
+        # Judging (from 15 Dec): hourly for the first 3 hours (84% of recorded incidents were caught by hour 3), then about
+        # a day later (98% by hour 24), then the final check through hour 48: five checks per launch, so the API budget
+        # lasts past the 22 Dec results and every launch is covered to hour 48.
+        every = (3600 if age < 3 * 3600 else 24 * 3600) if judging else (3600 if age < 12 * 3600 else (12 if low else 3) * 3600)
         return now - last >= every - 600 or now >= end
     todo = sorted((m for m in act if due(m)), key=lambda m: state[m].get("last_checked", 0))   # stalest first
     with ThreadPoolExecutor(6) as ex: res = dict(zip(todo, ex.map(lambda m: check(m, state[m], now), todo)))
