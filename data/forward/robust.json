@@ -1,37 +1,37 @@
 {
- "launches": 4033,
- "still_trading": 81,
- "auc_model": 0.776,
- "auc_volume": 0.652,
- "lift": 0.123,
+ "launches": 4948,
+ "still_trading": 97,
+ "auc_model": 0.774,
+ "auc_volume": 0.631,
+ "lift": 0.143,
  "ranges_95": {
   "launches (plain)": {
    "range": [
-    0.065,
-    0.187
+    0.086,
+    0.197
    ],
-   "clusters": 4033
+   "clusters": 4948
   },
   "launch day": {
    "range": [
-    0.066,
-    0.223
+    0.072,
+    0.225
    ],
-   "clusters": 6
+   "clusters": 8
   },
   "launchpad": {
    "range": [
-    -0.068,
-    0.374
+    -0.038,
+    0.356
    ],
-   "clusters": 9
+   "clusters": 10
   },
   "launchpad x day": {
    "range": [
-    0.038,
-    0.209
+    0.064,
+    0.221
    ],
-   "clusters": 44
+   "clusters": 59
   }
  },
  "by_day": {
@@ -66,17 +66,29 @@
    "auc_volume": 0.657
   },
   "2026-12-11": {
-   "launches": 535,
-   "still_trading": 16,
-   "auc_model": 0.765,
-   "auc_volume": 0.625
+   "launches": 656,
+   "still_trading": 21,
+   "auc_model": 0.785,
+   "auc_volume": 0.597
+  },
+  "2026-12-12": {
+   "launches": 634,
+   "still_trading": 9,
+   "auc_model": 0.756,
+   "auc_volume": 0.485
+  },
+  "2026-12-13": {
+   "launches": 160,
+   "still_trading": 2,
+   "auc_model": 0.57,
+   "auc_volume": 0.816
   }
  },
  "by_launchpad": {
   "bags-fm": {
-   "launches": 84,
+   "launches": 111,
    "still_trading": 1,
-   "auc_model": 0.325,
+   "auc_model": 0.314,
    "auc_volume": 0.145
   },
   "letsbonk-fun": {
@@ -86,28 +98,34 @@
    "auc_volume": null
   },
   "meteora-damm-v2": {
-   "launches": 785,
-   "still_trading": 2,
-   "auc_model": 0.605,
-   "auc_volume": 0.007
+   "launches": 1046,
+   "still_trading": 5,
+   "auc_model": 0.558,
+   "auc_volume": 0.082
   },
   "meteora-dbc": {
-   "launches": 705,
+   "launches": 749,
    "still_trading": 3,
-   "auc_model": 0.582,
-   "auc_volume": 0.714
+   "auc_model": 0.579,
+   "auc_volume": 0.713
+  },
+  "meteora-dlmm-pro": {
+   "launches": 1,
+   "still_trading": 1,
+   "auc_model": null,
+   "auc_volume": null
   },
   "pump-fun": {
-   "launches": 1068,
-   "still_trading": 55,
-   "auc_model": 0.897,
-   "auc_volume": 0.855
+   "launches": 1284,
+   "still_trading": 64,
+   "auc_model": 0.894,
+   "auc_volume": 0.859
   },
   "pumpswap": {
-   "launches": 1370,
-   "still_trading": 13,
-   "auc_model": 0.714,
-   "auc_volume": 0.785
+   "launches": 1726,
+   "still_trading": 14,
+   "auc_model": 0.728,
+   "auc_volume": 0.787
   },
   "raydium": {
    "launches": 3,
@@ -116,16 +134,16 @@
    "auc_volume": null
   },
   "raydium-launchlab": {
-   "launches": 6,
-   "still_trading": 1,
+   "launches": 11,
+   "still_trading": 2,
    "auc_model": 1.0,
    "auc_volume": 1.0
   },
   "stonkfun": {
-   "launches": 10,
-   "still_trading": 4,
-   "auc_model": 0.667,
-   "auc_volume": 0.792
+   "launches": 15,
+   "still_trading": 5,
+   "auc_model": 0.78,
+   "auc_volume": 0.86
   }
  }
 }
