@@ -35,7 +35,7 @@ Then Setae went live:
 2. **Every day** it commits those scores to Solana as one Merkle root, before the outcomes exist. On day 2 each launch is graded in public, misses included.
 3. **For 48 hours** it watches every scored launch for the developer selling, wallets linked to the developer selling, and liquidity being pulled. Each incident is written up from computed numbers and put on Solana as an alert any bot can read from the token's mint alone.
 4. **For bots and AI agents**, a guard answers ok, caution or block, over a JSON API and an MCP server. ok means a stronger start than most launches and nothing flagged so far, never "safe" and never a chance of survival: the score ranks day-2 trading against other launches, most launches stop trading anyway, and the watcher keeps looking for 48 hours because a strong start can still be pulled.
-5. **Beyond memecoins**, a peg and depth watch checks 32 stablecoins, tokenized stocks and real-world assets on Solana every hour.
+5. **Beyond memecoins**, a peg and depth watch checks 32 stablecoins, tokenized stocks and real-world assets on Solana every 3 hours.
 
 ## Who it's for
 

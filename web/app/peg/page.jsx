@@ -25,7 +25,7 @@ export default async function Peg() {
       <p className="label">Peg &amp; depth watch</p>
       <h1 className="mt-4 max-w-3xl">Is it what it says it is, on Solana?</h1>
       <p className="mt-6 max-w-2xl text-lg text-quiet">
-        Memecoins are not the only long tail. Every hour Setae checks {assets.length} stablecoins, tokenized stocks and real-world assets on Solana, every xStock with
+        Memecoins are not the only long tail. Every 3 hours Setae checks {assets.length} stablecoins, tokenized stocks and real-world assets on Solana, every xStock with
         $100,000 or more of Solana liquidity included: does the onchain price hold, how much liquidity is really there, and what would a $10,000 sell cost.
         When a frozen rule trips, an alert goes on Solana (devnet during the hackathon).
       </p>
