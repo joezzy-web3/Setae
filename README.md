@@ -19,7 +19,8 @@
 >    #              was removed in 1 transaction by the developer.", ...]
 >    node sas/read_alert.mjs 6N1Rj5Bhrv7NRuGGma8icdbgXrd8F9Tn5CVKHrrvxBcW   # reads the alert from Solana by the mint alone
 >    ```
->    Alerts close after 7 days so the chain only holds live warnings; the [issuing transaction](https://explorer.solana.com/tx/x5PaoL7kNwbGj3HBZ1ZUdwuhWgArDzMDnwtfDCiGgyho8yzyovktYsxrpSJWpVbZ2tY3cnYWsuJYiAMVf9gALES?cluster=devnet) stays on chain for good.
+>    For an alert still live during judging, try a launch from 15 December that Model B rated high-risk before its developer pulled $36,564 at hour 1.1 (alert live until 22 December): `node sas/read_alert.mjs AVWfVugDVyDsJ39AKEpMwJonk7Mmcv8zA4Y6UoZcfaYM`.
+>    Alerts close after 7 days so the chain only holds live warnings; for CLAUDIA the [issuing transaction](https://explorer.solana.com/tx/x5PaoL7kNwbGj3HBZ1ZUdwuhWgArDzMDnwtfDCiGgyho8yzyovktYsxrpSJWpVbZ2tY3cnYWsuJYiAMVf9gALES?cluster=devnet) stays on chain for good.
 > 4. Open the **[forward test](https://setae.vercel.app/forward)**: every score of the day is hashed into one Merkle root and attested on Solana devnet before any of those launches reaches day 2. Anyone can recompute it (`python forward.py verify <date>`) and read it back from the chain (`node sas/verify_root.mjs <date>`).
 
 ## In plain words
