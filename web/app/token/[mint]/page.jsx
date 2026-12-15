@@ -132,7 +132,7 @@ function TheRead({ r, f, incs, fastFlag, fastCleared, watched, watchedBefore, wa
         : <p className="mt-1 text-quiet"><span className="num text-ink">{pct(rate)}</span> of launches with a score like this were still trading on day 2.</p>)}
       <div className="mt-5 border-t border-dashed border-line/30">
         {rug && <Glance label="Rug risk" value={<span className={RUG_TONE[rug]}>{rug}</span>}
-          note={<>Model B, <a href="https://github.com/joezzy-web3/Setae/blob/main/prereg_model_b.md" target="_blank" rel="noopener" className="underline">on trial</a> until 15 Dec</>} />}
+          note={<>Model B, <a href="https://github.com/joezzy-web3/Setae/blob/main/prereg_model_b.md" target="_blank" rel="noopener" className="underline">passed</a> its test, 15 Dec</>} />}
         <ExitTest mint={mint} />
         {live && <Glance label="Live, day 2" value={`${live.alive} of ${live.n}`} note={`${live.who} scored like this kept trading`} />}
       </div>

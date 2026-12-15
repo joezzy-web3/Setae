@@ -40,7 +40,7 @@ export default async function LiveFeed({ n = 8 }) {
           })}</tbody>
         </table>
       </div>
-      <p className="mt-2 text-xs text-quiet">Scores rank day-2 trading against other launches. Rug risk is Model B, on trial until 15 Dec.</p>
+      <p className="mt-2 text-xs text-quiet">Scores rank day-2 trading against other launches. Rug risk is Model B, passed its pre-registered test on 15 Dec.</p>
     </section>
   );
 }

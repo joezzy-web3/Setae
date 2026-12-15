@@ -18,13 +18,18 @@ def _auc(y, p):
         m = p == v; r[m] = r[m].mean()
     return round(float((r[y].sum() - n1 * (n1 + 1) / 2) / (n1 * n0)), 3)
 
+# The frozen check's final output (python3 study/model_b_check.py, run 2026-12-15 02:00 UTC after every test watch ended).
+FINAL = {"result": "passed", "graded_at": "2026-12-15", "launches": 2314, "rugs": 171,
+         "auc_model_b": 0.950, "auc_launchpad": 0.766, "difference": 0.183, "ci95": [0.164, 0.205],
+         "pumpswap": {"launches": 857, "rugs": 147, "auc_model_b": 0.949}, "timing": {"pulls_timed": 167, "after_minute_30": 167}}
+
 def status():
     jl = lambda p: [json.loads(l) for l in open(p) if l.strip()]
     inc = {}
     for x in jl("data/watch/incidents.jsonl"): inc.setdefault(x["mint"], []).append(x["at"])
     latest = max((v or {}).get("last_checked", 0) for v in json.load(open("data/watch/state.json")).values())
     rows = [r for f in sorted(glob.glob("data/forward/scores/*.jsonl")) for r in jl(f) if T_FROM <= r["t0"] < T_TO]
-    out = {"model": "setae-model-b-1", "status": "on trial", "result_due": "2026-12-15", "prereg": "prereg_model_b.md",
+    out = {"model": "setae-model-b-1", "status": "passed", "final": FINAL, "prereg": "prereg_model_b.md",
            "test_scored": len(rows), "updated_at": int(time.time())}
     for name, cut in (("early_6h", 6 * 3600), ("full_48h", 48 * 3600)):
         rs = [r for r in rows if r["t0"] + cut <= latest]

@@ -71,14 +71,14 @@ export default async function Forward() {
         </div>
       </section>
 
-      {mb?.early_6h?.auc_model_b != null ? (
+      {mb?.final ? (
         <section className="mt-16">
-          <h2 className="text-2xl">Model B: rug risk <span className="text-quiet">· on trial until 15 Dec</span></h2>
+          <h2 className="text-2xl">Model B: rug risk <span className="text-stamp">· passed</span></h2>
           <div className="sheet mt-6 p-6">
-            <p className="label">Early look, 6 hours after launch</p>
-            <p className="mt-2 font-display text-4xl">{mb.early_6h.auc_model_b.toFixed(2)} <span className="text-quiet">vs launchpad alone</span> {mb.early_6h.auc_launchpad.toFixed(2)}</p>
-            <p className="num mt-2 text-sm text-quiet">{mb.early_6h.launches} test launches · {mb.early_6h.rugs} rugs{mb.full_48h?.launches ? ` · 48-hour result so far: ${mb.full_48h.auc_model_b?.toFixed(2) ?? "-"} vs ${mb.full_48h.auc_launchpad?.toFixed(2) ?? "-"} (${mb.full_48h.launches} launches)` : ""}</p>
-            <p className="mt-3 text-sm text-quiet">Frozen 9 Dec, tested only on later launches. Pass or fail on 15 Dec, <a href="https://github.com/joezzy-web3/Setae/blob/main/prereg_model_b.md" target="_blank" rel="noopener" className="underline">rules set in advance</a>.</p>
+            <p className="label">Final result, 15 Dec</p>
+            <p className="mt-2 font-display text-4xl">{mb.final.auc_model_b.toFixed(2)} <span className="text-quiet">vs launchpad alone</span> {mb.final.auc_launchpad.toFixed(2)}</p>
+            <p className="num mt-2 text-sm text-quiet">{mb.final.launches.toLocaleString()} test launches · {mb.final.rugs} rugs · inside PumpSwap {mb.final.pumpswap.auc_model_b.toFixed(2)} · {mb.final.timing.after_minute_30} of {mb.final.timing.pulls_timed} pulls came after the minute-30 warning</p>
+            <p className="mt-3 text-sm text-quiet">Frozen 9 Dec, tested only on later launches, <a href="https://github.com/joezzy-web3/Setae/blob/main/prereg_model_b.md" target="_blank" rel="noopener" className="underline">rules set in advance</a>. High rug risk now turns the guard's ok into caution.</p>
           </div>
         </section>
       ) : null}

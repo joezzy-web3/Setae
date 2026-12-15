@@ -1,10 +1,31 @@
 {
  "model": "setae-model-b-1",
- "status": "on trial",
- "result_due": "2026-12-15",
+ "status": "passed",
+ "final": {
+  "result": "passed",
+  "graded_at": "2026-12-15",
+  "launches": 2314,
+  "rugs": 171,
+  "auc_model_b": 0.95,
+  "auc_launchpad": 0.766,
+  "difference": 0.183,
+  "ci95": [
+   0.164,
+   0.205
+  ],
+  "pumpswap": {
+   "launches": 857,
+   "rugs": 147,
+   "auc_model_b": 0.949
+  },
+  "timing": {
+   "pulls_timed": 167,
+   "after_minute_30": 167
+  }
+ },
  "prereg": "prereg_model_b.md",
  "test_scored": 2314,
- "updated_at": 1797314781,
+ "updated_at": 1797315044,
  "early_6h": {
   "launches": 2314,
   "rugs": 157,

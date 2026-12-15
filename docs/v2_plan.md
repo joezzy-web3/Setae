@@ -22,7 +22,7 @@ Rug risk is a different question, so it gets its own model rather than being fol
 **Model B (new, built and tested during the hackathon): rug risk.** Question: will the pool's liquidity be pulled, or the developer or linked wallets sell, within 48 hours of launch?
 - Labels: the watcher's incidents, recorded with evidence for every launch in the forward record.
 - Signals known at minute 30 only: the launchpad, the v1 trading signals, the developer's earlier launches and early selling.
-- Plan: built on launches whose 48-hour watch has finished, frozen with its own pre-registration on 10 December, scored live beside v1 (v1 untouched) on launches from 10 to 12 December, graded when their watch ends, before 15 December.
+- Done: built on launches whose 48-hour watch had finished, frozen with its own pre-registration on 9 December, scored live beside v1 (v1 untouched) on launches from 9 December 12:00 UTC to 13 December, graded when their watch ended. **Passed on 15 December:** 0.950 against 0.766 for the launchpad alone (171 rugs in 2,314 launches); inside PumpSwap 0.949.
 - Pass rule, fixed before the test: it must rank rugs better than the launchpad alone, so it is not just relearning "PumpSwap is risky".
 
 **Model A (after the hackathon): day-2 trading, retrained.** Same question and signals, trained on launches caught at hour 1 (the forward record itself), once weeks of grades give enough launches that kept trading. Until then, every launch page shows v1's study rate and the live rate side by side.
