@@ -157,7 +157,8 @@ function Notice({ title, children }) {
 export default async function Token({ params }) {
   const { mint } = await params;
   let r;
-  try { r = await readLaunch(mint); } catch (e) { r = { status: "error", mint, detail: "The reader could not reach CoinGecko." }; }
+  const sealed = await forwardRecord(mint).catch(() => null);
+  try { r = await readLaunch(mint, sealed?.rec); } catch (e) { r = { status: "error", mint, detail: "The reader could not reach CoinGecko." }; }
   const head = (
     <header className="grid gap-8 pt-16 md:grid-cols-[1fr_minmax(300px,380px)] md:items-start">
       <div className="min-w-0">
@@ -176,7 +177,7 @@ export default async function Token({ params }) {
   if (r.status === "no_history") return <>{head}<Notice title="No trade history for the launch window">CoinGecko returned no trades for this token&apos;s first 30 minutes. Setae is built for recent launches; older tokens may fall outside the trade history that is kept.</Notice></>;
 
   const f = r.features;
-  const [w, fwd, sha, fast, mkt, rates] = await Promise.all([watchData(), forwardRecord(mint), headSha(), fastState().catch(() => ({})), marketNow(mint), liveRates().catch(() => null)]);
+  const [w, fwd, sha, fast, mkt, rates] = await Promise.all([watchData(), Promise.resolve(sealed), headSha(), fastState().catch(() => ({})), marketNow(mint), liveRates().catch(() => null)]);
   const fastFlag = fast?.[mint]?.flag || null, fastCleared = fast?.[mint]?.cleared || null;
   const incs = w.incidents.filter((x) => x.mint === mint);
   const ws = w.state[mint];

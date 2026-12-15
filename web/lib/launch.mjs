@@ -64,7 +64,10 @@ async function tradesWindow(mint, from, to, maxPages = 15) {
   return { trades: out, ok: true, complete: false };
 }
 
-export async function readLaunch(mint) {
+// rec: the forward test's sealed record for this mint, if it has one. Its launch time wins over the pool list, because
+// CoinGecko's first page of pools can change after a pull (an older pool can surface), and the page must read the same
+// 30 minutes the sealed score read.
+export async function readLaunch(mint, rec = null) {
   if (!MINT.test(mint)) return { status: "invalid", mint };
   const now = Math.floor(Date.now() / 1000);
   const pools = await cg(`${S}/tokens/${mint}/pools`, { page: 1 }, 300);   // a 200 with no pools must not stick for an hour
@@ -72,9 +75,9 @@ export async function readLaunch(mint) {
   if (pools.status === 404 || (pools.status === 200 && !list.length)) return { status: "not_found", mint };
   if (pools.status !== 200) return { status: "error", mint, detail: `CoinGecko answered ${pools.status}` };
   const first = list.reduce((a, b) => (ts(a.attributes.pool_created_at) <= ts(b.attributes.pool_created_at) ? a : b));
-  const t0 = ts(first.attributes.pool_created_at);
+  const t0 = rec?.t0 || ts(first.attributes.pool_created_at);
   const name = clean((first.attributes.name || "").split(" / ")[0]);
-  const base = { mint, name, launchDex: rid(first, "dex"), t0, ageMin: Math.floor((now - t0) / 60) };
+  const base = { mint, name, launchDex: rec?.launch_dex || rid(first, "dex"), t0, ageMin: Math.floor((now - t0) / 60) };
   if (now < t0 + 1800) return { ...base, status: "too_early", readyInMin: Math.ceil((t0 + 1800 - now) / 60) };
 
   const [tw, info] = await Promise.all([tradesWindow(mint, t0, t0 + 1800), cg(`${S}/tokens/${mint}/info`, {}, 600)]);

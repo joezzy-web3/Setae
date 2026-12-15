@@ -1,6 +1,7 @@
 // Setae as an MCP server (Streamable HTTP, stateless JSON responses), so AI agents and bots can call it.
 // Connect any MCP client to https://setae.vercel.app/api/mcp
 import { readLaunch } from "../../../lib/launch.mjs";
+import { forwardRecord } from "../../../lib/forward.mjs";
 import { guard } from "../../../lib/guard.mjs";
 import { watchData } from "../../../lib/watch.mjs";
 import { pegData } from "../../../lib/peg.mjs";
@@ -36,7 +37,7 @@ const TOOLS = [
 async function call(name, args = {}) {
   const lim = Math.min(25, Math.max(1, Number(args.limit) || 10));
   if (name === "guard") return guard(String(args.mint || ""));
-  if (name === "read_launch") return readLaunch(String(args.mint || ""));
+  if (name === "read_launch") { const m = String(args.mint || ""); const s = await forwardRecord(m).catch(() => null); return readLaunch(m, s?.rec); }
   if (name === "recent_launches") return (await recentScores(lim)).map((r) => ({ mint: r.mint, score: r.score, n_trades: r.n_trades, n_wallets: r.n_wallets, scored_at: r.scored_at }));
   if (name === "watcher_flags") {
     const w = await watchData();

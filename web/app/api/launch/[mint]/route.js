@@ -1,5 +1,6 @@
 import { readLaunch } from "../../../../lib/launch.mjs";
 import { watchData } from "../../../../lib/watch.mjs";
+import { forwardRecord } from "../../../../lib/forward.mjs";
 import { allow, isMint } from "../../../../lib/limit.mjs";
 
 export async function GET(req, { params }) {
@@ -10,7 +11,8 @@ export async function GET(req, { params }) {
   if (!gate.ok) return Response.json({ status: "rate_limited", detail: "Too many different tokens read in 10 minutes. Try again shortly." },
     { status: 429, headers: { "Retry-After": String(gate.retryAfter) } });
   try {
-    const [r, w] = await Promise.all([readLaunch(mint), watchData()]);
+    const sealed = await forwardRecord(mint).catch(() => null);
+    const [r, w] = await Promise.all([readLaunch(mint, sealed?.rec), watchData()]);
     const st = w.state[mint];
     const watch = { incidents: w.incidents.filter((x) => x.mint === mint).map(({ kind, at, facts, note, report_hash }) =>
       ({ kind, at, facts, note: note.text, note_source: note.source, report_hash })),

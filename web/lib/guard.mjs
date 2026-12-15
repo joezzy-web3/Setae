@@ -6,6 +6,7 @@
 import "server-only";
 import rules from "../data/paper_rules.json";
 import { readLaunch } from "./launch.mjs";
+import { forwardRecord } from "./forward.mjs";
 import { watchData } from "./watch.mjs";
 import { fastState } from "./fastpaper.mjs";
 import { band } from "./calib.mjs";
@@ -18,7 +19,8 @@ const MEANING = {
 };
 
 export async function guard(mint) {
-  const [r, w, fast] = await Promise.all([readLaunch(mint), watchData(), fastState()]);
+  const sealed = await forwardRecord(mint).catch(() => null);
+  const [r, w, fast] = await Promise.all([readLaunch(mint, sealed?.rec), watchData(), fastState()]);
   if (r.status === "invalid") return { status: "invalid", mint };
   const now = Math.floor(Date.now() / 1000);
   const st = w.state[mint], f = fast[mint];
