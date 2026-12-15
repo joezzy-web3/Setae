@@ -258,7 +258,9 @@ def main():
         st = state[m]; end = st["t0"] + R["watch_hours"] * 3600; last = st.get("last_checked", 0)
         if last >= min(now, end): return False
         age = now - st["t0"]; low = st.get("last_checked") and st.get("reserve", 0) < 500
-        every = (3600 if age < 6 * 3600 else (12 if low else 6) * 3600) if judging else (3600 if age < 12 * 3600 else (12 if low else 3) * 3600)
+        # Judging (from 15 Dec): hourly for the first 4 hours (89% of recorded incidents were caught by hour 4), then every
+        # 24 hours plus the check at hour 48, so the API budget lasts past the 22 Dec results.
+        every = (3600 if age < 4 * 3600 else 24 * 3600) if judging else (3600 if age < 12 * 3600 else (12 if low else 3) * 3600)
         return now - last >= every - 600 or now >= end
     todo = sorted((m for m in act if due(m)), key=lambda m: state[m].get("last_checked", 0))   # stalest first
     with ThreadPoolExecutor(6) as ex: res = dict(zip(todo, ex.map(lambda m: check(m, state[m], now), todo)))

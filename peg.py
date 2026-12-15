@@ -78,6 +78,8 @@ def run():
     assets, R = json.load(open(f"{P}/assets.json")), json.load(open(f"{P}/rules.json"))
     now = int(time.time()); day = time.strftime("%Y-%m-%d", time.gmtime(now))
     latest = json.load(open(f"{P}/latest.json")) if os.path.exists(f"{P}/latest.json") else {"assets": {}}
+    if now >= 1797292800 and now - latest.get("updated", 0) < 3 * 3600 - 600:   # judging (from 15 Dec): every 3 hours, to save API calls
+        print("peg: judging mode, runs every 3 hours; skipped"); return
     state = json.load(open(f"{P}/state.json")) if os.path.exists(f"{P}/state.json") else {}
     s1, ref = get("/simple/price", {"ids": ",".join(a["id"] for a in assets), "vs_currencies": "usd"})  # one call for all
     on = {}
