@@ -35,7 +35,7 @@ Then Setae went live:
 2. **Every day** it commits those scores to Solana as one Merkle root, before the outcomes exist. On day 2 each launch is graded in public, misses included.
 3. **For 48 hours** it watches every scored launch for the developer selling, wallets linked to the developer selling, and liquidity being pulled. Each incident is written up from computed numbers and put on Solana as an alert any bot can read from the token's mint alone.
 4. **For bots and AI agents**, a guard answers ok, caution or block, over a JSON API and an MCP server. ok means a stronger start than most launches and nothing flagged so far, never "safe" and never a chance of survival: the score ranks day-2 trading against other launches, most launches stop trading anyway, and the watcher keeps looking for 48 hours because a strong start can still be pulled.
-5. **Beyond memecoins**, a peg and depth watch checks 32 stablecoins, tokenized stocks and real-world assets on Solana every 3 hours.
+5. **Beyond memecoins**, a peg and depth watch checks 32 stablecoins, tokenized stocks and real-world assets on Solana every 6 hours.
 
 ## Who it's for
 
@@ -202,7 +202,7 @@ node sas/verify_root.mjs 2026-12-06      # read the attestation back from Solana
 
 ## The watcher
 
-Every scored launch is watched from minute 30 to hour 48 (`watch.py`): every hour for the first 12 hours, when most pulls happen, then every 3 hours, and every 12 hours for launches with under $500 of pullable liquidity, plus a last check at hour 48. From 15 December, checks follow the risk: hourly for the first 3 hours, when 84% of the 628 recorded incidents were caught, then about a day in (98% by then), then a final check that reads everything up to hour 48. In between, the hourly fast lane watches the liquidity of high-scoring launches, and each launch page's $100 round-trip quote shows an emptied pool the moment it happens. Rules are frozen in [`data/watch/rules.json`](data/watch/rules.json):
+Every scored launch is watched from minute 30 to hour 48 (`watch.py`): every hour for the first 12 hours, when most pulls happen, then every 3 hours, and every 12 hours for launches with under $500 of pullable liquidity, up to the last scheduled check before hour 48 (between hour 35 and 48; see the Model B coverage check). From 16 December, checks follow the risk: about an hour in and again around hour 3, when 84% of the 628 recorded incidents were caught, then a final check that reads everything up to hour 48, so every launch's record runs the full 48 hours. In between, the hourly fast lane watches the liquidity of high-scoring launches, and each launch page's $100 round-trip quote shows an emptied pool the moment it happens. Rules are frozen in [`data/watch/rules.json`](data/watch/rules.json):
 
 | Incident | Rule |
 |---|---|
@@ -216,7 +216,7 @@ A **fast lane** (`fast.py`, every ~20 minutes) checks the liquidity of high-scor
 
 ## Peg and depth watch
 
-Every 3 hours (`peg.py`; hourly until 15 December), for **6 stablecoins, 23 tokenized stocks (every xStock with $100,000+ of Solana liquidity) and 3 real-world assets**, listed by CoinGecko's own categories ([`data/peg/assets.json`](data/peg/assets.json)):
+Every 6 hours (`peg.py`; hourly until 15 December), for **6 stablecoins, 23 tokenized stocks (every xStock with $100,000+ of Solana liquidity) and 3 real-world assets**, listed by CoinGecko's own categories ([`data/peg/assets.json`](data/peg/assets.json)):
 
 - **Solana sell price:** what selling about $1,000 actually fetches, from a live Jupiter quote, so one odd trade cannot trip an alert.
 - **Gap:** from $1.00 for stablecoins; from CoinGecko's market price for stocks and RWAs.
