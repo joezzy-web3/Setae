@@ -582,13 +582,7 @@
   "onchain": null
  },
  "XsvNBAYkrDRNhA7wPHQfX3ZUXZyZLdnCQDfHZ56bzpg": {
-  "active": {
-   "liquidity_drop": {
-    "clear": 2,
-    "report_hash": "550875524a34b04faf98bf946188be60ed74fd6b18271e5f9c14627cfc8a5e7b",
-    "since": 1797352776
-   }
-  },
+  "active": {},
   "asset": "robinhood-xstock",
   "chain_log": [
    {
@@ -610,24 +604,18 @@
     "attestation": "6R1TRWdw8zkYrt1QtvDdh59rpkDxy9f4HDHqSREtpZwp",
     "reason": "liquidity_drop",
     "tx": "HsdYhApgRNqnQJLy2LrGPfzhFp7CjHHfAiHCMRM9rXedM2Sx5G1bJ5MSiNuV7mv3Uoy6QXVREwqEpudr5i9mgTa"
+   },
+   {
+    "action": "closed",
+    "at": 1797510544,
+    "attestation": "6R1TRWdw8zkYrt1QtvDdh59rpkDxy9f4HDHqSREtpZwp",
+    "tx": "2eXsvs8LLX85RnHvPXhkppsosHLr1aveCyPNiQqZNvyoN448FUdKHTQ2sCGLFgRFDbHXdNV6EbX753JBoR76K1ms"
    }
   ],
-  "desired": {
-   "expiry": 1797957576,
-   "reason": "liquidity_drop",
-   "report_hash": "550875524a34b04faf98bf946188be60ed74fd6b18271e5f9c14627cfc8a5e7b",
-   "status": "alert"
-  },
+  "desired": null,
   "incidents": [
    "liquidity_drop"
   ],
-  "onchain": {
-   "at": 1797352923,
-   "attestation": "6R1TRWdw8zkYrt1QtvDdh59rpkDxy9f4HDHqSREtpZwp",
-   "expiry": 1797957576,
-   "reason": "liquidity_drop",
-   "report_hash": "550875524a34b04faf98bf946188be60ed74fd6b18271e5f9c14627cfc8a5e7b",
-   "tx": "HsdYhApgRNqnQJLy2LrGPfzhFp7CjHHfAiHCMRM9rXedM2Sx5G1bJ5MSiNuV7mv3Uoy6QXVREwqEpudr5i9mgTa"
-  }
+  "onchain": null
  }
 }
