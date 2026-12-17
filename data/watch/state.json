@@ -1142,6 +1142,28 @@
   "sell_usd": 76356.46726180831,
   "t0": 1796529638
  },
+ "14Ei5ucdnJMiPmQ3CvZxbC4TZGkvXTpyuNpRJcMoWXyz": {
+  "chain_log": [],
+  "desired": null,
+  "dev": null,
+  "dev_n": 0,
+  "dev_usd": 0,
+  "incidents": [],
+  "last_checked": 1797530055,
+  "linked": {},
+  "liq_pools": 1,
+  "name": "MAX",
+  "onchain": null,
+  "partial_hours": 0,
+  "removals": 0,
+  "removed_by_dev": false,
+  "removed_usd": 0,
+  "reserve": 0.00000610689526858101,
+  "score": 0.476893,
+  "seen_tx": [],
+  "sell_usd": 0,
+  "t0": 1797526061
+ },
  "14S4QstMvFNuwyLzsFcTNKk4wqQrgjsLzSfQyziBBqtv": {
   "chain_log": [],
   "desired": null,
@@ -5172,28 +5194,6 @@
   "sell_usd": 0.0025526103655475365,
   "t0": 1797352744
  },
- "27Aefh49xVg5UsG8hk814ZhNkWx62udhb7nVsdnCyrLw": {
-  "chain_log": [],
-  "desired": null,
-  "dev": "8KzGbTJNJ4TgCf4S7VxkUYHpEoyzTToKF98yQfVhkCuZ",
-  "dev_n": 0,
-  "dev_usd": 0,
-  "incidents": [],
-  "last_checked": 1797517045,
-  "linked": {},
-  "liq_pools": 1,
-  "name": "GTA6 Coin",
-  "onchain": null,
-  "partial_hours": 0,
-  "removals": 0,
-  "removed_by_dev": false,
-  "removed_usd": 0,
-  "reserve": 0.0000335974010596257,
-  "score": 0.640782,
-  "seen_tx": [],
-  "sell_usd": 0,
-  "t0": 1797344245
- },
  "27AqCfaXPFb3aRSiB4cF3JELBhVFqiUW1q4u7h5dJ999": {
   "chain_log": [],
   "desired": null,
@@ -5256,28 +5256,6 @@
   "seen_tx": [],
   "sell_usd": 0,
   "t0": 1796736338
- },
- "27PiWz7zfLDTwQq9gfrfzG5vchRFGdkBiuwfFk41bFMr": {
-  "chain_log": [],
-  "desired": null,
-  "dev": "FretyXFhKYuJ2ZKRBZ7QSsfFrpYB5mjqv613za79bCJE",
-  "dev_n": 0,
-  "dev_usd": 0,
-  "incidents": [],
-  "last_checked": 1797517032,
-  "linked": {},
-  "liq_pools": 1,
-  "name": "Feerin",
-  "onchain": null,
-  "partial_hours": 0,
-  "removals": 0,
-  "removed_by_dev": false,
-  "removed_usd": 0,
-  "reserve": 0.512,
-  "score": 0.327417,
-  "seen_tx": [],
-  "sell_usd": 0.43935318078547403,
-  "t0": 1797344232
  },
  "286mPckp2Ggn5xAa1fHrAQsHmPJK3Ewazsed5kJYAD6i": {
   "chain_log": [],
@@ -6853,7 +6831,7 @@
   "dev_n": 0,
   "dev_usd": 0,
   "incidents": [],
-  "last_checked": 1797361094,
+  "last_checked": 1797525880,
   "linked": {},
   "liq_pools": 1,
   "name": "FLIP",
@@ -6867,28 +6845,6 @@
   "seen_tx": [],
   "sell_usd": 0,
   "t0": 1797353080
- },
- "2DUdPRMg7Gqg946Et7UE5hWqWokcCfosEdRdHwj1Z4nn": {
-  "chain_log": [],
-  "desired": null,
-  "dev": "GNWx3vZtxF7Ah5HhSZRMzzgQoTUTZpJyrNeXdxWXHjWu",
-  "dev_n": 0,
-  "dev_usd": 0,
-  "incidents": [],
-  "last_checked": 1797516563,
-  "linked": {},
-  "liq_pools": 1,
-  "name": "GHOSTRAISE",
-  "onchain": null,
-  "partial_hours": 0,
-  "removals": 0,
-  "removed_by_dev": false,
-  "removed_usd": 0,
-  "reserve": 0.4949,
-  "score": 0.701453,
-  "seen_tx": [],
-  "sell_usd": 0,
-  "t0": 1797343763
  },
  "2E248ZksL9ZLrGKyqxZcsQKMgB2Dr1M9cybPCKGmB1vn": {
   "chain_log": [
@@ -10852,12 +10808,7 @@
     "tx": "5pWaJhA9Epb3LqTab93xc7R2zyigUSbYTPeCm4tYDwhydE4suNyBsjkZvjG7G2zzrtrUqesvNXH37hWccN3KJ6j4"
    }
   ],
-  "desired": {
-   "expiry": 1797524482,
-   "reason": "liquidity_pulled",
-   "report_hash": "94ab7ebd6f326657fc9e954c1d452ac55e9a48ac2f6d22b9fd41546c23f6723d",
-   "status": "alert"
-  },
+  "desired": null,
   "dev": "2tsK6ved6kASyFRbtPjo8cRaZNnNk1EhtHhvXjV51kEk",
   "dev_n": 0,
   "dev_usd": 0,
@@ -12953,7 +12904,7 @@
   "dev_n": 0,
   "dev_usd": 0,
   "incidents": [],
-  "last_checked": 1797522834,
+  "last_checked": 1797530055,
   "linked": {},
   "liq_pools": 1,
   "name": "POICHONK",
@@ -12962,7 +12913,7 @@
   "removals": 0,
   "removed_by_dev": false,
   "removed_usd": 0,
-  "reserve": 0.0057,
+  "reserve": 0.0058,
   "score": 0.548989,
   "seen_tx": [],
   "sell_usd": 0,
@@ -12975,7 +12926,7 @@
   "dev_n": 0,
   "dev_usd": 0,
   "incidents": [],
-  "last_checked": 1797522834,
+  "last_checked": 1797530055,
   "linked": {},
   "liq_pools": 2,
   "name": "BOME",
@@ -13277,6 +13228,28 @@
   "seen_tx": [],
   "sell_usd": 0,
   "t0": 1797414983
+ },
+ "2ZNtLS6FyW5JJ9iewFAVBzbxJktwRTCf8aENK4qCKmVr": {
+  "chain_log": [],
+  "desired": null,
+  "dev": "6X7w5nVKzAMXcPvAuT6jMZJBpmnd8PHRFJyZ627gnQM9",
+  "dev_n": 0,
+  "dev_usd": 0,
+  "incidents": [],
+  "last_checked": 1797530055,
+  "linked": {},
+  "liq_pools": 2,
+  "name": "GAS",
+  "onchain": null,
+  "partial_hours": 0,
+  "removals": 0,
+  "removed_by_dev": false,
+  "removed_usd": 0,
+  "reserve": 0.02465544875409286,
+  "score": 0.445412,
+  "seen_tx": [],
+  "sell_usd": 0,
+  "t0": 1797526073
  },
  "2ZVKQ3qtu6V5Nuh7tnBiyTuCXuNWzbH78B2EWBVEpump": {
   "chain_log": [],
@@ -13928,6 +13901,28 @@
   "seen_tx": [],
   "sell_usd": 5040.903801444097,
   "t0": 1797137126
+ },
+ "2aLFmzHhkrXLtaV8Bqh69gNHGeM23vCedMTKBXCbW999": {
+  "chain_log": [],
+  "desired": null,
+  "dev": "AWWVx6voEwDGZcUPAEMSHetYidDqCcTmoagN55QLDiym",
+  "dev_n": 0,
+  "dev_usd": 0,
+  "incidents": [],
+  "last_checked": 1797530055,
+  "linked": {},
+  "liq_pools": 2,
+  "name": "GEORGE",
+  "onchain": null,
+  "partial_hours": 0,
+  "removals": 0,
+  "removed_by_dev": false,
+  "removed_usd": 0,
+  "reserve": 0.07175992973800001,
+  "score": 0.445624,
+  "seen_tx": [],
+  "sell_usd": 0,
+  "t0": 1797525992
  },
  "2aoT2B67R2F6VnnvAG7VXd5ofhrY1LE1YvQ6hsL2Q2oN": {
   "chain_log": [],
@@ -14990,28 +14985,6 @@
   "sell_usd": 0,
   "t0": 1797369934
  },
- "2iiyng3ZfxaREqy6QYPNxfnhbwUdYrRv7RhCh5h2uSJR": {
-  "chain_log": [],
-  "desired": null,
-  "dev": null,
-  "dev_n": 0,
-  "dev_usd": 0,
-  "incidents": [],
-  "last_checked": 1797517056,
-  "linked": {},
-  "liq_pools": 1,
-  "name": "访华",
-  "onchain": null,
-  "partial_hours": 0,
-  "removals": 0,
-  "removed_by_dev": false,
-  "removed_usd": 0,
-  "reserve": 0.00002974576982,
-  "score": 0.13097,
-  "seen_tx": [],
-  "sell_usd": 0,
-  "t0": 1797344256
- },
  "2jU2oJ56ihoPcqDAj3rMUmP22d68cj4VSWBtMAnzpump": {
   "chain_log": [],
   "desired": null,
@@ -15882,6 +15855,28 @@
   "sell_usd": 0,
   "t0": 1797424246
  },
+ "2m1gJDs4sfUcv12HGNduNCBr3yp5nU3rL7KiAPwEQC5C": {
+  "chain_log": [],
+  "desired": null,
+  "dev": null,
+  "dev_n": 0,
+  "dev_usd": 0,
+  "incidents": [],
+  "last_checked": 1797530055,
+  "linked": {},
+  "liq_pools": 1,
+  "name": "ZOO",
+  "onchain": null,
+  "partial_hours": 0,
+  "removals": 0,
+  "removed_by_dev": false,
+  "removed_usd": 0,
+  "reserve": 0.8922,
+  "score": 0.404209,
+  "seen_tx": [],
+  "sell_usd": 0,
+  "t0": 1797525899
+ },
  "2m9iBBMHW8NXEkgCf6xSwyvjdHVyFTfzKSyEiNyrmoon": {
   "chain_log": [],
   "desired": null,
@@ -15889,7 +15884,7 @@
   "dev_n": 0,
   "dev_usd": 0,
   "incidents": [],
-  "last_checked": 1797522834,
+  "last_checked": 1797530055,
   "linked": {},
   "liq_pools": 1,
   "name": "Fareshark",
@@ -15898,7 +15893,7 @@
   "removals": 0,
   "removed_by_dev": false,
   "removed_usd": 0,
-  "reserve": 0.0057,
+  "reserve": 0.0058,
   "score": 0.747099,
   "seen_tx": [],
   "sell_usd": 0,
@@ -17379,6 +17374,28 @@
   "sell_usd": 0,
   "t0": 1797466384
  },
+ "2qgFbWewvSVnu5qu2CRTKWpx98oukYWnHS8TWXAVE16k": {
+  "chain_log": [],
+  "desired": null,
+  "dev": "3LKP3PQpXedvoFYT6ZVcacBBma5zxJG4HMjoXh1gTZg9",
+  "dev_n": 0,
+  "dev_usd": 0,
+  "incidents": [],
+  "last_checked": 1797530055,
+  "linked": {},
+  "liq_pools": 2,
+  "name": "GONDOLA",
+  "onchain": null,
+  "partial_hours": 0,
+  "removals": 0,
+  "removed_by_dev": false,
+  "removed_usd": 0,
+  "reserve": 0.0233,
+  "score": 0.310843,
+  "seen_tx": [],
+  "sell_usd": 0,
+  "t0": 1797526018
+ },
  "2rVke73mPTNxTXFSQjgSn3LwSgZmsbMXdSZsJfwStvT6": {
   "chain_log": [],
   "desired": null,
@@ -18616,7 +18633,7 @@
   "dev_n": 0,
   "dev_usd": 0,
   "incidents": [],
-  "last_checked": 1797522834,
+  "last_checked": 1797530055,
   "linked": {},
   "liq_pools": 1,
   "name": "Animeslop",
@@ -20792,28 +20809,6 @@
   "sell_usd": 0,
   "t0": 1797462561
  },
- "39XzRfV8shUBJgHpR81F76NQpdnnnLEgtQNRNEXYpump": {
-  "chain_log": [],
-  "desired": null,
-  "dev": "CGtf7gjv7bo2s3SQVGEo98FNy5xPTVcyZgDkbRmj8BN3",
-  "dev_n": 0,
-  "dev_usd": 0,
-  "incidents": [],
-  "last_checked": 1797517579,
-  "linked": {},
-  "liq_pools": 0,
-  "name": "F2F",
-  "onchain": null,
-  "partial_hours": 0,
-  "removals": 0,
-  "removed_by_dev": false,
-  "removed_usd": 0,
-  "reserve": 0,
-  "score": 0.113294,
-  "seen_tx": [],
-  "sell_usd": 5.456052497563768,
-  "t0": 1797344779
- },
  "39xCB9qpPqhQxMB1fCJ12Z2ch1wSzD2kdUwRYYH1PpaZ": {
   "chain_log": [
    {
@@ -22305,6 +22300,37 @@
   "sell_usd": 0,
   "t0": 1797384896
  },
+ "3HT6NDYNKQqectyCjciCzqEXzbhyFBKNnAk5nfbxBAGS": {
+  "chain_log": [],
+  "desired": null,
+  "dev": "CN9z9w4eyWHj4RneRr8nKru7CT1SqmJ45urctAPpuwXk",
+  "dev_n": 0,
+  "dev_usd": 0,
+  "incidents": [],
+  "last_checked": 1797530055,
+  "linked": {},
+  "liq_pools": 1,
+  "name": "CLAVICULAR",
+  "onchain": null,
+  "partial_hours": 0,
+  "removals": 0,
+  "removed_by_dev": false,
+  "removed_usd": 0,
+  "reserve": 1.1727,
+  "score": 0.346897,
+  "seen_tx": [
+   [
+    1797529902,
+    "e57adc8f13"
+   ],
+   [
+    1797528079,
+    "e92f548fd4"
+   ]
+  ],
+  "sell_usd": 0.8297732523557794,
+  "t0": 1797526003
+ },
  "3HhagsVfwVDbPvPA7JrFVGbE5K2HbLz66avoYkwKQoBi": {
   "chain_log": [
    {
@@ -22832,28 +22858,6 @@
   "seen_tx": [],
   "sell_usd": 0,
   "t0": 1797522100
- },
- "3JdDthzofj6MhzEF2V2tEMTvq24XJ73MfizR7PF5kXec": {
-  "chain_log": [],
-  "desired": null,
-  "dev": "5GZ8gryRQAyUU1KZRinTTw3x7DQcqczawkgtCT42DiGC",
-  "dev_n": 0,
-  "dev_usd": 0,
-  "incidents": [],
-  "last_checked": 1797517306,
-  "linked": {},
-  "liq_pools": 2,
-  "name": "GOATS",
-  "onchain": null,
-  "partial_hours": 0,
-  "removals": 0,
-  "removed_by_dev": false,
-  "removed_usd": 0,
-  "reserve": 0.013312837498,
-  "score": 0.346117,
-  "seen_tx": [],
-  "sell_usd": 0.0026916823225995802,
-  "t0": 1797344506
  },
  "3JjXnHHBnzGcSAfUkCcS8mSfggbxyQZvFkQC4GFDdQR5": {
   "chain_log": [],
@@ -27635,7 +27639,7 @@
   "dev_n": 0,
   "dev_usd": 0,
   "incidents": [],
-  "last_checked": 1797522834,
+  "last_checked": 1797530055,
   "linked": {},
   "liq_pools": 1,
   "name": "$thrty",
@@ -27644,14 +27648,9 @@
   "removals": 0,
   "removed_by_dev": false,
   "removed_usd": 0,
-  "reserve": 1.0726,
+  "reserve": 1.0881,
   "score": 0.064755,
-  "seen_tx": [
-   [
-    1797521691,
-    "12a5f43714"
-   ]
-  ],
+  "seen_tx": [],
   "sell_usd": 0.0006987343448360154,
   "t0": 1797518585
  },
@@ -30337,6 +30336,28 @@
   "sell_usd": 3893.60579486519,
   "t0": 1796653928
  },
+ "3gxXis7Go9SMduqaiKLkUWmsd4UwZUQabAysgNVLDsVH": {
+  "chain_log": [],
+  "desired": null,
+  "dev": "3Lw8djr191thzFRRfLTVGk6GyTdEx9nU5VHnfBj8ZVwN",
+  "dev_n": 0,
+  "dev_usd": 0,
+  "incidents": [],
+  "last_checked": 1797530055,
+  "linked": {},
+  "liq_pools": 2,
+  "name": "CAPY",
+  "onchain": null,
+  "partial_hours": 0,
+  "removals": 0,
+  "removed_by_dev": false,
+  "removed_usd": 0,
+  "reserve": 225.8878,
+  "score": 0.552528,
+  "seen_tx": [],
+  "sell_usd": 0,
+  "t0": 1797526294
+ },
  "3hrgr5hoi7H9Jc22CiEFyFjcN6rcm5apYSMPsvUWpump": {
   "chain_log": [],
   "desired": null,
@@ -30401,8 +30422,9 @@
    "HasuY21LnaLy",
    "PDkn8NofHuJe"
   ],
+  "first_removal_at": 1797526793,
   "incidents": [],
-  "last_checked": 1797522834,
+  "last_checked": 1797530055,
   "linked": {
    "FhVo3mqL8PW5pH5U2CN4XE33DokiyZnUwuGpH2hmHLuM": {
     "how": "token",
@@ -30413,46 +30435,13 @@
   "name": "ESLINT",
   "onchain": null,
   "partial_hours": 0,
-  "removals": 0,
+  "removals": 1,
   "removed_by_dev": false,
-  "removed_usd": 0,
-  "reserve": 1.1471,
+  "removed_usd": 0.9689111109774547,
+  "reserve": 2.30555530933372e-7,
   "score": 0.90806,
-  "seen_tx": [
-   [
-    1797522624,
-    "7471104549"
-   ],
-   [
-    1797521793,
-    "654c711938"
-   ],
-   [
-    1797521553,
-    "760df2e498"
-   ],
-   [
-    1797521520,
-    "f842ceb75d"
-   ],
-   [
-    1797521360,
-    "1beb72e518"
-   ],
-   [
-    1797520679,
-    "05cde17d3a"
-   ],
-   [
-    1797520606,
-    "87102e876a"
-   ],
-   [
-    1797520605,
-    "1b950589fb"
-   ]
-  ],
-  "sell_usd": 274.597197438009,
+  "seen_tx": [],
+  "sell_usd": 898.6479979788778,
   "t0": 1797518768
  },
  "3ihEcHohSb7BGcDdRxjVL7bmLmqYUTxTGCfXi8VyFYPi": {
@@ -34373,7 +34362,7 @@
   "dev_n": 0,
   "dev_usd": 0,
   "incidents": [],
-  "last_checked": 1797361094,
+  "last_checked": 1797525900,
   "linked": {},
   "liq_pools": 1,
   "name": "Accelerate",
@@ -34382,7 +34371,7 @@
   "removals": 0,
   "removed_by_dev": false,
   "removed_usd": 0,
-  "reserve": 11148.8703,
+  "reserve": 11506.2982,
   "score": 0.424325,
   "seen_tx": [],
   "sell_usd": 0,
@@ -35733,7 +35722,7 @@
   "dev_n": 0,
   "dev_usd": 0,
   "incidents": [],
-  "last_checked": 1797365296,
+  "last_checked": 1797529937,
   "linked": {},
   "liq_pools": 1,
   "name": "EVE",
@@ -36992,50 +36981,6 @@
   "seen_tx": [],
   "sell_usd": 5786.08782551503,
   "t0": 1796830189
- },
- "4MeniHXic5wNqrmM1fDAHEPzp8fqRcF6tUQie2ECpump": {
-  "chain_log": [],
-  "desired": null,
-  "dev": "7FVfSdnR9VPGjMtmBP1Hz9C2DFTpoNX8gVVRmnimnGt9",
-  "dev_n": 0,
-  "dev_usd": 0,
-  "incidents": [],
-  "last_checked": 1797517370,
-  "linked": {},
-  "liq_pools": 1,
-  "name": "MAYHEM",
-  "onchain": null,
-  "partial_hours": 0,
-  "removals": 0,
-  "removed_by_dev": false,
-  "removed_usd": 0,
-  "reserve": 25.1169,
-  "score": 0.06161,
-  "seen_tx": [],
-  "sell_usd": 0.9506859119799234,
-  "t0": 1797344570
- },
- "4NBkLZjKDscY1MHEUzPwbiV8jbzV2VXx4oLAYQ1fum8M": {
-  "chain_log": [],
-  "desired": null,
-  "dev": "7JXZxeQ2TUjJyZw1mdME2GYNeWvyUE6SmiSw39NJMxZs",
-  "dev_n": 0,
-  "dev_usd": 0,
-  "incidents": [],
-  "last_checked": 1797517618,
-  "linked": {},
-  "liq_pools": 0,
-  "name": "BRAVERUG",
-  "onchain": null,
-  "partial_hours": 0,
-  "removals": 0,
-  "removed_by_dev": false,
-  "removed_usd": 0,
-  "reserve": 0,
-  "score": 0.049579,
-  "seen_tx": [],
-  "sell_usd": 0,
-  "t0": 1797344818
  },
  "4NEUHwPzWXU9f8Dm3N1cGXGkpeiZVyzAojzdDccp7uB2": {
   "chain_log": [
@@ -38374,28 +38319,6 @@
   "sell_usd": 0,
   "t0": 1797410610
  },
- "4UVnmVp4Woi8SYU9hDrWATXJPEBXUuVZykhz2YUKivTj": {
-  "chain_log": [],
-  "desired": null,
-  "dev": null,
-  "dev_n": 0,
-  "dev_usd": 0,
-  "incidents": [],
-  "last_checked": 1797517347,
-  "linked": {},
-  "liq_pools": 1,
-  "name": "访华",
-  "onchain": null,
-  "partial_hours": 0,
-  "removals": 0,
-  "removed_by_dev": false,
-  "removed_usd": 0,
-  "reserve": 0.00009537509882,
-  "score": 0.38782,
-  "seen_tx": [],
-  "sell_usd": 0,
-  "t0": 1797344547
- },
  "4UyxWUpY2k1svCUJZ93iHg6sDcB5f8x4W2RYsyt5pump": {
   "chain_log": [],
   "desired": null,
@@ -38403,7 +38326,7 @@
   "dev_n": 0,
   "dev_usd": 0,
   "incidents": [],
-  "last_checked": 1797522834,
+  "last_checked": 1797530055,
   "linked": {},
   "liq_pools": 0,
   "name": "ducks",
@@ -38483,6 +38406,28 @@
   "seen_tx": [],
   "sell_usd": 0,
   "t0": 1797458042
+ },
+ "4W4tFFPUUYXa5ia1dWj9c2gdgBoZ4Js1ePqWKc8vnPJJ": {
+  "chain_log": [],
+  "desired": null,
+  "dev": "2miWeDYKCeW3Z6tPYVXxP5QeUwQ4a5TCmqQvjPFhV6yX",
+  "dev_n": 0,
+  "dev_usd": 0,
+  "incidents": [],
+  "last_checked": 1797530055,
+  "linked": {},
+  "liq_pools": 2,
+  "name": "CAPY",
+  "onchain": null,
+  "partial_hours": 0,
+  "removals": 0,
+  "removed_by_dev": false,
+  "removed_usd": 0,
+  "reserve": 73.484057742733,
+  "score": 0.51733,
+  "seen_tx": [],
+  "sell_usd": 0,
+  "t0": 1797526159
  },
  "4WNNMgzQTSjTCUKsuZ7H4dEZB8NYY5vSfmieLstuqnWn": {
   "chain_log": [
@@ -46325,6 +46270,28 @@
   "sell_usd": 12138.301180786702,
   "t0": 1796502968
  },
+ "4iZutwGjZN9qVJnJouMbWQ9kH6ZTGWswwp9rqrJjPb9L": {
+  "chain_log": [],
+  "desired": null,
+  "dev": null,
+  "dev_n": 0,
+  "dev_usd": 0,
+  "incidents": [],
+  "last_checked": 1797530055,
+  "linked": {},
+  "liq_pools": 1,
+  "name": "BuzzFun",
+  "onchain": null,
+  "partial_hours": 0,
+  "removals": 0,
+  "removed_by_dev": false,
+  "removed_usd": 0,
+  "reserve": 0.00000311551272433602,
+  "score": 0.473086,
+  "seen_tx": [],
+  "sell_usd": 0,
+  "t0": 1797526207
+ },
  "4jFcL14jyt52FCxdGy7yrqXVUx2G5hEyiRA9bdRm9Ywa": {
   "chain_log": [],
   "desired": null,
@@ -47564,7 +47531,7 @@
   "dev_n": 0,
   "dev_usd": 0,
   "incidents": [],
-  "last_checked": 1797365296,
+  "last_checked": 1797530042,
   "linked": {},
   "liq_pools": 1,
   "name": "哈基咪",
@@ -47573,7 +47540,7 @@
   "removals": 0,
   "removed_by_dev": false,
   "removed_usd": 0,
-  "reserve": 1.1758,
+  "reserve": 1.2183,
   "score": 0.578244,
   "seen_tx": [],
   "sell_usd": 0,
@@ -48640,28 +48607,6 @@
   "sell_usd": 0,
   "t0": 1797479493
  },
- "4wBkCuv4nTZxk93Kq6RnG6FS5sX6uPBfaeqzPjQHpump": {
-  "chain_log": [],
-  "desired": null,
-  "dev": "7FVfSdnR9VPGjMtmBP1Hz9C2DFTpoNX8gVVRmnimnGt9",
-  "dev_n": 0,
-  "dev_usd": 0,
-  "incidents": [],
-  "last_checked": 1797517606,
-  "linked": {},
-  "liq_pools": 0,
-  "name": "MAYHEM",
-  "onchain": null,
-  "partial_hours": 0,
-  "removals": 0,
-  "removed_by_dev": false,
-  "removed_usd": 0,
-  "reserve": 0,
-  "score": 0.06136,
-  "seen_tx": [],
-  "sell_usd": 0,
-  "t0": 1797344806
- },
  "4xaQ37FoYKRZbrFSB9tqqfE1eG2PgaoyKm3PPMYSJtZu": {
   "chain_log": [
    {
@@ -49298,28 +49243,6 @@
   "seen_tx": [],
   "sell_usd": 0.4364782816624988,
   "t0": 1797487078
- },
- "4zuKxWRaEETMC5gc2fG4sLDy6cdunkwtW8WcfiDWkD3c": {
-  "chain_log": [],
-  "desired": null,
-  "dev": "2FnkdwvGvwVEujAo7FYB8SuR4sB53E7DF9tCANcvBTfU",
-  "dev_n": 0,
-  "dev_usd": 0,
-  "incidents": [],
-  "last_checked": 1797517266,
-  "linked": {},
-  "liq_pools": 2,
-  "name": "GOATS",
-  "onchain": null,
-  "partial_hours": 0,
-  "removals": 0,
-  "removed_by_dev": false,
-  "removed_usd": 0,
-  "reserve": 0.0171,
-  "score": 0.313106,
-  "seen_tx": [],
-  "sell_usd": 0.0021230760318443585,
-  "t0": 1797344466
  },
  "5236r2RauFpeijUfzsWs5jPgjXuaeJtSjpYxttmhgvxp": {
   "chain_log": [
@@ -55756,7 +55679,7 @@
   "dev_n": 0,
   "dev_usd": 0,
   "incidents": [],
-  "last_checked": 1797361094,
+  "last_checked": 1797525799,
   "linked": {},
   "liq_pools": 1,
   "name": "xER",
@@ -55765,7 +55688,7 @@
   "removals": 0,
   "removed_by_dev": false,
   "removed_usd": 0,
-  "reserve": 0.2855,
+  "reserve": 0.2947,
   "score": 0.569719,
   "seen_tx": [],
   "sell_usd": 0,
@@ -57438,7 +57361,7 @@
   "dev_n": 0,
   "dev_usd": 0,
   "incidents": [],
-  "last_checked": 1797522834,
+  "last_checked": 1797530055,
   "linked": {},
   "liq_pools": 1,
   "name": "HUSSI",
@@ -57447,7 +57370,7 @@
   "removals": 0,
   "removed_by_dev": false,
   "removed_usd": 0,
-  "reserve": 0.4474,
+  "reserve": 0.4539,
   "score": 0.487549,
   "seen_tx": [],
   "sell_usd": 0.08263229228587882,
@@ -57834,6 +57757,28 @@
   "seen_tx": [],
   "sell_usd": 0,
   "t0": 1797361136
+ },
+ "5TGNZvbmzNtcf8CThNnGSY6nymie5XbU9komwFKLLYLJ": {
+  "chain_log": [],
+  "desired": null,
+  "dev": "2M7KzbNxjS3haVmNpFTQtmDrgjUwdd7frccJ1zoCXmrd",
+  "dev_n": 0,
+  "dev_usd": 0,
+  "incidents": [],
+  "last_checked": 1797530055,
+  "linked": {},
+  "liq_pools": 1,
+  "name": "GAS",
+  "onchain": null,
+  "partial_hours": 0,
+  "removals": 0,
+  "removed_by_dev": false,
+  "removed_usd": 0,
+  "reserve": 0.00270388059171081,
+  "score": 0.441263,
+  "seen_tx": [],
+  "sell_usd": 0,
+  "t0": 1797526077
  },
  "5TRyr6vwjX1b3X4M3UqfX3R8iBZKFaw75iox4ZSzV4Eh": {
   "chain_log": [
@@ -59641,7 +59586,7 @@
   "dev_n": 0,
   "dev_usd": 0,
   "incidents": [],
-  "last_checked": 1797522834,
+  "last_checked": 1797530055,
   "linked": {},
   "liq_pools": 1,
   "name": "Animeslop",
@@ -75891,12 +75836,7 @@
     "tx": "4oe5b9QWBscjJMnxEc5o4hq34DN9Mv8d2GAyyqzbegzCF6jvW3kKu8eHmNFmkmPnaXrfd4LrPYc5PXksMMcoi14s"
    }
   ],
-  "desired": {
-   "expiry": 1797524482,
-   "reason": "liquidity_pulled",
-   "report_hash": "def86fd40d97f6f4169ec8ee19c9c74d3b29883aee0425390889c9742a39a96d",
-   "status": "alert"
-  },
+  "desired": null,
   "dev": "Fo7cU5QS6eQ8DMXYpq4xrz1C4hwYg197GuakmvFAdqZ5",
   "dev_n": 0,
   "dev_usd": 0,
@@ -76272,41 +76212,6 @@
   "seen_tx": [],
   "sell_usd": 0.0027800901452202636,
   "t0": 1797352638
- },
- "6YnGhzBjJJcd2JPqMjvScNX4fmG9mko4jKTmVwXcpump": {
-  "chain_log": [],
-  "desired": null,
-  "dev": "2naoZaghdaBAQij1jYVL8yADVUxMwkk7KZ66KDPyDprT",
-  "dev_n": 0,
-  "dev_usd": 0,
-  "early": [
-   "3FmmEpoZZsjd",
-   "3GEy1sdwYhtn",
-   "8H3B3pD4Swxc",
-   "BJ7aeJvbEMGE",
-   "C1aKZi2sWmAG",
-   "HLNkTRGe9dT1"
-  ],
-  "incidents": [],
-  "last_checked": 1797517589,
-  "linked": {
-   "41VUT2BDFrjHPD7BpgWPx3zY4xpUNnSPeDjvNqDR4NCf": {
-    "how": "token",
-    "tx": "35vg9EnZzY5vA6gVpb2Z34cPfJ4P5UrzDAg5khptwySzpmF1URtSRvdJRXsVZfkptqVmLU7smSy5xP2MZbYLah6J"
-   }
-  },
-  "liq_pools": 0,
-  "name": "BITCAT",
-  "onchain": null,
-  "partial_hours": 0,
-  "removals": 0,
-  "removed_by_dev": false,
-  "removed_usd": 0,
-  "reserve": 0,
-  "score": 0.0585,
-  "seen_tx": [],
-  "sell_usd": 2127.273002627865,
-  "t0": 1797344789
  },
  "6Z97NWBohZoBWRzCuVps9HkZAEjU7T8yZWxmGpZXBNT1": {
   "chain_log": [],
@@ -79500,28 +79405,6 @@
   "sell_usd": 24154.884726713233,
   "t0": 1796590063
  },
- "6jG4kg27NM1peADBUvDwdkjBCYC4TbdQWYHDfdVemaen": {
-  "chain_log": [],
-  "desired": null,
-  "dev": null,
-  "dev_n": 0,
-  "dev_usd": 0,
-  "incidents": [],
-  "last_checked": 1797517516,
-  "linked": {},
-  "liq_pools": 1,
-  "name": "GOATS",
-  "onchain": null,
-  "partial_hours": 0,
-  "removals": 0,
-  "removed_by_dev": false,
-  "removed_usd": 0,
-  "reserve": 0.00003689879848,
-  "score": 0.560393,
-  "seen_tx": [],
-  "sell_usd": 0,
-  "t0": 1797344716
- },
  "6jt8Hp6w6nBKbMjRFzzmt5ZKFuK2Xr9JxTX1pj8paViV": {
   "chain_log": [
    {
@@ -80409,7 +80292,7 @@
   "dev_n": 0,
   "dev_usd": 0,
   "incidents": [],
-  "last_checked": 1797365296,
+  "last_checked": 1797529319,
   "linked": {},
   "liq_pools": 1,
   "name": "SATCAT",
@@ -80418,10 +80301,10 @@
   "removals": 0,
   "removed_by_dev": false,
   "removed_usd": 0,
-  "reserve": 0.2307,
+  "reserve": 0.2215,
   "score": 0.424824,
   "seen_tx": [],
-  "sell_usd": 0,
+  "sell_usd": 0.0003772242470472594,
   "t0": 1797356519
  },
  "6mer3PHZarKv1mBuDUkDYbEWPknip3HNzRG3tYN4JDpc": {
@@ -80498,28 +80381,6 @@
   ],
   "sell_usd": 65.0213546806299,
   "t0": 1797342555
- },
- "6om4d8qv4vqESUe7ruVxriesXNHwSo7PWYBWVpr9rDWQ": {
-  "chain_log": [],
-  "desired": null,
-  "dev": "47M9ybs155Y19BuaRLCXYJTRVuafmDffajwUB9Z3tkBp",
-  "dev_n": 0,
-  "dev_usd": 0,
-  "incidents": [],
-  "last_checked": 1797517255,
-  "linked": {},
-  "liq_pools": 1,
-  "name": "DN1M",
-  "onchain": null,
-  "partial_hours": 0,
-  "removals": 0,
-  "removed_by_dev": false,
-  "removed_usd": 0,
-  "reserve": 0.2674,
-  "score": 0.388307,
-  "seen_tx": [],
-  "sell_usd": 0,
-  "t0": 1797344455
  },
  "6p3nHFJgbNVG8HG5eU1oJX8Nts7j39kE2sLW62mBCeuo": {
   "chain_log": [
@@ -85269,28 +85130,6 @@
   "sell_usd": 0.4216385827874036,
   "t0": 1797453887
  },
- "74iNBm7adRUJhk17rBLjMSgmJnwoNqDRP3yXJDCqkaEB": {
-  "chain_log": [],
-  "desired": null,
-  "dev": "G7EJhgMGKYrStkTSb5Fsd7Z9psrB4KKwNawE6tS7wuKm",
-  "dev_n": 0,
-  "dev_usd": 0,
-  "incidents": [],
-  "last_checked": 1797517555,
-  "linked": {},
-  "liq_pools": 1,
-  "name": "Jesus",
-  "onchain": null,
-  "partial_hours": 0,
-  "removals": 0,
-  "removed_by_dev": false,
-  "removed_usd": 0,
-  "reserve": 0.00000642614525364415,
-  "score": 0.722918,
-  "seen_tx": [],
-  "sell_usd": 0.000002798441042871055,
-  "t0": 1797344755
- },
  "759gxPC1wao3RpeMLfjHkkJD8diNDycwfmnusYs7inFu": {
   "chain_log": [],
   "desired": null,
@@ -86638,28 +86477,6 @@
   "seen_tx": [],
   "sell_usd": 0,
   "t0": 1797437298
- },
- "7BeLy7MuoEwfTPWFUeABptgHLV7GawWSX4mwC2UwGugB": {
-  "chain_log": [],
-  "desired": null,
-  "dev": "7JXZxeQ2TUjJyZw1mdME2GYNeWvyUE6SmiSw39NJMxZs",
-  "dev_n": 0,
-  "dev_usd": 0,
-  "incidents": [],
-  "last_checked": 1797516708,
-  "linked": {},
-  "liq_pools": 1,
-  "name": "MAN",
-  "onchain": null,
-  "partial_hours": 0,
-  "removals": 0,
-  "removed_by_dev": false,
-  "removed_usd": 0,
-  "reserve": 2.7933,
-  "score": 0.019919,
-  "seen_tx": [],
-  "sell_usd": 1.490785977216862,
-  "t0": 1797343908
  },
  "7CFRsgBUHMX3de2E2BKFpdBmgRgtnyhj3hBUz5YM4u1T": {
   "chain_log": [
@@ -89065,7 +88882,7 @@
   "dev_n": 0,
   "dev_usd": 0,
   "incidents": [],
-  "last_checked": 1797522834,
+  "last_checked": 1797530055,
   "linked": {},
   "liq_pools": 1,
   "name": "Animeslop",
@@ -93905,6 +93722,28 @@
   "sell_usd": 0,
   "t0": 1797385664
  },
+ "7THttBtwnVLZogcbQnH7E6JbK5xYsLxZHZtkrAhbpump": {
+  "chain_log": [],
+  "desired": null,
+  "dev": "CkiupFnLwKAvjuoCHZAiPhLxizaeHxLCtJ9auE9NLpLB",
+  "dev_n": 0,
+  "dev_usd": 0,
+  "incidents": [],
+  "last_checked": 1797530055,
+  "linked": {},
+  "liq_pools": 1,
+  "name": "George",
+  "onchain": null,
+  "partial_hours": 0,
+  "removals": 0,
+  "removed_by_dev": false,
+  "removed_usd": 0,
+  "reserve": 0.00180284558089373,
+  "score": 0.5067,
+  "seen_tx": [],
+  "sell_usd": 0,
+  "t0": 1797526031
+ },
  "7TYv5iuCwTvLUhWKit5P652JX5yghxjhk7XhDmr3mkjP": {
   "chain_log": [],
   "desired": null,
@@ -93912,7 +93751,7 @@
   "dev_n": 0,
   "dev_usd": 0,
   "incidents": [],
-  "last_checked": 1797522834,
+  "last_checked": 1797530055,
   "linked": {},
   "liq_pools": 2,
   "name": "ANIMESLOP",
@@ -93921,7 +93760,7 @@
   "removals": 0,
   "removed_by_dev": false,
   "removed_usd": 0,
-  "reserve": 0.10902203509535,
+  "reserve": 0.11062203509535,
   "score": 0.287103,
   "seen_tx": [],
   "sell_usd": 0,
@@ -94052,7 +93891,7 @@
   "dev_n": 0,
   "dev_usd": 0,
   "incidents": [],
-  "last_checked": 1797522834,
+  "last_checked": 1797530055,
   "linked": {},
   "liq_pools": 1,
   "name": "Animeslop",
@@ -99610,11 +99449,24 @@
   "t0": 1797501959
  },
  "7gXYH5CLr5s4ntLjrwffNeLnt9Dzb6hkRztu7AEzG2XS": {
-  "chain_log": [],
-  "desired": null,
+  "chain_log": [
+   {
+    "action": "issued",
+    "at": 1797530095,
+    "attestation": "58YEiUxjEuSzxCHsFWVFcKuQPu9BcYJsr1aF2aHnNig4",
+    "tx": "25SpZtPiKbA1nSnERXGRs3QACrk34iQAUK7sPrW4EanAq8LQzzwcTqPQfyfqkWHHnwTzJNDvrhjQQr7c1HmShstU",
+    "reason": "dev_sold,liquidity_pulled"
+   }
+  ],
+  "desired": {
+   "expiry": 1798134855,
+   "reason": "dev_sold,liquidity_pulled",
+   "report_hash": "3135f2c5eeed1b27cd833ec5162703b63e9acdeb2d3dfad063a7ca0bb2c0b14c",
+   "status": "alert"
+  },
   "dev": "BdszaMJMCPb5oNjYXkbGTcZrrh36h4HGrkk2UgexTzyb",
-  "dev_n": 0,
-  "dev_usd": 0,
+  "dev_n": 1,
+  "dev_usd": 812.8362758710409,
   "early": [
    "13U5jnTdPkQ9",
    "13uKPJQU2t9T",
@@ -99917,9 +99769,21 @@
    "BftrNj1ozCPy",
    "BhRpPrNyeGpa"
   ],
-  "incidents": [],
-  "last_checked": 1797522834,
+  "first_removal_at": 1797524410,
+  "incidents": [
+   "dev_sold",
+   "liquidity_pulled"
+  ],
+  "last_checked": 1797530055,
   "linked": {
+   "A7hAgCzFw14fejgCp387JUJRMNyz4j89JKnhtKU8piqW": {
+    "how": "token",
+    "tx": "4WNyJ267nj55QJZTYy7ZgdPKvHTPVf3y89GAJfpVrW12aHbKpcpcKX38hvcpoD8KF5S7SnH3iAk1VEfJEVEurSzH"
+   },
+   "EAN7utdjyxhKVaqA69DRyxW5ffBhnidRZfifmfhwUgPm": {
+    "how": "token",
+    "tx": "4WNyJ267nj55QJZTYy7ZgdPKvHTPVf3y89GAJfpVrW12aHbKpcpcKX38hvcpoD8KF5S7SnH3iAk1VEfJEVEurSzH"
+   },
    "FKrgYNW5ydoMrG8sJtyECumz8C5CbzuyVWP7zAFe9Hec": {
     "how": "token",
     "tx": "3DPsLgM4Evs9iN9SZjtNNqBWf3MzkF3JFkGgBqep8FRSV5ZxpBehKoQN7ckhQ8VFT2e9oHG3NnQyfhxZV9sAZ2YE"
@@ -99927,1912 +99791,26 @@
   },
   "liq_pools": 1,
   "name": "Spacecat",
-  "onchain": null,
-  "partial_hours": 0,
-  "removals": 0,
-  "removed_by_dev": false,
-  "removed_usd": 0,
-  "reserve": 16336.1872,
-  "score": 0.77735,
-  "seen_tx": [
-   [
-    1797522825,
-    "4fd0a06104"
-   ],
-   [
-    1797522821,
-    "c53ef710f4"
-   ],
-   [
-    1797522817,
-    "e99b87eaac"
-   ],
-   [
-    1797522813,
-    "da34a1a336"
-   ],
-   [
-    1797522809,
-    "97631870c5"
-   ],
-   [
-    1797522805,
-    "a1f3a3a705"
-   ],
-   [
-    1797522801,
-    "a4061c8d23"
-   ],
-   [
-    1797522797,
-    "b9b3da7e70"
-   ],
-   [
-    1797522793,
-    "db3b39866e"
-   ],
-   [
-    1797522789,
-    "1c1969ff1c"
-   ],
-   [
-    1797522785,
-    "3070c6924a"
-   ],
-   [
-    1797522781,
-    "a12f65f801"
-   ],
-   [
-    1797522777,
-    "07086080c0"
-   ],
-   [
-    1797522773,
-    "ba24ac235e"
-   ],
-   [
-    1797522769,
-    "f6149c107e"
-   ],
-   [
-    1797522765,
-    "010178c35f"
-   ],
-   [
-    1797522761,
-    "4195774d5c"
-   ],
-   [
-    1797522757,
-    "fe3b254f2f"
-   ],
-   [
-    1797522749,
-    "6d7b84e4de"
-   ],
-   [
-    1797522745,
-    "8008d67054"
-   ],
-   [
-    1797522741,
-    "36e6316462"
-   ],
-   [
-    1797522737,
-    "bb1a33c922"
-   ],
-   [
-    1797522733,
-    "0bf2deeeb3"
-   ],
-   [
-    1797522729,
-    "322016ccba"
-   ],
-   [
-    1797522725,
-    "3b3fb0e706"
-   ],
-   [
-    1797522721,
-    "f474a36498"
-   ],
-   [
-    1797522717,
-    "11efa7613d"
-   ],
-   [
-    1797522713,
-    "157c729390"
-   ],
-   [
-    1797522709,
-    "1ed453e831"
-   ],
-   [
-    1797522705,
-    "a544c196be"
-   ],
-   [
-    1797522701,
-    "ad6b5f4886"
-   ],
-   [
-    1797522697,
-    "d4cfcf3969"
-   ],
-   [
-    1797522693,
-    "69c72ee257"
-   ],
-   [
-    1797522689,
-    "e7e19a148c"
-   ],
-   [
-    1797522685,
-    "f81ac325d0"
-   ],
-   [
-    1797522681,
-    "9f81c87dad"
-   ],
-   [
-    1797522677,
-    "a9f367a3b9"
-   ],
-   [
-    1797522673,
-    "19c228206a"
-   ],
-   [
-    1797522669,
-    "ced9f7f588"
-   ],
-   [
-    1797522665,
-    "5845fccc79"
-   ],
-   [
-    1797522661,
-    "23c50e6e03"
-   ],
-   [
-    1797522657,
-    "e2d15a67bb"
-   ],
-   [
-    1797522652,
-    "25127a7d7a"
-   ],
-   [
-    1797522649,
-    "d0c86400ea"
-   ],
-   [
-    1797522645,
-    "2d7a3a2b7f"
-   ],
-   [
-    1797522641,
-    "d6286eeabb"
-   ],
-   [
-    1797522636,
-    "e17f866687"
-   ],
-   [
-    1797522633,
-    "3455b41268"
-   ],
-   [
-    1797522629,
-    "14fa415959"
-   ],
-   [
-    1797522624,
-    "af5a27e2c5"
-   ],
-   [
-    1797522621,
-    "416d93db95"
-   ],
-   [
-    1797522617,
-    "326cf825fe"
-   ],
-   [
-    1797522613,
-    "499ee0b815"
-   ],
-   [
-    1797522609,
-    "3af1e740f4"
-   ],
-   [
-    1797522601,
-    "25ee70e248"
-   ],
-   [
-    1797522597,
-    "5c17c77413"
-   ],
-   [
-    1797522593,
-    "cfd582a7cb"
-   ],
-   [
-    1797522588,
-    "df022d1591"
-   ],
-   [
-    1797522585,
-    "3de9ffca38"
-   ],
-   [
-    1797522581,
-    "cf028e3194"
-   ],
-   [
-    1797522577,
-    "c0176414f7"
-   ],
-   [
-    1797522572,
-    "d0b3e79be3"
-   ],
-   [
-    1797522569,
-    "c824aa439b"
-   ],
-   [
-    1797522565,
-    "008be8e3eb"
-   ],
-   [
-    1797522561,
-    "a29ca48af8"
-   ],
-   [
-    1797522556,
-    "bb0833061f"
-   ],
-   [
-    1797522553,
-    "4208a3a1df"
-   ],
-   [
-    1797522548,
-    "a7b50b05d1"
-   ],
-   [
-    1797522545,
-    "d2d9963926"
-   ],
-   [
-    1797522540,
-    "bd1f4c5587"
-   ],
-   [
-    1797522537,
-    "05269fc932"
-   ],
-   [
-    1797522532,
-    "9478882b01"
-   ],
-   [
-    1797522529,
-    "e5e072a44f"
-   ],
-   [
-    1797522521,
-    "825be12fcb"
-   ],
-   [
-    1797522517,
-    "5612355ce7"
-   ],
-   [
-    1797522508,
-    "21ece59fad"
-   ],
-   [
-    1797522504,
-    "cdaf76ce06"
-   ],
-   [
-    1797522501,
-    "c8fd26f17b"
-   ],
-   [
-    1797522497,
-    "e30d062a68"
-   ],
-   [
-    1797522492,
-    "37d4c40b88"
-   ],
-   [
-    1797522488,
-    "1c6118d72a"
-   ],
-   [
-    1797522484,
-    "a837369a10"
-   ],
-   [
-    1797522480,
-    "f291566094"
-   ],
-   [
-    1797522476,
-    "948a8d7c16"
-   ],
-   [
-    1797522473,
-    "f01e451512"
-   ],
-   [
-    1797522468,
-    "6b97f7258f"
-   ],
-   [
-    1797522464,
-    "1ea4c93384"
-   ],
-   [
-    1797522460,
-    "cd47e9b203"
-   ],
-   [
-    1797522453,
-    "7804250d8d"
-   ],
-   [
-    1797522449,
-    "ee3ba96e71"
-   ],
-   [
-    1797522444,
-    "acce256cc2"
-   ],
-   [
-    1797522440,
-    "6717fb7213"
-   ],
-   [
-    1797522436,
-    "31476792dd"
-   ],
-   [
-    1797522432,
-    "e7355103f8"
-   ],
-   [
-    1797522428,
-    "260fabf6f0"
-   ],
-   [
-    1797522424,
-    "22fbf315f7"
-   ],
-   [
-    1797522417,
-    "3080d9336c"
-   ],
-   [
-    1797522412,
-    "2b24c6df43"
-   ],
-   [
-    1797522408,
-    "2064c1b3fa"
-   ],
-   [
-    1797522404,
-    "66e602346f"
-   ],
-   [
-    1797522400,
-    "b507929e96"
-   ],
-   [
-    1797522396,
-    "ac82447814"
-   ],
-   [
-    1797522392,
-    "5e94fe77b7"
-   ],
-   [
-    1797522390,
-    "bcc09820f4"
-   ],
-   [
-    1797522390,
-    "7393139d74"
-   ],
-   [
-    1797522390,
-    "3dff25e7b2"
-   ],
-   [
-    1797522390,
-    "6ec594d881"
-   ],
-   [
-    1797522390,
-    "15e8003d1e"
-   ],
-   [
-    1797522390,
-    "2b30e9543e"
-   ],
-   [
-    1797522390,
-    "1f49ec330a"
-   ],
-   [
-    1797522390,
-    "693d136d22"
-   ],
-   [
-    1797522390,
-    "7f3ca48b89"
-   ],
-   [
-    1797522390,
-    "71ac303da5"
-   ],
-   [
-    1797522388,
-    "764a875eda"
-   ],
-   [
-    1797522386,
-    "29a84f1268"
-   ],
-   [
-    1797522381,
-    "a989fb3456"
-   ],
-   [
-    1797522376,
-    "7a9c198c07"
-   ],
-   [
-    1797522372,
-    "fa30ec774e"
-   ],
-   [
-    1797522368,
-    "d9a57bb73b"
-   ],
-   [
-    1797522360,
-    "830e8b8fd8"
-   ],
-   [
-    1797522356,
-    "846203af95"
-   ],
-   [
-    1797522352,
-    "29e336409f"
-   ],
-   [
-    1797522348,
-    "4363b14851"
-   ],
-   [
-    1797522344,
-    "22903b9243"
-   ],
-   [
-    1797522340,
-    "b1238f521e"
-   ],
-   [
-    1797522336,
-    "a71a1f2cb6"
-   ],
-   [
-    1797522332,
-    "37fbd0f748"
-   ],
-   [
-    1797522328,
-    "f9cadd3d99"
-   ],
-   [
-    1797522323,
-    "4a2c8ae98e"
-   ],
-   [
-    1797522320,
-    "504ffadf4b"
-   ],
-   [
-    1797522319,
-    "d1162cb95c"
-   ],
-   [
-    1797522316,
-    "3c2d8da7b7"
-   ],
-   [
-    1797522312,
-    "df22e68477"
-   ],
-   [
-    1797522308,
-    "9ecce85663"
-   ],
-   [
-    1797522304,
-    "79b97e7ced"
-   ],
-   [
-    1797522300,
-    "987976a516"
-   ],
-   [
-    1797522296,
-    "b9623d86c4"
-   ],
-   [
-    1797522292,
-    "2d9bc64822"
-   ],
-   [
-    1797522288,
-    "6c3c7d9180"
-   ],
-   [
-    1797522284,
-    "ad5eac9534"
-   ],
-   [
-    1797522280,
-    "9a1b6d4be3"
-   ],
-   [
-    1797522276,
-    "30a40aafa7"
-   ],
-   [
-    1797522272,
-    "b07cb66146"
-   ],
-   [
-    1797522268,
-    "7117e49a3f"
-   ],
-   [
-    1797522264,
-    "06e99d9925"
-   ],
-   [
-    1797522260,
-    "813ada2d6c"
-   ],
-   [
-    1797522256,
-    "62cdb5599a"
-   ],
-   [
-    1797522252,
-    "f852a4c934"
-   ],
-   [
-    1797522248,
-    "f99785b73c"
-   ],
-   [
-    1797522240,
-    "ccddcc37fb"
-   ],
-   [
-    1797522236,
-    "a231443092"
-   ],
-   [
-    1797522233,
-    "61f5ab584f"
-   ],
-   [
-    1797522228,
-    "60eeb25376"
-   ],
-   [
-    1797522224,
-    "43dacc89a4"
-   ],
-   [
-    1797522220,
-    "df9c82c0fe"
-   ],
-   [
-    1797522216,
-    "ff398131cd"
-   ],
-   [
-    1797522212,
-    "7c006a3cc3"
-   ],
-   [
-    1797522208,
-    "b8aa8891be"
-   ],
-   [
-    1797522204,
-    "46dbb03d9d"
-   ],
-   [
-    1797522200,
-    "d63307c056"
-   ],
-   [
-    1797522196,
-    "bc9b1c6e89"
-   ],
-   [
-    1797522188,
-    "41e966cf31"
-   ],
-   [
-    1797522184,
-    "7c845a542f"
-   ],
-   [
-    1797522180,
-    "c17636de8b"
-   ],
-   [
-    1797522176,
-    "694fb460e9"
-   ],
-   [
-    1797522168,
-    "13c0d63bd6"
-   ],
-   [
-    1797522164,
-    "1cf0c31231"
-   ],
-   [
-    1797522160,
-    "aeab5c4623"
-   ],
-   [
-    1797522156,
-    "583de69b6b"
-   ],
-   [
-    1797522152,
-    "5f8490057c"
-   ],
-   [
-    1797522148,
-    "e6ac8f8031"
-   ],
-   [
-    1797522140,
-    "c429de9533"
-   ],
-   [
-    1797522136,
-    "21dac9c167"
-   ],
-   [
-    1797522132,
-    "9cc1bc8653"
-   ],
-   [
-    1797522128,
-    "c059f2db7a"
-   ],
-   [
-    1797522124,
-    "f454e0e4ca"
-   ],
-   [
-    1797522119,
-    "6090b1d086"
-   ],
-   [
-    1797522116,
-    "c7f559bc9f"
-   ],
-   [
-    1797522112,
-    "5b8f4f06c4"
-   ],
-   [
-    1797522108,
-    "c4b001e68e"
-   ],
-   [
-    1797522104,
-    "0e18016ca0"
-   ],
-   [
-    1797522100,
-    "0fa4596ec6"
-   ],
-   [
-    1797522100,
-    "f7c8452519"
-   ],
-   [
-    1797522096,
-    "3b665f6cdc"
-   ],
-   [
-    1797522089,
-    "02c6e8eb65"
-   ],
-   [
-    1797522084,
-    "c05e0b27e1"
-   ],
-   [
-    1797522080,
-    "9e7f03113f"
-   ],
-   [
-    1797522076,
-    "efd50962c0"
-   ],
-   [
-    1797522072,
-    "8e2643acce"
-   ],
-   [
-    1797522072,
-    "d73c5982a2"
-   ],
-   [
-    1797522064,
-    "c3f06836b5"
-   ],
-   [
-    1797522059,
-    "54d8c6c822"
-   ],
-   [
-    1797522056,
-    "f7b53c1bb8"
-   ],
-   [
-    1797522051,
-    "4e92a67573"
-   ],
-   [
-    1797522048,
-    "36483cfad3"
-   ],
-   [
-    1797522044,
-    "13a391c150"
-   ],
-   [
-    1797522039,
-    "09ad0d38ad"
-   ],
-   [
-    1797522036,
-    "7ac86e5d1d"
-   ],
-   [
-    1797522031,
-    "050c498be8"
-   ],
-   [
-    1797522027,
-    "fd4b8e5e97"
-   ],
-   [
-    1797522024,
-    "af544f8f0d"
-   ],
-   [
-    1797522020,
-    "4a3da5f9f3"
-   ],
-   [
-    1797522016,
-    "7c554db3f4"
-   ],
-   [
-    1797522012,
-    "70f365bc76"
-   ],
-   [
-    1797522008,
-    "1639cd009b"
-   ],
-   [
-    1797522003,
-    "f63d9d3305"
-   ],
-   [
-    1797521999,
-    "f35faa736a"
-   ],
-   [
-    1797521995,
-    "5cac7e141a"
-   ],
-   [
-    1797521992,
-    "da4d8a7468"
-   ],
-   [
-    1797521988,
-    "a96753af03"
-   ],
-   [
-    1797521984,
-    "a2f8e57809"
-   ],
-   [
-    1797521980,
-    "0d57c95af1"
-   ],
-   [
-    1797521976,
-    "f107d917f3"
-   ],
-   [
-    1797521971,
-    "919410ea79"
-   ],
-   [
-    1797521967,
-    "2e7898f967"
-   ],
-   [
-    1797521963,
-    "2111ada8ae"
-   ],
-   [
-    1797521959,
-    "3a77da2934"
-   ],
-   [
-    1797521955,
-    "00ad661385"
-   ],
-   [
-    1797521947,
-    "173ab5c27b"
-   ],
-   [
-    1797521944,
-    "3849243cc0"
-   ],
-   [
-    1797521935,
-    "1d27b11b32"
-   ],
-   [
-    1797521931,
-    "19fc8bbf96"
-   ],
-   [
-    1797521927,
-    "c79d39f364"
-   ],
-   [
-    1797521923,
-    "5fd51d0af5"
-   ],
-   [
-    1797521920,
-    "6d8b7dbb35"
-   ],
-   [
-    1797521915,
-    "34d46924ed"
-   ],
-   [
-    1797521911,
-    "1b71b1eb02"
-   ],
-   [
-    1797521908,
-    "39840352e9"
-   ],
-   [
-    1797521907,
-    "3442c72d0a"
-   ],
-   [
-    1797521904,
-    "954c286bc2"
-   ],
-   [
-    1797521899,
-    "4fd4f7642e"
-   ],
-   [
-    1797521895,
-    "11f160bc49"
-   ],
-   [
-    1797521891,
-    "3838cad27b"
-   ],
-   [
-    1797521883,
-    "4408fb12ba"
-   ],
-   [
-    1797521883,
-    "a03f177dcf"
-   ],
-   [
-    1797521872,
-    "93f09b091b"
-   ],
-   [
-    1797521867,
-    "1a506a3972"
-   ],
-   [
-    1797521859,
-    "3cb84f59cd"
-   ],
-   [
-    1797521855,
-    "2b2b764345"
-   ],
-   [
-    1797521851,
-    "8386221a11"
-   ],
-   [
-    1797521848,
-    "507e4e77ef"
-   ],
-   [
-    1797521839,
-    "10bae671ae"
-   ],
-   [
-    1797521831,
-    "bce894e3f8"
-   ],
-   [
-    1797521827,
-    "0e50d74e3d"
-   ],
-   [
-    1797521823,
-    "e6adff2543"
-   ],
-   [
-    1797521819,
-    "6f6e3e0433"
-   ],
-   [
-    1797521815,
-    "21e8f311a8"
-   ],
-   [
-    1797521811,
-    "0c9652dacb"
-   ],
-   [
-    1797521807,
-    "988371477d"
-   ],
-   [
-    1797521803,
-    "f3d0dec209"
-   ],
-   [
-    1797521799,
-    "41d7896e60"
-   ],
-   [
-    1797521795,
-    "2edccc0abe"
-   ],
-   [
-    1797521791,
-    "10e14798eb"
-   ],
-   [
-    1797521787,
-    "c4fe36a46a"
-   ],
-   [
-    1797521783,
-    "e7c956819c"
-   ],
-   [
-    1797521779,
-    "0898fba86a"
-   ],
-   [
-    1797521775,
-    "bae3dfc010"
-   ],
-   [
-    1797521771,
-    "13a9da08f6"
-   ],
-   [
-    1797521768,
-    "f322987c44"
-   ],
-   [
-    1797521763,
-    "0d8cffc5a7"
-   ],
-   [
-    1797521759,
-    "a0c21c1120"
-   ],
-   [
-    1797521755,
-    "c0c12dbfe1"
-   ],
-   [
-    1797521751,
-    "9b877540c8"
-   ],
-   [
-    1797521747,
-    "e9c569dae5"
-   ],
-   [
-    1797521743,
-    "41c1c18076"
-   ],
-   [
-    1797521742,
-    "66a9857187"
-   ],
-   [
-    1797521735,
-    "dbca127044"
-   ],
-   [
-    1797521723,
-    "93417551a9"
-   ],
-   [
-    1797521720,
-    "ac536a8efc"
-   ],
-   [
-    1797521715,
-    "985c96e4b2"
-   ],
-   [
-    1797521707,
-    "97bfb474be"
-   ],
-   [
-    1797521703,
-    "d51bb1c32d"
-   ],
-   [
-    1797521699,
-    "d2f767dec3"
-   ],
-   [
-    1797521695,
-    "35e36ccb11"
-   ],
-   [
-    1797521691,
-    "62b66ca1b2"
-   ],
-   [
-    1797521683,
-    "463f60e06b"
-   ],
-   [
-    1797521679,
-    "267f573e91"
-   ],
-   [
-    1797521675,
-    "d68dd4a1e3"
-   ],
-   [
-    1797521671,
-    "36dab67b06"
-   ],
-   [
-    1797521667,
-    "864e109299"
-   ],
-   [
-    1797521663,
-    "72e71e43f0"
-   ],
-   [
-    1797521659,
-    "6d2f16afe4"
-   ],
-   [
-    1797521655,
-    "e0d6b6c95f"
-   ],
-   [
-    1797521651,
-    "6804682016"
-   ],
-   [
-    1797521643,
-    "5a5ce72934"
-   ],
-   [
-    1797521639,
-    "fd987b7a81"
-   ],
-   [
-    1797521635,
-    "198d5c1a1f"
-   ],
-   [
-    1797521631,
-    "1e600c82d5"
-   ],
-   [
-    1797521627,
-    "08806080ab"
-   ],
-   [
-    1797521623,
-    "2a16cf747b"
-   ],
-   [
-    1797521619,
-    "9daddc2e36"
-   ],
-   [
-    1797521615,
-    "979852fce6"
-   ],
-   [
-    1797521611,
-    "8587adff49"
-   ],
-   [
-    1797521607,
-    "1917a82cee"
-   ],
-   [
-    1797521603,
-    "de34c4bd65"
-   ],
-   [
-    1797521599,
-    "696c698c92"
-   ],
-   [
-    1797521595,
-    "e1ebf93ef3"
-   ],
-   [
-    1797521587,
-    "a24f61be05"
-   ],
-   [
-    1797521583,
-    "23b7cff9ff"
-   ],
-   [
-    1797521579,
-    "1f5665574d"
-   ],
-   [
-    1797521575,
-    "0dd1dbe9e4"
-   ],
-   [
-    1797521571,
-    "f71fd3e309"
-   ],
-   [
-    1797521567,
-    "a7f8b8b733"
-   ],
-   [
-    1797521563,
-    "e0cd5f9a0f"
-   ],
-   [
-    1797521555,
-    "998f734a14"
-   ],
-   [
-    1797521551,
-    "5d6123d0d5"
-   ],
-   [
-    1797521547,
-    "4220de661a"
-   ],
-   [
-    1797521543,
-    "c95c3957db"
-   ],
-   [
-    1797521539,
-    "d52c367d44"
-   ],
-   [
-    1797521531,
-    "3d8528ebbe"
-   ],
-   [
-    1797521527,
-    "65a20f5058"
-   ],
-   [
-    1797521519,
-    "e9449c7ae1"
-   ],
-   [
-    1797521511,
-    "edec7c86e1"
-   ],
-   [
-    1797521507,
-    "2ff30c49b9"
-   ],
-   [
-    1797521503,
-    "d77f92cdca"
-   ],
-   [
-    1797521499,
-    "87520cdf30"
-   ],
-   [
-    1797521490,
-    "a030df94f0"
-   ],
-   [
-    1797521486,
-    "ebb54be6d1"
-   ],
-   [
-    1797521483,
-    "e680871654"
-   ],
-   [
-    1797521479,
-    "01bb0e80c7"
-   ],
-   [
-    1797521471,
-    "12d584add5"
-   ],
-   [
-    1797521467,
-    "0998baa6dc"
-   ],
-   [
-    1797521462,
-    "7a96f90564"
-   ],
-   [
-    1797521459,
-    "d3b48a409e"
-   ],
-   [
-    1797521451,
-    "a215dde72d"
-   ],
-   [
-    1797521447,
-    "f63ee04c1c"
-   ],
-   [
-    1797521442,
-    "856fc03897"
-   ],
-   [
-    1797521438,
-    "e5d3eb9914"
-   ],
-   [
-    1797521434,
-    "4f03cc623e"
-   ],
-   [
-    1797521431,
-    "e07b65b7c1"
-   ],
-   [
-    1797521428,
-    "0cff6ee082"
-   ],
-   [
-    1797521423,
-    "9b9ebfe95d"
-   ],
-   [
-    1797521419,
-    "178064f3d8"
-   ],
-   [
-    1797521415,
-    "0eaed29cfd"
-   ],
-   [
-    1797521410,
-    "7b66e55424"
-   ],
-   [
-    1797521406,
-    "0c3dea2f09"
-   ],
-   [
-    1797521403,
-    "47eb3d9486"
-   ],
-   [
-    1797521399,
-    "ec513ef0d7"
-   ],
-   [
-    1797521395,
-    "909c77beb0"
-   ],
-   [
-    1797521390,
-    "700100dc38"
-   ],
-   [
-    1797521387,
-    "78629088eb"
-   ],
-   [
-    1797521382,
-    "cf2e05d244"
-   ],
-   [
-    1797521379,
-    "cbdba5a22d"
-   ],
-   [
-    1797521375,
-    "b8fc129867"
-   ],
-   [
-    1797521370,
-    "80a73b8302"
-   ],
-   [
-    1797521367,
-    "624517f9c2"
-   ],
-   [
-    1797521363,
-    "e3b71ae788"
-   ],
-   [
-    1797521359,
-    "14a48e6dec"
-   ],
-   [
-    1797521355,
-    "5d78443321"
-   ],
-   [
-    1797521351,
-    "4f1c8244e3"
-   ],
-   [
-    1797521346,
-    "7a04ebc60c"
-   ],
-   [
-    1797521343,
-    "51e69b248f"
-   ],
-   [
-    1797521339,
-    "2490dcb7b5"
-   ],
-   [
-    1797521334,
-    "1357268165"
-   ],
-   [
-    1797521330,
-    "2ea2f29eb1"
-   ],
-   [
-    1797521326,
-    "e97bd98248"
-   ],
-   [
-    1797521322,
-    "0b47afd017"
-   ],
-   [
-    1797521318,
-    "9b9c9bc702"
-   ],
-   [
-    1797521315,
-    "e3fc0db524"
-   ],
-   [
-    1797521310,
-    "8afef16993"
-   ],
-   [
-    1797521306,
-    "0a74eecf41"
-   ],
-   [
-    1797521303,
-    "ee98ee3ae9"
-   ],
-   [
-    1797521298,
-    "c6c9642560"
-   ],
-   [
-    1797521294,
-    "6806092096"
-   ],
-   [
-    1797521291,
-    "2dabd58d58"
-   ],
-   [
-    1797521286,
-    "5808774cfe"
-   ],
-   [
-    1797521282,
-    "fdeb32ee6a"
-   ],
-   [
-    1797521278,
-    "a283f08ec6"
-   ],
-   [
-    1797521274,
-    "1a4233fcab"
-   ],
-   [
-    1797521270,
-    "fc7d16ed31"
-   ],
-   [
-    1797521266,
-    "afe8cf1680"
-   ],
-   [
-    1797521262,
-    "13d2592162"
-   ],
-   [
-    1797521258,
-    "d4221f9443"
-   ],
-   [
-    1797521254,
-    "f7e7aa6b37"
-   ],
-   [
-    1797521250,
-    "7d2bca10e4"
-   ],
-   [
-    1797521246,
-    "74431a879f"
-   ],
-   [
-    1797521242,
-    "c5037ce70b"
-   ],
-   [
-    1797521238,
-    "032f2d3ec5"
-   ],
-   [
-    1797521234,
-    "57351287c2"
-   ],
-   [
-    1797521230,
-    "f5ea2d19cc"
-   ],
-   [
-    1797521226,
-    "1c9822cad1"
-   ],
-   [
-    1797521222,
-    "f3aa3953f4"
-   ],
-   [
-    1797521218,
-    "679e98951f"
-   ],
-   [
-    1797521214,
-    "a54bd5e1be"
-   ],
-   [
-    1797521210,
-    "77234ac96a"
-   ],
-   [
-    1797521206,
-    "1ec7d75358"
-   ],
-   [
-    1797521202,
-    "43824dcb78"
-   ],
-   [
-    1797521198,
-    "f73d6f9e2d"
-   ],
-   [
-    1797521194,
-    "d70afe9729"
-   ],
-   [
-    1797521190,
-    "bf38cb20a6"
-   ],
-   [
-    1797521186,
-    "96f49d4dcc"
-   ],
-   [
-    1797521182,
-    "1c13a32ee9"
-   ],
-   [
-    1797521178,
-    "2223592e9b"
-   ],
-   [
-    1797521174,
-    "54f453cac7"
-   ],
-   [
-    1797521170,
-    "3c9fa811bf"
-   ],
-   [
-    1797521165,
-    "8946afa1a5"
-   ],
-   [
-    1797521162,
-    "3e8c997b45"
-   ],
-   [
-    1797521157,
-    "162896af6f"
-   ],
-   [
-    1797521153,
-    "d85ead2c4c"
-   ],
-   [
-    1797521150,
-    "20586c8ebc"
-   ],
-   [
-    1797521141,
-    "531c586583"
-   ],
-   [
-    1797521137,
-    "d7ecd4a5c1"
-   ],
-   [
-    1797521130,
-    "84c5232655"
-   ],
-   [
-    1797521125,
-    "567b6c82b2"
-   ],
-   [
-    1797521117,
-    "d9b56258ce"
-   ],
-   [
-    1797521113,
-    "6a255497e5"
-   ],
-   [
-    1797521110,
-    "2482d41aa9"
-   ],
-   [
-    1797521105,
-    "e8d601fc6f"
-   ],
-   [
-    1797521101,
-    "8cb50dc480"
-   ],
-   [
-    1797521097,
-    "ae377227e4"
-   ],
-   [
-    1797521093,
-    "a05b393e9a"
-   ],
-   [
-    1797521089,
-    "90f6fa58e8"
-   ],
-   [
-    1797521085,
-    "710e57b2e7"
-   ],
-   [
-    1797521081,
-    "d8ec71b9d1"
-   ],
-   [
-    1797521074,
-    "5cf71feee7"
-   ],
-   [
-    1797521070,
-    "2183199d07"
-   ],
-   [
-    1797521057,
-    "953d1cd073"
-   ],
-   [
-    1797521053,
-    "b8d0e34287"
-   ],
-   [
-    1797521050,
-    "fb2e5c0cc9"
-   ],
-   [
-    1797521045,
-    "d2dfce0282"
-   ],
-   [
-    1797521044,
-    "b359392cbf"
-   ],
-   [
-    1797521041,
-    "cd78547a0f"
-   ],
-   [
-    1797521037,
-    "18a88b734a"
-   ],
-   [
-    1797521029,
-    "f0ef1d2a78"
-   ],
-   [
-    1797521025,
-    "ef9899b5ea"
-   ],
-   [
-    1797521021,
-    "747e264866"
-   ],
-   [
-    1797521017,
-    "d9d0bae7f2"
-   ],
-   [
-    1797521014,
-    "b1cebe6321"
-   ],
-   [
-    1797521010,
-    "a3e6f0dcc0"
-   ],
-   [
-    1797521005,
-    "343014ddad"
-   ],
-   [
-    1797521001,
-    "0b45dd897c"
-   ],
-   [
-    1797520997,
-    "55a91e6ead"
-   ],
-   [
-    1797520997,
-    "0ac261a41d"
-   ],
-   [
-    1797520993,
-    "7788e18ab8"
-   ],
-   [
-    1797520986,
-    "d10e29a1d3"
-   ],
-   [
-    1797520981,
-    "f96584d38a"
-   ],
-   [
-    1797520978,
-    "4c183beaa5"
-   ],
-   [
-    1797520973,
-    "94503936c0"
-   ],
-   [
-    1797520970,
-    "23408b7361"
-   ],
-   [
-    1797520965,
-    "929ad59245"
-   ],
-   [
-    1797520956,
-    "b86ca5cbaf"
-   ],
-   [
-    1797520953,
-    "2031fd4241"
-   ],
-   [
-    1797520945,
-    "da0f34462f"
-   ],
-   [
-    1797520937,
-    "090876a904"
-   ],
-   [
-    1797520933,
-    "50cf6b9993"
-   ],
-   [
-    1797520929,
-    "d6acd35d48"
-   ],
-   [
-    1797520925,
-    "bf2c7882bf"
-   ],
-   [
-    1797520921,
-    "e9b0740d40"
-   ],
-   [
-    1797520917,
-    "8fbb0a088a"
-   ],
-   [
-    1797520914,
-    "73e4cb2526"
-   ],
-   [
-    1797520909,
-    "99ce3c67fc"
-   ],
-   [
-    1797520905,
-    "d9585155e1"
-   ],
-   [
-    1797520901,
-    "3ec9e2494e"
-   ],
-   [
-    1797520893,
-    "a51ebce979"
-   ],
-   [
-    1797520885,
-    "e342048ffc"
-   ],
-   [
-    1797520877,
-    "c2feed5e5f"
-   ],
-   [
-    1797520873,
-    "846335f37a"
-   ],
-   [
-    1797520865,
-    "9b882534c1"
-   ],
-   [
-    1797520861,
-    "d393c54a7c"
-   ],
-   [
-    1797520857,
-    "952b9fd0e2"
-   ],
-   [
-    1797520853,
-    "4ad20fd838"
-   ],
-   [
-    1797520849,
-    "6b21e73b0b"
-   ],
-   [
-    1797520845,
-    "d7f4a0ff56"
-   ],
-   [
-    1797520841,
-    "45bf3313d1"
-   ],
-   [
-    1797520837,
-    "f1434676cb"
-   ],
-   [
-    1797520833,
-    "1cca7bdb27"
-   ],
-   [
-    1797520829,
-    "6e2d91f758"
-   ],
-   [
-    1797520826,
-    "3104a4ccdc"
-   ],
-   [
-    1797520822,
-    "5b33387a11"
-   ],
-   [
-    1797520813,
-    "9c5e29c4fd"
-   ],
-   [
-    1797520810,
-    "c5f1f6950c"
-   ],
-   [
-    1797520805,
-    "c7cefbd71a"
-   ],
-   [
-    1797520797,
-    "1c4ef963ab"
-   ],
-   [
-    1797520793,
-    "02d1d778f8"
-   ]
+  "onchain": {
+   "attestation": "58YEiUxjEuSzxCHsFWVFcKuQPu9BcYJsr1aF2aHnNig4",
+   "reason": "dev_sold,liquidity_pulled",
+   "report_hash": "3135f2c5eeed1b27cd833ec5162703b63e9acdeb2d3dfad063a7ca0bb2c0b14c",
+   "expiry": 1798134855,
+   "tx": "25SpZtPiKbA1nSnERXGRs3QACrk34iQAUK7sPrW4EanAq8LQzzwcTqPQfyfqkWHHnwTzJNDvrhjQQr7c1HmShstU",
+   "at": 1797530095
+  },
+  "partial_hours": 1,
+  "removals": 2,
+  "removed_by_dev": true,
+  "removed_usd": 16662.64769965604,
+  "reports": [
+   "0bee54fb964d6a57775f5400e792d47ab4d5109770e09bebe3e1fc614489f937",
+   "d27cba0a9f23bb616f260eb87fce3035130860c450c7e8c7f1c607c668b91a66"
   ],
-  "sell_usd": 35261.96075440771,
+  "reserve": 0.0175,
+  "score": 0.77735,
+  "seen_tx": [],
+  "sell_usd": 63233.68658696771,
   "t0": 1797518993
  },
  "7gYBHMAzywhBLSsGbHpPWG8BNE315MZHYtvYohRwpump": {
@@ -103344,50 +101322,6 @@
   "sell_usd": 0,
   "t0": 1797389726
  },
- "7ngF39GuEQ6jsavEXmJJ8TD3udygoQDZ5MnrTApPDt2K": {
-  "chain_log": [],
-  "desired": null,
-  "dev": "Ee6XSRKTStvfv84P9iygbeQyv4EJ6yYwoy8Yxt2Epvh8",
-  "dev_n": 0,
-  "dev_usd": 0,
-  "incidents": [],
-  "last_checked": 1797517294,
-  "linked": {},
-  "liq_pools": 2,
-  "name": "GOATS",
-  "onchain": null,
-  "partial_hours": 0,
-  "removals": 0,
-  "removed_by_dev": false,
-  "removed_usd": 0,
-  "reserve": 0.0232849972118,
-  "score": 0.525735,
-  "seen_tx": [],
-  "sell_usd": 0.005114104886358762,
-  "t0": 1797344494
- },
- "7noQ8nh1Uth2SmZFpTgqmHtcukAfo1DHCXcmRub5moon": {
-  "chain_log": [],
-  "desired": null,
-  "dev": null,
-  "dev_n": 0,
-  "dev_usd": 0,
-  "incidents": [],
-  "last_checked": 1797517164,
-  "linked": {},
-  "liq_pools": 1,
-  "name": "Seoult",
-  "onchain": null,
-  "partial_hours": 0,
-  "removals": 0,
-  "removed_by_dev": false,
-  "removed_usd": 0,
-  "reserve": 0.0171,
-  "score": 0.712622,
-  "seen_tx": [],
-  "sell_usd": 0,
-  "t0": 1797344364
- },
  "7nudek4Loke3EtyefbW2XwPbXjjNybo89u4TfyMAKN94": {
   "chain_log": [],
   "desired": null,
@@ -103838,7 +101772,7 @@
   "dev_n": 0,
   "dev_usd": 0,
   "incidents": [],
-  "last_checked": 1797522834,
+  "last_checked": 1797530055,
   "linked": {},
   "liq_pools": 0,
   "name": "Santalon",
@@ -107826,7 +105760,7 @@
   "dev_n": 0,
   "dev_usd": 0,
   "incidents": [],
-  "last_checked": 1797365296,
+  "last_checked": 1797529788,
   "linked": {},
   "liq_pools": 1,
   "name": "LOOKSMAX",
@@ -110941,6 +108875,33 @@
   "seen_tx": [],
   "sell_usd": 0.13027156299722467,
   "t0": 1797361092
+ },
+ "8UaXWZNFAs3XYuCepxDTBcWXBBY1eT49MGp9YCyzpump": {
+  "chain_log": [],
+  "desired": null,
+  "dev": "3r43BymeK6HeXnR4RBsNR4EBAVvAW34cTjZLfQSkpzWi",
+  "dev_n": 0,
+  "dev_usd": 0,
+  "incidents": [],
+  "last_checked": 1797530055,
+  "linked": {},
+  "liq_pools": 0,
+  "name": "frug",
+  "onchain": null,
+  "partial_hours": 0,
+  "removals": 0,
+  "removed_by_dev": false,
+  "removed_usd": 0,
+  "reserve": 0,
+  "score": 0.226862,
+  "seen_tx": [
+   [
+    1797529515,
+    "2c2e701bdc"
+   ]
+  ],
+  "sell_usd": 17.844827386569754,
+  "t0": 1797526369
  },
  "8UfFuUfnUpWxoG1Jut6Joh9oexvXYngQ1JPWQzn41JFG": {
   "chain_log": [],
@@ -118697,7 +116658,7 @@
   "dev_n": 0,
   "dev_usd": 0,
   "incidents": [],
-  "last_checked": 1797365296,
+  "last_checked": 1797529847,
   "linked": {},
   "liq_pools": 2,
   "name": "LUCI",
@@ -118706,10 +116667,10 @@
   "removals": 0,
   "removed_by_dev": false,
   "removed_usd": 0,
-  "reserve": 0.012656974485,
+  "reserve": 0.013056974485000001,
   "score": 0.237936,
   "seen_tx": [],
-  "sell_usd": 0,
+  "sell_usd": 0.0020077196945557543,
   "t0": 1797357047
  },
  "8sV55qX4DCu2tSRAFkMLHnY9fNbm7xDPHLym8G7feBGb": {
@@ -120513,28 +118474,6 @@
   "seen_tx": [],
   "sell_usd": 0.04349435320784553,
   "t0": 1797470649
- },
- "95tnaCNF4yaroVLm8afQxK1dUfHfRt57RQwLUNBtvR6J": {
-  "chain_log": [],
-  "desired": null,
-  "dev": "58NEM7BSrs1NbDwyQ9UgsgNVDqjSoytLSg7gPjMpwBr5",
-  "dev_n": 0,
-  "dev_usd": 0,
-  "incidents": [],
-  "last_checked": 1797517038,
-  "linked": {},
-  "liq_pools": 2,
-  "name": "BELLA",
-  "onchain": null,
-  "partial_hours": 0,
-  "removals": 0,
-  "removed_by_dev": false,
-  "removed_usd": 0,
-  "reserve": 0.0116045110179,
-  "score": 0.267259,
-  "seen_tx": [],
-  "sell_usd": 0.0009866638342732562,
-  "t0": 1797344238
  },
  "97QL7KGHBbp5NPTBYvCCGNqyaes3eem322bEMqUd43sY": {
   "chain_log": [
@@ -123371,28 +121310,6 @@
   "sell_usd": 41524.9456308218,
   "t0": 1797272366
  },
- "9EHAChSPpKLSeYx58RMJJLizv3ErdxEF59jjEMp9unKY": {
-  "chain_log": [],
-  "desired": null,
-  "dev": "4vLRXd9qjRTwL5Jk2xk97HWcrW8exVPsoE7AghDMGXbT",
-  "dev_n": 0,
-  "dev_usd": 0,
-  "incidents": [],
-  "last_checked": 1797517127,
-  "linked": {},
-  "liq_pools": 2,
-  "name": "KESTREL",
-  "onchain": null,
-  "partial_hours": 0,
-  "removals": 0,
-  "removed_by_dev": false,
-  "removed_usd": 0,
-  "reserve": 0.051199999999999996,
-  "score": 0.401401,
-  "seen_tx": [],
-  "sell_usd": 0.0028014002587101205,
-  "t0": 1797344327
- },
  "9EetAubSn2Zxdo34SPi8KW85odTQ9CJf6og5ChMBsKJb": {
   "chain_log": [],
   "desired": null,
@@ -124087,6 +122004,28 @@
   "seen_tx": [],
   "sell_usd": 337.5429105056618,
   "t0": 1797242776
+ },
+ "9JDYH4uF3PXgXqZg8iMTVjcBBTG1g5a5E8FpfiYppump": {
+  "chain_log": [],
+  "desired": null,
+  "dev": "Aq9jk6L7mD285yue3o9QYdzKaTvktezFuL9Q8XuSCU2y",
+  "dev_n": 0,
+  "dev_usd": 0,
+  "incidents": [],
+  "last_checked": 1797530055,
+  "linked": {},
+  "liq_pools": 0,
+  "name": "WIN",
+  "onchain": null,
+  "partial_hours": 0,
+  "removals": 0,
+  "removed_by_dev": false,
+  "removed_usd": 0,
+  "reserve": 0,
+  "score": 0.098299,
+  "seen_tx": [],
+  "sell_usd": 0,
+  "t0": 1797526371
  },
  "9JdrktY4xv9s4ekKUjkZ3wpcWTr9cymbJ6fhF9uSzU7o": {
   "chain_log": [
@@ -126751,28 +124690,6 @@
   "sell_usd": 80553.55165179864,
   "t0": 1797125190
  },
- "9SGeTha1L7EEgem5KsBbqTmvVGtWs94NwECSkzfiTtX": {
-  "chain_log": [],
-  "desired": null,
-  "dev": null,
-  "dev_n": 0,
-  "dev_usd": 0,
-  "incidents": [],
-  "last_checked": 1797517299,
-  "linked": {},
-  "liq_pools": 1,
-  "name": "GOATS",
-  "onchain": null,
-  "partial_hours": 0,
-  "removals": 0,
-  "removed_by_dev": false,
-  "removed_usd": 0,
-  "reserve": 0.00001649579432,
-  "score": 0.182459,
-  "seen_tx": [],
-  "sell_usd": 0,
-  "t0": 1797344499
- },
  "9SUhidapsC6Df4TjWokg19Cw2cXCjQiXGcXpEjKTtGGy": {
   "chain_log": [
    {
@@ -127245,7 +125162,7 @@
   "dev_n": 0,
   "dev_usd": 0,
   "incidents": [],
-  "last_checked": 1797522834,
+  "last_checked": 1797530055,
   "linked": {},
   "liq_pools": 1,
   "name": "QHEAL",
@@ -128896,7 +126813,7 @@
   "dev_n": 0,
   "dev_usd": 0,
   "incidents": [],
-  "last_checked": 1797365296,
+  "last_checked": 1797529818,
   "linked": {},
   "liq_pools": 1,
   "name": "SIMULATION",
@@ -133595,6 +131512,37 @@
   "sell_usd": 32038.792782167013,
   "t0": 1797057738
  },
+ "A5RfNMLSssNPqBYMcdeD7RRKfnNpcVcPHNZMacQPnFdq": {
+  "chain_log": [],
+  "desired": null,
+  "dev": "nCWyiPb2boW2aK7CALZHnxAjU93epCrxfe7cqMRkkyQ",
+  "dev_n": 0,
+  "dev_usd": 0,
+  "incidents": [],
+  "last_checked": 1797530055,
+  "linked": {},
+  "liq_pools": 1,
+  "name": "danueila",
+  "onchain": null,
+  "partial_hours": 0,
+  "removals": 0,
+  "removed_by_dev": false,
+  "removed_usd": 0,
+  "reserve": 0.000443184823,
+  "score": 0.388241,
+  "seen_tx": [
+   [
+    1797528171,
+    "a993c92a53"
+   ],
+   [
+    1797528171,
+    "1ee4c59494"
+   ]
+  ],
+  "sell_usd": 0.001159937863997462,
+  "t0": 1797526011
+ },
  "A5URPbeatnBeWFvKHJLd1Bzc91TFYC9HuVw9XHLtyM7E": {
   "chain_log": [],
   "desired": null,
@@ -135510,7 +133458,7 @@
   "dev_n": 0,
   "dev_usd": 0,
   "incidents": [],
-  "last_checked": 1797522834,
+  "last_checked": 1797530055,
   "linked": {},
   "liq_pools": 2,
   "name": "ELONMAS",
@@ -135519,7 +133467,7 @@
   "removals": 0,
   "removed_by_dev": false,
   "removed_usd": 0,
-  "reserve": 0.02872208462757,
+  "reserve": 0.029122084627570002,
   "score": 0.421222,
   "seen_tx": [],
   "sell_usd": 0,
@@ -142199,7 +140147,7 @@
   "dev_n": 0,
   "dev_usd": 0,
   "incidents": [],
-  "last_checked": 1797361094,
+  "last_checked": 1797526004,
   "linked": {},
   "liq_pools": 2,
   "name": "EYES",
@@ -142208,10 +140156,10 @@
   "removals": 0,
   "removed_by_dev": false,
   "removed_usd": 0,
-  "reserve": 0.029069989655,
+  "reserve": 0.024169989654999998,
   "score": 0.09708,
   "seen_tx": [],
-  "sell_usd": 0,
+  "sell_usd": 0.002526464371407503,
   "t0": 1797353204
  },
  "AdKmezkbMSERP2zeDVJEJZhs7G42cAGk61ei7vXAxj1J": {
@@ -150061,7 +148009,7 @@
   "dev_n": 0,
   "dev_usd": 0,
   "incidents": [],
-  "last_checked": 1797361094,
+  "last_checked": 1797525819,
   "linked": {},
   "liq_pools": 1,
   "name": "FLIP",
@@ -152032,6 +149980,28 @@
   "sell_usd": 0.4156568592939928,
   "t0": 1797449289
  },
+ "BC81EyWjWVuYmofSPxYLokd1b5879wVjqoHh2FA5moon": {
+  "chain_log": [],
+  "desired": null,
+  "dev": null,
+  "dev_n": 0,
+  "dev_usd": 0,
+  "incidents": [],
+  "last_checked": 1797530055,
+  "linked": {},
+  "liq_pools": 1,
+  "name": "ORIGOB",
+  "onchain": null,
+  "partial_hours": 0,
+  "removals": 0,
+  "removed_by_dev": false,
+  "removed_usd": 0,
+  "reserve": 0.00242060332707611,
+  "score": 0.5795,
+  "seen_tx": [],
+  "sell_usd": 0,
+  "t0": 1797526090
+ },
  "BCDy1KSekp4QC3MNH8e34Siz1WMGVWJdBUCQr25AuPDq": {
   "chain_log": [
    {
@@ -153909,28 +151879,6 @@
   "sell_usd": 9351.912734621523,
   "t0": 1796503066
  },
- "BEWvLzm63EAGftwfpjQymmYFD7ZphniFYsD355D6Ru3G": {
-  "chain_log": [],
-  "desired": null,
-  "dev": "4vLRXd9qjRTwL5Jk2xk97HWcrW8exVPsoE7AghDMGXbT",
-  "dev_n": 0,
-  "dev_usd": 0,
-  "incidents": [],
-  "last_checked": 1797517210,
-  "linked": {},
-  "liq_pools": 2,
-  "name": "KESTREL",
-  "onchain": null,
-  "partial_hours": 0,
-  "removals": 0,
-  "removed_by_dev": false,
-  "removed_usd": 0,
-  "reserve": 0.023811765829,
-  "score": 0.594405,
-  "seen_tx": [],
-  "sell_usd": 0.0068916082826722905,
-  "t0": 1797344410
- },
  "BEp3Qr6tAh5HD9pd46uioRpZinGrT5H3SQBpYmCqpump": {
   "chain_log": [],
   "desired": null,
@@ -154495,7 +152443,7 @@
   "dev_n": 0,
   "dev_usd": 0,
   "incidents": [],
-  "last_checked": 1797522834,
+  "last_checked": 1797530055,
   "linked": {},
   "liq_pools": 1,
   "name": "TOYS",
@@ -155745,28 +153693,6 @@
   "sell_usd": 2401.1487619019645,
   "t0": 1796800269
  },
- "BPVqiZsPbNCVjz62Nb79Bo294pUxVupxzuPY2KdNE45y": {
-  "chain_log": [],
-  "desired": null,
-  "dev": "4chidKVEJBwQ817LpaUs6eXEPMham3LQW1vNbLauJ2tD",
-  "dev_n": 0,
-  "dev_usd": 0,
-  "incidents": [],
-  "last_checked": 1797516549,
-  "linked": {},
-  "liq_pools": 1,
-  "name": "UEI",
-  "onchain": null,
-  "partial_hours": 0,
-  "removals": 0,
-  "removed_by_dev": false,
-  "removed_usd": 0,
-  "reserve": 1.0923,
-  "score": 0.309257,
-  "seen_tx": [],
-  "sell_usd": 0.0017015634597213585,
-  "t0": 1797343749
- },
  "BPf5weeA29otKSvksce1cBDeVT7eUnonf5aK4L4mpump": {
   "chain_log": [],
   "desired": null,
@@ -156783,278 +154709,6 @@
   "sell_usd": 17367.39532904901,
   "t0": 1797393742
  },
- "BSSdk6DcJufFFs4XrHdWzUV2dvDNuLuZmvD9XWz7Kvj3": {
-  "chain_log": [],
-  "desired": null,
-  "dev": "5w4NykiYrk2sewzx8Y43hZ9nTjqn6LV1FjLV81f59ZTZ",
-  "dev_n": 0,
-  "dev_usd": 0,
-  "early": [
-   "1427E9Kg9BYy",
-   "14CBvCTNnu1C",
-   "26XGMGNYDX2c",
-   "2Bv4r6WYPQru",
-   "2CzVmmTNyRRA",
-   "2FcRT2QJ6kzs",
-   "2SmBZrdb7zUn",
-   "2bTdECRmBYh7",
-   "2fR7deV4hr6S",
-   "2jtjSScLa5Sc",
-   "2k2jJVet1SeA",
-   "2swbAZCsQ5f9",
-   "2tgUbS9UMoQD",
-   "32RhwuioZz4A",
-   "37tTmFMG7vj9",
-   "3DaaxpJkSey7",
-   "3S7B49r7ToXN",
-   "3W6a6rowD1vb",
-   "3XuL3MUzXdF1",
-   "3nAg82DqbBoc",
-   "3qsUJM63gQw6",
-   "3r2cjdQB7M9v",
-   "3xWSvCjqpbth",
-   "424F7Jv2EXVy",
-   "45pm6zjGG6M2",
-   "4GkoG4Z2yFHM",
-   "4QUWa5JwzC7g",
-   "4V7EeAgXxcmT",
-   "4WtWLXRxZBNB",
-   "4Y32DnJtgRnw",
-   "4gD6dApi5bCo",
-   "4imPPTczuZ9j",
-   "4pJajhG29KAm",
-   "4pytvDnJtxG6",
-   "4sAUSQFdvWRB",
-   "4w11YoQVoSRG",
-   "57MP7GDj8wPC",
-   "58dkhQ5nCye6",
-   "5DRCQtPZSqDm",
-   "5MxqQn82jbX2",
-   "5bBDU57tnEkZ",
-   "5g811N4TxqCQ",
-   "5jahCqsAv9MS",
-   "5pxtFyjuXfu2",
-   "5tPgrzbs4LiF",
-   "614wRivGBkQt",
-   "63zC21JXKSPJ",
-   "64My8YaWG6UK",
-   "6B9JRNzGKBr6",
-   "6EN1YMZSBAqm",
-   "6FC9XFByifhg",
-   "6HP1bTQrrcuN",
-   "6LJHM7SscLD5",
-   "6NFQQqY49ZRG",
-   "6PfpBmGqzstu",
-   "6ReWeshg4Qcf",
-   "6V113uF9KUnW",
-   "6VJobR1R4pyR",
-   "6ZnroLzVgfuy",
-   "6dKLdbG6y6Ft",
-   "6dPCTjXMakKf",
-   "6igcjW4V378i",
-   "6rjH7UviHa3R",
-   "6tKDwcdBgzfL",
-   "71AK67TNAd2B",
-   "73yvMWAASc4r",
-   "743sASu9a8so",
-   "76FvPmfdeocg",
-   "76XsRsNwwsxw",
-   "77EguzCnfnrR",
-   "7A4SoFivi9Gt",
-   "7H1nAq8FwJwT",
-   "7JN98db7Lyx6",
-   "7NHWxFKcSJNJ",
-   "7NxRKVgvtPoj",
-   "7R1nby3wiGoW",
-   "7Wpy3WZe49VD",
-   "7Z2YkSpW6JHV",
-   "7aJNeVRypBja",
-   "7fcKWSXmDLY5",
-   "7iVCXQn4u6ti",
-   "7uepwDzNu8ws",
-   "7zFAV1gWh47F",
-   "7zTPQrUC1DTC",
-   "84KbNaYtUDXX",
-   "89Et7nLQvA4B",
-   "8DnRvwiCM1Hz",
-   "8GBG3d41R4iB",
-   "8L7CHskPh2nw",
-   "8PH2vbqLaTpm",
-   "8Rn1EjJbtkTT",
-   "8SeEk1AQzsd2",
-   "8Wuo2iJVVAKe",
-   "8Yyo4C4uN8Q4",
-   "8Zwa4kvkyeQe",
-   "8cnrVSZ9akpX",
-   "8osgNrJyBj1e",
-   "8pBnL2qxEPZ7",
-   "8twv5s98BQKP",
-   "8zE8vJwkBMzN",
-   "91ARX3ZoPmRn",
-   "96R7AD9hCc3z",
-   "9Aq7No2C4QfK",
-   "9DGNTqRX81FM",
-   "9KAuTK54sbjn",
-   "9L31uQEDjRvX",
-   "9NqyLh1oqCG4",
-   "9bFpNnYZMkFR",
-   "9epEdtURN1Xt",
-   "9opXZJCoFcb3",
-   "9tKYtpvj8yTT",
-   "9wiSeNHEkhkD",
-   "A1AkMan15jYr",
-   "A6wfm8FKd9R1",
-   "A7b6WxYGxigR",
-   "A7gX6eDxhbZv",
-   "ABVZ9jzKy8yg",
-   "ACUqQFHiuyob",
-   "ALLahRb6NpKL",
-   "ALVMJ9bny8tF",
-   "AfooPVumraXu",
-   "AgmLJBMDCqWy",
-   "AooNa7y75qPn",
-   "Ap3Ec8JE2to5",
-   "Ar2Y6o1QmrRA",
-   "AsrqY9WJGh7n",
-   "AuMnDfQJZDpv",
-   "Aw7Kbp3aieUc",
-   "Ayq76BucsqcH",
-   "BC38G1ayUMcR",
-   "BDUvjUxAKsRo",
-   "BL2cGUvkh5Am",
-   "BLD6mf5z2ek8",
-   "BLUEZYapTJn8",
-   "BPTGtG5CVDNC",
-   "BQtvdeZM44nb",
-   "BRooVq4s9DaB",
-   "BU15YksEsSdd",
-   "BUK7Cpk1qyMs",
-   "BeQPgT7kmNWn",
-   "BkqYYoP4ood6",
-   "Bo6vPQ5sXqUM",
-   "BqSjBY3pwwwN",
-   "ByB3MPMb9rLg",
-   "C5L29vzDpZ2p",
-   "C6dNCFFqUppy",
-   "CB6k7CWsyMpy",
-   "CC5nehg5GJow",
-   "CCV2AiH6WfE7",
-   "CPZRxfUwQwpX",
-   "CiLC8MjLDMXC",
-   "CmLJCSAxhkgg",
-   "D2fzgep4nP6h",
-   "D8KSqezC6zLB",
-   "DJQwtiowTJmA",
-   "DKESGeV3E4sN",
-   "DRZxNQdBqPMf",
-   "DUyw7ETY5Qgo",
-   "DWDgk1o6y1eF",
-   "DbG7RyLFBWXp",
-   "Dde9n8s2NPiL",
-   "DeQgrhAm1Tgo",
-   "DefYnFe5Wfyz",
-   "DhF4CWBd6kqD",
-   "DkJrb1piWBJU",
-   "DntcQSCJLLvP",
-   "DpazF4hXVjqm",
-   "Dq3ryNZoaM7X",
-   "Dv82AQM8u1Jc",
-   "DxnV278ALvjL",
-   "Dzuxj1QwbX37",
-   "E8eCThX488bT",
-   "EBNpfTHHU3bJ",
-   "EHzt2ortDjvp",
-   "ELc5hjdjjCvc",
-   "ESKwhXfR9wSe",
-   "ETjqbzdYMoDf",
-   "EZY9tPJ6qkW2",
-   "EcRyv68QkKi1",
-   "EdjSKPcPRbqs",
-   "EjcSF2SPaEJY",
-   "EkVmY5GaecGa",
-   "Em8J3gBWapfV",
-   "EpnaLQ4qYnA4",
-   "Ex7i3DfXFKJQ",
-   "ExN5AttWdwNZ",
-   "F8TKkHtrmRFK",
-   "FCfnzKodh12L",
-   "FHpcNSe6tb2n",
-   "FUp7odJc91Ah",
-   "FbsX1fMgxMgZ",
-   "FfZEw3PpuGNP",
-   "FgvmEpEZPZUv",
-   "FiryLMDtpMdS",
-   "FktJVaSQthwd",
-   "FpNMwD26c4m3",
-   "Fru71nc9Ptpn",
-   "Fx7hC3qMpywf",
-   "FyhMdDwxYaDn",
-   "G4L8AHTZREhC",
-   "G82MxCfihWSp",
-   "GDiPiwsM5zXR",
-   "GFWXAJdFZRuo",
-   "GJR2gwskXzRk",
-   "GQPkHyNr5DpJ",
-   "GgaDCmHoPy3a",
-   "Gj1zNhmPDaHm",
-   "GmMiZMQ3pggK",
-   "Gzc8PriYLDps",
-   "H67c6fpiWQvz",
-   "HCWFLboXRerN",
-   "HCyouX3YDA1H",
-   "HCz7NzcYHSzu",
-   "HEZuHqmsNbyz",
-   "HFcoPtwtgxjo",
-   "HHb3Eq8jyhLP",
-   "HLCUM5qWCzuu",
-   "HPsJrHhy4jHv",
-   "HRnzfGD5AzRT",
-   "HTbmNcdJZeMx",
-   "HfAitQ5jBfzG",
-   "HjZDoz5NbpZd",
-   "Hjx8WEsMR2fo",
-   "HmuKyKyHovBp",
-   "HyPBATbYo32b",
-   "J3pzNdfbBogZ",
-   "J7RezxBxz4c2",
-   "J9J69CksVdgV",
-   "JA72bLtnjdef",
-   "JBS1WN1gsn4L",
-   "JDYvQLz3eDkT",
-   "MCMCn28w55ii",
-   "NSS2usTt8sNV",
-   "PMJA8UQDyWTF",
-   "TUYHNuLMqxeK",
-   "V1pe9acQD848",
-   "ZPYAJfWjUJ5u",
-   "aqpZrv11cLLL",
-   "iKLZrght3YWw",
-   "j9FYfLri5GRV",
-   "mbCE1K1GcXg7",
-   "nnnBBfAqeTnJ",
-   "pierce7x3DMo",
-   "q2q38wAb2zy4",
-   "sAsaRifnQWvx",
-   "ssssssA47Rhv",
-   "sssssv2ivFNk",
-   "v46Mst1cfhbF"
-  ],
-  "incidents": [],
-  "last_checked": 1797517107,
-  "linked": {},
-  "liq_pools": 1,
-  "name": "GOATS",
-  "onchain": null,
-  "partial_hours": 0,
-  "removals": 0,
-  "removed_by_dev": false,
-  "removed_usd": 0,
-  "reserve": 1248.5195,
-  "score": 0.182037,
-  "seen_tx": [],
-  "sell_usd": 1830.762544934521,
-  "t0": 1797344307
- },
  "BSXKDYfTaztwtPjdFQTProdJtXqfk2R5ec1krkG2xbv4": {
   "chain_log": [],
   "desired": null,
@@ -157874,7 +155528,7 @@
   "dev_n": 0,
   "dev_usd": 0,
   "incidents": [],
-  "last_checked": 1797522834,
+  "last_checked": 1797530055,
   "linked": {},
   "liq_pools": 0,
   "name": "ELONMAS",
@@ -158974,7 +156628,7 @@
   "dev_n": 0,
   "dev_usd": 0,
   "incidents": [],
-  "last_checked": 1797361094,
+  "last_checked": 1797525944,
   "linked": {},
   "liq_pools": 1,
   "name": "Accelerate",
@@ -158983,10 +156637,10 @@
   "removals": 0,
   "removed_by_dev": false,
   "removed_usd": 0,
-  "reserve": 0.0009661992946,
+  "reserve": 0.001684359742,
   "score": 0.277887,
   "seen_tx": [],
-  "sell_usd": 0.0011043315400776337,
+  "sell_usd": 0.002064395309467812,
   "t0": 1797353144
  },
  "BYvJE3zWbhEqWMTap7HNXmgv14zUB4McNt8Vhey36a3N": {
@@ -163415,7 +161069,7 @@
    "Gygj9QQby4j2"
   ],
   "incidents": [],
-  "last_checked": 1797522834,
+  "last_checked": 1797530055,
   "linked": {
    "AL8NZsZTkbhQrefQeWBiUuMjbbJn4qqxZQYhsdrbChai": {
     "how": "token",
@@ -163433,7 +161087,7 @@
   "removals": 0,
   "removed_by_dev": false,
   "removed_usd": 0,
-  "reserve": 1.1012,
+  "reserve": 1.1173,
   "score": 0.134119,
   "seen_tx": [],
   "sell_usd": 73.06429640299753,
@@ -165802,7 +163456,7 @@
   "dev_n": 0,
   "dev_usd": 0,
   "incidents": [],
-  "last_checked": 1797522834,
+  "last_checked": 1797530055,
   "linked": {},
   "liq_pools": 0,
   "name": "Mianmian",
@@ -165813,12 +163467,7 @@
   "removed_usd": 0,
   "reserve": 0,
   "score": 0.426883,
-  "seen_tx": [
-   [
-    1797522579,
-    "013b5c247c"
-   ]
-  ],
+  "seen_tx": [],
   "sell_usd": 0.4867255470634777,
   "t0": 1797519163
  },
@@ -165852,6 +163501,28 @@
   ],
   "sell_usd": 0.02011520502699439,
   "t0": 1797495069
+ },
+ "BzLtyPxmXBADLUNSo51obUXCMEM5VksTpxwUFkK2STNK": {
+  "chain_log": [],
+  "desired": null,
+  "dev": null,
+  "dev_n": 0,
+  "dev_usd": 0,
+  "incidents": [],
+  "last_checked": 1797530055,
+  "linked": {},
+  "liq_pools": 1,
+  "name": "MINER",
+  "onchain": null,
+  "partial_hours": 0,
+  "removals": 0,
+  "removed_by_dev": false,
+  "removed_usd": 0,
+  "reserve": 0.5773,
+  "score": 0.305219,
+  "seen_tx": [],
+  "sell_usd": 0,
+  "t0": 1797526143
  },
  "C1GqK524LFDqeSjBnk9mxBamJ2EA2urbZdS2Jh1uC8xU": {
   "chain_log": [
@@ -169927,7 +167598,7 @@
   "dev_n": 0,
   "dev_usd": 0,
   "incidents": [],
-  "last_checked": 1797365296,
+  "last_checked": 1797529813,
   "linked": {},
   "liq_pools": 2,
   "name": "BROK",
@@ -169936,10 +167607,10 @@
   "removals": 0,
   "removed_by_dev": false,
   "removed_usd": 0,
-  "reserve": 0.0176566718637,
+  "reserve": 0.024056671863700002,
   "score": 0.6835,
   "seen_tx": [],
-  "sell_usd": 0,
+  "sell_usd": 0.004939688519838457,
   "t0": 1797357013
  },
  "CAR1nvzvHCoVjdALZGtVLUSXCAKXKsj3udEpnDZBx567": {
@@ -171541,7 +169212,7 @@
   "dev_n": 0,
   "dev_usd": 0,
   "incidents": [],
-  "last_checked": 1797365296,
+  "last_checked": 1797529934,
   "linked": {},
   "liq_pools": 1,
   "name": "CALYPSO",
@@ -172431,28 +170102,6 @@
   "sell_usd": 0.0016660625510289803,
   "t0": 1797374133
  },
- "CS23WaYAsXNJ16brsKiRihMeScYBekUoLEyafBCmpump": {
-  "chain_log": [],
-  "desired": null,
-  "dev": null,
-  "dev_n": 0,
-  "dev_usd": 0,
-  "incidents": [],
-  "last_checked": 1797517504,
-  "linked": {},
-  "liq_pools": 1,
-  "name": "ORIHAT",
-  "onchain": null,
-  "partial_hours": 0,
-  "removals": 0,
-  "removed_by_dev": false,
-  "removed_usd": 0,
-  "reserve": 0.0057,
-  "score": 0.611317,
-  "seen_tx": [],
-  "sell_usd": 0,
-  "t0": 1797344704
- },
  "CTw9vxfsBy6yneSgVhHH1tipDrdXWcm1CvvpLqmrhjSu": {
   "chain_log": [],
   "desired": null,
@@ -172634,7 +170283,7 @@
   "dev_n": 0,
   "dev_usd": 0,
   "incidents": [],
-  "last_checked": 1797522834,
+  "last_checked": 1797530055,
   "linked": {},
   "liq_pools": 0,
   "name": "COGENT",
@@ -172645,12 +170294,7 @@
   "removed_usd": 0,
   "reserve": 0,
   "score": 0.274049,
-  "seen_tx": [
-   [
-    1797522796,
-    "46faa7d140"
-   ]
-  ],
+  "seen_tx": [],
   "sell_usd": 0.0034491752305864896,
   "t0": 1797519143
  },
@@ -174680,7 +172324,7 @@
   ],
   "first_removal_at": 1797520680,
   "incidents": [],
-  "last_checked": 1797522834,
+  "last_checked": 1797530055,
   "linked": {
    "HLnpSz9h2S4hiLQ43rnSD9XkcUThA7B8hQMKmDaiTLcC": {
     "how": "token",
@@ -174694,730 +172338,9 @@
   "removals": 1,
   "removed_by_dev": true,
   "removed_usd": 573.7223231493846,
-  "reserve": 1.9386,
+  "reserve": 1.9669,
   "score": 0.403927,
-  "seen_tx": [
-   [
-    1797521647,
-    "5a3b8a0ed4"
-   ],
-   [
-    1797520746,
-    "59c6aff93a"
-   ],
-   [
-    1797520680,
-    "62be8b1a24"
-   ],
-   [
-    1797520678,
-    "5cbeec8cb1"
-   ],
-   [
-    1797520676,
-    "74c61a2361"
-   ],
-   [
-    1797520673,
-    "87faeb9b1a"
-   ],
-   [
-    1797520671,
-    "a22514badf"
-   ],
-   [
-    1797520668,
-    "fd10bed8cb"
-   ],
-   [
-    1797520666,
-    "2d705149a4"
-   ],
-   [
-    1797520663,
-    "e77c1a3799"
-   ],
-   [
-    1797520661,
-    "55a5f11818"
-   ],
-   [
-    1797520659,
-    "4a3b0755c8"
-   ],
-   [
-    1797520658,
-    "12e1c995be"
-   ],
-   [
-    1797520657,
-    "c3327b5ba3"
-   ],
-   [
-    1797520656,
-    "fdfb1e7868"
-   ],
-   [
-    1797520656,
-    "fa0004caa7"
-   ],
-   [
-    1797520656,
-    "c07380b907"
-   ],
-   [
-    1797520654,
-    "494baebc34"
-   ],
-   [
-    1797520654,
-    "555ac5b58e"
-   ],
-   [
-    1797520654,
-    "21b30d9a65"
-   ],
-   [
-    1797520653,
-    "6de225aedf"
-   ],
-   [
-    1797520652,
-    "e680f6639d"
-   ],
-   [
-    1797520652,
-    "23347bdc29"
-   ],
-   [
-    1797520652,
-    "6d8d774ddf"
-   ],
-   [
-    1797520651,
-    "58d45bff4d"
-   ],
-   [
-    1797520648,
-    "2f7c1dc603"
-   ],
-   [
-    1797520646,
-    "a928af069c"
-   ],
-   [
-    1797520643,
-    "6964a3d235"
-   ],
-   [
-    1797520641,
-    "6c42b6a99e"
-   ],
-   [
-    1797520638,
-    "76cd2bb5e4"
-   ],
-   [
-    1797520636,
-    "b6c8d644dc"
-   ],
-   [
-    1797520633,
-    "51094da95d"
-   ],
-   [
-    1797520633,
-    "cb933df3f2"
-   ],
-   [
-    1797520628,
-    "6d863be0e5"
-   ],
-   [
-    1797520626,
-    "8121b40884"
-   ],
-   [
-    1797520623,
-    "cbeea554bc"
-   ],
-   [
-    1797520621,
-    "6956c002e1"
-   ],
-   [
-    1797520618,
-    "c63457fc87"
-   ],
-   [
-    1797520616,
-    "40c2deeaf3"
-   ],
-   [
-    1797520613,
-    "7acc9a0717"
-   ],
-   [
-    1797520611,
-    "36a23905cf"
-   ],
-   [
-    1797520608,
-    "1186a8ed43"
-   ],
-   [
-    1797520606,
-    "e402368a9c"
-   ],
-   [
-    1797520602,
-    "a485e50149"
-   ],
-   [
-    1797520602,
-    "0d1657b390"
-   ],
-   [
-    1797520602,
-    "9fd79cde98"
-   ],
-   [
-    1797520600,
-    "6b8210f5f8"
-   ],
-   [
-    1797520600,
-    "bf46b3f2be"
-   ],
-   [
-    1797520600,
-    "c93b5a1558"
-   ],
-   [
-    1797520598,
-    "79529ed3b9"
-   ],
-   [
-    1797520598,
-    "d45d0e5a77"
-   ],
-   [
-    1797520596,
-    "7c3ab9595f"
-   ],
-   [
-    1797520596,
-    "c2f8096d76"
-   ],
-   [
-    1797520596,
-    "03ab8b494f"
-   ],
-   [
-    1797520596,
-    "6ab2c27735"
-   ],
-   [
-    1797520596,
-    "31c6f83570"
-   ],
-   [
-    1797520593,
-    "f2e09e79d4"
-   ],
-   [
-    1797520593,
-    "979cc90e25"
-   ],
-   [
-    1797520591,
-    "a125e9767e"
-   ],
-   [
-    1797520591,
-    "15d91b772d"
-   ],
-   [
-    1797520591,
-    "2d706c450d"
-   ],
-   [
-    1797520591,
-    "b33c9514d5"
-   ],
-   [
-    1797520590,
-    "93d7febf99"
-   ],
-   [
-    1797520590,
-    "2d5a6eae28"
-   ],
-   [
-    1797520588,
-    "c32427f7cb"
-   ],
-   [
-    1797520588,
-    "e8f2d97ecd"
-   ],
-   [
-    1797520586,
-    "eabfef6abc"
-   ],
-   [
-    1797520583,
-    "97cdfa2d37"
-   ],
-   [
-    1797520580,
-    "51c611b851"
-   ],
-   [
-    1797520580,
-    "ba9d8a585f"
-   ],
-   [
-    1797520578,
-    "ebcb91e112"
-   ],
-   [
-    1797520576,
-    "a7a46472a7"
-   ],
-   [
-    1797520573,
-    "92edf32f7e"
-   ],
-   [
-    1797520570,
-    "30015208c1"
-   ],
-   [
-    1797520568,
-    "df468d5938"
-   ],
-   [
-    1797520566,
-    "c9bb1c2f72"
-   ],
-   [
-    1797520563,
-    "0c29f70056"
-   ],
-   [
-    1797520561,
-    "ace74bd491"
-   ],
-   [
-    1797520558,
-    "3ead75078e"
-   ],
-   [
-    1797520557,
-    "186631bd4a"
-   ],
-   [
-    1797520557,
-    "ffc2bad999"
-   ],
-   [
-    1797520556,
-    "38dc5b1e17"
-   ],
-   [
-    1797520554,
-    "b8447d7336"
-   ],
-   [
-    1797520554,
-    "2445b8ff42"
-   ],
-   [
-    1797520553,
-    "012df5c86b"
-   ],
-   [
-    1797520553,
-    "0070ffcaf4"
-   ],
-   [
-    1797520553,
-    "7e2b6e4979"
-   ],
-   [
-    1797520553,
-    "4f2214cc67"
-   ],
-   [
-    1797520551,
-    "13b9239a44"
-   ],
-   [
-    1797520551,
-    "6205cc5cbb"
-   ],
-   [
-    1797520548,
-    "c816c9ec4c"
-   ],
-   [
-    1797520545,
-    "ac0509d636"
-   ],
-   [
-    1797520543,
-    "1fe9dcd8a8"
-   ],
-   [
-    1797520540,
-    "bfdae5b3cf"
-   ],
-   [
-    1797520538,
-    "bbdd74e716"
-   ],
-   [
-    1797520536,
-    "b81cd9faca"
-   ],
-   [
-    1797520533,
-    "68d2133523"
-   ],
-   [
-    1797520532,
-    "2c51d2013a"
-   ],
-   [
-    1797520532,
-    "07260eff7e"
-   ],
-   [
-    1797520532,
-    "7f1c20f0d7"
-   ],
-   [
-    1797520530,
-    "b4f35aeba0"
-   ],
-   [
-    1797520530,
-    "804c52c7f9"
-   ],
-   [
-    1797520530,
-    "a102488597"
-   ],
-   [
-    1797520528,
-    "065df332b7"
-   ],
-   [
-    1797520525,
-    "901178ceee"
-   ],
-   [
-    1797520523,
-    "917091c458"
-   ],
-   [
-    1797520520,
-    "4eb559c9f9"
-   ],
-   [
-    1797520519,
-    "2ca7f4a244"
-   ],
-   [
-    1797520519,
-    "fa0a79836d"
-   ],
-   [
-    1797520518,
-    "2a8ba57c18"
-   ],
-   [
-    1797520516,
-    "db0eeada96"
-   ],
-   [
-    1797520513,
-    "b0aa398f9c"
-   ],
-   [
-    1797520510,
-    "42ff21640b"
-   ],
-   [
-    1797520510,
-    "924991e7aa"
-   ],
-   [
-    1797520510,
-    "e0c3f7c18a"
-   ],
-   [
-    1797520508,
-    "b3731982be"
-   ],
-   [
-    1797520506,
-    "17b55522c3"
-   ],
-   [
-    1797520506,
-    "c384faf583"
-   ],
-   [
-    1797520505,
-    "8ca955e90e"
-   ],
-   [
-    1797520503,
-    "66bde782af"
-   ],
-   [
-    1797520501,
-    "5bf6ad840b"
-   ],
-   [
-    1797520501,
-    "5e5564ecad"
-   ],
-   [
-    1797520501,
-    "3c13ba3fae"
-   ],
-   [
-    1797520501,
-    "c6cafb4fd3"
-   ],
-   [
-    1797520498,
-    "6a825862ed"
-   ],
-   [
-    1797520496,
-    "8a89e2b2a2"
-   ],
-   [
-    1797520493,
-    "df4d6c8346"
-   ],
-   [
-    1797520493,
-    "9b7942d929"
-   ],
-   [
-    1797520493,
-    "e2006a0190"
-   ],
-   [
-    1797520493,
-    "52154e8ac7"
-   ],
-   [
-    1797520491,
-    "2ff514433f"
-   ],
-   [
-    1797520491,
-    "1e4ca22d33"
-   ],
-   [
-    1797520491,
-    "ae2203cc29"
-   ],
-   [
-    1797520489,
-    "3b51f465fa"
-   ],
-   [
-    1797520488,
-    "bdea827040"
-   ],
-   [
-    1797520487,
-    "efd528c6fd"
-   ],
-   [
-    1797520487,
-    "9a033c51ce"
-   ],
-   [
-    1797520487,
-    "f859bae73a"
-   ],
-   [
-    1797520485,
-    "d4f3051665"
-   ],
-   [
-    1797520485,
-    "7c36dec3bd"
-   ],
-   [
-    1797520485,
-    "d48f76b3f0"
-   ],
-   [
-    1797520483,
-    "2ba1fdde39"
-   ],
-   [
-    1797520480,
-    "dbc5b6e05b"
-   ],
-   [
-    1797520479,
-    "edafc2475a"
-   ],
-   [
-    1797520479,
-    "39681fc145"
-   ],
-   [
-    1797520479,
-    "2f8f6918ac"
-   ],
-   [
-    1797520478,
-    "827f4cb422"
-   ],
-   [
-    1797520477,
-    "f35c3f275a"
-   ],
-   [
-    1797520475,
-    "69242f05cb"
-   ],
-   [
-    1797520473,
-    "fdec4baf14"
-   ],
-   [
-    1797520471,
-    "363f232564"
-   ],
-   [
-    1797520471,
-    "13e9814c68"
-   ],
-   [
-    1797520471,
-    "99ef0acde9"
-   ],
-   [
-    1797520470,
-    "a696047a7c"
-   ],
-   [
-    1797520469,
-    "f008188b76"
-   ],
-   [
-    1797520469,
-    "4a95dd20a7"
-   ],
-   [
-    1797520469,
-    "45ad2b5bb2"
-   ],
-   [
-    1797520468,
-    "8afe29412f"
-   ],
-   [
-    1797520466,
-    "514f53c3c9"
-   ],
-   [
-    1797520462,
-    "b98e4e40aa"
-   ],
-   [
-    1797520462,
-    "1d0aafe8f4"
-   ],
-   [
-    1797520462,
-    "5e46ce7f06"
-   ],
-   [
-    1797520460,
-    "b0f98e8348"
-   ],
-   [
-    1797520457,
-    "8152051878"
-   ],
-   [
-    1797520457,
-    "8170a03a5a"
-   ],
-   [
-    1797520457,
-    "c220a3dfa9"
-   ],
-   [
-    1797520455,
-    "f09f054680"
-   ],
-   [
-    1797520451,
-    "04a6256e95"
-   ],
-   [
-    1797520448,
-    "cff0069f45"
-   ],
-   [
-    1797520445,
-    "257e2d7b18"
-   ],
-   [
-    1797520443,
-    "0ff12a7a6f"
-   ],
-   [
-    1797520443,
-    "b68ce085f5"
-   ],
-   [
-    1797520441,
-    "39ba649255"
-   ],
-   [
-    1797520441,
-    "91edf32c32"
-   ],
-   [
-    1797520441,
-    "605f8fb90a"
-   ],
-   [
-    1797520441,
-    "418cef3af8"
-   ],
-   [
-    1797520440,
-    "50d897cd4e"
-   ],
-   [
-    1797520438,
-    "913b3f8423"
-   ],
-   [
-    1797520435,
-    "70cd3f5317"
-   ],
-   [
-    1797520680,
-    "827de4f836"
-   ]
-  ],
+  "seen_tx": [],
   "sell_usd": 2644.2384080024676,
   "t0": 1797518508
  },
@@ -175508,7 +172431,7 @@
   "dev_n": 0,
   "dev_usd": 0,
   "incidents": [],
-  "last_checked": 1797365296,
+  "last_checked": 1797529914,
   "linked": {},
   "liq_pools": 1,
   "name": "TOASTCAT",
@@ -175517,7 +172440,7 @@
   "removals": 0,
   "removed_by_dev": false,
   "removed_usd": 0,
-  "reserve": 12766.4848,
+  "reserve": 13223.0681,
   "score": 0.613111,
   "seen_tx": [],
   "sell_usd": 0,
@@ -177360,7 +174283,7 @@
   "dev_n": 0,
   "dev_usd": 0,
   "incidents": [],
-  "last_checked": 1797365296,
+  "last_checked": 1797529688,
   "linked": {},
   "liq_pools": 2,
   "name": "LUCI",
@@ -177369,10 +174292,10 @@
   "removals": 0,
   "removed_by_dev": false,
   "removed_usd": 0,
-  "reserve": 0.02257519967833,
+  "reserve": 0.017575199678330003,
   "score": 0.403867,
   "seen_tx": [],
-  "sell_usd": 0,
+  "sell_usd": 0.0028260936009835307,
   "t0": 1797356888
  },
  "CfrmRNTHzDWs19dg32t9r9cv6giGTMfHe22ZAhTQc7ym": {
@@ -182734,7 +179657,7 @@
   "dev_n": 0,
   "dev_usd": 0,
   "incidents": [],
-  "last_checked": 1797365296,
+  "last_checked": 1797529818,
   "linked": {},
   "liq_pools": 2,
   "name": "SUDOKU",
@@ -182743,10 +179666,10 @@
   "removals": 0,
   "removed_by_dev": false,
   "removed_usd": 0,
-  "reserve": 0.005600316115084853,
+  "reserve": 0.005800316115084853,
   "score": 0.344067,
   "seen_tx": [],
-  "sell_usd": 0,
+  "sell_usd": 0.0006351504681180811,
   "t0": 1797357018
  },
  "Cy2qUW6xJhFwMNJSqyTgNDDBx13WAzQvdGotVCpgpump": {
@@ -191064,6 +187987,33 @@
   "sell_usd": 0,
   "t0": 1797510075
  },
+ "DX7cTpMpPDBfLPpk4Lj7fTtaHKucma4cJRwknuyvpump": {
+  "chain_log": [],
+  "desired": null,
+  "dev": "Dkdnygm5P41FVWonpxo3Y7uH2HGfVQn3xZGdkWVRUY6L",
+  "dev_n": 0,
+  "dev_usd": 0,
+  "incidents": [],
+  "last_checked": 1797530055,
+  "linked": {},
+  "liq_pools": 0,
+  "name": "100X",
+  "onchain": null,
+  "partial_hours": 0,
+  "removals": 0,
+  "removed_by_dev": false,
+  "removed_usd": 0,
+  "reserve": 0,
+  "score": 0.077008,
+  "seen_tx": [
+   [
+    1797528218,
+    "39001641f7"
+   ]
+  ],
+  "sell_usd": 25.82203048688751,
+  "t0": 1797526375
+ },
  "DXZ6atAkG4KaWGsWoR5NpscYcYiPi7tpADeY4jcmLSSS": {
   "chain_log": [],
   "desired": null,
@@ -191870,7 +188820,7 @@
   "dev_n": 0,
   "dev_usd": 0,
   "incidents": [],
-  "last_checked": 1797522834,
+  "last_checked": 1797530055,
   "linked": {},
   "liq_pools": 1,
   "name": "MEGA",
@@ -191879,7 +188829,7 @@
   "removals": 0,
   "removed_by_dev": false,
   "removed_usd": 0,
-  "reserve": 2.7359,
+  "reserve": 2.7757,
   "score": 0.546423,
   "seen_tx": [],
   "sell_usd": 0,
@@ -192932,7 +189882,7 @@
   "dev_n": 0,
   "dev_usd": 0,
   "incidents": [],
-  "last_checked": 1797361094,
+  "last_checked": 1797526013,
   "linked": {},
   "liq_pools": 1,
   "name": "Anthropic",
@@ -192946,28 +189896,6 @@
   "seen_tx": [],
   "sell_usd": 0,
   "t0": 1797353213
- },
- "DmGyYkebHJnXgy71Gu1Gx3AeUunrCHGrtUg6LMhsnCc8": {
-  "chain_log": [],
-  "desired": null,
-  "dev": null,
-  "dev_n": 0,
-  "dev_usd": 0,
-  "incidents": [],
-  "last_checked": 1797517435,
-  "linked": {},
-  "liq_pools": 1,
-  "name": "GOATS",
-  "onchain": null,
-  "partial_hours": 0,
-  "removals": 0,
-  "removed_by_dev": false,
-  "removed_usd": 0,
-  "reserve": 0.00009634693034,
-  "score": 0.346571,
-  "seen_tx": [],
-  "sell_usd": 0,
-  "t0": 1797344635
  },
  "Dmtuxn3cGT4tDFxUXDxByJciJVq4ytNijeqzZ2D3GqKi": {
   "chain_log": [
@@ -195894,7 +192822,7 @@
    "dev_sold",
    "liquidity_pulled"
   ],
-  "last_checked": 1797522834,
+  "last_checked": 1797530055,
   "linked": {
    "8GAH5UCHbMRqkVZhBvERm7PjNwBvJfG91BTxZredDxDW": {
     "how": "token",
@@ -195933,1880 +192861,7 @@
   ],
   "reserve": 3.789557218e-7,
   "score": 0.546324,
-  "seen_tx": [
-   [
-    1797522350,
-    "a00e668506"
-   ],
-   [
-    1797522348,
-    "6e7c352a15"
-   ],
-   [
-    1797522346,
-    "8df3ca6fb3"
-   ],
-   [
-    1797522344,
-    "7f71a66293"
-   ],
-   [
-    1797522342,
-    "0e6879197c"
-   ],
-   [
-    1797522340,
-    "7061d79c96"
-   ],
-   [
-    1797522335,
-    "f527755c61"
-   ],
-   [
-    1797522335,
-    "f65d4b9755"
-   ],
-   [
-    1797522334,
-    "008ec75eb5"
-   ],
-   [
-    1797522332,
-    "c0da076771"
-   ],
-   [
-    1797522330,
-    "60cdb5a940"
-   ],
-   [
-    1797522328,
-    "d1def4ea21"
-   ],
-   [
-    1797522326,
-    "651c3b32ac"
-   ],
-   [
-    1797522323,
-    "b15c340807"
-   ],
-   [
-    1797522321,
-    "1731ee7a0c"
-   ],
-   [
-    1797522319,
-    "104687f50a"
-   ],
-   [
-    1797522317,
-    "26f8c28e9f"
-   ],
-   [
-    1797522315,
-    "846a4854ea"
-   ],
-   [
-    1797522314,
-    "421ad76bcf"
-   ],
-   [
-    1797522311,
-    "04727a574d"
-   ],
-   [
-    1797522309,
-    "ac779bb218"
-   ],
-   [
-    1797522307,
-    "9a2e19441b"
-   ],
-   [
-    1797522305,
-    "4f89f26e4e"
-   ],
-   [
-    1797522303,
-    "8869147ac2"
-   ],
-   [
-    1797522300,
-    "579d5f2a4c"
-   ],
-   [
-    1797522299,
-    "b99a596482"
-   ],
-   [
-    1797522296,
-    "5e891ee74a"
-   ],
-   [
-    1797522295,
-    "2b30453b23"
-   ],
-   [
-    1797522292,
-    "f269b88b5b"
-   ],
-   [
-    1797522291,
-    "5aeda53b2c"
-   ],
-   [
-    1797522288,
-    "fd26ae0714"
-   ],
-   [
-    1797522286,
-    "b9651b3495"
-   ],
-   [
-    1797522284,
-    "a3dae3f5c1"
-   ],
-   [
-    1797522282,
-    "1c560a78fc"
-   ],
-   [
-    1797522280,
-    "779ba659e8"
-   ],
-   [
-    1797522278,
-    "4c313d593f"
-   ],
-   [
-    1797522276,
-    "957e9dfe8f"
-   ],
-   [
-    1797522273,
-    "e2d77a2691"
-   ],
-   [
-    1797522271,
-    "8d33d81275"
-   ],
-   [
-    1797522269,
-    "887efc045e"
-   ],
-   [
-    1797522267,
-    "20ddb728ae"
-   ],
-   [
-    1797522265,
-    "aaadced03d"
-   ],
-   [
-    1797522263,
-    "234356e542"
-   ],
-   [
-    1797522261,
-    "728749930c"
-   ],
-   [
-    1797522259,
-    "d0449095ff"
-   ],
-   [
-    1797522257,
-    "f4071f6f77"
-   ],
-   [
-    1797522255,
-    "e65c709cc9"
-   ],
-   [
-    1797522253,
-    "71d409c63d"
-   ],
-   [
-    1797522250,
-    "f9143a8605"
-   ],
-   [
-    1797522248,
-    "92a2bfdb35"
-   ],
-   [
-    1797522247,
-    "e9b0452e7d"
-   ],
-   [
-    1797522242,
-    "52ed29c438"
-   ],
-   [
-    1797522240,
-    "c5cc030f05"
-   ],
-   [
-    1797522238,
-    "e82bf4d5c3"
-   ],
-   [
-    1797522236,
-    "5f27164207"
-   ],
-   [
-    1797522234,
-    "9932d9b9f6"
-   ],
-   [
-    1797522233,
-    "96b2504f9b"
-   ],
-   [
-    1797522230,
-    "2fec0b00be"
-   ],
-   [
-    1797522227,
-    "3940b2ca89"
-   ],
-   [
-    1797522226,
-    "3b2d89e1a1"
-   ],
-   [
-    1797522224,
-    "42fb605f50"
-   ],
-   [
-    1797522222,
-    "b7de9c25b0"
-   ],
-   [
-    1797522219,
-    "e8c1146f45"
-   ],
-   [
-    1797522217,
-    "99608b776d"
-   ],
-   [
-    1797522215,
-    "240e09ce0a"
-   ],
-   [
-    1797522213,
-    "5e0a45889e"
-   ],
-   [
-    1797522211,
-    "539c902836"
-   ],
-   [
-    1797522209,
-    "a29ef283c1"
-   ],
-   [
-    1797522207,
-    "3497c6f2e0"
-   ],
-   [
-    1797522205,
-    "98b610db23"
-   ],
-   [
-    1797522202,
-    "f8b66ef297"
-   ],
-   [
-    1797522200,
-    "8a6342ef5c"
-   ],
-   [
-    1797522199,
-    "74c2fcb4ed"
-   ],
-   [
-    1797522196,
-    "493de076d1"
-   ],
-   [
-    1797522194,
-    "3eecc640a6"
-   ],
-   [
-    1797522188,
-    "3ddf335b11"
-   ],
-   [
-    1797522186,
-    "a6142982a5"
-   ],
-   [
-    1797522184,
-    "ab866378c7"
-   ],
-   [
-    1797522182,
-    "fa1bbc1a30"
-   ],
-   [
-    1797522179,
-    "631074e85f"
-   ],
-   [
-    1797522178,
-    "a153db11ae"
-   ],
-   [
-    1797522176,
-    "6ebc5a046a"
-   ],
-   [
-    1797522173,
-    "b48357de54"
-   ],
-   [
-    1797522167,
-    "6e9eb86c1d"
-   ],
-   [
-    1797522165,
-    "dfccaaef83"
-   ],
-   [
-    1797522163,
-    "84b8e62750"
-   ],
-   [
-    1797522161,
-    "7c573feb1e"
-   ],
-   [
-    1797522159,
-    "4fe0bab7e7"
-   ],
-   [
-    1797522157,
-    "7373b4f9d6"
-   ],
-   [
-    1797522155,
-    "8a1ab7aa72"
-   ],
-   [
-    1797522153,
-    "3d3a82deae"
-   ],
-   [
-    1797522150,
-    "ca081b8dd3"
-   ],
-   [
-    1797522148,
-    "cd25871049"
-   ],
-   [
-    1797522146,
-    "30af15da81"
-   ],
-   [
-    1797522143,
-    "6b73328846"
-   ],
-   [
-    1797522138,
-    "3798941377"
-   ],
-   [
-    1797522136,
-    "76f77fb7e8"
-   ],
-   [
-    1797522134,
-    "d35e8918d9"
-   ],
-   [
-    1797522132,
-    "3ac8d18aa4"
-   ],
-   [
-    1797522130,
-    "4193dc7012"
-   ],
-   [
-    1797522127,
-    "38eafd4261"
-   ],
-   [
-    1797522125,
-    "2631cdf68b"
-   ],
-   [
-    1797522123,
-    "190f7e7f5d"
-   ],
-   [
-    1797522121,
-    "50d70d0e4a"
-   ],
-   [
-    1797522119,
-    "4b286b2c6b"
-   ],
-   [
-    1797522117,
-    "abcad58637"
-   ],
-   [
-    1797522115,
-    "6c3327d4c1"
-   ],
-   [
-    1797522113,
-    "5ee1ba653d"
-   ],
-   [
-    1797522112,
-    "d4650593f7"
-   ],
-   [
-    1797522109,
-    "20d3c995ec"
-   ],
-   [
-    1797522107,
-    "ff252ae669"
-   ],
-   [
-    1797522105,
-    "8d7daede68"
-   ],
-   [
-    1797522103,
-    "5ba537d695"
-   ],
-   [
-    1797522100,
-    "f2de5dafd2"
-   ],
-   [
-    1797522098,
-    "a9dc9988bb"
-   ],
-   [
-    1797522096,
-    "30b52b3eda"
-   ],
-   [
-    1797522093,
-    "13ca1bdec3"
-   ],
-   [
-    1797522090,
-    "dd4eb8cdbe"
-   ],
-   [
-    1797522086,
-    "dce4d24260"
-   ],
-   [
-    1797522084,
-    "66af5c5e2d"
-   ],
-   [
-    1797522082,
-    "f0f74c25ba"
-   ],
-   [
-    1797522080,
-    "49e4c1a018"
-   ],
-   [
-    1797522077,
-    "0c7d565042"
-   ],
-   [
-    1797522075,
-    "9399fc950a"
-   ],
-   [
-    1797522073,
-    "d0397ff689"
-   ],
-   [
-    1797522071,
-    "9fb3a9e9ae"
-   ],
-   [
-    1797522069,
-    "985b1c7030"
-   ],
-   [
-    1797522067,
-    "e429214ce8"
-   ],
-   [
-    1797522065,
-    "ce12a92ada"
-   ],
-   [
-    1797522063,
-    "c3f8848cc3"
-   ],
-   [
-    1797522059,
-    "0566bf1d54"
-   ],
-   [
-    1797522057,
-    "ebd78d794e"
-   ],
-   [
-    1797522055,
-    "875e5ca8dc"
-   ],
-   [
-    1797522052,
-    "b89aa04c8a"
-   ],
-   [
-    1797522050,
-    "b6bc2c3a75"
-   ],
-   [
-    1797522048,
-    "86028a6e6d"
-   ],
-   [
-    1797522046,
-    "f3924c1fbf"
-   ],
-   [
-    1797522044,
-    "5f9d832edf"
-   ],
-   [
-    1797522042,
-    "58a421785a"
-   ],
-   [
-    1797522040,
-    "ecb70f6f8d"
-   ],
-   [
-    1797522038,
-    "40535e0acd"
-   ],
-   [
-    1797522036,
-    "4021afaca6"
-   ],
-   [
-    1797522034,
-    "d414eeb765"
-   ],
-   [
-    1797522032,
-    "734435650a"
-   ],
-   [
-    1797522030,
-    "145677b49c"
-   ],
-   [
-    1797522027,
-    "6a86ffab1d"
-   ],
-   [
-    1797522025,
-    "bfdb95e1a1"
-   ],
-   [
-    1797522023,
-    "b12c778325"
-   ],
-   [
-    1797522022,
-    "6fe2702467"
-   ],
-   [
-    1797522019,
-    "819dfebae3"
-   ],
-   [
-    1797522017,
-    "76991c8788"
-   ],
-   [
-    1797522015,
-    "84a16c4871"
-   ],
-   [
-    1797522013,
-    "92d54ea644"
-   ],
-   [
-    1797522011,
-    "d4a5f625d1"
-   ],
-   [
-    1797522009,
-    "b65d36799c"
-   ],
-   [
-    1797522008,
-    "854f7fb5b4"
-   ],
-   [
-    1797522007,
-    "3a138c8bfb"
-   ],
-   [
-    1797522005,
-    "3440d101ad"
-   ],
-   [
-    1797522002,
-    "7171ea9127"
-   ],
-   [
-    1797522000,
-    "56d0d84ae2"
-   ],
-   [
-    1797521998,
-    "b0a43e76ad"
-   ],
-   [
-    1797521996,
-    "a944cff7df"
-   ],
-   [
-    1797521994,
-    "ef5bf4532b"
-   ],
-   [
-    1797521992,
-    "271e2a3384"
-   ],
-   [
-    1797521990,
-    "ef2f6254aa"
-   ],
-   [
-    1797521988,
-    "8b7720f9d9"
-   ],
-   [
-    1797521986,
-    "93469a9cf4"
-   ],
-   [
-    1797521984,
-    "c6ecaf537f"
-   ],
-   [
-    1797521982,
-    "271a7341fb"
-   ],
-   [
-    1797521980,
-    "13f7427c02"
-   ],
-   [
-    1797521977,
-    "734a6f1e4b"
-   ],
-   [
-    1797521975,
-    "cfe5a31031"
-   ],
-   [
-    1797521973,
-    "dc3d6ede9d"
-   ],
-   [
-    1797521971,
-    "8b8a8af58c"
-   ],
-   [
-    1797521969,
-    "b6fb79fcd5"
-   ],
-   [
-    1797521967,
-    "e9effff2b6"
-   ],
-   [
-    1797521965,
-    "27a109715f"
-   ],
-   [
-    1797521963,
-    "cf9eaf9c94"
-   ],
-   [
-    1797521961,
-    "fa1fce4a2e"
-   ],
-   [
-    1797521959,
-    "406df68747"
-   ],
-   [
-    1797521954,
-    "d4f6f47d82"
-   ],
-   [
-    1797521953,
-    "6c9ef43b79"
-   ],
-   [
-    1797521950,
-    "043fc7df50"
-   ],
-   [
-    1797521950,
-    "aae0825c6e"
-   ],
-   [
-    1797521947,
-    "d4e98db4a4"
-   ],
-   [
-    1797521944,
-    "d922d82ee8"
-   ],
-   [
-    1797521940,
-    "f7303416b6"
-   ],
-   [
-    1797521940,
-    "e780f94fc4"
-   ],
-   [
-    1797521936,
-    "68538f68d8"
-   ],
-   [
-    1797521934,
-    "47e2bb5e8c"
-   ],
-   [
-    1797521932,
-    "3d3704bdfe"
-   ],
-   [
-    1797521929,
-    "201c51b3a8"
-   ],
-   [
-    1797521927,
-    "af8cf3c1db"
-   ],
-   [
-    1797521925,
-    "6b093e25a2"
-   ],
-   [
-    1797521923,
-    "a1bcccf362"
-   ],
-   [
-    1797521923,
-    "f990798e8b"
-   ],
-   [
-    1797521922,
-    "dc7a669b5d"
-   ],
-   [
-    1797521915,
-    "29933fa968"
-   ],
-   [
-    1797521913,
-    "1f5d4527f9"
-   ],
-   [
-    1797521911,
-    "c87262cfe4"
-   ],
-   [
-    1797521907,
-    "04fa1d50bd"
-   ],
-   [
-    1797521902,
-    "ed117b8f1b"
-   ],
-   [
-    1797521898,
-    "4ebbdcfa80"
-   ],
-   [
-    1797521896,
-    "39fa4cac5f"
-   ],
-   [
-    1797521894,
-    "75d4d0ce3a"
-   ],
-   [
-    1797521893,
-    "5a42a67637"
-   ],
-   [
-    1797521890,
-    "e5bf47a0c5"
-   ],
-   [
-    1797521888,
-    "2d2171a4d5"
-   ],
-   [
-    1797521886,
-    "945493b9fe"
-   ],
-   [
-    1797521884,
-    "ff382025d8"
-   ],
-   [
-    1797521881,
-    "ce89af85f1"
-   ],
-   [
-    1797521878,
-    "eff10488f4"
-   ],
-   [
-    1797521873,
-    "f3f511e821"
-   ],
-   [
-    1797521872,
-    "cb9435a40d"
-   ],
-   [
-    1797521870,
-    "4e8533f9d2"
-   ],
-   [
-    1797521867,
-    "9a627ff746"
-   ],
-   [
-    1797521865,
-    "cbc1f76b33"
-   ],
-   [
-    1797521863,
-    "786971e7ed"
-   ],
-   [
-    1797521861,
-    "d404ab06af"
-   ],
-   [
-    1797521859,
-    "4bc4e181dc"
-   ],
-   [
-    1797521856,
-    "78e8c54b4a"
-   ],
-   [
-    1797521855,
-    "b56b71b550"
-   ],
-   [
-    1797521850,
-    "64bca28fcc"
-   ],
-   [
-    1797521848,
-    "6092e81685"
-   ],
-   [
-    1797521846,
-    "3a0e8250d4"
-   ],
-   [
-    1797521844,
-    "a6cfacf5da"
-   ],
-   [
-    1797521842,
-    "74b1ab36dc"
-   ],
-   [
-    1797521840,
-    "6649e95430"
-   ],
-   [
-    1797521838,
-    "e71104df85"
-   ],
-   [
-    1797521836,
-    "878c51474c"
-   ],
-   [
-    1797521833,
-    "b4ebfca31a"
-   ],
-   [
-    1797521832,
-    "b010556c0b"
-   ],
-   [
-    1797521829,
-    "95e732b9fe"
-   ],
-   [
-    1797521827,
-    "30232b5eca"
-   ],
-   [
-    1797521825,
-    "7e3ed1c1e9"
-   ],
-   [
-    1797521823,
-    "cbb01ba04c"
-   ],
-   [
-    1797521821,
-    "0786a9231d"
-   ],
-   [
-    1797521819,
-    "6bef164f02"
-   ],
-   [
-    1797521815,
-    "baad9a8f31"
-   ],
-   [
-    1797521813,
-    "ccbb2a4a1a"
-   ],
-   [
-    1797521811,
-    "6ab03e30f7"
-   ],
-   [
-    1797521809,
-    "fc03bb6794"
-   ],
-   [
-    1797521805,
-    "87c67338dc"
-   ],
-   [
-    1797521802,
-    "c8c75bb26e"
-   ],
-   [
-    1797521800,
-    "17e58f4cb5"
-   ],
-   [
-    1797521798,
-    "76e99671a1"
-   ],
-   [
-    1797521794,
-    "bdc92e30df"
-   ],
-   [
-    1797521792,
-    "a65d3ec404"
-   ],
-   [
-    1797521790,
-    "4105f8b72e"
-   ],
-   [
-    1797521787,
-    "cb2a4db5e2"
-   ],
-   [
-    1797521785,
-    "c5eff17006"
-   ],
-   [
-    1797521783,
-    "8d7d065796"
-   ],
-   [
-    1797521782,
-    "188b7dd64b"
-   ],
-   [
-    1797521779,
-    "a7fd575bcf"
-   ],
-   [
-    1797521775,
-    "a1bce6163f"
-   ],
-   [
-    1797521773,
-    "3f044d95e8"
-   ],
-   [
-    1797521771,
-    "fc8c7d66c2"
-   ],
-   [
-    1797521769,
-    "f1107d3561"
-   ],
-   [
-    1797521768,
-    "110ca56bd3"
-   ],
-   [
-    1797521765,
-    "2a2afb5963"
-   ],
-   [
-    1797521763,
-    "2c770a3e0f"
-   ],
-   [
-    1797521760,
-    "679f8dfff9"
-   ],
-   [
-    1797521759,
-    "0b0f8aa7df"
-   ],
-   [
-    1797521756,
-    "d3d8925d1f"
-   ],
-   [
-    1797521754,
-    "aa62258e25"
-   ],
-   [
-    1797521752,
-    "8891c97fc8"
-   ],
-   [
-    1797521750,
-    "bba7ad225c"
-   ],
-   [
-    1797521746,
-    "a40c451bfa"
-   ],
-   [
-    1797521742,
-    "fc8827d234"
-   ],
-   [
-    1797521738,
-    "be088ea9d5"
-   ],
-   [
-    1797521735,
-    "610616ea69"
-   ],
-   [
-    1797521729,
-    "a66f7dec7d"
-   ],
-   [
-    1797521725,
-    "f1910d243c"
-   ],
-   [
-    1797521723,
-    "ca85266f98"
-   ],
-   [
-    1797521721,
-    "4faa24ccab"
-   ],
-   [
-    1797521717,
-    "fc02249476"
-   ],
-   [
-    1797521715,
-    "57102df248"
-   ],
-   [
-    1797521713,
-    "5d752ca890"
-   ],
-   [
-    1797521710,
-    "4563c8fa62"
-   ],
-   [
-    1797521708,
-    "fea512764a"
-   ],
-   [
-    1797521707,
-    "3d42add171"
-   ],
-   [
-    1797521704,
-    "4c26410e46"
-   ],
-   [
-    1797521702,
-    "78505de4d7"
-   ],
-   [
-    1797521700,
-    "9c456b773b"
-   ],
-   [
-    1797521698,
-    "796b68b428"
-   ],
-   [
-    1797521696,
-    "2f408ea60e"
-   ],
-   [
-    1797521694,
-    "5da7b8f18d"
-   ],
-   [
-    1797521690,
-    "8440587c35"
-   ],
-   [
-    1797521688,
-    "110cff966b"
-   ],
-   [
-    1797521686,
-    "b664c02769"
-   ],
-   [
-    1797521683,
-    "23a3a030f2"
-   ],
-   [
-    1797521681,
-    "72ae5d5181"
-   ],
-   [
-    1797521680,
-    "2abd7a9945"
-   ],
-   [
-    1797521679,
-    "18e82946f4"
-   ],
-   [
-    1797521677,
-    "4734aba11e"
-   ],
-   [
-    1797521675,
-    "2c4a0607fa"
-   ],
-   [
-    1797521673,
-    "8b982f49c9"
-   ],
-   [
-    1797521671,
-    "927ed4785d"
-   ],
-   [
-    1797521669,
-    "e1815b245a"
-   ],
-   [
-    1797521667,
-    "0ab0a3c7c9"
-   ],
-   [
-    1797521665,
-    "083d17a946"
-   ],
-   [
-    1797521663,
-    "c22ea52b6c"
-   ],
-   [
-    1797521661,
-    "dc5a1bdf55"
-   ],
-   [
-    1797521658,
-    "463e5fbad1"
-   ],
-   [
-    1797521656,
-    "6b24252dc9"
-   ],
-   [
-    1797521654,
-    "6639ab8669"
-   ],
-   [
-    1797521652,
-    "b9a5ffc0e1"
-   ],
-   [
-    1797521652,
-    "cf03e69855"
-   ],
-   [
-    1797521648,
-    "d8cf8a1953"
-   ],
-   [
-    1797521646,
-    "9f2dab1c33"
-   ],
-   [
-    1797521644,
-    "53ca33238c"
-   ],
-   [
-    1797521642,
-    "0bddb4d50d"
-   ],
-   [
-    1797521640,
-    "4f228031b2"
-   ],
-   [
-    1797521638,
-    "3443f93cf6"
-   ],
-   [
-    1797521635,
-    "c208e5d40e"
-   ],
-   [
-    1797521633,
-    "e1676cbe80"
-   ],
-   [
-    1797521631,
-    "ee28a5aa49"
-   ],
-   [
-    1797521629,
-    "4336c33609"
-   ],
-   [
-    1797521627,
-    "02c312d732"
-   ],
-   [
-    1797521625,
-    "43944081fc"
-   ],
-   [
-    1797521621,
-    "4f939325ab"
-   ],
-   [
-    1797521619,
-    "92654631b9"
-   ],
-   [
-    1797521617,
-    "815b5b399a"
-   ],
-   [
-    1797521615,
-    "4687565726"
-   ],
-   [
-    1797521613,
-    "bc12336e69"
-   ],
-   [
-    1797521610,
-    "47bdb8566b"
-   ],
-   [
-    1797521608,
-    "088b5ecea2"
-   ],
-   [
-    1797521606,
-    "43c848594c"
-   ],
-   [
-    1797521604,
-    "c8440a2d1b"
-   ],
-   [
-    1797521602,
-    "b7bbe0b56f"
-   ],
-   [
-    1797521600,
-    "f753e13620"
-   ],
-   [
-    1797521598,
-    "0e1e8de33c"
-   ],
-   [
-    1797521596,
-    "f743c9c612"
-   ],
-   [
-    1797521594,
-    "c4be7d0134"
-   ],
-   [
-    1797521592,
-    "0c9de6391f"
-   ],
-   [
-    1797521590,
-    "e71590c92e"
-   ],
-   [
-    1797521587,
-    "bab1a679bd"
-   ],
-   [
-    1797521585,
-    "0490f663c1"
-   ],
-   [
-    1797521583,
-    "ecc494df17"
-   ],
-   [
-    1797521583,
-    "e4af18580c"
-   ],
-   [
-    1797521581,
-    "0dfeb79dd2"
-   ],
-   [
-    1797521577,
-    "3ade39c3ed"
-   ],
-   [
-    1797521576,
-    "786ea0b90f"
-   ],
-   [
-    1797521573,
-    "6811d08477"
-   ],
-   [
-    1797521571,
-    "e785960977"
-   ],
-   [
-    1797521569,
-    "0ea3f25b7d"
-   ],
-   [
-    1797521567,
-    "ac7e15b411"
-   ],
-   [
-    1797521565,
-    "7649d96483"
-   ],
-   [
-    1797521563,
-    "8f94d579e7"
-   ],
-   [
-    1797521556,
-    "08956d96f0"
-   ],
-   [
-    1797521554,
-    "490af4f918"
-   ],
-   [
-    1797521553,
-    "370fad4b6c"
-   ],
-   [
-    1797521550,
-    "37f7f6e46b"
-   ],
-   [
-    1797521548,
-    "562f75e326"
-   ],
-   [
-    1797521546,
-    "11a03d0be5"
-   ],
-   [
-    1797521544,
-    "8c9cac5a86"
-   ],
-   [
-    1797521542,
-    "c45cd65532"
-   ],
-   [
-    1797521539,
-    "63300de7fe"
-   ],
-   [
-    1797521538,
-    "3cf9abf6e6"
-   ],
-   [
-    1797521536,
-    "7b1f8a84fc"
-   ],
-   [
-    1797521531,
-    "f1990ceca1"
-   ],
-   [
-    1797521529,
-    "46f983c6ce"
-   ],
-   [
-    1797521527,
-    "66a8fdc0ea"
-   ],
-   [
-    1797521522,
-    "ee4c48fd53"
-   ],
-   [
-    1797521521,
-    "e75fc6dfeb"
-   ],
-   [
-    1797521519,
-    "79ebdf9596"
-   ],
-   [
-    1797521517,
-    "7b7418ab96"
-   ],
-   [
-    1797521512,
-    "247a1ca341"
-   ],
-   [
-    1797521510,
-    "9a1390dc87"
-   ],
-   [
-    1797521508,
-    "c8f015719d"
-   ],
-   [
-    1797521506,
-    "501052111f"
-   ],
-   [
-    1797521505,
-    "e0ab77f44d"
-   ],
-   [
-    1797521502,
-    "743ed9c5b8"
-   ],
-   [
-    1797521501,
-    "d2042880a0"
-   ],
-   [
-    1797521498,
-    "6c58ad703c"
-   ],
-   [
-    1797521494,
-    "087e66c00e"
-   ],
-   [
-    1797521492,
-    "99bc9279d0"
-   ],
-   [
-    1797521490,
-    "4f283dce76"
-   ],
-   [
-    1797521487,
-    "9b976d16fa"
-   ],
-   [
-    1797521485,
-    "0ca38025e3"
-   ],
-   [
-    1797521484,
-    "f53bf14f06"
-   ],
-   [
-    1797521481,
-    "ee1ce8c922"
-   ],
-   [
-    1797521480,
-    "8554d9feef"
-   ],
-   [
-    1797521473,
-    "81ad765fed"
-   ],
-   [
-    1797521471,
-    "8168e42fd9"
-   ],
-   [
-    1797521469,
-    "37049bf02a"
-   ],
-   [
-    1797521467,
-    "840d3489c7"
-   ],
-   [
-    1797521464,
-    "5f26c10f62"
-   ],
-   [
-    1797521462,
-    "7d93f344d8"
-   ],
-   [
-    1797521460,
-    "ee4bd24aa4"
-   ],
-   [
-    1797521459,
-    "63f6f6e8d9"
-   ],
-   [
-    1797521456,
-    "0d97758da4"
-   ],
-   [
-    1797521452,
-    "a95fcfe06f"
-   ],
-   [
-    1797521450,
-    "e7fbad376a"
-   ],
-   [
-    1797521448,
-    "f6d417b272"
-   ],
-   [
-    1797521446,
-    "c85a099ac9"
-   ],
-   [
-    1797521444,
-    "8ebdb7b6b1"
-   ],
-   [
-    1797521442,
-    "7bd81925c1"
-   ],
-   [
-    1797521439,
-    "ab2d2c0b76"
-   ],
-   [
-    1797521438,
-    "ac5296fd30"
-   ],
-   [
-    1797521435,
-    "f18e156a63"
-   ],
-   [
-    1797521433,
-    "791bff99e8"
-   ],
-   [
-    1797521431,
-    "d5645516a1"
-   ],
-   [
-    1797521429,
-    "96ad0e3534"
-   ],
-   [
-    1797521428,
-    "bad6b3712c"
-   ],
-   [
-    1797521425,
-    "65f2a6ad66"
-   ],
-   [
-    1797521423,
-    "c036552f17"
-   ],
-   [
-    1797521421,
-    "2a6f86f6e5"
-   ],
-   [
-    1797521419,
-    "a3a3add73c"
-   ],
-   [
-    1797521417,
-    "3252ee010e"
-   ],
-   [
-    1797521415,
-    "f62dc1d3c3"
-   ],
-   [
-    1797521412,
-    "7d432e1184"
-   ],
-   [
-    1797521410,
-    "2e8c8178c6"
-   ],
-   [
-    1797521406,
-    "8ed08f2a50"
-   ],
-   [
-    1797521404,
-    "8f5132c6e3"
-   ],
-   [
-    1797521402,
-    "847bf80352"
-   ],
-   [
-    1797521400,
-    "ca5f3e0972"
-   ],
-   [
-    1797521398,
-    "12e706d439"
-   ],
-   [
-    1797521396,
-    "c5cd2fa304"
-   ],
-   [
-    1797521394,
-    "28b76c23f9"
-   ],
-   [
-    1797521390,
-    "c01b4ffd54"
-   ],
-   [
-    1797521387,
-    "9606d1ab4f"
-   ],
-   [
-    1797521386,
-    "add10de6b5"
-   ],
-   [
-    1797521386,
-    "f592144bdb"
-   ],
-   [
-    1797521382,
-    "1787d55e06"
-   ],
-   [
-    1797521379,
-    "e7a062ea08"
-   ],
-   [
-    1797521375,
-    "bb4233e344"
-   ],
-   [
-    1797521373,
-    "f2bdbd149e"
-   ],
-   [
-    1797521371,
-    "d33d3c5006"
-   ],
-   [
-    1797521369,
-    "3756e8480a"
-   ],
-   [
-    1797521367,
-    "ed43b4c63b"
-   ],
-   [
-    1797521364,
-    "d005149228"
-   ],
-   [
-    1797521363,
-    "ef34d8533e"
-   ],
-   [
-    1797521360,
-    "756bdff675"
-   ],
-   [
-    1797521358,
-    "1e77b16bdf"
-   ],
-   [
-    1797521355,
-    "5254be9aea"
-   ],
-   [
-    1797521352,
-    "fe0ebb72da"
-   ],
-   [
-    1797521348,
-    "a0e1100964"
-   ],
-   [
-    1797521346,
-    "d9d96b0590"
-   ],
-   [
-    1797521345,
-    "1ea7e9fa78"
-   ],
-   [
-    1797521344,
-    "0fcdc7da8f"
-   ],
-   [
-    1797521342,
-    "4c44d894a1"
-   ],
-   [
-    1797521339,
-    "4044062404"
-   ],
-   [
-    1797521335,
-    "c494e44462"
-   ],
-   [
-    1797521333,
-    "d4d81909a5"
-   ],
-   [
-    1797521331,
-    "dbdd24b2ea"
-   ],
-   [
-    1797521329,
-    "7a0e4a102b"
-   ],
-   [
-    1797521327,
-    "a0df6a68d3"
-   ],
-   [
-    1797521325,
-    "69459ddcbc"
-   ],
-   [
-    1797521323,
-    "91a898753b"
-   ],
-   [
-    1797521321,
-    "5925c97458"
-   ],
-   [
-    1797521318,
-    "f14a9b249e"
-   ],
-   [
-    1797521316,
-    "2c300d3f38"
-   ],
-   [
-    1797521314,
-    "8fc94e9b6f"
-   ],
-   [
-    1797521313,
-    "580327ae60"
-   ],
-   [
-    1797521310,
-    "a5f0167a69"
-   ],
-   [
-    1797521308,
-    "1e8e8be0d2"
-   ],
-   [
-    1797521306,
-    "65f9e22773"
-   ],
-   [
-    1797521304,
-    "fe1b84b449"
-   ],
-   [
-    1797521303,
-    "786f9c1243"
-   ],
-   [
-    1797521300,
-    "dbec6d3c81"
-   ],
-   [
-    1797521298,
-    "ebd5cf913c"
-   ],
-   [
-    1797521295,
-    "a173493a4a"
-   ],
-   [
-    1797521293,
-    "3429fc4aee"
-   ],
-   [
-    1797521289,
-    "b6252f18e9"
-   ],
-   [
-    1797521287,
-    "f169ac1165"
-   ],
-   [
-    1797522351,
-    "ccabd16308"
-   ],
-   [
-    1797522328,
-    "f14561aead"
-   ]
-  ],
+  "seen_tx": [],
   "sell_usd": 37648.48193100185,
   "t0": 1797519121
  },
@@ -197883,7 +192938,7 @@
   "dev_n": 0,
   "dev_usd": 0,
   "incidents": [],
-  "last_checked": 1797522834,
+  "last_checked": 1797530055,
   "linked": {},
   "liq_pools": 1,
   "name": "$thrty",
@@ -197892,7 +192947,7 @@
   "removals": 0,
   "removed_by_dev": false,
   "removed_usd": 0,
-  "reserve": 3.3381,
+  "reserve": 3.3864,
   "score": 0.078267,
   "seen_tx": [],
   "sell_usd": 0.006818830726467058,
@@ -199557,28 +194612,6 @@
   "sell_usd": 85.34335909953307,
   "t0": 1797385426
  },
- "E9AwtjNXzpFnNPKA6TkVoSv4jeHyJqHBzsHziFsTJbHC": {
-  "chain_log": [],
-  "desired": null,
-  "dev": "Ee6XSRKTStvfv84P9iygbeQyv4EJ6yYwoy8Yxt2Epvh8",
-  "dev_n": 0,
-  "dev_usd": 0,
-  "incidents": [],
-  "last_checked": 1797517615,
-  "linked": {},
-  "liq_pools": 2,
-  "name": "KESTREL",
-  "onchain": null,
-  "partial_hours": 0,
-  "removals": 0,
-  "removed_by_dev": false,
-  "removed_usd": 0,
-  "reserve": 0.00070810650977,
-  "score": 0.7317,
-  "seen_tx": [],
-  "sell_usd": 0,
-  "t0": 1797344815
- },
  "EAKHHgZ3ej9WzfRzLeia3ncBabnwzcii3KCyregk732w": {
   "chain_log": [
    {
@@ -199979,6 +195012,28 @@
   "seen_tx": [],
   "sell_usd": 0.2787820861947411,
   "t0": 1797428190
+ },
+ "EGA46fBJh2HaE7STqfFwVaFTsuwgAfimguE9rz5ksZqJ": {
+  "chain_log": [],
+  "desired": null,
+  "dev": null,
+  "dev_n": 0,
+  "dev_usd": 0,
+  "incidents": [],
+  "last_checked": 1797530055,
+  "linked": {},
+  "liq_pools": 1,
+  "name": "BuzzFun",
+  "onchain": null,
+  "partial_hours": 0,
+  "removals": 0,
+  "removed_by_dev": false,
+  "removed_usd": 0,
+  "reserve": 0.00006628265687,
+  "score": 0.145122,
+  "seen_tx": [],
+  "sell_usd": 0,
+  "t0": 1797526267
  },
  "EGhZXutoRxM8BP2hYawDTu9K3RANZS59zsPvCrzZiTts": {
   "chain_log": [],
@@ -202482,7 +197537,7 @@
   "incidents": [
    "liquidity_pulled"
   ],
-  "last_checked": 1797522834,
+  "last_checked": 1797530055,
   "linked": {
    "HLnpSz9h2S4hiLQ43rnSD9XkcUThA7B8hQMKmDaiTLcC": {
     "how": "token",
@@ -202506,15 +197561,10 @@
   "reports": [
    "bdc3ae6b978bd2c4c955ec432b5f4ae53354dd25bb3b6f00374ee297be9a6124"
   ],
-  "reserve": 1.7895,
+  "reserve": 1.286,
   "score": 0.382258,
-  "seen_tx": [
-   [
-    1797521353,
-    "a3735422a4"
-   ]
-  ],
-  "sell_usd": 1320.9976359832144,
+  "seen_tx": [],
+  "sell_usd": 1321.1193396499314,
   "t0": 1797517708
  },
  "ENPvWBDr2BtjkXfK33ZSLtoS8T3oeXkM3bfkxkqUAN5H": {
@@ -202785,28 +197835,6 @@
   "seen_tx": [],
   "sell_usd": 1659.6248614348333,
   "t0": 1797365054
- },
- "EQDwMzPGueCJfmZZzhgkvaVSZrM5KAu4cwnKbmkuu7wy": {
-  "chain_log": [],
-  "desired": null,
-  "dev": "D6RpETK1nGbDCxLkkcuNVkSbAbV9Dc4pKWpkiqLrBf6p",
-  "dev_n": 0,
-  "dev_usd": 0,
-  "incidents": [],
-  "last_checked": 1797517046,
-  "linked": {},
-  "liq_pools": 1,
-  "name": "FEU",
-  "onchain": null,
-  "partial_hours": 0,
-  "removals": 0,
-  "removed_by_dev": false,
-  "removed_usd": 0,
-  "reserve": 0.4437,
-  "score": 0.590325,
-  "seen_tx": [],
-  "sell_usd": 0.30009895042730134,
-  "t0": 1797344246
  },
  "EQUXgAekE5ab9ia1FfxUivmYekwiP7SRZuV3wvuuccEM": {
   "chain_log": [
@@ -205741,7 +200769,7 @@
   "dev_n": 0,
   "dev_usd": 0,
   "incidents": [],
-  "last_checked": 1797522834,
+  "last_checked": 1797530055,
   "linked": {},
   "liq_pools": 1,
   "name": "POICHONK",
@@ -212479,6 +207507,28 @@
   "sell_usd": 38058.04919568086,
   "t0": 1797133422
  },
+ "Ey79jhGnjhWXDbc5F5CkCz6TJdJZdhmqpmmkpmt6vmja": {
+  "chain_log": [],
+  "desired": null,
+  "dev": "752pqNvTCzt4RVfigTbDvCF7cwZTvjZMF3Ju4gN9RcML",
+  "dev_n": 0,
+  "dev_usd": 0,
+  "incidents": [],
+  "last_checked": 1797530055,
+  "linked": {},
+  "liq_pools": 2,
+  "name": "BUZZFUN",
+  "onchain": null,
+  "partial_hours": 0,
+  "removals": 0,
+  "removed_by_dev": false,
+  "removed_usd": 0,
+  "reserve": 0.21778723174953077,
+  "score": 0.355895,
+  "seen_tx": [],
+  "sell_usd": 0,
+  "t0": 1797526004
+ },
  "Ez2gq18ZAQyxWgAhDbLQD19Mn5Mr7p9fiRiwa1oyg5GM": {
   "chain_log": [],
   "desired": null,
@@ -212500,6 +207550,28 @@
   "seen_tx": [],
   "sell_usd": 0,
   "t0": 1797491716
+ },
+ "EzR4kVr9ihMNkJhoBCLKh12qAxV9hZchd3woaHFvYUPo": {
+  "chain_log": [],
+  "desired": null,
+  "dev": null,
+  "dev_n": 0,
+  "dev_usd": 0,
+  "incidents": [],
+  "last_checked": 1797530055,
+  "linked": {},
+  "liq_pools": 1,
+  "name": "Beyoncé",
+  "onchain": null,
+  "partial_hours": 0,
+  "removals": 0,
+  "removed_by_dev": false,
+  "removed_usd": 0,
+  "reserve": 0.00004821418089,
+  "score": 0.577987,
+  "seen_tx": [],
+  "sell_usd": 0,
+  "t0": 1797526101
  },
  "F1MHitfbmzwRahZejGZRN45Pt56Re81QEbCrTi1Qq9HK": {
   "chain_log": [],
@@ -215664,6 +210736,28 @@
   "sell_usd": 2.2377334185069295,
   "t0": 1797389855
  },
+ "FDD3XogvS8oHUvFTwhwbFX7NFWeiZHnPvutze1bppump": {
+  "chain_log": [],
+  "desired": null,
+  "dev": null,
+  "dev_n": 0,
+  "dev_usd": 0,
+  "incidents": [],
+  "last_checked": 1797530055,
+  "linked": {},
+  "liq_pools": 1,
+  "name": "Mocop",
+  "onchain": null,
+  "partial_hours": 0,
+  "removals": 0,
+  "removed_by_dev": false,
+  "removed_usd": 0,
+  "reserve": 0.00120229254257409,
+  "score": 0.561022,
+  "seen_tx": [],
+  "sell_usd": 0,
+  "t0": 1797525942
+ },
  "FDKY8CEe7BvPm7G684h6ttchC7NryGXTQjvMGXcwpump": {
   "chain_log": [],
   "desired": null,
@@ -217661,97 +212755,6 @@
   "seen_tx": [],
   "sell_usd": 0,
   "t0": 1797479379
- },
- "FPFFHUAhWTX1c4cMbHTrDikZtUKP5JiFwa7NfqsLpump": {
-  "chain_log": [],
-  "desired": null,
-  "dev": "7ETWxhrz4cKDHDHzPK3fSisVRWCrnbBWgJtnQ8wVbyvi",
-  "dev_n": 0,
-  "dev_usd": 0,
-  "early": [
-   "27HFmP7ccLad",
-   "2MbBuKmrqARk",
-   "3Kqx4UX1x9no",
-   "3o5T6LAaiczW",
-   "3wySUKHiD15k",
-   "3wzDVfftnkRF",
-   "5BtkaAWS3YHY",
-   "5Pd7FKe9wtGp",
-   "5Y95Cm2EqSgk",
-   "5g811N4TxqCQ",
-   "5rvUy5pkPv2r",
-   "5w8xtjc649Z6",
-   "6LHHSGu9x5kL",
-   "6TNhw83APMVm",
-   "6kNecHWF9jdx",
-   "7NNzakXLFv2V",
-   "7md7aqQLTxRm",
-   "8LjL78hT4gcW",
-   "8SvzHjy5FK98",
-   "9jUVv9g97i5B",
-   "9yiXKz37qYL4",
-   "A4m8VTJyFq4z",
-   "ALEfJMFB2bfb",
-   "AMMykvKw3BLv",
-   "Aem7tnZsb8cb",
-   "Aq63rfoeVeZD",
-   "Az1insGa9QUP",
-   "BFWFTgWiqwQG",
-   "BGkEhAUyGc7R",
-   "BN3PNxMUPs56",
-   "BNtkfreymVQj",
-   "BcqaSb1JRYW9",
-   "BnAePjVqnmsu",
-   "C1P8NYzeQyi5",
-   "C7TFLh8g16bk",
-   "CmtLZ9QZMdjQ",
-   "E1Wgab1baa7V",
-   "ELxdAVsJLJP2",
-   "EeQC3faB2uHa",
-   "Eqf6onFZYbwt",
-   "FHpcNSe6tb2n",
-   "FeWE9J8eWTsw",
-   "Fn9n3ftUzjhc",
-   "FrggCURGe7T2",
-   "Fs9RN3wAsuJK",
-   "Fyuywhynm5yh",
-   "GH18FzgHVXDC",
-   "Gygj9QQby4j2",
-   "H62GgXEgDsAm",
-   "H9SaZazTkfFY",
-   "HHHRaQbFiJd1",
-   "HVt9xztkJspG",
-   "HvQhzzcQ3Cx2",
-   "Hx44ecKZzK2U",
-   "fH6L7ZNFeCDr",
-   "sF2RowiDWs1Y",
-   "uME4jrPy1Emg",
-   "wJSRV9XKRYor"
-  ],
-  "incidents": [],
-  "last_checked": 1797517195,
-  "linked": {
-   "2fe8jTkqVu4rCbALUFuHVS5RPCMtMUek4gfXFib6WqxP": {
-    "how": "token",
-    "tx": "5tjnroRgffQz52UybV9Q1B2mQWSKLh5WcPbw2JiVf4KCdfURc6Cn2fpcnjeTHNpmgXiLzmPnHaBTkBvewNUeLVb4"
-   },
-   "EtJjhXSDgZ9uhApAntymYLx8EMqhNKKJo8r1GgNttPvv": {
-    "how": "token",
-    "tx": "3p6PjQh3LjMcV4ZTbnpN3gTd8mFHUFuhWBVEqf9Ew7GrftvhFztNQ9haPV94QCzRGGRsm1XNA55oPRfKpS62oCdw"
-   }
-  },
-  "liq_pools": 1,
-  "name": "STENKS",
-  "onchain": null,
-  "partial_hours": 0,
-  "removals": 0,
-  "removed_by_dev": false,
-  "removed_usd": 0,
-  "reserve": 23.8597,
-  "score": 0.039298,
-  "seen_tx": [],
-  "sell_usd": 346.3782609845177,
-  "t0": 1797344395
  },
  "FPPNjzDbHt7bgzd3Hfnc9S474ztSkgGxXsi59utPmxgE": {
   "chain_log": [
@@ -221285,7 +216288,7 @@
   "dev_n": 0,
   "dev_usd": 0,
   "incidents": [],
-  "last_checked": 1797522834,
+  "last_checked": 1797530055,
   "linked": {},
   "liq_pools": 1,
   "name": "POICHONK",
@@ -221294,7 +216297,7 @@
   "removals": 0,
   "removed_by_dev": false,
   "removed_usd": 0,
-  "reserve": 144.4963,
+  "reserve": 146.5863,
   "score": 0.52332,
   "seen_tx": [],
   "sell_usd": 0,
@@ -225205,7 +220208,7 @@
   "dev_n": 0,
   "dev_usd": 0,
   "incidents": [],
-  "last_checked": 1797365296,
+  "last_checked": 1797529637,
   "linked": {},
   "liq_pools": 1,
   "name": "AIDS",
@@ -225214,10 +220217,10 @@
   "removals": 0,
   "removed_by_dev": false,
   "removed_usd": 0,
-  "reserve": 1.3921,
+  "reserve": 0.8042,
   "score": 0.515733,
   "seen_tx": [],
-  "sell_usd": 0.4371351472460913,
+  "sell_usd": 0.4386239043553585,
   "t0": 1797356837
  },
  "FnFdFaTDMe8ZMfqAggxruLminbCBhhxktyFkaGA1qhJ1": {
@@ -225249,7 +220252,7 @@
   "dev_n": 0,
   "dev_usd": 0,
   "incidents": [],
-  "last_checked": 1797365296,
+  "last_checked": 1797529958,
   "linked": {},
   "liq_pools": 1,
   "name": "TOASTCAT",
@@ -226013,7 +221016,7 @@
   "dev_n": 0,
   "dev_usd": 0,
   "incidents": [],
-  "last_checked": 1797522834,
+  "last_checked": 1797530055,
   "linked": {},
   "liq_pools": 0,
   "name": "绵绵的",
@@ -226765,7 +221768,7 @@
   "dev_n": 0,
   "dev_usd": 0,
   "incidents": [],
-  "last_checked": 1797361094,
+  "last_checked": 1797525976,
   "linked": {},
   "liq_pools": 1,
   "name": "SLAY",
@@ -228920,6 +223923,28 @@
   "sell_usd": 1.7910366799727842,
   "t0": 1797348783
  },
+ "FyXcjWkVexfb6V9UDGcCjeNEQHUFsfoHxys5J7duRbKV": {
+  "chain_log": [],
+  "desired": null,
+  "dev": "6XJMxs9woMVtPxD9qYJeib5o9pSTXtBmr4124T1QasdR",
+  "dev_n": 0,
+  "dev_usd": 0,
+  "incidents": [],
+  "last_checked": 1797530055,
+  "linked": {},
+  "liq_pools": 2,
+  "name": "MI",
+  "onchain": null,
+  "partial_hours": 0,
+  "removals": 0,
+  "removed_by_dev": false,
+  "removed_usd": 0,
+  "reserve": 0.0074726476269999995,
+  "score": 0.394276,
+  "seen_tx": [],
+  "sell_usd": 0,
+  "t0": 1797526305
+ },
  "FyY6TLgke9PWKtD3hQWycNGhBxrhvatd9PiAUJNMsFFs": {
   "chain_log": [],
   "desired": null,
@@ -230316,6 +225341,28 @@
   "seen_tx": [],
   "sell_usd": 165785.99227024667,
   "t0": 1796744837
+ },
+ "FzwCXwvyZJZDix9Q5WvGMUfuoXqu5PdtffiJzJmgq22x": {
+  "chain_log": [],
+  "desired": null,
+  "dev": "GTD8Sjihuf6CjiJ6gDF6wi92eKEWRPfdvwbJTeQ4f2C5",
+  "dev_n": 0,
+  "dev_usd": 0,
+  "incidents": [],
+  "last_checked": 1797530055,
+  "linked": {},
+  "liq_pools": 2,
+  "name": "MI",
+  "onchain": null,
+  "partial_hours": 0,
+  "removals": 0,
+  "removed_by_dev": false,
+  "removed_usd": 0,
+  "reserve": 0.007710356373999999,
+  "score": 0.486633,
+  "seen_tx": [],
+  "sell_usd": 0,
+  "t0": 1797526169
  },
  "G1sHAWfWSbAn6ZrrMTyw2hGeaDNSZChwkJ97W4ykG5UW": {
   "chain_log": [],
@@ -232175,7 +227222,7 @@
    "dev_sold",
    "liquidity_pulled"
   ],
-  "last_checked": 1797361094,
+  "last_checked": 1797526002,
   "linked": {
    "8iZoSezL9Pm7cb7Jww3UAfqw4g7aFGJqbeaqAPcQgCSM": {
     "how": "token",
@@ -232208,7 +227255,7 @@
    "6b3cc9cd7012603660c8b844b165489a4411bb54476bf5f15957d5bb4676f6b1",
    "f32d7b6fd6195ea1e73ba21251c18a1445346cb5179c288a84cd5b7cec278d27"
   ],
-  "reserve": 0.0558,
+  "reserve": 0.0583,
   "score": 0.724544,
   "seen_tx": [],
   "sell_usd": 71433.4468083703,
@@ -232691,7 +227738,7 @@
   "dev_n": 0,
   "dev_usd": 0,
   "incidents": [],
-  "last_checked": 1797522834,
+  "last_checked": 1797530055,
   "linked": {},
   "liq_pools": 1,
   "name": "Dickcoin",
@@ -232700,14 +227747,9 @@
   "removals": 0,
   "removed_by_dev": false,
   "removed_usd": 0,
-  "reserve": 1.279,
+  "reserve": 1.2977,
   "score": 0.323183,
-  "seen_tx": [
-   [
-    1797522272,
-    "a90c552c5b"
-   ]
-  ],
+  "seen_tx": [],
   "sell_usd": 0.12315570930121349,
   "t0": 1797519032
  },
@@ -237896,28 +232938,6 @@
   "sell_usd": 0,
   "t0": 1797377442
  },
- "GRieAJaY4tUydACg9ndcudFJH4FbP22m2mzcCiUaDkhH": {
-  "chain_log": [],
-  "desired": null,
-  "dev": "Ee6XSRKTStvfv84P9iygbeQyv4EJ6yYwoy8Yxt2Epvh8",
-  "dev_n": 0,
-  "dev_usd": 0,
-  "incidents": [],
-  "last_checked": 1797517185,
-  "linked": {},
-  "liq_pools": 2,
-  "name": "GOATS",
-  "onchain": null,
-  "partial_hours": 0,
-  "removals": 0,
-  "removed_by_dev": false,
-  "removed_usd": 0,
-  "reserve": 0.006418160244,
-  "score": 0.564724,
-  "seen_tx": [],
-  "sell_usd": 0.0027488297119392054,
-  "t0": 1797344385
- },
  "GS4X987yzUbJBqkUuHk9x2wg3FjK1G6xtCBNq2hx8USe": {
   "chain_log": [],
   "desired": null,
@@ -239028,7 +234048,7 @@
   "dev_n": 0,
   "dev_usd": 0,
   "incidents": [],
-  "last_checked": 1797522834,
+  "last_checked": 1797530055,
   "linked": {},
   "liq_pools": 2,
   "name": "NBC",
@@ -239037,7 +234057,7 @@
   "removals": 0,
   "removed_by_dev": false,
   "removed_usd": 0,
-  "reserve": 0.16049999999999998,
+  "reserve": 0.1629,
   "score": 0.434032,
   "seen_tx": [],
   "sell_usd": 0,
@@ -244882,6 +239902,50 @@
   "sell_usd": 32635.318889107744,
   "t0": 1797385603
  },
+ "GjJfQcJC6WbrLU1fnDMca7JUUituEjTM44kJnAy4Go26": {
+  "chain_log": [],
+  "desired": null,
+  "dev": "GTD8Sjihuf6CjiJ6gDF6wi92eKEWRPfdvwbJTeQ4f2C5",
+  "dev_n": 0,
+  "dev_usd": 0,
+  "incidents": [],
+  "last_checked": 1797530055,
+  "linked": {},
+  "liq_pools": 2,
+  "name": "CAPY",
+  "onchain": null,
+  "partial_hours": 0,
+  "removals": 0,
+  "removed_by_dev": false,
+  "removed_usd": 0,
+  "reserve": 0.019074319869000003,
+  "score": 0.607331,
+  "seen_tx": [],
+  "sell_usd": 0,
+  "t0": 1797526282
+ },
+ "GjXjh8BmuaTdxA35zdN6VvjpNSXh99ktWHdyUDZxnuwS": {
+  "chain_log": [],
+  "desired": null,
+  "dev": "3LTQ1feVjTYM4P9SBeFohETxdgusomVKmw3kci8icp5V",
+  "dev_n": 0,
+  "dev_usd": 0,
+  "incidents": [],
+  "last_checked": 1797530055,
+  "linked": {},
+  "liq_pools": 2,
+  "name": "GAS",
+  "onchain": null,
+  "partial_hours": 0,
+  "removals": 0,
+  "removed_by_dev": false,
+  "removed_usd": 0,
+  "reserve": 0.01345963029117949,
+  "score": 0.163961,
+  "seen_tx": [],
+  "sell_usd": 0,
+  "t0": 1797526068
+ },
  "GjvNsB4qrN78eqSLi3rRtBVhX6AAYgmC3N9w9TrQwE9n": {
   "chain_log": [],
   "desired": null,
@@ -246285,6 +241349,28 @@
   "seen_tx": [],
   "sell_usd": 0.004726003402611702,
   "t0": 1797483692
+ },
+ "GwGGbX68AsuY6FWmvvXqMz129qHfNYnVztroGMmy1oX2": {
+  "chain_log": [],
+  "desired": null,
+  "dev": null,
+  "dev_n": 0,
+  "dev_usd": 0,
+  "incidents": [],
+  "last_checked": 1797530055,
+  "linked": {},
+  "liq_pools": 1,
+  "name": "MAX",
+  "onchain": null,
+  "partial_hours": 0,
+  "removals": 0,
+  "removed_by_dev": false,
+  "removed_usd": 0,
+  "reserve": 0.00008238371031,
+  "score": 0.547813,
+  "seen_tx": [],
+  "sell_usd": 0,
+  "t0": 1797526198
  },
  "GwNRsonHc7S7t54LcR4LaCkmKkYEjcx5z4B2GhwbEECT": {
   "chain_log": [],
@@ -249109,8 +244195,8 @@
     "action": "issued",
     "at": 1797525899,
     "attestation": "DGsfwHKQgJszPffKHrc57k6MqXsEg8jz4eVMvACCxBMQ",
-    "tx": null,
-    "reason": "linked_sold"
+    "reason": "linked_sold",
+    "tx": null
    }
   ],
   "desired": {
@@ -249130,7 +244216,7 @@
   "incidents": [
    "linked_sold"
   ],
-  "last_checked": 1797522834,
+  "last_checked": 1797530055,
   "linked": {
    "257qsvPFkPWCMZNepVRySUM2x3LTT8k4vRSmarc79BmX": {
     "how": "token",
@@ -249588,12 +244674,12 @@
   "liq_pools": 1,
   "name": "Paul",
   "onchain": {
+   "at": 1797525899,
    "attestation": "DGsfwHKQgJszPffKHrc57k6MqXsEg8jz4eVMvACCxBMQ",
+   "expiry": 1798127634,
    "reason": "linked_sold",
    "report_hash": "d30d725e5e2afc9fa3081acc0c3ad58ee18b821de689f11e49e7db9e3a48cf7f",
-   "expiry": 1798127634,
-   "tx": null,
-   "at": 1797525899
+   "tx": null
   },
   "partial_hours": 0,
   "removals": 1,
@@ -249602,7 +244688,7 @@
   "reports": [
    "d30d725e5e2afc9fa3081acc0c3ad58ee18b821de689f11e49e7db9e3a48cf7f"
   ],
-  "reserve": 0.2409,
+  "reserve": 0.2444,
   "score": 0.126221,
   "seen_tx": [],
   "sell_usd": 1927.3124828333716,
@@ -251019,6 +246105,28 @@
   "sell_usd": 0,
   "t0": 1797474771
  },
+ "HABGGVnpFN9ew7SHtGAtryLV46tut3687Nyhn5YUmoon": {
+  "chain_log": [],
+  "desired": null,
+  "dev": null,
+  "dev_n": 0,
+  "dev_usd": 0,
+  "incidents": [],
+  "last_checked": 1797530055,
+  "linked": {},
+  "liq_pools": 1,
+  "name": "Dunepop",
+  "onchain": null,
+  "partial_hours": 0,
+  "removals": 0,
+  "removed_by_dev": false,
+  "removed_usd": 0,
+  "reserve": 0.0058,
+  "score": 0.66816,
+  "seen_tx": [],
+  "sell_usd": 0,
+  "t0": 1797526278
+ },
  "HAFDAuiH6HFzSBiQQqPZLtw6e8NqR1eavfYigKwqq4JS": {
   "chain_log": [],
   "desired": null,
@@ -252118,6 +247226,41 @@
   ],
   "sell_usd": 54297.98566375325,
   "t0": 1797349101
+ },
+ "HHdwhQe7QLgMuJ7G1AFj6vhbzbdizj5ba2oLpJKQuTeo": {
+  "chain_log": [],
+  "desired": null,
+  "dev": "EndoVd5G4c4Xdbwdo9YNCbBURYcFnrjyLim6xBpVK3wV",
+  "dev_n": 0,
+  "dev_usd": 0,
+  "incidents": [],
+  "last_checked": 1797530055,
+  "linked": {},
+  "liq_pools": 1,
+  "name": "GLMKNRN",
+  "onchain": null,
+  "partial_hours": 0,
+  "removals": 0,
+  "removed_by_dev": false,
+  "removed_usd": 0,
+  "reserve": 0.8047,
+  "score": 0.035811,
+  "seen_tx": [
+   [
+    1797528898,
+    "f9c21db16e"
+   ],
+   [
+    1797528770,
+    "0acb73f131"
+   ],
+   [
+    1797528661,
+    "897ee0437d"
+   ]
+  ],
+  "sell_usd": 3.640023149188036,
+  "t0": 1797526192
  },
  "HHpUqY6Q5i8FKVjTh3dxBYqy8X4yLmckqRwQGVN2hDDk": {
   "chain_log": [],
@@ -257096,8 +252239,8 @@
     "action": "issued",
     "at": 1797525899,
     "attestation": "7SMzJ1wrTCz6EtswvZWTFQARbnpciCrGguLhQYmTvNYR",
-    "tx": "4xuJ9psbRBHu3j1AmpJiNGN2QAQXToLZTzHK23BpeTZ22TJdzbmPAabDej9BKwUtDKRZaidngxeMj38EJq5pziLY",
-    "reason": "liquidity_pulled"
+    "reason": "liquidity_pulled",
+    "tx": "4xuJ9psbRBHu3j1AmpJiNGN2QAQXToLZTzHK23BpeTZ22TJdzbmPAabDej9BKwUtDKRZaidngxeMj38EJq5pziLY"
    }
   ],
   "desired": {
@@ -257425,12 +252568,12 @@
   "liq_pools": 1,
   "name": "SantaClaus",
   "onchain": {
+   "at": 1797525899,
    "attestation": "7SMzJ1wrTCz6EtswvZWTFQARbnpciCrGguLhQYmTvNYR",
+   "expiry": 1798130590,
    "reason": "liquidity_pulled",
    "report_hash": "f0b42d721b6d9f0d9405f7f4d650180e55d0b241ac1e22b0222ff9d7ff073a6e",
-   "expiry": 1798130590,
-   "tx": "4xuJ9psbRBHu3j1AmpJiNGN2QAQXToLZTzHK23BpeTZ22TJdzbmPAabDej9BKwUtDKRZaidngxeMj38EJq5pziLY",
-   "at": 1797525899
+   "tx": "4xuJ9psbRBHu3j1AmpJiNGN2QAQXToLZTzHK23BpeTZ22TJdzbmPAabDej9BKwUtDKRZaidngxeMj38EJq5pziLY"
   },
   "partial_hours": 0,
   "removals": 1,
@@ -261600,8 +256743,8 @@
     "action": "issued",
     "at": 1797525899,
     "attestation": "HnzCCtrEyUuiU5Z9Fko6iiNuRnJyJCBmm3rqtJN32CYy",
-    "tx": "tNytpsjRXtD8LhYQJMNb3cfJZMFeqbPnSoezR7BaTxjxuPFCvp6Ct49QsVYQHhaCMf1bdQ9NSgEusy196iZr7jh",
-    "reason": "liquidity_pulled"
+    "reason": "liquidity_pulled",
+    "tx": "tNytpsjRXtD8LhYQJMNb3cfJZMFeqbPnSoezR7BaTxjxuPFCvp6Ct49QsVYQHhaCMf1bdQ9NSgEusy196iZr7jh"
    }
   ],
   "desired": {
@@ -261937,12 +257080,12 @@
   "liq_pools": 1,
   "name": "CIA",
   "onchain": {
+   "at": 1797525899,
    "attestation": "HnzCCtrEyUuiU5Z9Fko6iiNuRnJyJCBmm3rqtJN32CYy",
+   "expiry": 1798130590,
    "reason": "liquidity_pulled",
    "report_hash": "16a30a17c0d20922524688d3e8310354d249aa4e4e4457b9e4a61380b2edf92d",
-   "expiry": 1798130590,
-   "tx": "tNytpsjRXtD8LhYQJMNb3cfJZMFeqbPnSoezR7BaTxjxuPFCvp6Ct49QsVYQHhaCMf1bdQ9NSgEusy196iZr7jh",
-   "at": 1797525899
+   "tx": "tNytpsjRXtD8LhYQJMNb3cfJZMFeqbPnSoezR7BaTxjxuPFCvp6Ct49QsVYQHhaCMf1bdQ9NSgEusy196iZr7jh"
   },
   "partial_hours": 1,
   "removals": 1,
@@ -262095,7 +257238,7 @@
   "dev_n": 0,
   "dev_usd": 0,
   "incidents": [],
-  "last_checked": 1797361094,
+  "last_checked": 1797526008,
   "linked": {},
   "liq_pools": 0,
   "name": "HampI",
@@ -262107,7 +257250,7 @@
   "reserve": 0,
   "score": 0.138254,
   "seen_tx": [],
-  "sell_usd": 0,
+  "sell_usd": 2.661619932415278,
   "t0": 1797353208
  },
  "Hm8vQ9xHydkCFFfo72d5BUsXvz2iF4hYNYtL7fSwm1Gm": {
@@ -262176,6 +257319,28 @@
   "sell_usd": 0,
   "t0": 1797357404
  },
+ "HmzyhNCHeKbnu1bkNhkav8t8KHJD4uzkwM4qKhjsg2po": {
+  "chain_log": [],
+  "desired": null,
+  "dev": "753jGGW6teKa7egUAYAtqy6FjhbCMVcS8w579aay771m",
+  "dev_n": 0,
+  "dev_usd": 0,
+  "incidents": [],
+  "last_checked": 1797530055,
+  "linked": {},
+  "liq_pools": 2,
+  "name": "SECURITY",
+  "onchain": null,
+  "partial_hours": 0,
+  "removals": 0,
+  "removed_by_dev": false,
+  "removed_usd": 0,
+  "reserve": 46.5409,
+  "score": 0.174108,
+  "seen_tx": [],
+  "sell_usd": 0,
+  "t0": 1797526253
+ },
  "HnWEEVWNWWNYFQiWY9XhXLDCVvwLeLW7wyiiTHsSgBvf": {
   "chain_log": [],
   "desired": null,
@@ -262183,7 +257348,7 @@
   "dev_n": 0,
   "dev_usd": 0,
   "incidents": [],
-  "last_checked": 1797522834,
+  "last_checked": 1797530055,
   "linked": {},
   "liq_pools": 2,
   "name": "DICK",
@@ -262192,7 +257357,7 @@
   "removals": 0,
   "removed_by_dev": false,
   "removed_usd": 0,
-  "reserve": 0.005702779297088,
+  "reserve": 0.005802779297087999,
   "score": 0.626735,
   "seen_tx": [],
   "sell_usd": 0,
@@ -262428,7 +257593,7 @@
   "dev_n": 0,
   "dev_usd": 0,
   "incidents": [],
-  "last_checked": 1797522834,
+  "last_checked": 1797530055,
   "linked": {},
   "liq_pools": 0,
   "name": "JUMP",
@@ -265418,6 +260583,1560 @@
   "sell_usd": 19232.746531438366,
   "t0": 1796976561
  },
+ "HtyJC4Z24hRdrSE7KXDxAgjhrT6YjTY9Cahauesw77Zw": {
+  "chain_log": [
+   {
+    "action": "issued",
+    "at": 1797530095,
+    "attestation": "vEiYEt3zzgwimBjeS1iPkiLhdKBFnXByDAJGgzcMfDN",
+    "tx": "T5sw435B4qoBWdxVh9CRu64Mmyz9FHsRY9s8STPQv4XUABUrhp17t5mYUUQd7vfxxPU1uAPe4NngYBSE9sFPwni",
+    "reason": "liquidity_pulled"
+   }
+  ],
+  "desired": {
+   "expiry": 1798134855,
+   "reason": "liquidity_pulled",
+   "report_hash": "a3f6e0ae9981d985e5af06bd0df4246e52e3f963ecfbb3f71059b0b0cef6f7e6",
+   "status": "alert"
+  },
+  "dev": "6dWdRx7cR8dcufX8nxhTXjgHKL9LdYHns9MLAV48Ak1w",
+  "dev_n": 1,
+  "dev_usd": 128.53576044296406,
+  "early": [
+   "23YAAxcRSwAG",
+   "24DtJ3rQrpkV",
+   "2GbcrwJc24sY",
+   "2RFDhzERCXxj",
+   "2ZAE2vUyXibs",
+   "2ZmMnshAK2hB",
+   "31cBYSbZnaJa",
+   "3Zt79kjkntA8",
+   "3imM5XcKnXob",
+   "4L553PFT3ypf",
+   "4R5hkn3Tfx92",
+   "4VZVXyVbrSVn",
+   "4eXYN3rsd2tY",
+   "4f1bmz16u1LB",
+   "4uz726Lyah2f",
+   "4z2NrLQnkvJH",
+   "5Jnf11zRhDJj",
+   "5awWFWMgxxee",
+   "5h6fFMhifs9Z",
+   "64MB1jPXLhee",
+   "6EeQZ8hLsGrd",
+   "6SFyamiMV8nA",
+   "6gtETnAWzVCW",
+   "6j6Puc77JgZc",
+   "6nyAWoeucukW",
+   "73GWsY3oNNam",
+   "79CdZsyq7AQt",
+   "7Q2PyJxNTo2A",
+   "7oRypmLwqDaT",
+   "7vfj7jc4P57g",
+   "82QKKh7aXbU5",
+   "8HKTRNJfptVS",
+   "8hzZpqXA4nDR",
+   "8oV5Qh8jVmzr",
+   "91ZJ1DoSLKRg",
+   "9AHHZSTXvkcD",
+   "9GbdPXsqUqUp",
+   "9K5rCLXp6Wy1",
+   "9ZMMCYL5HXor",
+   "9aR5Wkor2JxW",
+   "AVGdYCNTPAFn",
+   "AdKDMuv95AMy",
+   "Ag19Lo7d5jYF",
+   "AmnrhJwqKXJp",
+   "B31RY1tzC3ZA",
+   "B535La8juycH",
+   "BLUPfTB15wcp",
+   "BLwUeC7KneG1",
+   "BVyzGQGfi84m",
+   "Bdq23pdvTm9K",
+   "BnFMTzR3w6UD",
+   "BrbHu1faDCB8",
+   "BybraGCdsKZ8",
+   "C8HafDD3LUDr",
+   "CMpNZbz4d6xK",
+   "CSDhzwRCm9hD",
+   "Cdfn7Yf3zuVQ",
+   "CpcvRFoXN4mf",
+   "CsEzCnKr7AoX",
+   "D23pTaTRC4ra",
+   "DFFubKtpJ5GR",
+   "DnUb9zfz4SuU",
+   "DvcVMcS9FQ1P",
+   "Dx6EAJFPPCq9",
+   "E3dHqDvJn21Z",
+   "EFGTgPRS3mKQ",
+   "EXREfEoCmE8i",
+   "EqJZYUhr4Q1t",
+   "F3Gg79B4GqyS",
+   "F3QDSr1sqSUR",
+   "FKpCFL9Av8tX",
+   "Fij1QKf7gDtj",
+   "Fk1KeDWX7xky",
+   "FknGAayUDiem",
+   "G6di5snuQbaA",
+   "GPXMiEdU5yRj",
+   "GR32y2vbC725",
+   "GW3APuuivfvQ",
+   "GwKoxP6BTKso",
+   "MYqnH9cGkrir",
+   "QRkbu5aAJBUo",
+   "RcCJDQx59HeX",
+   "Y5sGvPG4B48o",
+   "mxRtuZjRZsXS",
+   "pmuwZEbBZ8JP",
+   "tG65qqCamfon"
+  ],
+  "first_removal_at": 1797528942,
+  "incidents": [
+   "liquidity_pulled"
+  ],
+  "last_checked": 1797530055,
+  "linked": {
+   "HLnpSz9h2S4hiLQ43rnSD9XkcUThA7B8hQMKmDaiTLcC": {
+    "how": "token",
+    "tx": "57EuHomJxs8dcAdepVNcwnVwxcWDJHghpYWwEJw84JMA2nfjmUCscfKFeNTUBn48cDx3w6ZrRNQZJcGRbn4a6JMW"
+   }
+  },
+  "liq_pools": 1,
+  "name": "TikTok Fined",
+  "onchain": {
+   "attestation": "vEiYEt3zzgwimBjeS1iPkiLhdKBFnXByDAJGgzcMfDN",
+   "reason": "liquidity_pulled",
+   "report_hash": "a3f6e0ae9981d985e5af06bd0df4246e52e3f963ecfbb3f71059b0b0cef6f7e6",
+   "expiry": 1798134855,
+   "tx": "T5sw435B4qoBWdxVh9CRu64Mmyz9FHsRY9s8STPQv4XUABUrhp17t5mYUUQd7vfxxPU1uAPe4NngYBSE9sFPwni",
+   "at": 1797530095
+  },
+  "partial_hours": 0,
+  "removals": 1,
+  "removed_by_dev": true,
+  "removed_usd": 1043.4619568508865,
+  "reports": [
+   "a3f6e0ae9981d985e5af06bd0df4246e52e3f963ecfbb3f71059b0b0cef6f7e6"
+  ],
+  "reserve": 1.1611,
+  "score": 0.444738,
+  "seen_tx": [
+   [
+    1797529907,
+    "582db596cc"
+   ],
+   [
+    1797529006,
+    "585d6cc107"
+   ],
+   [
+    1797528942,
+    "eaaa3b1aef"
+   ],
+   [
+    1797528942,
+    "42f21b0810"
+   ],
+   [
+    1797528939,
+    "c4115760ff"
+   ],
+   [
+    1797528936,
+    "6d42c1538d"
+   ],
+   [
+    1797528932,
+    "56e7c4fd20"
+   ],
+   [
+    1797528929,
+    "d0046a7ae2"
+   ],
+   [
+    1797528926,
+    "167f5b2690"
+   ],
+   [
+    1797528922,
+    "03091d5304"
+   ],
+   [
+    1797528919,
+    "cd8c42f7ef"
+   ],
+   [
+    1797528916,
+    "880c8fea52"
+   ],
+   [
+    1797528912,
+    "152c13ceef"
+   ],
+   [
+    1797528909,
+    "0a764b8926"
+   ],
+   [
+    1797528906,
+    "7404d31d59"
+   ],
+   [
+    1797528902,
+    "042699ce3b"
+   ],
+   [
+    1797528896,
+    "e1a8ade49e"
+   ],
+   [
+    1797528892,
+    "a19c7ed03a"
+   ],
+   [
+    1797528889,
+    "a590c9f865"
+   ],
+   [
+    1797528886,
+    "60372afbb7"
+   ],
+   [
+    1797528882,
+    "c8bc51ddca"
+   ],
+   [
+    1797528879,
+    "b00bcf9799"
+   ],
+   [
+    1797528876,
+    "0ab3db733f"
+   ],
+   [
+    1797528869,
+    "2f86d66f4e"
+   ],
+   [
+    1797528866,
+    "1b5037c84b"
+   ],
+   [
+    1797528863,
+    "f55c941b76"
+   ],
+   [
+    1797528859,
+    "109293e2ec"
+   ],
+   [
+    1797528856,
+    "96dfa5526d"
+   ],
+   [
+    1797528852,
+    "1d32678151"
+   ],
+   [
+    1797528850,
+    "43565cd9c6"
+   ],
+   [
+    1797528843,
+    "d6a76e275b"
+   ],
+   [
+    1797528836,
+    "c31a81a548"
+   ],
+   [
+    1797528832,
+    "5e6d1c46b1"
+   ],
+   [
+    1797528829,
+    "f2369093fd"
+   ],
+   [
+    1797528826,
+    "7faf184036"
+   ],
+   [
+    1797528822,
+    "3744530528"
+   ],
+   [
+    1797528819,
+    "aebd9f98d5"
+   ],
+   [
+    1797528816,
+    "6e8232411c"
+   ],
+   [
+    1797528812,
+    "dcd2e1d164"
+   ],
+   [
+    1797528809,
+    "62d45fd135"
+   ],
+   [
+    1797528806,
+    "bc624ec58e"
+   ],
+   [
+    1797528802,
+    "3dd524eec1"
+   ],
+   [
+    1797528799,
+    "1c6d1db276"
+   ],
+   [
+    1797528796,
+    "e11cd456d9"
+   ],
+   [
+    1797528792,
+    "811b7ff6ee"
+   ],
+   [
+    1797528789,
+    "41fa7ff2de"
+   ],
+   [
+    1797528785,
+    "2ccc2b4ee2"
+   ],
+   [
+    1797528782,
+    "90eeecf586"
+   ],
+   [
+    1797528779,
+    "b0ef0e53a8"
+   ],
+   [
+    1797528775,
+    "78fc62a0ac"
+   ],
+   [
+    1797528772,
+    "afeb2735c9"
+   ],
+   [
+    1797528769,
+    "9b8731e7da"
+   ],
+   [
+    1797528766,
+    "7358c30d42"
+   ],
+   [
+    1797528762,
+    "141ca1b75c"
+   ],
+   [
+    1797528759,
+    "abf5ee6886"
+   ],
+   [
+    1797528756,
+    "fd581ad1c3"
+   ],
+   [
+    1797528752,
+    "1da6e1fbae"
+   ],
+   [
+    1797528749,
+    "16cbc4a83a"
+   ],
+   [
+    1797528746,
+    "68f79257c3"
+   ],
+   [
+    1797528742,
+    "2e95a22f49"
+   ],
+   [
+    1797528739,
+    "3439210038"
+   ],
+   [
+    1797528736,
+    "75da9d8989"
+   ],
+   [
+    1797528732,
+    "658476f745"
+   ],
+   [
+    1797528729,
+    "abf6780517"
+   ],
+   [
+    1797528726,
+    "e8f8691cd4"
+   ],
+   [
+    1797528722,
+    "108171fa43"
+   ],
+   [
+    1797528719,
+    "e7aa756d8f"
+   ],
+   [
+    1797528715,
+    "af5cd495af"
+   ],
+   [
+    1797528712,
+    "5e6458391d"
+   ],
+   [
+    1797528709,
+    "ef0b0cdb25"
+   ],
+   [
+    1797528706,
+    "e298482251"
+   ],
+   [
+    1797528702,
+    "a00e9cb3ad"
+   ],
+   [
+    1797528695,
+    "49e09f8d54"
+   ],
+   [
+    1797528692,
+    "73b152ee67"
+   ],
+   [
+    1797528689,
+    "cfdef76a27"
+   ],
+   [
+    1797528685,
+    "0422538041"
+   ],
+   [
+    1797528682,
+    "7c92c34d19"
+   ],
+   [
+    1797528679,
+    "aeb778900a"
+   ],
+   [
+    1797528676,
+    "92e2334ec9"
+   ],
+   [
+    1797528672,
+    "7b1a9b535d"
+   ],
+   [
+    1797528669,
+    "7592fe9e9d"
+   ],
+   [
+    1797528665,
+    "9327e6c303"
+   ],
+   [
+    1797528662,
+    "e786c870f6"
+   ],
+   [
+    1797528659,
+    "641f51e926"
+   ],
+   [
+    1797528655,
+    "86606a5d44"
+   ],
+   [
+    1797528652,
+    "1ece1b7bb2"
+   ],
+   [
+    1797528649,
+    "c8de5af59a"
+   ],
+   [
+    1797528646,
+    "c32649dac3"
+   ],
+   [
+    1797528642,
+    "121d2b7345"
+   ],
+   [
+    1797528635,
+    "1d6bccf19c"
+   ],
+   [
+    1797528632,
+    "dbea6e55d7"
+   ],
+   [
+    1797528629,
+    "b18cddd16b"
+   ],
+   [
+    1797528625,
+    "d2b6107dd1"
+   ],
+   [
+    1797528622,
+    "445e4bfc27"
+   ],
+   [
+    1797528619,
+    "0bc5d93d88"
+   ],
+   [
+    1797528612,
+    "a835e4b51c"
+   ],
+   [
+    1797528609,
+    "c754c0ca2f"
+   ],
+   [
+    1797528605,
+    "aa013a6f5d"
+   ],
+   [
+    1797528602,
+    "f5f6b2fea4"
+   ],
+   [
+    1797528599,
+    "00f3a8edd0"
+   ],
+   [
+    1797528595,
+    "eeb7c53e37"
+   ],
+   [
+    1797528592,
+    "e0bc42af45"
+   ],
+   [
+    1797528589,
+    "f5cef7e2c9"
+   ],
+   [
+    1797528585,
+    "b94fc62f3c"
+   ],
+   [
+    1797528582,
+    "382de2efc6"
+   ],
+   [
+    1797528575,
+    "1db219821a"
+   ],
+   [
+    1797528572,
+    "9209638dbc"
+   ],
+   [
+    1797528569,
+    "666a68093d"
+   ],
+   [
+    1797528566,
+    "02ef7a88e2"
+   ],
+   [
+    1797528562,
+    "f0f114e31c"
+   ],
+   [
+    1797528559,
+    "4f518dace8"
+   ],
+   [
+    1797528555,
+    "52f46b783d"
+   ],
+   [
+    1797528552,
+    "4377b7d535"
+   ],
+   [
+    1797528549,
+    "5778d08e9c"
+   ],
+   [
+    1797528542,
+    "8fda08cfc5"
+   ],
+   [
+    1797528529,
+    "af43dac02e"
+   ],
+   [
+    1797528525,
+    "80479f5b47"
+   ],
+   [
+    1797528522,
+    "8225074c46"
+   ],
+   [
+    1797528519,
+    "03b4a44fa7"
+   ],
+   [
+    1797528515,
+    "de3c2dccb7"
+   ],
+   [
+    1797528505,
+    "59c1fb016d"
+   ],
+   [
+    1797528499,
+    "74b6f0da17"
+   ],
+   [
+    1797528495,
+    "19ebf28c76"
+   ],
+   [
+    1797528492,
+    "54139dd0fc"
+   ],
+   [
+    1797528489,
+    "bc2f58aa20"
+   ],
+   [
+    1797528485,
+    "8579098e7c"
+   ],
+   [
+    1797528482,
+    "50d460f1ed"
+   ],
+   [
+    1797528475,
+    "448531ff26"
+   ],
+   [
+    1797528472,
+    "0fb7238dad"
+   ],
+   [
+    1797528469,
+    "e3c20f5eb0"
+   ],
+   [
+    1797528465,
+    "dc94144a4c"
+   ],
+   [
+    1797528462,
+    "c3ba0eb62f"
+   ],
+   [
+    1797528458,
+    "90e3f6fc52"
+   ],
+   [
+    1797528455,
+    "74ddfa619d"
+   ],
+   [
+    1797528452,
+    "0019a7b02f"
+   ],
+   [
+    1797528449,
+    "db1f6300cf"
+   ],
+   [
+    1797528445,
+    "0954601ef6"
+   ],
+   [
+    1797528442,
+    "552e539146"
+   ],
+   [
+    1797528439,
+    "c04cb2745f"
+   ],
+   [
+    1797528435,
+    "3acc40ef7c"
+   ],
+   [
+    1797528432,
+    "2f7b778541"
+   ],
+   [
+    1797528429,
+    "6e7ed8d2f9"
+   ],
+   [
+    1797528425,
+    "eccc284847"
+   ],
+   [
+    1797528422,
+    "faa4113719"
+   ],
+   [
+    1797528418,
+    "b59d73121a"
+   ],
+   [
+    1797528415,
+    "1eb595eb12"
+   ],
+   [
+    1797528412,
+    "28c372305b"
+   ],
+   [
+    1797528409,
+    "f419dcea55"
+   ],
+   [
+    1797528406,
+    "429520d5eb"
+   ],
+   [
+    1797528402,
+    "501ef4d5f8"
+   ],
+   [
+    1797528398,
+    "79f2cda326"
+   ],
+   [
+    1797528395,
+    "c6ac4ad2b0"
+   ],
+   [
+    1797528392,
+    "b2ab9e4091"
+   ],
+   [
+    1797528388,
+    "a9fcbdb8d3"
+   ],
+   [
+    1797528385,
+    "effa2e27f7"
+   ],
+   [
+    1797528382,
+    "2f89fd9ff7"
+   ],
+   [
+    1797528379,
+    "7c19972ad3"
+   ],
+   [
+    1797528375,
+    "3cd811d091"
+   ],
+   [
+    1797528373,
+    "a2738357c8"
+   ],
+   [
+    1797528368,
+    "80c3aff661"
+   ],
+   [
+    1797528365,
+    "59530bead0"
+   ],
+   [
+    1797528362,
+    "8fa7200f2e"
+   ],
+   [
+    1797528358,
+    "56576943ff"
+   ],
+   [
+    1797528352,
+    "686b2a84c2"
+   ],
+   [
+    1797528350,
+    "ee8677c648"
+   ],
+   [
+    1797528345,
+    "a6a9429b68"
+   ],
+   [
+    1797528338,
+    "0895252500"
+   ],
+   [
+    1797528335,
+    "5a9427d6c2"
+   ],
+   [
+    1797528332,
+    "70d728d819"
+   ],
+   [
+    1797528329,
+    "786bddf841"
+   ],
+   [
+    1797528325,
+    "41142ab276"
+   ],
+   [
+    1797528322,
+    "33ecac9fd2"
+   ],
+   [
+    1797528318,
+    "725217b7e3"
+   ],
+   [
+    1797528315,
+    "e0cf715b0b"
+   ],
+   [
+    1797528312,
+    "302b27b685"
+   ],
+   [
+    1797528309,
+    "c4268def81"
+   ],
+   [
+    1797528305,
+    "5751ac5fb7"
+   ],
+   [
+    1797528302,
+    "00996eeb67"
+   ],
+   [
+    1797528298,
+    "9f3ad08816"
+   ],
+   [
+    1797528295,
+    "d88ffab3b5"
+   ],
+   [
+    1797528292,
+    "7ce87fa4de"
+   ],
+   [
+    1797528288,
+    "58d7cd9914"
+   ],
+   [
+    1797528285,
+    "10aaa543d9"
+   ],
+   [
+    1797528282,
+    "e88faba9ec"
+   ],
+   [
+    1797528278,
+    "f939080453"
+   ],
+   [
+    1797528275,
+    "bbcbf8ea6c"
+   ],
+   [
+    1797528272,
+    "325b5a7af4"
+   ],
+   [
+    1797528268,
+    "b8bcda28d5"
+   ],
+   [
+    1797528265,
+    "94ad966d37"
+   ],
+   [
+    1797528262,
+    "9d4a8cb6b9"
+   ],
+   [
+    1797528258,
+    "adea552b2f"
+   ],
+   [
+    1797528255,
+    "f78d4b5ba2"
+   ],
+   [
+    1797528248,
+    "83950e8ab6"
+   ],
+   [
+    1797528245,
+    "077626cd4b"
+   ],
+   [
+    1797528242,
+    "667ef86b41"
+   ],
+   [
+    1797528238,
+    "2969fc8d8e"
+   ],
+   [
+    1797528235,
+    "255ec552a2"
+   ],
+   [
+    1797528232,
+    "464019207e"
+   ],
+   [
+    1797528228,
+    "18873ea3c8"
+   ],
+   [
+    1797528225,
+    "ad120aad89"
+   ],
+   [
+    1797528222,
+    "20f5c76c9a"
+   ],
+   [
+    1797528219,
+    "b202e58edc"
+   ],
+   [
+    1797528215,
+    "12c72e1f2e"
+   ],
+   [
+    1797528211,
+    "b381223196"
+   ],
+   [
+    1797528208,
+    "6ef384d507"
+   ],
+   [
+    1797528205,
+    "3302693c9c"
+   ],
+   [
+    1797528199,
+    "aca3141b84"
+   ],
+   [
+    1797528195,
+    "e5397f8def"
+   ],
+   [
+    1797528192,
+    "a009310684"
+   ],
+   [
+    1797528188,
+    "62a92f3d43"
+   ],
+   [
+    1797528185,
+    "67a55e31e7"
+   ],
+   [
+    1797528182,
+    "e98071f6de"
+   ],
+   [
+    1797528178,
+    "81ec00ab8a"
+   ],
+   [
+    1797528175,
+    "d5d2892425"
+   ],
+   [
+    1797528172,
+    "9dcbb191ff"
+   ],
+   [
+    1797528162,
+    "74fefbe30e"
+   ],
+   [
+    1797528158,
+    "41ac3c6e49"
+   ],
+   [
+    1797528155,
+    "f3d777c49e"
+   ],
+   [
+    1797528152,
+    "f2d376a313"
+   ],
+   [
+    1797528148,
+    "3733924a55"
+   ],
+   [
+    1797528145,
+    "19abf0903f"
+   ],
+   [
+    1797528142,
+    "c81488cbc6"
+   ],
+   [
+    1797528138,
+    "b5af002b20"
+   ],
+   [
+    1797528135,
+    "953505eeff"
+   ],
+   [
+    1797528131,
+    "b7770bf4d5"
+   ],
+   [
+    1797528128,
+    "e362c1ede4"
+   ],
+   [
+    1797528125,
+    "42020271dc"
+   ],
+   [
+    1797528122,
+    "68408921bd"
+   ],
+   [
+    1797528118,
+    "31dcc6baac"
+   ],
+   [
+    1797528115,
+    "4e648154ae"
+   ],
+   [
+    1797528112,
+    "1b4cf5895e"
+   ],
+   [
+    1797528109,
+    "afa13a70c2"
+   ],
+   [
+    1797528105,
+    "c7958a33f5"
+   ],
+   [
+    1797528098,
+    "cebea467ae"
+   ],
+   [
+    1797528095,
+    "67fbcdb79e"
+   ],
+   [
+    1797528092,
+    "c16db5575d"
+   ],
+   [
+    1797528088,
+    "1cced10cdc"
+   ],
+   [
+    1797528085,
+    "6a07c10ef0"
+   ],
+   [
+    1797528081,
+    "e218b9a689"
+   ],
+   [
+    1797528078,
+    "fe6a625ee7"
+   ],
+   [
+    1797528071,
+    "5742bbca9a"
+   ],
+   [
+    1797528068,
+    "fb526555f3"
+   ],
+   [
+    1797528065,
+    "dbd3343dca"
+   ],
+   [
+    1797528061,
+    "f0be2c5778"
+   ],
+   [
+    1797528058,
+    "1a8ff58579"
+   ],
+   [
+    1797528051,
+    "46ac48ffb6"
+   ],
+   [
+    1797528048,
+    "4b15f80a04"
+   ],
+   [
+    1797528045,
+    "59c89fe801"
+   ],
+   [
+    1797528042,
+    "18a905a157"
+   ],
+   [
+    1797528038,
+    "388faac83a"
+   ],
+   [
+    1797528035,
+    "b65ea2b28d"
+   ],
+   [
+    1797528031,
+    "808b5703ce"
+   ],
+   [
+    1797528028,
+    "8e3b5fb60d"
+   ],
+   [
+    1797528025,
+    "3a101d4f27"
+   ],
+   [
+    1797528021,
+    "eec817deb2"
+   ],
+   [
+    1797528018,
+    "dca9eed55a"
+   ],
+   [
+    1797528015,
+    "bc2734a76d"
+   ],
+   [
+    1797528011,
+    "9e5da6dd16"
+   ],
+   [
+    1797528008,
+    "af275715d9"
+   ],
+   [
+    1797528005,
+    "455c6a13b5"
+   ],
+   [
+    1797527998,
+    "87ba98c330"
+   ],
+   [
+    1797527995,
+    "f2f554584c"
+   ],
+   [
+    1797527988,
+    "cb498af420"
+   ],
+   [
+    1797527985,
+    "b02a26ff10"
+   ],
+   [
+    1797527981,
+    "1469687814"
+   ],
+   [
+    1797527978,
+    "4eb8d64d1e"
+   ],
+   [
+    1797527975,
+    "2d7e13a91e"
+   ],
+   [
+    1797527971,
+    "5f0a8d4212"
+   ],
+   [
+    1797527968,
+    "f824deb1f3"
+   ],
+   [
+    1797527965,
+    "a0db7d5068"
+   ],
+   [
+    1797527961,
+    "3260706951"
+   ],
+   [
+    1797527958,
+    "9a544a561d"
+   ],
+   [
+    1797527951,
+    "f36a2b5555"
+   ],
+   [
+    1797527948,
+    "ed4ed26cbb"
+   ],
+   [
+    1797527945,
+    "07cdab2c4d"
+   ],
+   [
+    1797527941,
+    "df7fbc1dd5"
+   ],
+   [
+    1797527938,
+    "c28827c6c6"
+   ],
+   [
+    1797527935,
+    "4aa347741b"
+   ],
+   [
+    1797527931,
+    "659450bf37"
+   ],
+   [
+    1797527928,
+    "fef4e9d5a2"
+   ],
+   [
+    1797527925,
+    "63913f3447"
+   ],
+   [
+    1797527921,
+    "8395a8c348"
+   ],
+   [
+    1797527918,
+    "2a01f89d42"
+   ],
+   [
+    1797527911,
+    "2fe9f16917"
+   ],
+   [
+    1797527908,
+    "71455e6404"
+   ],
+   [
+    1797527905,
+    "3d33952051"
+   ],
+   [
+    1797527901,
+    "d9fd5eb2c8"
+   ],
+   [
+    1797527898,
+    "8c81acab9a"
+   ],
+   [
+    1797527895,
+    "bbf498a36d"
+   ],
+   [
+    1797527891,
+    "fa2062dbf1"
+   ],
+   [
+    1797527888,
+    "3a3828f1dc"
+   ],
+   [
+    1797527885,
+    "a7296d3e5f"
+   ],
+   [
+    1797527881,
+    "978d58bc67"
+   ],
+   [
+    1797527878,
+    "bc38cab4b4"
+   ],
+   [
+    1797527875,
+    "5445e797ce"
+   ],
+   [
+    1797527868,
+    "5f60d1db76"
+   ],
+   [
+    1797527865,
+    "f885d0d06e"
+   ],
+   [
+    1797527861,
+    "bbc26f0955"
+   ],
+   [
+    1797527858,
+    "e998072756"
+   ],
+   [
+    1797527855,
+    "b17665a1d9"
+   ],
+   [
+    1797527848,
+    "4e48df71fb"
+   ],
+   [
+    1797527845,
+    "073f0a4f6b"
+   ],
+   [
+    1797527841,
+    "60fc8016e7"
+   ],
+   [
+    1797527838,
+    "06f35e5c23"
+   ],
+   [
+    1797527835,
+    "8d662a9a36"
+   ],
+   [
+    1797527828,
+    "5fb7f7b238"
+   ],
+   [
+    1797527825,
+    "a04e418260"
+   ],
+   [
+    1797527814,
+    "91d2e239df"
+   ],
+   [
+    1797527811,
+    "8e32aa8674"
+   ],
+   [
+    1797527809,
+    "9ec2b778d3"
+   ],
+   [
+    1797527805,
+    "0728f9b9a2"
+   ],
+   [
+    1797527801,
+    "96e626c9ca"
+   ],
+   [
+    1797527798,
+    "d60430e157"
+   ],
+   [
+    1797527795,
+    "8ae48cd8e1"
+   ],
+   [
+    1797527788,
+    "b15bc98989"
+   ],
+   [
+    1797527785,
+    "33a96acbea"
+   ],
+   [
+    1797527781,
+    "78f93bf892"
+   ],
+   [
+    1797527775,
+    "e0e7df056b"
+   ],
+   [
+    1797527771,
+    "e47a83f689"
+   ],
+   [
+    1797527768,
+    "6eb3afcc51"
+   ],
+   [
+    1797527764,
+    "cb5ed45da6"
+   ],
+   [
+    1797527761,
+    "c1c7832be0"
+   ],
+   [
+    1797527758,
+    "3365e05d47"
+   ],
+   [
+    1797527754,
+    "12f48d9d72"
+   ],
+   [
+    1797527751,
+    "2df41609b9"
+   ],
+   [
+    1797527751,
+    "abdcd9d7d5"
+   ],
+   [
+    1797527748,
+    "6c9acc4308"
+   ],
+   [
+    1797527745,
+    "7dbe66fe79"
+   ],
+   [
+    1797527741,
+    "6f4576df76"
+   ],
+   [
+    1797527738,
+    "6293df9b70"
+   ],
+   [
+    1797527735,
+    "3db996c8c3"
+   ],
+   [
+    1797527731,
+    "bce6f31f49"
+   ],
+   [
+    1797527724,
+    "a90ad5ee04"
+   ],
+   [
+    1797527721,
+    "3049847c51"
+   ],
+   [
+    1797527718,
+    "f6363c3e78"
+   ],
+   [
+    1797527714,
+    "6ff2a4689c"
+   ],
+   [
+    1797527711,
+    "309bd1f9db"
+   ],
+   [
+    1797527708,
+    "99a48d2e96"
+   ],
+   [
+    1797527704,
+    "d47945a76b"
+   ],
+   [
+    1797527701,
+    "f0f47f4ae3"
+   ],
+   [
+    1797527698,
+    "6328d29be9"
+   ],
+   [
+    1797527691,
+    "c073c7a7e9"
+   ],
+   [
+    1797527688,
+    "9a216e915c"
+   ],
+   [
+    1797527684,
+    "eccba4464a"
+   ],
+   [
+    1797527681,
+    "144c1d1081"
+   ],
+   [
+    1797527678,
+    "067699412b"
+   ],
+   [
+    1797527674,
+    "51d7f8bcbc"
+   ],
+   [
+    1797527671,
+    "2522665806"
+   ],
+   [
+    1797527668,
+    "1278a3dcb9"
+   ],
+   [
+    1797527664,
+    "5cda663e99"
+   ],
+   [
+    1797527661,
+    "2f67edcf28"
+   ],
+   [
+    1797527658,
+    "0e0407f7fa"
+   ],
+   [
+    1797528942,
+    "7e5e75ae39"
+   ]
+  ],
+  "sell_usd": 4279.200318861186,
+  "t0": 1797525385
+ },
  "Hu5ttofiiWDQm5xBTFs4woYExK97DVBef6mTwjA2EJYW": {
   "chain_log": [],
   "desired": null,
@@ -265704,7 +262423,7 @@
   "dev_n": 0,
   "dev_usd": 0,
   "incidents": [],
-  "last_checked": 1797361094,
+  "last_checked": 1797525988,
   "linked": {},
   "liq_pools": 0,
   "name": "trench",
@@ -272537,7 +269256,7 @@
   "dev_n": 0,
   "dev_usd": 0,
   "incidents": [],
-  "last_checked": 1797522834,
+  "last_checked": 1797530055,
   "linked": {},
   "liq_pools": 0,
   "name": "$ETCHY",
@@ -275579,28 +272298,6 @@
   "sell_usd": 0,
   "t0": 1797514848
  },
- "PfYh1yK7B3i1asRgtg62csdiBJLndf3KhFNkb5bpump": {
-  "chain_log": [],
-  "desired": null,
-  "dev": "f6DefUHjVZovGuyegbquMahkBNykMRWWLeCgK3UPQcu",
-  "dev_n": 0,
-  "dev_usd": 0,
-  "incidents": [],
-  "last_checked": 1797517605,
-  "linked": {},
-  "liq_pools": 0,
-  "name": "TIECAT",
-  "onchain": null,
-  "partial_hours": 0,
-  "removals": 0,
-  "removed_by_dev": false,
-  "removed_usd": 0,
-  "reserve": 0,
-  "score": 0.10634,
-  "seen_tx": [],
-  "sell_usd": 4.443151060196488,
-  "t0": 1797344805
- },
  "QBCbPv1R1eYkACocDPqrdXUmxqudEGx3vDq1gKQpump": {
   "chain_log": [],
   "desired": null,
@@ -275865,7 +272562,7 @@
   "dev_n": 0,
   "dev_usd": 0,
   "incidents": [],
-  "last_checked": 1797522834,
+  "last_checked": 1797530055,
   "linked": {},
   "liq_pools": 1,
   "name": "SATOSHI",
@@ -275874,7 +272571,7 @@
   "removals": 0,
   "removed_by_dev": false,
   "removed_usd": 0,
-  "reserve": 37149.8458,
+  "reserve": 37690.8658,
   "score": 0.610415,
   "seen_tx": [],
   "sell_usd": 0,
@@ -277411,28 +274108,6 @@
   "sell_usd": 0.2908178528919962,
   "t0": 1797482760
  },
- "VrVbbANW66epSDZvhyazcUEQb7aWQH3rmTyzBZbpump": {
-  "chain_log": [],
-  "desired": null,
-  "dev": "CJhg5veJBELtH8FRtcqzuufYuyoq96Z4PRdhi9caP4ta",
-  "dev_n": 1,
-  "dev_usd": 0.8107407999168796,
-  "incidents": [],
-  "last_checked": 1797517500,
-  "linked": {},
-  "liq_pools": 1,
-  "name": "BEYOND",
-  "onchain": null,
-  "partial_hours": 0,
-  "removals": 0,
-  "removed_by_dev": false,
-  "removed_usd": 0,
-  "reserve": 37.6043,
-  "score": 0.043504,
-  "seen_tx": [],
-  "sell_usd": 1.664071543645111,
-  "t0": 1797344700
- },
  "Vt3pG6EAvmPiuPgxGVobpdV8kix6Em7K2ZQzwczRSJW": {
   "chain_log": [
    {
@@ -278891,6 +275566,28 @@
   "seen_tx": [],
   "sell_usd": 0,
   "t0": 1797385677
+ },
+ "ar5m8Yee4wJtcbBLfGGkwRJvGHMskUiNTj5ko1ht2LQ": {
+  "chain_log": [],
+  "desired": null,
+  "dev": "asb8ELxPdxnDdrHvRhHsXJYm2ZdtKjVzPphBixCpwPB",
+  "dev_n": 0,
+  "dev_usd": 0,
+  "incidents": [],
+  "last_checked": 1797530055,
+  "linked": {},
+  "liq_pools": 1,
+  "name": "CMGR",
+  "onchain": null,
+  "partial_hours": 0,
+  "removals": 0,
+  "removed_by_dev": false,
+  "removed_usd": 0,
+  "reserve": 5583.0193,
+  "score": 0.095662,
+  "seen_tx": [],
+  "sell_usd": 0,
+  "t0": 1797525910
  },
  "bFqsrPdP9r2mn6dwXo5mUD39BiYotJ3YxeJx76tR6mk": {
   "chain_log": [
@@ -281121,7 +277818,7 @@
   "dev_n": 0,
   "dev_usd": 0,
   "incidents": [],
-  "last_checked": 1797522834,
+  "last_checked": 1797530055,
   "linked": {},
   "liq_pools": 1,
   "name": "AI",
@@ -281130,7 +277827,7 @@
   "removals": 0,
   "removed_by_dev": false,
   "removed_usd": 0,
-  "reserve": 0.8317,
+  "reserve": 0.8438,
   "score": 0.445823,
   "seen_tx": [],
   "sell_usd": 0,
@@ -281239,7 +277936,7 @@
   "incidents": [
    "liquidity_pulled"
   ],
-  "last_checked": 1797365296,
+  "last_checked": 1797529591,
   "linked": {
    "": {
     "how": "token",
@@ -281271,10 +277968,10 @@
   "reports": [
    "10b84d6657279f4f47507c62ac2c2e768acaa87e6fef73479a5cf6e7781f79a8"
   ],
-  "reserve": 0.016900214569851774,
+  "reserve": 0.005800214569851773,
   "score": 0.499505,
   "seen_tx": [],
-  "sell_usd": 486.72895883996074,
+  "sell_usd": 486.7328977879184,
   "t0": 1797356791
  },
  "hKqoHFUfQZYC81vZMfacJcUC7xUz5Sunp7tgVYhZEtD": {
@@ -285237,7 +281934,7 @@
   "dev_n": 0,
   "dev_usd": 0,
   "incidents": [],
-  "last_checked": 1797365296,
+  "last_checked": 1797529266,
   "linked": {},
   "liq_pools": 1,
   "name": "early",
@@ -285246,7 +281943,7 @@
   "removals": 0,
   "removed_by_dev": false,
   "removed_usd": 0,
-  "reserve": 0.3038,
+  "reserve": 0.3147,
   "score": 0.336046,
   "seen_tx": [],
   "sell_usd": 0,
@@ -285674,7 +282371,7 @@
   "dev_n": 0,
   "dev_usd": 0,
   "incidents": [],
-  "last_checked": 1797361094,
+  "last_checked": 1797526018,
   "linked": {},
   "liq_pools": 0,
   "name": "MONY",
@@ -289127,7 +285824,7 @@
   "dev_n": 0,
   "dev_usd": 0,
   "incidents": [],
-  "last_checked": 1797522834,
+  "last_checked": 1797530055,
   "linked": {},
   "liq_pools": 1,
   "name": "BLTRD",
@@ -289136,7 +285833,7 @@
   "removals": 0,
   "removed_by_dev": false,
   "removed_usd": 0,
-  "reserve": 0.0115,
+  "reserve": 0.0116,
   "score": 0.568202,
   "seen_tx": [],
   "sell_usd": 0,
