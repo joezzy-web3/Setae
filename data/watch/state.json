@@ -1997,7 +1997,7 @@
   "dev_n": 0,
   "dev_usd": 0,
   "incidents": [],
-  "last_checked": 1797377919,
+  "last_checked": 1797542744,
   "linked": {},
   "liq_pools": 2,
   "name": "JOB",
@@ -2006,10 +2006,10 @@
   "removals": 0,
   "removed_by_dev": false,
   "removed_usd": 0,
-  "reserve": 0.022026689003789998,
+  "reserve": 0.017426689003789998,
   "score": 0.250978,
   "seen_tx": [],
-  "sell_usd": 0,
+  "sell_usd": 0.0027077076893737293,
   "t0": 1797369944
  },
  "1BMTiemPYT5Hsxk3tZrmCxV6r4u8wgXgp8JTX4J4PGX": {
@@ -7355,6 +7355,189 @@
   "sell_usd": 0,
   "t0": 1797506467
  },
+ "2ENyeGB91rJzTgHnm2gNr9oigXHEUARyhnxX4NuaYoXV": {
+  "chain_log": [
+   {
+    "action": "issued",
+    "at": 1797546519,
+    "attestation": "EvZ6y5854thgnWwGx79zsygxR1uX5GW2yJTKFbhKGFQv",
+    "tx": "iEkZ929ipajSNuydg7PVroSsE7oCfoc45PxEKtZhxP4uggQQQT1XbnFBrTXNQ82g1ipWWB7XGoc4bATeW7ttjeK",
+    "reason": "liquidity_pulled"
+   }
+  ],
+  "desired": {
+   "expiry": 1798151297,
+   "reason": "liquidity_pulled",
+   "report_hash": "66c1eb8da0935849e61035aa9a4f3f40398a8bf330ed0e36656db384fe9d1199",
+   "status": "alert"
+  },
+  "dev": "J7GhmvC5yTkmpqeKUMkt131VZKVp63HWC3TWujyLXyzp",
+  "dev_n": 0,
+  "dev_usd": 0,
+  "early": [
+   "2U2DjFeKgY9Q",
+   "2ZssWdLABgB4",
+   "2bSjKGxUtt7D",
+   "3CKeYpbXCCbA",
+   "3GSKN4gwYwmJ",
+   "3cYfK3KSxXfd",
+   "3mvgSMVZ1jm9",
+   "3wySUKHiD15k",
+   "4fWfdtCFuicL",
+   "5MrFN1Mrzj7L",
+   "5MvohMFieCTZ",
+   "5VGBLFjuTDEx",
+   "5pZEs2JuBbA4",
+   "6okp8Uzcn8ku",
+   "7zRXnnPhyByQ",
+   "8HAqqT6sX2Zs",
+   "9AHvFcueEG7m",
+   "9Exw1DXeauob",
+   "9ZF55rzDQsLS",
+   "9umdUiqMHzeY",
+   "9xuSStymyzBw",
+   "AKfiqhTjxGtQ",
+   "AXjC7a2qUB6s",
+   "Aw9QHSYT5oTM",
+   "BGvoFTwGvVaN",
+   "BQwa3xHqQSJJ",
+   "BXu9oPbJWPzS",
+   "C48cBLtHc5YG",
+   "CCQhCL7mfpum",
+   "CHKXnWkCRf1K",
+   "DSu8vj1vnY4m",
+   "DTkZ1fgBMkmQ",
+   "DUGiSeVF4Epy",
+   "Ddzu5qJTzaNZ",
+   "DyWNNEe4WhYq",
+   "EBX1aGo84Wnc",
+   "EHeYWzECzc3H",
+   "EM7vmx1RJ8FZ",
+   "EVCy9E4mDmzF",
+   "EYv5U8SNcPwq",
+   "EjwqprX6QZBf",
+   "FEwUA2zYLSzF",
+   "FPuTiqUyZn7A",
+   "FmPKvStu644Z",
+   "Fn9n3ftUzjhc",
+   "Foo6JxxY8Kf6",
+   "Fz1VBbLoppxT",
+   "GACxARsn7oZe",
+   "GU29kXv62rTS",
+   "GcaoQJXqoWXg",
+   "GgazZQsFPuYa",
+   "HJX2jYgRA5GU",
+   "HarX7433p4PQ",
+   "HeydSwet4EB5",
+   "J3iUw6mwCfum",
+   "JAfvUdk7N2Ho",
+   "bXnFeu4XfYWJ",
+   "kNN4NJNULQnr",
+   "mPgaoSAPogUc"
+  ],
+  "first_removal_at": 1797544136,
+  "incidents": [
+   "liquidity_pulled"
+  ],
+  "last_checked": 1797546497,
+  "linked": {
+   "": {
+    "how": "token",
+    "tx": "5xYXA9KdKUS1FZxUzTpMgVA74edeAxxj8jUewtYTt8MuMRaPqsEeJ1QchkcxrX5FyrpW6ePEEqFCNDnsef4g6Qju"
+   },
+   "HmAgALhSmmJobiPooB5BhPuwbTJ7G5Sobm6DMY1MPfVU": {
+    "how": "token",
+    "tx": "2qcd23T9k4u1VB7ZYrQMu7CU9g687w7PamJKm1AhGa8euahyC3YxxZK6ZuMjePwyFEhvp6rbZbxsxCCQoixK9RRv"
+   }
+  },
+  "liq_pools": 1,
+  "name": "Lab",
+  "onchain": {
+   "attestation": "EvZ6y5854thgnWwGx79zsygxR1uX5GW2yJTKFbhKGFQv",
+   "reason": "liquidity_pulled",
+   "report_hash": "66c1eb8da0935849e61035aa9a4f3f40398a8bf330ed0e36656db384fe9d1199",
+   "expiry": 1798151297,
+   "tx": "iEkZ929ipajSNuydg7PVroSsE7oCfoc45PxEKtZhxP4uggQQQT1XbnFBrTXNQ82g1ipWWB7XGoc4bATeW7ttjeK",
+   "at": 1797546519
+  },
+  "partial_hours": 0,
+  "removals": 1,
+  "removed_by_dev": true,
+  "removed_usd": 10995.120486756847,
+  "reports": [
+   "66c1eb8da0935849e61035aa9a4f3f40398a8bf330ed0e36656db384fe9d1199"
+  ],
+  "reserve": 1.7654,
+  "score": 0.561886,
+  "seen_tx": [
+   [
+    1797544131,
+    "37ad4bfa55"
+   ],
+   [
+    1797544128,
+    "d30140f6c2"
+   ],
+   [
+    1797544127,
+    "00c9f54540"
+   ],
+   [
+    1797544126,
+    "bebfdce1bd"
+   ],
+   [
+    1797544122,
+    "0f1aec981b"
+   ],
+   [
+    1797544120,
+    "2af8e9a201"
+   ],
+   [
+    1797544117,
+    "bed7496ce1"
+   ],
+   [
+    1797544116,
+    "d927f6decf"
+   ],
+   [
+    1797544112,
+    "3db83ad1dd"
+   ],
+   [
+    1797544109,
+    "13ba29eec4"
+   ],
+   [
+    1797544107,
+    "29bea931f7"
+   ],
+   [
+    1797544103,
+    "2d10c18796"
+   ],
+   [
+    1797544102,
+    "66d64f9da5"
+   ],
+   [
+    1797544101,
+    "bcac18b10f"
+   ],
+   [
+    1797544100,
+    "e6cec8b7b0"
+   ],
+   [
+    1797544136,
+    "e3be5f5ad9"
+   ]
+  ],
+  "sell_usd": 211.45098254651356,
+  "t0": 1797542298
+ },
  "2ETor8AbP4gxfQEbuD5o9T35kXDhye5ym6mFP8gBLSFg": {
   "chain_log": [],
   "desired": null,
@@ -7701,6 +7884,28 @@
   "seen_tx": [],
   "sell_usd": 92462.09191101813,
   "t0": 1797424300
+ },
+ "2GiZCy7actxx9QXeoyWfeiYT2u392YB5jAewXfoymHQj": {
+  "chain_log": [],
+  "desired": null,
+  "dev": null,
+  "dev_n": 0,
+  "dev_usd": 0,
+  "incidents": [],
+  "last_checked": 1797546497,
+  "linked": {},
+  "liq_pools": 1,
+  "name": "FROGE",
+  "onchain": null,
+  "partial_hours": 0,
+  "removals": 0,
+  "removed_by_dev": false,
+  "removed_usd": 0,
+  "reserve": 0.000004469015869,
+  "score": 0.380717,
+  "seen_tx": [],
+  "sell_usd": 0,
+  "t0": 1797542702
  },
  "2H3iEPZ1JmpCSkhc4eUDzgWQveBLdeR3gwwEzaEv8t36": {
   "chain_log": [
@@ -9654,28 +9859,6 @@
   "sell_usd": 17001.007373716657,
   "t0": 1796736637
  },
- "2JnYLB68MYriX6B527c2wGzYqbjYT6YWjTSgEMj7BuYW": {
-  "chain_log": [],
-  "desired": null,
-  "dev": "2jpH4QLynLxRMkEicoZGpUQTdiYmHJjRERWg1qeGGzan",
-  "dev_n": 0,
-  "dev_usd": 0,
-  "incidents": [],
-  "last_checked": 1797533919,
-  "linked": {},
-  "liq_pools": 2,
-  "name": "CLANKER",
-  "onchain": null,
-  "partial_hours": 0,
-  "removals": 0,
-  "removed_by_dev": false,
-  "removed_usd": 0,
-  "reserve": 0.011672099667540464,
-  "score": 0.349822,
-  "seen_tx": [],
-  "sell_usd": 0.0023242136072310474,
-  "t0": 1797361119
- },
  "2Jq5SzRv3siN5SWW7dkJxzqg7MXhPPtA13D762Tppump": {
   "chain_log": [],
   "desired": null,
@@ -10445,28 +10628,6 @@
   "sell_usd": 63808.636041915364,
   "t0": 1797174419
  },
- "2LNwB6F3mpHC8e64W2XCFPJeW2PY38h545N1LfzQL49f": {
-  "chain_log": [],
-  "desired": null,
-  "dev": "QtWgLGLvTJf4aRzRExuHGbF2KDdT6YjfK2B9Gn82izA",
-  "dev_n": 0,
-  "dev_usd": 0,
-  "incidents": [],
-  "last_checked": 1797532491,
-  "linked": {},
-  "liq_pools": 1,
-  "name": "ASLAN",
-  "onchain": null,
-  "partial_hours": 0,
-  "removals": 0,
-  "removed_by_dev": false,
-  "removed_usd": 0,
-  "reserve": 0.2786,
-  "score": 0.303722,
-  "seen_tx": [],
-  "sell_usd": 0.44546154069230665,
-  "t0": 1797359691
- },
  "2LWJTBF3E1uVoUhubSL4BavTSxgA6B19HSVaRkuvpump": {
   "chain_log": [],
   "desired": null,
@@ -10496,7 +10657,7 @@
   "dev_n": 0,
   "dev_usd": 0,
   "incidents": [],
-  "last_checked": 1797377919,
+  "last_checked": 1797542583,
   "linked": {},
   "liq_pools": 1,
   "name": "ODALL",
@@ -10505,7 +10666,7 @@
   "removals": 0,
   "removed_by_dev": false,
   "removed_usd": 0,
-  "reserve": 0.00001164317175,
+  "reserve": 0.0116,
   "score": 0.444816,
   "seen_tx": [],
   "sell_usd": 0,
@@ -14830,7 +14991,7 @@
   "dev_n": 0,
   "dev_usd": 0,
   "incidents": [],
-  "last_checked": 1797373720,
+  "last_checked": 1797542734,
   "linked": {},
   "liq_pools": 1,
   "name": "ODALL",
@@ -14839,7 +15000,7 @@
   "removals": 0,
   "removed_by_dev": false,
   "removed_usd": 0,
-  "reserve": 0.00008230993813,
+  "reserve": 0.087,
   "score": 0.152135,
   "seen_tx": [],
   "sell_usd": 0,
@@ -18071,7 +18232,7 @@
   "dev_n": 0,
   "dev_usd": 0,
   "incidents": [],
-  "last_checked": 1797377919,
+  "last_checked": 1797542702,
   "linked": {},
   "liq_pools": 2,
   "name": "JOB",
@@ -18080,10 +18241,10 @@
   "removals": 0,
   "removed_by_dev": false,
   "removed_usd": 0,
-  "reserve": 20583.9977,
+  "reserve": 21726.8542,
   "score": 0.530547,
   "seen_tx": [],
-  "sell_usd": 0,
+  "sell_usd": 0.001550680661216012,
   "t0": 1797369902
  },
  "2x7wFjBFSwoFar7yJsbxAQiWgAT9qE4UNtVWxoPRaAt8": {
@@ -19395,28 +19556,6 @@
   "seen_tx": [],
   "sell_usd": 0,
   "t0": 1797506043
- },
- "36QRAagaD2utGZePiRiw46mu77PiwerG6QrZSETMpump": {
-  "chain_log": [],
-  "desired": null,
-  "dev": "23UUj77HPUSxf8eggu9WLSrqfEPSps9WcU6KanhdezP4",
-  "dev_n": 0,
-  "dev_usd": 0,
-  "incidents": [],
-  "last_checked": 1797533902,
-  "linked": {},
-  "liq_pools": 1,
-  "name": "LMAO",
-  "onchain": null,
-  "partial_hours": 0,
-  "removals": 0,
-  "removed_by_dev": false,
-  "removed_usd": 0,
-  "reserve": 49.4265,
-  "score": 0.045912,
-  "seen_tx": [],
-  "sell_usd": 0.6647063717928173,
-  "t0": 1797361102
  },
  "36mwM37Rr1FndUybRQ7B5KUqbFr6wrAArc4UALUExTi3": {
   "chain_log": [
@@ -22671,7 +22810,7 @@
   "dev_n": 0,
   "dev_usd": 0,
   "incidents": [],
-  "last_checked": 1797377919,
+  "last_checked": 1797542440,
   "linked": {},
   "liq_pools": 1,
   "name": "Jerkbot",
@@ -22680,7 +22819,7 @@
   "removals": 0,
   "removed_by_dev": false,
   "removed_usd": 0,
-  "reserve": 34110.0524,
+  "reserve": 0.02288430596,
   "score": 0.472723,
   "seen_tx": [],
   "sell_usd": 0,
@@ -24328,28 +24467,6 @@
   "seen_tx": [],
   "sell_usd": 0,
   "t0": 1797410933
- },
- "3SWF7H8sZwtBDABtwUgmAUEuSdMcdW2GnRWSCLQ6GMiB": {
-  "chain_log": [],
-  "desired": null,
-  "dev": null,
-  "dev_n": 0,
-  "dev_usd": 0,
-  "incidents": [],
-  "last_checked": 1797533846,
-  "linked": {},
-  "liq_pools": 1,
-  "name": "Clanker",
-  "onchain": null,
-  "partial_hours": 0,
-  "removals": 0,
-  "removed_by_dev": false,
-  "removed_usd": 0,
-  "reserve": 0.000006274952808,
-  "score": 0.657675,
-  "seen_tx": [],
-  "sell_usd": 0,
-  "t0": 1797361046
  },
  "3U4TbJm3NrXk4ejxt982o2rj6qstab1o1GrNdZ9Rt3Pr": {
   "chain_log": [],
@@ -33102,7 +33219,7 @@
   "dev_n": 0,
   "dev_usd": 0,
   "incidents": [],
-  "last_checked": 1797377919,
+  "last_checked": 1797542858,
   "linked": {},
   "liq_pools": 0,
   "name": "FLUFFYSN",
@@ -33328,6 +33445,37 @@
   "seen_tx": [],
   "sell_usd": 0,
   "t0": 1797479434
+ },
+ "41iocii5DbQw1kd4muy2rhvUcwHV7tQMU45nM1RC6gRG": {
+  "chain_log": [],
+  "desired": null,
+  "dev": "4CG1eJ2KH5236J27vt5mYB2tB38Ben2TAx2YfFTT8zxX",
+  "dev_n": 0,
+  "dev_usd": 0,
+  "incidents": [],
+  "last_checked": 1797546497,
+  "linked": {},
+  "liq_pools": 1,
+  "name": "SHROOM",
+  "onchain": null,
+  "partial_hours": 0,
+  "removals": 0,
+  "removed_by_dev": false,
+  "removed_usd": 0,
+  "reserve": 1.582,
+  "score": 0.157979,
+  "seen_tx": [
+   [
+    1797545617,
+    "68f3b9f14e"
+   ],
+   [
+    1797544352,
+    "4fbfe0a086"
+   ]
+  ],
+  "sell_usd": 0.44957155920586434,
+  "t0": 1797542138
  },
  "41oWtQbY3LAVNVtp428cTExqKFWsk2PuCc6YZpj6qTpB": {
   "chain_log": [
@@ -34222,6 +34370,28 @@
   "sell_usd": 0,
   "t0": 1797419299
  },
+ "47276tFysW3M713gXHArgzeGrLKeb8MyZiH5MPQy5sbD": {
+  "chain_log": [],
+  "desired": null,
+  "dev": null,
+  "dev_n": 0,
+  "dev_usd": 0,
+  "incidents": [],
+  "last_checked": 1797546497,
+  "linked": {},
+  "liq_pools": 1,
+  "name": "FI",
+  "onchain": null,
+  "partial_hours": 0,
+  "removals": 0,
+  "removed_by_dev": false,
+  "removed_usd": 0,
+  "reserve": 1.1067,
+  "score": 0.636206,
+  "seen_tx": [],
+  "sell_usd": 0,
+  "t0": 1797542019
+ },
  "47D4DovQ9XwqeCYEhDoR8dyyePrcfWcXxBhR6FiFpump": {
   "chain_log": [],
   "desired": null,
@@ -34688,28 +34858,6 @@
   "seen_tx": [],
   "sell_usd": 0,
   "t0": 1797474915
- },
- "48wUxngLvEPg5FgKBJV11m5T3dYVjWYATYmdLFP1pump": {
-  "chain_log": [],
-  "desired": null,
-  "dev": "D8na6cgPt5ndncmzZJNyofVMeRnRBnsj5VWjznY4C7yt",
-  "dev_n": 0,
-  "dev_usd": 0,
-  "incidents": [],
-  "last_checked": 1797534172,
-  "linked": {},
-  "liq_pools": 1,
-  "name": "cayenne",
-  "onchain": null,
-  "partial_hours": 0,
-  "removals": 0,
-  "removed_by_dev": false,
-  "removed_usd": 0,
-  "reserve": 32.1925,
-  "score": 0.046007,
-  "seen_tx": [],
-  "sell_usd": 0.5841596021859712,
-  "t0": 1797361372
  },
  "49HDyCSMBmqJxNmJdNBwJ6VWhQCb1wdvDfwZ1VcYbKDz": {
   "chain_log": [],
@@ -36370,28 +36518,6 @@
   "seen_tx": [],
   "sell_usd": 351.8008155461435,
   "t0": 1797225087
- },
- "4LEfZsMJnGrUXMLDfyJgQVYyqGXoq9Hagc4uyiA1wN8P": {
-  "chain_log": [],
-  "desired": null,
-  "dev": "5dDgVoyEpKyKSHsNchwxWAa239dVeBpVV4PhxNfjoFE",
-  "dev_n": 0,
-  "dev_usd": 0,
-  "incidents": [],
-  "last_checked": 1797533948,
-  "linked": {},
-  "liq_pools": 1,
-  "name": "ZAZU",
-  "onchain": null,
-  "partial_hours": 0,
-  "removals": 0,
-  "removed_by_dev": false,
-  "removed_usd": 0,
-  "reserve": 0.001103887722,
-  "score": 0.522025,
-  "seen_tx": [],
-  "sell_usd": 0.0007175325381144482,
-  "t0": 1797361148
  },
  "4LV2TyXa2sKyJuXDcPuhhkHjbQxXSNNMYWP8mxsLpump": {
   "chain_log": [],
@@ -38172,28 +38298,6 @@
   "seen_tx": [],
   "sell_usd": 0,
   "t0": 1797483556
- },
- "4VDmvnyJJ5TWZ4sUabspuesfjJQxYz2TQFJ1sRF9sVoS": {
-  "chain_log": [],
-  "desired": null,
-  "dev": "3rbsCej9KnKFT9m8myQ2SRJn8eVFzNoDkedkz7MecDqa",
-  "dev_n": 0,
-  "dev_usd": 0,
-  "incidents": [],
-  "last_checked": 1797534343,
-  "linked": {},
-  "liq_pools": 1,
-  "name": "MELUNI",
-  "onchain": null,
-  "partial_hours": 0,
-  "removals": 0,
-  "removed_by_dev": false,
-  "removed_usd": 0,
-  "reserve": 0.6293,
-  "score": 0.059138,
-  "seen_tx": [],
-  "sell_usd": 0.12203661515988237,
-  "t0": 1797361543
  },
  "4VuoVPCMKjPGAQV65LPiDFr4EKTkZAJMnbwWZZfuwNtQ": {
   "chain_log": [],
@@ -44555,28 +44659,6 @@
   "sell_usd": 0,
   "t0": 1797510737
  },
- "4naaVerUMRfgEtTiy3gY1ggzZ2jEZTM1VX4CRTjipump": {
-  "chain_log": [],
-  "desired": null,
-  "dev": null,
-  "dev_n": 0,
-  "dev_usd": 0,
-  "incidents": [],
-  "last_checked": 1797534046,
-  "linked": {},
-  "liq_pools": 1,
-  "name": "Dbxc",
-  "onchain": null,
-  "partial_hours": 0,
-  "removals": 0,
-  "removed_by_dev": false,
-  "removed_usd": 0,
-  "reserve": 0.0058,
-  "score": 0.558145,
-  "seen_tx": [],
-  "sell_usd": 0,
-  "t0": 1797361246
- },
  "4nrXyTyqrGnDpY3FNLKGZA1jSE1LhiSUVZFoGrSsgfdj": {
   "chain_log": [
    {
@@ -47470,8 +47552,8 @@
     "action": "issued",
     "at": 1797542485,
     "attestation": "AKd1i7JoaXvhLLDhrRyg3VgtMrVF4EQKh7B2z3o5hVnR",
-    "tx": "2oiP7f9hKPfHnzQsFxYpmgjWSdiptZY399sFEqSTE4gmjwrkpDJWVYzXWy2BtsN5xMbA7er74QNhAfUy4mhfep4Q",
-    "reason": "liquidity_pulled"
+    "reason": "liquidity_pulled",
+    "tx": "2oiP7f9hKPfHnzQsFxYpmgjWSdiptZY399sFEqSTE4gmjwrkpDJWVYzXWy2BtsN5xMbA7er74QNhAfUy4mhfep4Q"
    }
   ],
   "desired": {
@@ -47540,12 +47622,12 @@
   "liq_pools": 1,
   "name": "TWO",
   "onchain": {
+   "at": 1797542485,
    "attestation": "AKd1i7JoaXvhLLDhrRyg3VgtMrVF4EQKh7B2z3o5hVnR",
+   "expiry": 1798147214,
    "reason": "liquidity_pulled",
    "report_hash": "0c5625103e0eb778a96c7a74c9b667c06fbd5c7579d000583daf407c82935c12",
-   "expiry": 1798147214,
-   "tx": "2oiP7f9hKPfHnzQsFxYpmgjWSdiptZY399sFEqSTE4gmjwrkpDJWVYzXWy2BtsN5xMbA7er74QNhAfUy4mhfep4Q",
-   "at": 1797542485
+   "tx": "2oiP7f9hKPfHnzQsFxYpmgjWSdiptZY399sFEqSTE4gmjwrkpDJWVYzXWy2BtsN5xMbA7er74QNhAfUy4mhfep4Q"
   },
   "partial_hours": 0,
   "removals": 1,
@@ -49415,6 +49497,12 @@
     "attestation": "7r71g7r8FiAf6WeKpetmx8rDVWBQHn7WeGdHL5tCzWkz",
     "reason": "liquidity_pulled",
     "tx": "5EdD3XnvFJjrFAULKfnxvXQMW82pwnDKssCQwFCMVbswRCHzEi5gwim253hB6EkuH8pNAjHj2aoyPwvUJrXbe2sk"
+   },
+   {
+    "action": "closed",
+    "at": 1797546519,
+    "attestation": "7r71g7r8FiAf6WeKpetmx8rDVWBQHn7WeGdHL5tCzWkz",
+    "tx": "22zha8J5tQMjfp131U3Dws8nHdveMXK5dSxwGAaa7CK1mSNCp6H9wGqbJaNDgjpHGbphTzHsYw4QbYxcwe8gtc5i"
    }
   ],
   "desired": {
@@ -49741,14 +49829,7 @@
   },
   "liq_pools": 1,
   "name": "DOG",
-  "onchain": {
-   "at": 1796940910,
-   "attestation": "7r71g7r8FiAf6WeKpetmx8rDVWBQHn7WeGdHL5tCzWkz",
-   "expiry": 1797545534,
-   "reason": "liquidity_pulled",
-   "report_hash": "0ffd216f198c2135b664feb49c9638090217690b7e7581a8e22fd55229d261e3",
-   "tx": "5EdD3XnvFJjrFAULKfnxvXQMW82pwnDKssCQwFCMVbswRCHzEi5gwim253hB6EkuH8pNAjHj2aoyPwvUJrXbe2sk"
-  },
+  "onchain": null,
   "partial_hours": 0,
   "removals": 1,
   "removed_by_dev": true,
@@ -55249,29 +55330,6 @@
   "sell_usd": 0,
   "t0": 1797385505
  },
- "5S8Bysk1rLrumCE8qyH2qJewyhrhhjn9qeJiqLixYDC7": {
-  "chain_log": [],
-  "desired": null,
-  "dev": null,
-  "dev_n": 0,
-  "dev_usd": 0,
-  "first_removal_at": 1797414759,
-  "incidents": [],
-  "last_checked": 1797533936,
-  "linked": {},
-  "liq_pools": 2,
-  "name": "FIVE",
-  "onchain": null,
-  "partial_hours": 0,
-  "removals": 1,
-  "removed_by_dev": false,
-  "removed_usd": 0.9832407304821452,
-  "reserve": 2302.601300055421,
-  "score": 0.79861,
-  "seen_tx": [],
-  "sell_usd": 0,
-  "t0": 1797361136
- },
  "5TGNZvbmzNtcf8CThNnGSY6nymie5XbU9komwFKLLYLJ": {
   "chain_log": [],
   "desired": null,
@@ -60028,28 +60086,6 @@
   "sell_usd": 20853.561714155498,
   "t0": 1796881862
  },
- "5hTdqQbsHp139fKoBuRMFmqNK94JZezsQArbjtXXCGhd": {
-  "chain_log": [],
-  "desired": null,
-  "dev": "6PCBzCnVQjF9bjxxvfv2Wt9fbeUGYLSxChUdcKBLrTW3",
-  "dev_n": 0,
-  "dev_usd": 0,
-  "incidents": [],
-  "last_checked": 1797533836,
-  "linked": {},
-  "liq_pools": 1,
-  "name": "KRAKEN",
-  "onchain": null,
-  "partial_hours": 0,
-  "removals": 0,
-  "removed_by_dev": false,
-  "removed_usd": 0,
-  "reserve": 0.5224,
-  "score": 0.337675,
-  "seen_tx": [],
-  "sell_usd": 0.003571350119354055,
-  "t0": 1797361036
- },
  "5haYYM47MmknUTnY9DD8WPUyr8oNdhwgiFysq6vnf4kt": {
   "chain_log": [],
   "desired": null,
@@ -61978,7 +62014,7 @@
   "dev_n": 0,
   "dev_usd": 0,
   "incidents": [],
-  "last_checked": 1797377919,
+  "last_checked": 1797542540,
   "linked": {},
   "liq_pools": 1,
   "name": "CATEMAS",
@@ -62242,6 +62278,28 @@
   "seen_tx": [],
   "sell_usd": 543.4845918970057,
   "t0": 1796731851
+ },
+ "5va8YGyQ6XUFWWTkkWztjkxECk4wvaRfhQ3dRYV7moon": {
+  "chain_log": [],
+  "desired": null,
+  "dev": null,
+  "dev_n": 0,
+  "dev_usd": 0,
+  "incidents": [],
+  "last_checked": 1797546497,
+  "linked": {},
+  "liq_pools": 1,
+  "name": "ORLOCK",
+  "onchain": null,
+  "partial_hours": 0,
+  "removals": 0,
+  "removed_by_dev": false,
+  "removed_usd": 0,
+  "reserve": 0.0057,
+  "score": 0.69965,
+  "seen_tx": [],
+  "sell_usd": 0,
+  "t0": 1797542752
  },
  "5vbMiWvzgZUGLDhMaMtkqhJ5kG41QvWTGSnkJ948VAPH": {
   "chain_log": [
@@ -65510,584 +65568,6 @@
   "seen_tx": [],
   "sell_usd": 28651.404994143264,
   "t0": 1796973885
- },
- "63hc4n3M1wjJCie9Ri1t78971Ky51uH3MBkr1dYBpump": {
-  "chain_log": [],
-  "desired": null,
-  "dev": "JJL82B7LtMWAPtGgpxYfmAtFwVKyoFfeTsGRkwDG6Yf",
-  "dev_n": 0,
-  "dev_usd": 0,
-  "early": [
-   "13bEQbWhZsrT",
-   "282P6AicVL4Z",
-   "2UYEBF1wXNDh",
-   "2fqTBPyXstDZ",
-   "2weN6fay4EDV",
-   "3BHseZCRyTDS",
-   "3FmDxp7Zm8Qg",
-   "3GEy1sdwYhtn",
-   "3KbnBsxVPYTY",
-   "3dHufnJviQdB",
-   "3qvuM3U5UZPV",
-   "3vuCmXfyZKU2",
-   "49kpmKRrpPar",
-   "4c14QovU1VJD",
-   "55FjVKp4G4RM",
-   "5GLTtQG8NZpE",
-   "5K6r815HD3pC",
-   "5PTzWTYCxB5F",
-   "5ZtzVYRuF7sE",
-   "5tztZwcg3z3C",
-   "5veTCy9eDaL6",
-   "638PYXz5TuEb",
-   "66vDAQEe3HzE",
-   "6PX4xuN4TLPC",
-   "825NKnh9ZKzZ",
-   "82dKMYojs5Xa",
-   "8RzwjEErWgRE",
-   "8UN881KsS33f",
-   "8d1YSS1uVDWg",
-   "8n8oRThW59hx",
-   "914E1xEjXNSL",
-   "95mkm5RMr8kC",
-   "981oPkEVvdmM",
-   "9Ku7k4FDS6HP",
-   "9tbnVMUJDe1a",
-   "9yidK1pHjrA3",
-   "AErNGzRxDV1c",
-   "AZH3pHNhdGWb",
-   "AkddJqWNdWyi",
-   "AthzJftpgSyt",
-   "BCiB8HLTbPXD",
-   "BkNtyRcu6wqn",
-   "CKFUsCaA29f1",
-   "CPjQ2NAgASdh",
-   "CWEd7BM7SBUE",
-   "CYMosMk5pQzw",
-   "DF7eRXHnvRQ9",
-   "DFiJrwEDxu4t",
-   "Dg98fP2GJvTA",
-   "DpoDz2htpTMS",
-   "E2x1ewwXUwxA",
-   "E3eh167KcRib",
-   "EBdz26S4VFGe",
-   "EHsuGbem8fH2",
-   "EJX629cpqnoa",
-   "Eg8yeirzKujz",
-   "Eh4Vq9N1eK9E",
-   "Em8J3gBWapfV",
-   "Ev8M8b1TCocX",
-   "F7EutSJpwspw",
-   "FHpcNSe6tb2n",
-   "FKCe9BUkfcD5",
-   "FeyyDsyPPSFd",
-   "FqsSZstKZmDK",
-   "FsBGaxR5CpHC",
-   "G1mtn1WnQyx5",
-   "G3dwuZ8Dr8bm",
-   "GAZ57VGoUAzM",
-   "GTw6Cnby1W3B",
-   "GWCeGoC4ktDL",
-   "GY93bf4TjAWo",
-   "Giza5bQKwBp4",
-   "GnW5sWsfAF3b",
-   "Grozoe2Lk9yu",
-   "HK3J9zTFz3qB",
-   "HMvpJ1K8z3SC",
-   "HTaXq8pgJni7",
-   "HgSGAZudi6b1",
-   "J3gZFpvsCsmA",
-   "J8CpfTrPHMDf",
-   "JBvYx7cozj36",
-   "JCbdbAFLkg6n",
-   "fGFUk18hNAfD",
-   "haqq6qnVBCZt",
-   "iiie9K3nzRaK",
-   "sssssDdMNAWK",
-   "sssssEVwKs15",
-   "ssssswdk4RR8"
-  ],
-  "first_removal_at": 1797403028,
-  "incidents": [],
-  "last_checked": 1797532145,
-  "linked": {},
-  "liq_pools": 2,
-  "name": "DMR",
-  "onchain": null,
-  "partial_hours": 3,
-  "removals": 5,
-  "removed_by_dev": false,
-  "removed_usd": 4.949936383374273,
-  "reserve": 44501.3144,
-  "score": 0.808065,
-  "seen_tx": [
-   [
-    1797532126,
-    "6cc3bb8a9b"
-   ],
-   [
-    1797532117,
-    "9b9d2f3dce"
-   ],
-   [
-    1797532114,
-    "d45b5bdfd2"
-   ],
-   [
-    1797532112,
-    "a9984c015b"
-   ],
-   [
-    1797532112,
-    "c455723450"
-   ],
-   [
-    1797532101,
-    "b3bfda3803"
-   ],
-   [
-    1797532101,
-    "9f58aba7f6"
-   ],
-   [
-    1797532101,
-    "9975a2400a"
-   ],
-   [
-    1797532101,
-    "8318334105"
-   ],
-   [
-    1797532101,
-    "84e63f5230"
-   ],
-   [
-    1797532101,
-    "cb08aca45e"
-   ],
-   [
-    1797532101,
-    "22b006ecc2"
-   ],
-   [
-    1797532073,
-    "25fcad6164"
-   ],
-   [
-    1797532052,
-    "21673fab70"
-   ],
-   [
-    1797532038,
-    "9d34eefd45"
-   ],
-   [
-    1797532034,
-    "026a90b58d"
-   ],
-   [
-    1797532031,
-    "9ec4442816"
-   ],
-   [
-    1797532022,
-    "3741203d23"
-   ],
-   [
-    1797532022,
-    "e2a8440340"
-   ],
-   [
-    1797532022,
-    "817950869f"
-   ],
-   [
-    1797532021,
-    "aba8375718"
-   ],
-   [
-    1797532014,
-    "f7cb59f54e"
-   ],
-   [
-    1797532014,
-    "fd980909bd"
-   ],
-   [
-    1797531946,
-    "953fb0fcfa"
-   ],
-   [
-    1797531946,
-    "3f6fe6bfa4"
-   ],
-   [
-    1797531935,
-    "c7fcc77b5b"
-   ],
-   [
-    1797531923,
-    "cc21115f5b"
-   ],
-   [
-    1797531889,
-    "79e60628b6"
-   ],
-   [
-    1797531875,
-    "5b76ee3c5e"
-   ],
-   [
-    1797531838,
-    "ca54bc0f6f"
-   ],
-   [
-    1797531828,
-    "0b1d261cca"
-   ],
-   [
-    1797531815,
-    "31d235e621"
-   ],
-   [
-    1797531815,
-    "f714271ae5"
-   ],
-   [
-    1797531811,
-    "0542723fd3"
-   ],
-   [
-    1797531754,
-    "f0db0fd701"
-   ],
-   [
-    1797531715,
-    "b5caaf21b8"
-   ],
-   [
-    1797531708,
-    "d59f9452df"
-   ],
-   [
-    1797531705,
-    "f033c5e45c"
-   ],
-   [
-    1797531697,
-    "4068c1d241"
-   ],
-   [
-    1797531697,
-    "672133dd70"
-   ],
-   [
-    1797531695,
-    "b76f4323f7"
-   ],
-   [
-    1797531659,
-    "16ea6557b9"
-   ],
-   [
-    1797531625,
-    "9ac0dd3cc0"
-   ],
-   [
-    1797531549,
-    "ace28b26ec"
-   ],
-   [
-    1797531525,
-    "e1c0a5488b"
-   ],
-   [
-    1797531482,
-    "77a46bb9df"
-   ],
-   [
-    1797531384,
-    "bfde457637"
-   ],
-   [
-    1797531382,
-    "918fb2ef54"
-   ],
-   [
-    1797531371,
-    "68cb078290"
-   ],
-   [
-    1797531344,
-    "29c2c526e0"
-   ],
-   [
-    1797531326,
-    "a71f6a394a"
-   ],
-   [
-    1797531308,
-    "7c4e47738c"
-   ],
-   [
-    1797531308,
-    "7e9f5bca51"
-   ],
-   [
-    1797531305,
-    "16fed80d22"
-   ],
-   [
-    1797531305,
-    "88b8b35689"
-   ],
-   [
-    1797531256,
-    "383de219a6"
-   ],
-   [
-    1797531227,
-    "73325cb36e"
-   ],
-   [
-    1797531195,
-    "0b441dff32"
-   ],
-   [
-    1797531195,
-    "727ec072f3"
-   ],
-   [
-    1797531146,
-    "8506f41df1"
-   ],
-   [
-    1797531108,
-    "dd9c993289"
-   ],
-   [
-    1797531069,
-    "fd30f05997"
-   ],
-   [
-    1797531068,
-    "815b6680b9"
-   ],
-   [
-    1797531025,
-    "4944989f9e"
-   ],
-   [
-    1797531002,
-    "8e3210d8ec"
-   ],
-   [
-    1797531002,
-    "c07ce220f5"
-   ],
-   [
-    1797530885,
-    "a88277201d"
-   ],
-   [
-    1797530840,
-    "72028258f3"
-   ],
-   [
-    1797530834,
-    "2481854e8c"
-   ],
-   [
-    1797530803,
-    "5bdc874b81"
-   ],
-   [
-    1797530785,
-    "63758b459b"
-   ],
-   [
-    1797530766,
-    "88ae61155c"
-   ],
-   [
-    1797530763,
-    "dec075a299"
-   ],
-   [
-    1797530720,
-    "e3f9d19b90"
-   ],
-   [
-    1797530716,
-    "b6f248e155"
-   ],
-   [
-    1797530695,
-    "8fda009953"
-   ],
-   [
-    1797530694,
-    "c71668f512"
-   ],
-   [
-    1797530672,
-    "b9ff258c3a"
-   ],
-   [
-    1797530648,
-    "3bded0df26"
-   ],
-   [
-    1797530634,
-    "c2a3b189ae"
-   ],
-   [
-    1797530577,
-    "99eb1c4875"
-   ],
-   [
-    1797530521,
-    "b305f4e4d5"
-   ],
-   [
-    1797530474,
-    "30982ceb5e"
-   ],
-   [
-    1797530463,
-    "91917b80eb"
-   ],
-   [
-    1797530372,
-    "3975d43b40"
-   ],
-   [
-    1797530354,
-    "5b13d15003"
-   ],
-   [
-    1797530307,
-    "d65e78c9c0"
-   ],
-   [
-    1797530268,
-    "9a2b4b3400"
-   ],
-   [
-    1797530224,
-    "e3b3d4f792"
-   ],
-   [
-    1797530205,
-    "5aff66c1a5"
-   ],
-   [
-    1797530179,
-    "e10d980a93"
-   ],
-   [
-    1797530175,
-    "d6343495c2"
-   ],
-   [
-    1797530170,
-    "01cfaa8cc6"
-   ],
-   [
-    1797530143,
-    "d6ac64ce42"
-   ],
-   [
-    1797530141,
-    "ba472f17a6"
-   ],
-   [
-    1797530130,
-    "91f920f635"
-   ],
-   [
-    1797530130,
-    "eb91404a44"
-   ],
-   [
-    1797530116,
-    "fe6b409f12"
-   ],
-   [
-    1797530116,
-    "5c11d9fe3d"
-   ],
-   [
-    1797530077,
-    "21ef0b6e93"
-   ],
-   [
-    1797530060,
-    "6cb6eff6e0"
-   ],
-   [
-    1797530060,
-    "0cb5358579"
-   ],
-   [
-    1797530060,
-    "bd5d11b7f6"
-   ],
-   [
-    1797530060,
-    "83d7e24bbd"
-   ],
-   [
-    1797530060,
-    "7e4b022da7"
-   ],
-   [
-    1797530056,
-    "abc3b64874"
-   ],
-   [
-    1797530056,
-    "75eb8fea45"
-   ],
-   [
-    1797530002,
-    "493dafe232"
-   ],
-   [
-    1797529938,
-    "ac4fae4d7e"
-   ],
-   [
-    1797529915,
-    "e53a418411"
-   ],
-   [
-    1797529866,
-    "ca17d2c1c6"
-   ],
-   [
-    1797529828,
-    "ed3368c06b"
-   ],
-   [
-    1797529815,
-    "7f4638a01f"
-   ],
-   [
-    1797529809,
-    "419d0e62d3"
-   ],
-   [
-    1797529794,
-    "b1f6b5d00f"
-   ],
-   [
-    1797529774,
-    "effa0b900b"
-   ]
-  ],
-  "sell_usd": 93931.46924699696,
-  "t0": 1797359345
  },
  "64M9axtK5hmhjJoxeXnL7gFBgAwcP5hmJLovf7ALP4pM": {
   "chain_log": [
@@ -78040,6 +77520,45 @@
   "sell_usd": 56529.36287222891,
   "t0": 1796978279
  },
+ "6utm8u4feiNi5cRaNAX5SmcQptHuNCn9ezvq6HcEpump": {
+  "chain_log": [],
+  "desired": null,
+  "dev": "CEmYvb423gzkZuPjvPpqThfJLTecxZiQFCyFYV1fyiDX",
+  "dev_n": 0,
+  "dev_usd": 0,
+  "incidents": [],
+  "last_checked": 1797546497,
+  "linked": {},
+  "liq_pools": 1,
+  "name": "OTY",
+  "onchain": null,
+  "partial_hours": 0,
+  "removals": 0,
+  "removed_by_dev": false,
+  "removed_usd": 0,
+  "reserve": 10.6383,
+  "score": 0.154491,
+  "seen_tx": [
+   [
+    1797545961,
+    "1077628a87"
+   ],
+   [
+    1797545076,
+    "76459823be"
+   ],
+   [
+    1797544172,
+    "be6e3162fd"
+   ],
+   [
+    1797544156,
+    "2efe324e62"
+   ]
+  ],
+  "sell_usd": 0.15372571248536307,
+  "t0": 1797541947
+ },
  "6vQwK4cbM1qb4sR3YomMby934nP74CWPLdiCBWidQt6T": {
   "chain_log": [
    {
@@ -79987,28 +79506,6 @@
   "sell_usd": 0,
   "t0": 1797521798
  },
- "73rF5EHLgikqxfaaT3VPyrbeC4hrMjJZdzAJv3Mnpump": {
-  "chain_log": [],
-  "desired": null,
-  "dev": "B2KJE5vmtHcBB1DcEE1FqPcyfRDUNW8Qx2E4SJw4e82p",
-  "dev_n": 0,
-  "dev_usd": 0,
-  "incidents": [],
-  "last_checked": 1797534412,
-  "linked": {},
-  "liq_pools": 0,
-  "name": "TWATER",
-  "onchain": null,
-  "partial_hours": 0,
-  "removals": 0,
-  "removed_by_dev": false,
-  "removed_usd": 0,
-  "reserve": 0,
-  "score": 0.069116,
-  "seen_tx": [],
-  "sell_usd": 3.1419624232832835,
-  "t0": 1797361612
- },
  "743QKnNSp88zqCTQYNoQZFuARnUYMB6m8BpZtDtBmBKm": {
   "chain_log": [
    {
@@ -80025,12 +79522,7 @@
     "tx": "4K9XoRZQYz4hSPTmg872pycqqHF9jq1L8PB93Zdeu9qKa1hKXKAmSQsdi9ajnFAZGKtFf5tKmxR6iW2cSaDouhKF"
    }
   ],
-  "desired": {
-   "expiry": 1797541318,
-   "reason": "liquidity_pulled",
-   "report_hash": "4f4c61173c2b67256ab5574e3b4bf627e90d39edbd09b91f0b9997588cb20c2e",
-   "status": "alert"
-  },
+  "desired": null,
   "dev": "A1RQtdRujPTk5bj3fqhb6WYEpyy73fxUwrzKKDDqrPjG",
   "dev_n": 0,
   "dev_usd": 0,
@@ -80747,7 +80239,7 @@
   "dev_n": 0,
   "dev_usd": 0,
   "incidents": [],
-  "last_checked": 1797377919,
+  "last_checked": 1797542871,
   "linked": {},
   "liq_pools": 0,
   "name": "Life",
@@ -82528,28 +82020,6 @@
   "seen_tx": [],
   "sell_usd": 0,
   "t0": 1797406310
- },
- "7EcypnLDsvqsthhESPZvFihxsGhWv9iemL4qcAAt2PsJ": {
-  "chain_log": [],
-  "desired": null,
-  "dev": "BQL7fBRCp5kX6bm89ZAS3n7Qmayri9pJsrFDz6ypFw66",
-  "dev_n": 0,
-  "dev_usd": 0,
-  "incidents": [],
-  "last_checked": 1797534380,
-  "linked": {},
-  "liq_pools": 1,
-  "name": "Anthropic",
-  "onchain": null,
-  "partial_hours": 0,
-  "removals": 0,
-  "removed_by_dev": false,
-  "removed_usd": 0,
-  "reserve": 11.6565,
-  "score": 0.36607,
-  "seen_tx": [],
-  "sell_usd": 0,
-  "t0": 1797361580
  },
  "7EfCJt8RfJozMNEEZFv5W5uVdJpm6vfDH3TXjBW4moon": {
   "chain_log": [],
@@ -94208,28 +93678,6 @@
   "sell_usd": 36356.60286254524,
   "t0": 1797491636
  },
- "7eVV4RGUieQTpXiVduv8nLbBhRSKw2dybVzzPz88bAbv": {
-  "chain_log": [],
-  "desired": null,
-  "dev": "2jmDipZrE2qZ7xcmwcqhnsD3rQ3NE1Jtwpko4NGMnPRg",
-  "dev_n": 0,
-  "dev_usd": 0,
-  "incidents": [],
-  "last_checked": 1797533876,
-  "linked": {},
-  "liq_pools": 2,
-  "name": "CLANKER",
-  "onchain": null,
-  "partial_hours": 0,
-  "removals": 0,
-  "removed_by_dev": false,
-  "removed_usd": 0,
-  "reserve": 0.007604420459,
-  "score": 0.355006,
-  "seen_tx": [],
-  "sell_usd": 0,
-  "t0": 1797361076
- },
  "7egpDfEZiEsNmYodNe5zVpdGpdQoUDiu8Z2BEy8Xpdo3": {
   "chain_log": [
    {
@@ -96583,6 +96031,28 @@
   "seen_tx": [],
   "sell_usd": 30993.229539669068,
   "t0": 1797402410
+ },
+ "7mjeC4HiS4UJZmgjfHComsKrEunMvUUmyDqVqmcx1NAq": {
+  "chain_log": [],
+  "desired": null,
+  "dev": "8hU8K2cjWpjNQPdkC8PtMU9LUwqNrHRauocNiJMHpp1J",
+  "dev_n": 0,
+  "dev_usd": 0,
+  "incidents": [],
+  "last_checked": 1797546497,
+  "linked": {},
+  "liq_pools": 1,
+  "name": "CLAUDIA",
+  "onchain": null,
+  "partial_hours": 0,
+  "removals": 0,
+  "removed_by_dev": false,
+  "removed_usd": 0,
+  "reserve": 1.5476,
+  "score": 0.317215,
+  "seen_tx": [],
+  "sell_usd": 0.14943088422105363,
+  "t0": 1797541870
  },
  "7nRJveXnPZfy36Ha28oaKfqbic8vY7GF6E7ygEGTRfRR": {
   "chain_log": [
@@ -101348,7 +100818,7 @@
   "dev_n": 0,
   "dev_usd": 0,
   "incidents": [],
-  "last_checked": 1797377919,
+  "last_checked": 1797542521,
   "linked": {},
   "liq_pools": 1,
   "name": "DOGGIE",
@@ -101357,7 +100827,7 @@
   "removals": 0,
   "removed_by_dev": false,
   "removed_usd": 0,
-  "reserve": 0.0000132635819,
+  "reserve": 0.01373058358,
   "score": 0.692367,
   "seen_tx": [],
   "sell_usd": 0,
@@ -104442,28 +103912,6 @@
   "sell_usd": 0.4310191591237647,
   "t0": 1797456987
  },
- "8U9Ee3StkLTwJ9QduKvAjhZJyAdeyKhkzGdDsB3pump": {
-  "chain_log": [],
-  "desired": null,
-  "dev": "D8na6cgPt5ndncmzZJNyofVMeRnRBnsj5VWjznY4C7yt",
-  "dev_n": 0,
-  "dev_usd": 0,
-  "incidents": [],
-  "last_checked": 1797533892,
-  "linked": {},
-  "liq_pools": 1,
-  "name": "SCRVAN",
-  "onchain": null,
-  "partial_hours": 0,
-  "removals": 0,
-  "removed_by_dev": false,
-  "removed_usd": 0,
-  "reserve": 28.7155,
-  "score": 0.042189,
-  "seen_tx": [],
-  "sell_usd": 0.5902305264930249,
-  "t0": 1797361092
- },
  "8UaXWZNFAs3XYuCepxDTBcWXBBY1eT49MGp9YCyzpump": {
   "chain_log": [],
   "desired": null,
@@ -104935,7 +104383,7 @@
   "dev_n": 0,
   "dev_usd": 0,
   "incidents": [],
-  "last_checked": 1797377919,
+  "last_checked": 1797542638,
   "linked": {},
   "liq_pools": 2,
   "name": "JOB",
@@ -104944,19 +104392,10 @@
   "removals": 0,
   "removed_by_dev": false,
   "removed_usd": 0,
-  "reserve": 0.220857900076,
+  "reserve": 0.007157900076,
   "score": 0.481054,
-  "seen_tx": [
-   [
-    1797377315,
-    "42cf6cb38a"
-   ],
-   [
-    1797377315,
-    "f121404a12"
-   ]
-  ],
-  "sell_usd": 0.03366651770817834,
+  "seen_tx": [],
+  "sell_usd": 0.03530966479407816,
   "t0": 1797369838
  },
  "8VT3czbs3LVZLdK12KPRmNypQv2MxPgfudnggTN1kfSp": {
@@ -115374,7 +114813,7 @@
   "incidents": [
    "linked_sold"
   ],
-  "last_checked": 1797381128,
+  "last_checked": 1797545363,
   "linked": {
    "695i6Fao4pV1awtPXUmPjDbqwkwcwrg5w41JKMeqPCC7": {
     "how": "token",
@@ -115423,1167 +114862,10 @@
   "reports": [
    "c8153cec01fbe91ba91a97119b49d944cdbe447c0e6b9cb7ca5620e99b441e94"
   ],
-  "reserve": 2769.025,
+  "reserve": 1485.8896,
   "score": 0.811952,
-  "seen_tx": [
-   [
-    1797381120,
-    "b83323143c"
-   ],
-   [
-    1797381119,
-    "708d44fcaa"
-   ],
-   [
-    1797381115,
-    "d760fb39cd"
-   ],
-   [
-    1797381078,
-    "07a026c65b"
-   ],
-   [
-    1797381076,
-    "ae8f045782"
-   ],
-   [
-    1797381061,
-    "fcd10cb9e6"
-   ],
-   [
-    1797381037,
-    "78d597e36e"
-   ],
-   [
-    1797381032,
-    "5b40c2d729"
-   ],
-   [
-    1797381021,
-    "d48adbd26e"
-   ],
-   [
-    1797380988,
-    "be1bbb61fc"
-   ],
-   [
-    1797380980,
-    "faa3d7a5f1"
-   ],
-   [
-    1797380973,
-    "238f5dea1d"
-   ],
-   [
-    1797380973,
-    "a41ab36af4"
-   ],
-   [
-    1797380973,
-    "c55f02c438"
-   ],
-   [
-    1797380943,
-    "8a26b77bbf"
-   ],
-   [
-    1797380943,
-    "6d146f8438"
-   ],
-   [
-    1797380879,
-    "c69bd49ff5"
-   ],
-   [
-    1797380873,
-    "399bbf87c2"
-   ],
-   [
-    1797380828,
-    "68ebdfd122"
-   ],
-   [
-    1797380828,
-    "4d770dcf38"
-   ],
-   [
-    1797380824,
-    "1746f36579"
-   ],
-   [
-    1797380817,
-    "f4cefd140a"
-   ],
-   [
-    1797380815,
-    "cf623d4d54"
-   ],
-   [
-    1797380798,
-    "d4337c1135"
-   ],
-   [
-    1797380797,
-    "fc9e209a18"
-   ],
-   [
-    1797380792,
-    "cf5e18d8df"
-   ],
-   [
-    1797380791,
-    "602cd6da87"
-   ],
-   [
-    1797380790,
-    "396c19d9ac"
-   ],
-   [
-    1797380784,
-    "29351825ce"
-   ],
-   [
-    1797380777,
-    "c1c327118c"
-   ],
-   [
-    1797380766,
-    "884c6645d0"
-   ],
-   [
-    1797380764,
-    "9deefe7f99"
-   ],
-   [
-    1797380762,
-    "a2700e5494"
-   ],
-   [
-    1797380759,
-    "350c4e561d"
-   ],
-   [
-    1797380756,
-    "eb00e134b4"
-   ],
-   [
-    1797380756,
-    "c3e379fe10"
-   ],
-   [
-    1797380752,
-    "164d85a886"
-   ],
-   [
-    1797380752,
-    "83b05ef6fb"
-   ],
-   [
-    1797380746,
-    "7a572de7b8"
-   ],
-   [
-    1797380733,
-    "4d1b09e47b"
-   ],
-   [
-    1797380732,
-    "18190f9a30"
-   ],
-   [
-    1797380732,
-    "6d11f7cd1c"
-   ],
-   [
-    1797380726,
-    "215dbc1df3"
-   ],
-   [
-    1797380725,
-    "788c1acf09"
-   ],
-   [
-    1797380716,
-    "18084cca56"
-   ],
-   [
-    1797380694,
-    "7520fc5f5c"
-   ],
-   [
-    1797380683,
-    "116d577d35"
-   ],
-   [
-    1797380683,
-    "98c401b7e9"
-   ],
-   [
-    1797380682,
-    "84b99c3380"
-   ],
-   [
-    1797380682,
-    "d3d16a4d63"
-   ],
-   [
-    1797380682,
-    "6893609c8f"
-   ],
-   [
-    1797380682,
-    "2854fa1194"
-   ],
-   [
-    1797380649,
-    "e60aedf82e"
-   ],
-   [
-    1797380649,
-    "229f9d4538"
-   ],
-   [
-    1797380645,
-    "29ff68c311"
-   ],
-   [
-    1797380644,
-    "ae59c3b037"
-   ],
-   [
-    1797380644,
-    "95ad407896"
-   ],
-   [
-    1797380644,
-    "57c6ee5b29"
-   ],
-   [
-    1797380636,
-    "47926116de"
-   ],
-   [
-    1797380631,
-    "49561abbd3"
-   ],
-   [
-    1797380631,
-    "44f306bf7c"
-   ],
-   [
-    1797380628,
-    "8865366d53"
-   ],
-   [
-    1797380621,
-    "f46ac86c98"
-   ],
-   [
-    1797380615,
-    "63933f3824"
-   ],
-   [
-    1797380606,
-    "312e953a37"
-   ],
-   [
-    1797380594,
-    "da20230660"
-   ],
-   [
-    1797380592,
-    "d48a25d089"
-   ],
-   [
-    1797380588,
-    "e864e52286"
-   ],
-   [
-    1797380586,
-    "6b74dff8bd"
-   ],
-   [
-    1797380584,
-    "722a5cc547"
-   ],
-   [
-    1797380581,
-    "a5bb21f9fc"
-   ],
-   [
-    1797380580,
-    "fa53df518c"
-   ],
-   [
-    1797380580,
-    "79a7b9a950"
-   ],
-   [
-    1797380580,
-    "897c68e855"
-   ],
-   [
-    1797380576,
-    "4ac8516f31"
-   ],
-   [
-    1797380566,
-    "6b8ebcb813"
-   ],
-   [
-    1797380565,
-    "2b08653108"
-   ],
-   [
-    1797380549,
-    "303cc8baff"
-   ],
-   [
-    1797380549,
-    "50dc3edaf7"
-   ],
-   [
-    1797380547,
-    "06b5cab4da"
-   ],
-   [
-    1797380544,
-    "da9a0d6557"
-   ],
-   [
-    1797380543,
-    "542642c503"
-   ],
-   [
-    1797380541,
-    "585ca32de8"
-   ],
-   [
-    1797380541,
-    "a8f4ae6e4e"
-   ],
-   [
-    1797380541,
-    "b9203b1991"
-   ],
-   [
-    1797380541,
-    "f6555d7051"
-   ],
-   [
-    1797380541,
-    "73c7ea2aec"
-   ],
-   [
-    1797380541,
-    "c9c366b96c"
-   ],
-   [
-    1797380541,
-    "fd7a78d8e2"
-   ],
-   [
-    1797380541,
-    "e445161aa1"
-   ],
-   [
-    1797380541,
-    "e5a544406b"
-   ],
-   [
-    1797380541,
-    "24731c4d58"
-   ],
-   [
-    1797380539,
-    "23cd4ca4dc"
-   ],
-   [
-    1797380539,
-    "d95a63c98f"
-   ],
-   [
-    1797380521,
-    "bd7086fb15"
-   ],
-   [
-    1797380515,
-    "53a4829226"
-   ],
-   [
-    1797380511,
-    "40eb1af815"
-   ],
-   [
-    1797380508,
-    "f546730ddf"
-   ],
-   [
-    1797380507,
-    "dceb147cce"
-   ],
-   [
-    1797380506,
-    "f26b2f8767"
-   ],
-   [
-    1797380501,
-    "caee79cfde"
-   ],
-   [
-    1797380500,
-    "8a38c7f9bf"
-   ],
-   [
-    1797380498,
-    "836ad0af11"
-   ],
-   [
-    1797380497,
-    "a5b2b3a2c2"
-   ],
-   [
-    1797380496,
-    "74e6a0d913"
-   ],
-   [
-    1797380495,
-    "ea921b28d7"
-   ],
-   [
-    1797380493,
-    "c8b5f40f61"
-   ],
-   [
-    1797380493,
-    "d09b09deab"
-   ],
-   [
-    1797380491,
-    "0d3901ec98"
-   ],
-   [
-    1797380490,
-    "28f4ff0120"
-   ],
-   [
-    1797380487,
-    "26c3ea9db4"
-   ],
-   [
-    1797380486,
-    "ff48b03231"
-   ],
-   [
-    1797380484,
-    "f49bf1b65d"
-   ],
-   [
-    1797380483,
-    "6d89054133"
-   ],
-   [
-    1797380482,
-    "3acec2da56"
-   ],
-   [
-    1797380481,
-    "9b19445c0a"
-   ],
-   [
-    1797380481,
-    "2cddbbcd4f"
-   ],
-   [
-    1797380480,
-    "943ddf3d76"
-   ],
-   [
-    1797380479,
-    "7e60ca3f35"
-   ],
-   [
-    1797380479,
-    "f25ef9798c"
-   ],
-   [
-    1797380479,
-    "82bc9ac7dd"
-   ],
-   [
-    1797380479,
-    "faeb2d2de2"
-   ],
-   [
-    1797380479,
-    "689cb3e510"
-   ],
-   [
-    1797380479,
-    "24a4002a9c"
-   ],
-   [
-    1797380479,
-    "9f25abd173"
-   ],
-   [
-    1797380479,
-    "8dc1245fe8"
-   ],
-   [
-    1797380475,
-    "a6036c4aaa"
-   ],
-   [
-    1797380473,
-    "8c09ea7e37"
-   ],
-   [
-    1797380472,
-    "07a5c4ccda"
-   ],
-   [
-    1797380469,
-    "b6449a2735"
-   ],
-   [
-    1797380468,
-    "ebb6d55580"
-   ],
-   [
-    1797380457,
-    "c5455854e5"
-   ],
-   [
-    1797380456,
-    "9185bb8d17"
-   ],
-   [
-    1797380454,
-    "29e87e0d4d"
-   ],
-   [
-    1797380430,
-    "dfc9f97be6"
-   ],
-   [
-    1797380418,
-    "cc83d1d0a1"
-   ],
-   [
-    1797380412,
-    "334ecd61ad"
-   ],
-   [
-    1797380408,
-    "fc1daed6e3"
-   ],
-   [
-    1797380398,
-    "e10b5319ee"
-   ],
-   [
-    1797380397,
-    "6fc55c03f2"
-   ],
-   [
-    1797380396,
-    "196cd6ca67"
-   ],
-   [
-    1797380393,
-    "848465de52"
-   ],
-   [
-    1797380392,
-    "df5b2befd3"
-   ],
-   [
-    1797380392,
-    "b8711b9297"
-   ],
-   [
-    1797380386,
-    "4f61dd5da0"
-   ],
-   [
-    1797380362,
-    "8ba40bcc33"
-   ],
-   [
-    1797380362,
-    "263e28d05b"
-   ],
-   [
-    1797380353,
-    "667027ca03"
-   ],
-   [
-    1797380327,
-    "ee3b3e3874"
-   ],
-   [
-    1797380251,
-    "b6847c6e16"
-   ],
-   [
-    1797380204,
-    "8b237dfe13"
-   ],
-   [
-    1797380195,
-    "9751f0a09b"
-   ],
-   [
-    1797380192,
-    "0af8987ee7"
-   ],
-   [
-    1797380185,
-    "55d2f69d99"
-   ],
-   [
-    1797380174,
-    "b478b95b50"
-   ],
-   [
-    1797380149,
-    "20a2531025"
-   ],
-   [
-    1797380148,
-    "3154e02eab"
-   ],
-   [
-    1797380141,
-    "e1d95dc033"
-   ],
-   [
-    1797380137,
-    "4334fad49a"
-   ],
-   [
-    1797380128,
-    "a45991846d"
-   ],
-   [
-    1797380096,
-    "c7a8a66120"
-   ],
-   [
-    1797380083,
-    "ed74ea4d94"
-   ],
-   [
-    1797380062,
-    "6773ecca0e"
-   ],
-   [
-    1797380004,
-    "fd4f263b1b"
-   ],
-   [
-    1797379987,
-    "34f9400e8e"
-   ],
-   [
-    1797379980,
-    "e11fb3087f"
-   ],
-   [
-    1797379959,
-    "f4a28e9471"
-   ],
-   [
-    1797379948,
-    "2cfdd5ea3a"
-   ],
-   [
-    1797379932,
-    "d3d397ddd3"
-   ],
-   [
-    1797379919,
-    "5654e3d169"
-   ],
-   [
-    1797379912,
-    "77314eaa09"
-   ],
-   [
-    1797379907,
-    "003e8e72cd"
-   ],
-   [
-    1797379907,
-    "015b421a7a"
-   ],
-   [
-    1797379904,
-    "2ad8c1cc8d"
-   ],
-   [
-    1797379903,
-    "6d367d5d9f"
-   ],
-   [
-    1797379901,
-    "adb9e21f02"
-   ],
-   [
-    1797379898,
-    "1d15c2a949"
-   ],
-   [
-    1797379893,
-    "fa5b255059"
-   ],
-   [
-    1797379884,
-    "a294edf890"
-   ],
-   [
-    1797379883,
-    "8b0c8b4812"
-   ],
-   [
-    1797379876,
-    "987388a7de"
-   ],
-   [
-    1797379852,
-    "7d8f7123a2"
-   ],
-   [
-    1797379842,
-    "cd1bad298a"
-   ],
-   [
-    1797379839,
-    "0504876a46"
-   ],
-   [
-    1797379820,
-    "b14ed204bd"
-   ],
-   [
-    1797379820,
-    "de6bde8428"
-   ],
-   [
-    1797379808,
-    "32eed15977"
-   ],
-   [
-    1797379801,
-    "0607d9eb0d"
-   ],
-   [
-    1797379790,
-    "d2e15249aa"
-   ],
-   [
-    1797379787,
-    "9a3a177bd3"
-   ],
-   [
-    1797379786,
-    "0ff2fd4fc6"
-   ],
-   [
-    1797379785,
-    "7616274e08"
-   ],
-   [
-    1797379781,
-    "93d40e8281"
-   ],
-   [
-    1797379780,
-    "0d20226d4c"
-   ],
-   [
-    1797379780,
-    "4060adf44d"
-   ],
-   [
-    1797379779,
-    "fd215bca74"
-   ],
-   [
-    1797379764,
-    "52dc3cdcc8"
-   ],
-   [
-    1797379756,
-    "f177dda57f"
-   ],
-   [
-    1797379747,
-    "22c7c3507c"
-   ],
-   [
-    1797379737,
-    "782afb7500"
-   ],
-   [
-    1797379736,
-    "3c428e5bcf"
-   ],
-   [
-    1797379736,
-    "333d36e277"
-   ],
-   [
-    1797379728,
-    "3e9a84f439"
-   ],
-   [
-    1797379728,
-    "99f14acd75"
-   ],
-   [
-    1797379675,
-    "4b729c632e"
-   ],
-   [
-    1797379671,
-    "0cbdadf43b"
-   ],
-   [
-    1797379646,
-    "bbfc296899"
-   ],
-   [
-    1797379644,
-    "031763f8e2"
-   ],
-   [
-    1797379641,
-    "0d7effdf4e"
-   ],
-   [
-    1797379630,
-    "d169ca2ae7"
-   ],
-   [
-    1797379597,
-    "c45a59e54a"
-   ],
-   [
-    1797379591,
-    "8113c7d185"
-   ],
-   [
-    1797379588,
-    "d3751f385d"
-   ],
-   [
-    1797379583,
-    "772765313c"
-   ],
-   [
-    1797379557,
-    "343a4e0a02"
-   ],
-   [
-    1797379504,
-    "db9e98429d"
-   ],
-   [
-    1797379490,
-    "d651edf2b9"
-   ],
-   [
-    1797379485,
-    "78ab1a38af"
-   ],
-   [
-    1797379485,
-    "be794e6e33"
-   ],
-   [
-    1797379485,
-    "3b4120ceb1"
-   ],
-   [
-    1797379418,
-    "ef99ce6c9f"
-   ],
-   [
-    1797379400,
-    "9e690cc4e4"
-   ],
-   [
-    1797379358,
-    "a9ce194b0a"
-   ],
-   [
-    1797379329,
-    "ac3ab77ad6"
-   ],
-   [
-    1797379321,
-    "0218a9eb59"
-   ],
-   [
-    1797379308,
-    "91542b68f6"
-   ],
-   [
-    1797379301,
-    "08ef08a2ed"
-   ],
-   [
-    1797379292,
-    "4f95c3eec2"
-   ],
-   [
-    1797379292,
-    "dde602c6db"
-   ],
-   [
-    1797379292,
-    "d4061f6b97"
-   ],
-   [
-    1797379270,
-    "f4244748db"
-   ],
-   [
-    1797379241,
-    "8a390a4246"
-   ],
-   [
-    1797379203,
-    "4d46706e7e"
-   ],
-   [
-    1797379183,
-    "f46d08d079"
-   ],
-   [
-    1797379179,
-    "75934c206d"
-   ],
-   [
-    1797379149,
-    "ee73175b12"
-   ],
-   [
-    1797379149,
-    "fb97772e53"
-   ],
-   [
-    1797379141,
-    "7e7ab40aa7"
-   ],
-   [
-    1797379140,
-    "3871cd9fac"
-   ],
-   [
-    1797379136,
-    "d752e1977b"
-   ],
-   [
-    1797379131,
-    "fe81eabd9c"
-   ],
-   [
-    1797379126,
-    "00e04e455e"
-   ],
-   [
-    1797379115,
-    "0e40bc6e1d"
-   ],
-   [
-    1797379111,
-    "791b215495"
-   ],
-   [
-    1797379102,
-    "a437d92d59"
-   ],
-   [
-    1797379102,
-    "94732e8fad"
-   ],
-   [
-    1797379043,
-    "a253fd9d19"
-   ],
-   [
-    1797379042,
-    "5fc3f2c07b"
-   ],
-   [
-    1797379037,
-    "8de6c82f29"
-   ],
-   [
-    1797379034,
-    "b02e6f463f"
-   ],
-   [
-    1797379030,
-    "b74e459180"
-   ],
-   [
-    1797379007,
-    "fc0d78f29f"
-   ],
-   [
-    1797379007,
-    "e4e8c6af13"
-   ],
-   [
-    1797379007,
-    "6e8790df5c"
-   ],
-   [
-    1797379007,
-    "b2d15bb780"
-   ],
-   [
-    1797378988,
-    "62ab6df509"
-   ],
-   [
-    1797378979,
-    "72c07c1641"
-   ],
-   [
-    1797378968,
-    "ea0a5fd579"
-   ],
-   [
-    1797378968,
-    "d4872d646b"
-   ],
-   [
-    1797378967,
-    "274c71dd14"
-   ],
-   [
-    1797378967,
-    "ffceb7a947"
-   ],
-   [
-    1797378962,
-    "0aed02e3e3"
-   ],
-   [
-    1797378941,
-    "6262cc4465"
-   ],
-   [
-    1797378926,
-    "bc73d52d1c"
-   ],
-   [
-    1797378919,
-    "007c759b50"
-   ],
-   [
-    1797378918,
-    "3a7b644be7"
-   ],
-   [
-    1797378905,
-    "15a83a6f78"
-   ],
-   [
-    1797378895,
-    "f8eab3d168"
-   ],
-   [
-    1797378881,
-    "31af6afd94"
-   ],
-   [
-    1797378880,
-    "d5ee8a99d8"
-   ],
-   [
-    1797378879,
-    "b94eefc01e"
-   ],
-   [
-    1797378866,
-    "29f0722b59"
-   ],
-   [
-    1797378851,
-    "34c5ec5bd6"
-   ],
-   [
-    1797378850,
-    "8479f1bf56"
-   ],
-   [
-    1797378846,
-    "1e32e95531"
-   ],
-   [
-    1797378838,
-    "a268d889ad"
-   ],
-   [
-    1797378835,
-    "b3c973a446"
-   ],
-   [
-    1797378830,
-    "0583ae9be4"
-   ],
-   [
-    1797378818,
-    "e0d73c360f"
-   ],
-   [
-    1797378818,
-    "c060990ea4"
-   ],
-   [
-    1797378814,
-    "22a24bdd25"
-   ],
-   [
-    1797378812,
-    "3f109261e9"
-   ],
-   [
-    1797378807,
-    "6c16525e7b"
-   ],
-   [
-    1797378807,
-    "df1d93a890"
-   ],
-   [
-    1797378803,
-    "02edcc21bc"
-   ],
-   [
-    1797378766,
-    "4d7980de05"
-   ],
-   [
-    1797378747,
-    "cd9f69ba1b"
-   ],
-   [
-    1797378739,
-    "2b6a64a1d5"
-   ],
-   [
-    1797378734,
-    "bfccf27891"
-   ]
-  ],
-  "sell_usd": 31667.988872361027,
+  "seen_tx": [],
+  "sell_usd": 32641.3555873853,
   "t0": 1797372563
  },
  "9ARY5dqX9bjd4ULeK3eEa66tGBrzg3EuPjNfnAbv8GoX": {
@@ -120930,6 +119212,12 @@
     "attestation": "3RApXi5ybi7vaay3ybVqDFV8WTniTcEdUap7Ahkij5MB",
     "reason": "dev_sold,liquidity_pulled",
     "tx": "2i1ZTZ63qJmeyTzjJYoWezHsk1t7cp9k1Zwm3NJabQfjVBxqD19PayTsQ1oqZ2GugQtWgc5g9o1QF8YtcBZpoJCB"
+   },
+   {
+    "action": "closed",
+    "at": 1797546519,
+    "attestation": "3RApXi5ybi7vaay3ybVqDFV8WTniTcEdUap7Ahkij5MB",
+    "tx": "Uj3ys17KPzZ8bghi2ocuAUDvSCggPhQrEuHbMyN86opzbnAcuJ1Wq3JKS291x7c8j72k7G5TQz6scUWCmc9NdSg"
    }
   ],
   "desired": {
@@ -121260,14 +119548,7 @@
   },
   "liq_pools": 1,
   "name": "bob",
-  "onchain": {
-   "at": 1796940910,
-   "attestation": "3RApXi5ybi7vaay3ybVqDFV8WTniTcEdUap7Ahkij5MB",
-   "expiry": 1797545534,
-   "reason": "dev_sold,liquidity_pulled",
-   "report_hash": "8483a0f200c3aafba9d0899db33cb8e2835dad300f987c8352d4fae23daf2917",
-   "tx": "2i1ZTZ63qJmeyTzjJYoWezHsk1t7cp9k1Zwm3NJabQfjVBxqD19PayTsQ1oqZ2GugQtWgc5g9o1QF8YtcBZpoJCB"
-  },
+  "onchain": null,
   "partial_hours": 2,
   "removals": 2,
   "removed_by_dev": true,
@@ -123827,7 +122108,7 @@
   "dev_n": 0,
   "dev_usd": 0,
   "incidents": [],
-  "last_checked": 1797377919,
+  "last_checked": 1797542629,
   "linked": {},
   "liq_pools": 1,
   "name": "EGGCNW",
@@ -123836,10 +122117,10 @@
   "removals": 0,
   "removed_by_dev": false,
   "removed_usd": 0,
-  "reserve": 10.3977,
+  "reserve": 10.4121,
   "score": 0.045994,
   "seen_tx": [],
-  "sell_usd": 0.27860688542810996,
+  "sell_usd": 0.38417506686170677,
   "t0": 1797369829
  },
  "9WwSSVE2194NrSEBy6JEedZ6BXRCYfKot9PvoEaYZZ3R": {
@@ -125250,6 +123531,28 @@
   "seen_tx": [],
   "sell_usd": 17790.321014134355,
   "t0": 1797045128
+ },
+ "9cnaEbH4jsx3hpvVUo3y4FfYpo9y58yi22DcXcrQV4wE": {
+  "chain_log": [],
+  "desired": null,
+  "dev": "7CRRq8GV6vL1nrTqaXNkEzVaRATBBj48rRvhgnBwibvE",
+  "dev_n": 0,
+  "dev_usd": 0,
+  "incidents": [],
+  "last_checked": 1797546497,
+  "linked": {},
+  "liq_pools": 2,
+  "name": "MUHARD",
+  "onchain": null,
+  "partial_hours": 0,
+  "removals": 0,
+  "removed_by_dev": false,
+  "removed_usd": 0,
+  "reserve": 0.0346837808012,
+  "score": 0.400968,
+  "seen_tx": [],
+  "sell_usd": 0,
+  "t0": 1797542404
  },
  "9cw7ZVCZm5RD3jJf28y6Tkg4T2bxE9QKMrKerGMEpump": {
   "chain_log": [],
@@ -127851,7 +126154,7 @@
   "dev_n": 0,
   "dev_usd": 0,
   "incidents": [],
-  "last_checked": 1797373720,
+  "last_checked": 1797542678,
   "linked": {},
   "liq_pools": 1,
   "name": "Job",
@@ -127860,7 +126163,7 @@
   "removals": 0,
   "removed_by_dev": false,
   "removed_usd": 0,
-  "reserve": 26520.5917,
+  "reserve": 0.00001234014872,
   "score": 0.186556,
   "seen_tx": [],
   "sell_usd": 0,
@@ -130403,7 +128706,7 @@
   "dev_n": 0,
   "dev_usd": 0,
   "incidents": [],
-  "last_checked": 1797377919,
+  "last_checked": 1797542660,
   "linked": {},
   "liq_pools": 2,
   "name": "JOB",
@@ -130412,15 +128715,10 @@
   "removals": 0,
   "removed_by_dev": false,
   "removed_usd": 0,
-  "reserve": 0.0879,
+  "reserve": 0.0928,
   "score": 0.456952,
-  "seen_tx": [
-   [
-    1797377316,
-    "a2dda6c99f"
-   ]
-  ],
-  "sell_usd": 0.006434296057653144,
+  "seen_tx": [],
+  "sell_usd": 0.0073249239560511025,
   "t0": 1797369860
  },
  "A7bSEQtduMb72tZTatbJwDqkXmnS3UTH5rrGYGGjbspt": {
@@ -140053,7 +138351,7 @@
   "dev_n": 0,
   "dev_usd": 0,
   "incidents": [],
-  "last_checked": 1797377919,
+  "last_checked": 1797542494,
   "linked": {},
   "liq_pools": 1,
   "name": "stable",
@@ -142486,6 +140784,37 @@
   "seen_tx": [],
   "sell_usd": 59070.6017857244,
   "t0": 1797393877
+ },
+ "AkTt4vTWZwjnhjagdWo3zNmwZ78H269zL4CfrHdBpump": {
+  "chain_log": [],
+  "desired": null,
+  "dev": "3zDGb6tWhwPqk2ohvyxGKAoK3UEGDZMgv2zrpcWCDdAA",
+  "dev_n": 0,
+  "dev_usd": 0,
+  "incidents": [],
+  "last_checked": 1797546497,
+  "linked": {},
+  "liq_pools": 1,
+  "name": "BURGERCAT",
+  "onchain": null,
+  "partial_hours": 0,
+  "removals": 0,
+  "removed_by_dev": false,
+  "removed_usd": 0,
+  "reserve": 1.4037,
+  "score": 0.052397,
+  "seen_tx": [
+   [
+    1797546139,
+    "d57a84da0b"
+   ],
+   [
+    1797544415,
+    "9ba00fdb87"
+   ]
+  ],
+  "sell_usd": 0.06850998610803352,
+  "t0": 1797542453
  },
  "AmA8pyAoaxwJ1JbScPuqeu9SV4oHyibbysoELdDTnJaX": {
   "chain_log": [],
@@ -147018,6 +145347,28 @@
   "sell_usd": 0,
   "t0": 1797530579
  },
+ "B3HJ7zcZc7mWiZBeVRqKyBpkxxPv61VJdrz9VszxnyoU": {
+  "chain_log": [],
+  "desired": null,
+  "dev": "36U6FrvSGZFVWBFsahBgUEZYgfig5QQXEf25pytEgXdT",
+  "dev_n": 0,
+  "dev_usd": 0,
+  "incidents": [],
+  "last_checked": 1797546497,
+  "linked": {},
+  "liq_pools": 1,
+  "name": "FOUNDR",
+  "onchain": null,
+  "partial_hours": 0,
+  "removals": 0,
+  "removed_by_dev": false,
+  "removed_usd": 0,
+  "reserve": 0.001601841989,
+  "score": 0.528635,
+  "seen_tx": [],
+  "sell_usd": 0,
+  "t0": 1797542815
+ },
  "B3R7ckAgDA9U8if4X2cWNoYczkRC3KxcnwaHwS2tjmQP": {
   "chain_log": [
    {
@@ -149040,7 +147391,7 @@
   "dev_n": 0,
   "dev_usd": 0,
   "incidents": [],
-  "last_checked": 1797377919,
+  "last_checked": 1797542782,
   "linked": {},
   "liq_pools": 1,
   "name": "JERKBOT",
@@ -151066,28 +149417,6 @@
   "sell_usd": 0.0010646485528248216,
   "t0": 1797369582
  },
- "BDtJFMKP2qSNdGLxQv42zY3DdshwrafRysjk3GjNXWvc": {
-  "chain_log": [],
-  "desired": null,
-  "dev": "2jLMH3bpFB7dju33E2Qf43EQX6J7CZ81g1yUwnre1Mbh",
-  "dev_n": 0,
-  "dev_usd": 0,
-  "incidents": [],
-  "last_checked": 1797533833,
-  "linked": {},
-  "liq_pools": 2,
-  "name": "CLANKER",
-  "onchain": null,
-  "partial_hours": 0,
-  "removals": 0,
-  "removed_by_dev": false,
-  "removed_usd": 0,
-  "reserve": 0.001771445785936815,
-  "score": 0.569602,
-  "seen_tx": [],
-  "sell_usd": 0.0036471387888320794,
-  "t0": 1797361033
- },
  "BDvvef6QofyG1EQbyXk9Qwm1Vs9FKct8jwXzWF7rTPfT": {
   "chain_log": [
    {
@@ -151442,6 +149771,33 @@
   "seen_tx": [],
   "sell_usd": 70131.96175779159,
   "t0": 1797319366
+ },
+ "BDw2bmpua7A3nRWACz96y3wG2r95L9cv4Ugfqz3nPBtR": {
+  "chain_log": [],
+  "desired": null,
+  "dev": "6dWdRx7cR8dcufX8nxhTXjgHKL9LdYHns9MLAV48Ak1w",
+  "dev_n": 0,
+  "dev_usd": 0,
+  "incidents": [],
+  "last_checked": 1797546497,
+  "linked": {},
+  "liq_pools": 1,
+  "name": "INSTIT",
+  "onchain": null,
+  "partial_hours": 0,
+  "removals": 0,
+  "removed_by_dev": false,
+  "removed_usd": 0,
+  "reserve": 1.5992,
+  "score": 0.40812,
+  "seen_tx": [
+   [
+    1797544922,
+    "73b2010203"
+   ]
+  ],
+  "sell_usd": 0.4500286628300445,
+  "t0": 1797541932
  },
  "BE95Xh3j7G9QLv8mJ31qNUaRtNyZzJm4LCU3MRx34GJ8": {
   "chain_log": [
@@ -152547,7 +150903,7 @@
   "dev_n": 0,
   "dev_usd": 0,
   "incidents": [],
-  "last_checked": 1797377919,
+  "last_checked": 1797542813,
   "linked": {},
   "liq_pools": 1,
   "name": "CATEMAS",
@@ -152556,7 +150912,7 @@
   "removals": 0,
   "removed_by_dev": false,
   "removed_usd": 0,
-  "reserve": 25186.8651,
+  "reserve": 0.0116,
   "score": 0.146183,
   "seen_tx": [],
   "sell_usd": 0,
@@ -153421,6 +151777,28 @@
   "seen_tx": [],
   "sell_usd": 164451.50752041972,
   "t0": 1796869290
+ },
+ "BMejdwW2LpYTzDqKRH6nDXy2s5uWXsdQi65LH1RJUAFn": {
+  "chain_log": [],
+  "desired": null,
+  "dev": "Dk2PyUQNbmzGhQEWAH5cKVcwsmRfhY5v1M4xdYLPAn4",
+  "dev_n": 0,
+  "dev_usd": 0,
+  "incidents": [],
+  "last_checked": 1797546497,
+  "linked": {},
+  "liq_pools": 1,
+  "name": "MOUSE",
+  "onchain": null,
+  "partial_hours": 0,
+  "removals": 0,
+  "removed_by_dev": false,
+  "removed_usd": 0,
+  "reserve": 0.0401,
+  "score": 0.376178,
+  "seen_tx": [],
+  "sell_usd": 0,
+  "t0": 1797542782
  },
  "BMejmhkvfxgmci9Pe71gtKrEW3fXazBo8QVKLYq7Go5c": {
   "chain_log": [
@@ -158191,7 +156569,7 @@
   "dev_n": 0,
   "dev_usd": 0,
   "incidents": [],
-  "last_checked": 1797377919,
+  "last_checked": 1797542866,
   "linked": {},
   "liq_pools": 1,
   "name": "LOOKSMAX",
@@ -163199,7 +161577,7 @@
   "dev_n": 0,
   "dev_usd": 0,
   "incidents": [],
-  "last_checked": 1797377919,
+  "last_checked": 1797542871,
   "linked": {},
   "liq_pools": 0,
   "name": "ChatGPT",
@@ -163210,13 +161588,8 @@
   "removed_usd": 0,
   "reserve": 0,
   "score": 0.053957,
-  "seen_tx": [
-   [
-    1797377296,
-    "9c85c14d78"
-   ]
-  ],
-  "sell_usd": 3.2707805157706593,
+  "seen_tx": [],
+  "sell_usd": 10.841665679053909,
   "t0": 1797370071
  },
  "BuVN8wuPmCnt6eeYVudeV41gwDBisU5YPnbwCKRZXg73": {
@@ -164045,6 +162418,33 @@
   ],
   "sell_usd": 0.2830171246401193,
   "t0": 1797389549
+ },
+ "C1ztvEqKxDRsvyCtFWZPgsHznWmiVcQymU3aLSJ8pump": {
+  "chain_log": [],
+  "desired": null,
+  "dev": "6es4Y1iRCfsEWgYNaRM8BpsYXk2PMVTnfngScoqX558Q",
+  "dev_n": 0,
+  "dev_usd": 0,
+  "incidents": [],
+  "last_checked": 1797546497,
+  "linked": {},
+  "liq_pools": 0,
+  "name": "WESLEY",
+  "onchain": null,
+  "partial_hours": 0,
+  "removals": 0,
+  "removed_by_dev": false,
+  "removed_usd": 0,
+  "reserve": 0,
+  "score": 0.136427,
+  "seen_tx": [
+   [
+    1797546098,
+    "fba7167b36"
+   ]
+  ],
+  "sell_usd": 0.8676628919976381,
+  "t0": 1797542785
  },
  "C2AHj6xQ6HZ6fBryxuJXpVMsDind4qbYFgi1Qr6f7KD5": {
   "chain_log": [],
@@ -166621,28 +165021,6 @@
   "sell_usd": 0,
   "t0": 1797445443
  },
- "C7jzcJRFzuHL5XbMaZ5KiuFPeBsnswA8cvPTg2Ud6vdw": {
-  "chain_log": [],
-  "desired": null,
-  "dev": "9HxGgpt2MqCSxHv9G4GcqdH4GWBtLnofeNV8Eed5Qop8",
-  "dev_n": 0,
-  "dev_usd": 0,
-  "incidents": [],
-  "last_checked": 1797533665,
-  "linked": {},
-  "liq_pools": 1,
-  "name": "EVROC",
-  "onchain": null,
-  "partial_hours": 0,
-  "removals": 0,
-  "removed_by_dev": false,
-  "removed_usd": 0,
-  "reserve": 0.1103,
-  "score": 0.443082,
-  "seen_tx": [],
-  "sell_usd": 0,
-  "t0": 1797360865
- },
  "C8qW2n2CbvYCimPuvryGZHEdq45CvBgnE9jPzC1r9gXK": {
   "chain_log": [],
   "desired": null,
@@ -166861,7 +165239,7 @@
   "dev_n": 0,
   "dev_usd": 0,
   "incidents": [],
-  "last_checked": 1797381128,
+  "last_checked": 1797546199,
   "linked": {},
   "liq_pools": 1,
   "name": "LMAO",
@@ -166870,15 +165248,10 @@
   "removals": 0,
   "removed_by_dev": false,
   "removed_usd": 0,
-  "reserve": 13.007,
+  "reserve": 13.4769,
   "score": 0.148975,
-  "seen_tx": [
-   [
-    1797379066,
-    "1fc09274ed"
-   ]
-  ],
-  "sell_usd": 0.30487823661126856,
+  "seen_tx": [],
+  "sell_usd": 0.3073737825281752,
   "t0": 1797373399
  },
  "CDBfmR3Zu1WCjLd3BE5sVhkqung8EAYCJ7aV5B6Rkgxr": {
@@ -167360,28 +165733,6 @@
   "seen_tx": [],
   "sell_usd": 0,
   "t0": 1797514283
- },
- "CETnsn9M6FWNegMbKAJBU7eYfNikaFVhFioGCnE4QtCT": {
-  "chain_log": [],
-  "desired": null,
-  "dev": "FJbDNoNjP4Sa1YEQtKHhZHUwvMmsMHL1QkFqN2tqR7id",
-  "dev_n": 0,
-  "dev_usd": 0,
-  "incidents": [],
-  "last_checked": 1797533766,
-  "linked": {},
-  "liq_pools": 1,
-  "name": "WEENIEX",
-  "onchain": null,
-  "partial_hours": 0,
-  "removals": 0,
-  "removed_by_dev": false,
-  "removed_usd": 0,
-  "reserve": 0.7894,
-  "score": 0.551637,
-  "seen_tx": [],
-  "sell_usd": 0.23965802153335444,
-  "t0": 1797360966
  },
  "CFZ8tBuZUQnZApDHkKikY1u4Hnp2d87r8HzyALQmpump": {
   "chain_log": [],
@@ -175577,7 +173928,7 @@
   "dev_n": 0,
   "dev_usd": 0,
   "incidents": [],
-  "last_checked": 1797377919,
+  "last_checked": 1797542651,
   "linked": {},
   "liq_pools": 2,
   "name": "JOB",
@@ -175586,10 +173937,10 @@
   "removals": 0,
   "removed_by_dev": false,
   "removed_usd": 0,
-  "reserve": 0.022679008852899998,
+  "reserve": 0.018079008852899998,
   "score": 0.235755,
   "seen_tx": [],
-  "sell_usd": 0,
+  "sell_usd": 0.0022279032316231025,
   "t0": 1797369851
  },
  "ChCbCGcoD9Mib7LrugoMUXvkfff48hsCZnKDmJoqMmuy": {
@@ -175972,7 +174323,7 @@
   "dev_n": 0,
   "dev_usd": 0,
   "incidents": [],
-  "last_checked": 1797377919,
+  "last_checked": 1797542762,
   "linked": {},
   "liq_pools": 1,
   "name": "Job",
@@ -175981,7 +174332,7 @@
   "removals": 0,
   "removed_by_dev": false,
   "removed_usd": 0,
-  "reserve": 24453.2901,
+  "reserve": 0.0174,
   "score": 0.450767,
   "seen_tx": [],
   "sell_usd": 0,
@@ -176334,7 +174685,7 @@
   "incidents": [
    "liquidity_pulled"
   ],
-  "last_checked": 1797377919,
+  "last_checked": 1797542762,
   "linked": {
    "6QpyqmD8TTknA14eDERHit9L1esnyhNLbV8oRHi5sJi6": {
     "how": "token",
@@ -176366,7 +174717,7 @@
   "reports": [
    "abb16f4a4b7e3c11ea3ba705a15ec6ca0e9c396adfcb26edf7944ed1f10a4a15"
   ],
-  "reserve": 8.8146,
+  "reserve": 9.1915,
   "score": 0.426825,
   "seen_tx": [],
   "sell_usd": 20071.41588372538,
@@ -178390,28 +176741,6 @@
   "sell_usd": 30691.96657097142,
   "t0": 1797419119
  },
- "CtBiBGp6RWsLEJFEjdaAh2VkdUnaqszPCpr7rGQDpump": {
-  "chain_log": [],
-  "desired": null,
-  "dev": "8tFxbfaNduePdGH8kjhH4iGQgr3wpwao4jufnibQfyjk",
-  "dev_n": 0,
-  "dev_usd": 0,
-  "incidents": [],
-  "last_checked": 1797534415,
-  "linked": {},
-  "liq_pools": 0,
-  "name": "$CANAM",
-  "onchain": null,
-  "partial_hours": 0,
-  "removals": 0,
-  "removed_by_dev": false,
-  "removed_usd": 0,
-  "reserve": 0,
-  "score": 0.113939,
-  "seen_tx": [],
-  "sell_usd": 0,
-  "t0": 1797361615
- },
  "CtEc5RfMRMPnSB45NoWQJiqY85BgnjvNHqsVF5Tfpump": {
   "chain_log": [],
   "desired": null,
@@ -178694,28 +177023,6 @@
   "sell_usd": 0,
   "t0": 1797462629
  },
- "CxL91dpem29SKCqZbdKz1d2cL51AiFQ3Hi4DLeoTjXXC": {
-  "chain_log": [],
-  "desired": null,
-  "dev": "5mB1J5Gxr5rQv7qeycC8gX9866ARqqXHQBBjkMNijW5A",
-  "dev_n": 0,
-  "dev_usd": 0,
-  "incidents": [],
-  "last_checked": 1797534361,
-  "linked": {},
-  "liq_pools": 2,
-  "name": "MELUNI",
-  "onchain": null,
-  "partial_hours": 0,
-  "removals": 0,
-  "removed_by_dev": false,
-  "removed_usd": 0,
-  "reserve": 2.9907,
-  "score": 0.377327,
-  "seen_tx": [],
-  "sell_usd": 0,
-  "t0": 1797361561
- },
  "Cy2qUW6xJhFwMNJSqyTgNDDBx13WAzQvdGotVCpgpump": {
   "chain_log": [],
   "desired": null,
@@ -178764,6 +177071,33 @@
   ],
   "sell_usd": 1.576763515784915,
   "t0": 1797453979
+ },
+ "Czm3XqB6gpcQFQcTVpLuR9UVr9nxpVoQ8vFQo1KVu5GG": {
+  "chain_log": [],
+  "desired": null,
+  "dev": "FCehqtTrPwyHWMbYS2uG1jA3y9eX8mMeqEizBxaRc4Bo",
+  "dev_n": 0,
+  "dev_usd": 0,
+  "incidents": [],
+  "last_checked": 1797546497,
+  "linked": {},
+  "liq_pools": 1,
+  "name": "ORAKLE",
+  "onchain": null,
+  "partial_hours": 0,
+  "removals": 0,
+  "removed_by_dev": false,
+  "removed_usd": 0,
+  "reserve": 0.0687,
+  "score": 0.492782,
+  "seen_tx": [
+   [
+    1797546110,
+    "de051152ba"
+   ]
+  ],
+  "sell_usd": 0.002143600860639826,
+  "t0": 1797542694
  },
  "Czwxmvbb3QfJFdCLn9AT3Dos2baPgoAcFoiSSVMbpdkF": {
   "chain_log": [
@@ -181737,28 +180071,6 @@
   ],
   "sell_usd": 15356.128487167513,
   "t0": 1797422169
- },
- "DHXc5JFpCeUib2ZseGNXovG2nyaqJMEJ8Vxdw3RDvk9R": {
-  "chain_log": [],
-  "desired": null,
-  "dev": "5m2jwPtUuqHRHjwQpyJXKtg4dWPahhd2M9LYWMUw1gVy",
-  "dev_n": 0,
-  "dev_usd": 0,
-  "incidents": [],
-  "last_checked": 1797534165,
-  "linked": {},
-  "liq_pools": 2,
-  "name": "ANSEM",
-  "onchain": null,
-  "partial_hours": 0,
-  "removals": 0,
-  "removed_by_dev": false,
-  "removed_usd": 0,
-  "reserve": 14084.4673,
-  "score": 0.337609,
-  "seen_tx": [],
-  "sell_usd": 0.005718308710614558,
-  "t0": 1797361365
  },
  "DHyLv5GyKSx8ufPHEGkkafrRRfuBSpDryJD71zZPArY4": {
   "chain_log": [],
@@ -188543,7 +186855,7 @@
   "dev_n": 0,
   "dev_usd": 0,
   "incidents": [],
-  "last_checked": 1797377919,
+  "last_checked": 1797542597,
   "linked": {},
   "liq_pools": 2,
   "name": "RAPED",
@@ -188552,15 +186864,10 @@
   "removals": 0,
   "removed_by_dev": false,
   "removed_usd": 0,
-  "reserve": 0.0385,
+  "reserve": 0.040499999999999994,
   "score": 0.332322,
-  "seen_tx": [
-   [
-    1797377314,
-    "d6aeb66532"
-   ]
-  ],
-  "sell_usd": 0.0024632273785278706,
+  "seen_tx": [],
+  "sell_usd": 0.0030696031300680585,
   "t0": 1797369797
  },
  "DjuJTYtSxZoBbLSEVYALJJcYCT3EGfJ9ikkvkm48RAck": {
@@ -191018,6 +189325,28 @@
   "sell_usd": 0,
   "t0": 1797514625
  },
+ "Dz7hmU9N8iQM8UDvpRA3W59Cc1qReYGsa59vHQc8R24": {
+  "chain_log": [],
+  "desired": null,
+  "dev": "7cv9VpmYMC8vA25vsRNWSKsuD8s7Ff8LayAU39EfN9oL",
+  "dev_n": 0,
+  "dev_usd": 0,
+  "incidents": [],
+  "last_checked": 1797546497,
+  "linked": {},
+  "liq_pools": 2,
+  "name": "FOUNDR",
+  "onchain": null,
+  "partial_hours": 0,
+  "removals": 0,
+  "removed_by_dev": false,
+  "removed_usd": 0,
+  "reserve": 0.040731910865099995,
+  "score": 0.404605,
+  "seen_tx": [],
+  "sell_usd": 0,
+  "t0": 1797542752
+ },
  "E1TfGTG3v3nGhhBMKDQTVMEYQfXxxYGt3zPuTsvwFoea": {
   "chain_log": [],
   "desired": null,
@@ -191937,7 +190266,7 @@
   "dev_n": 0,
   "dev_usd": 0,
   "incidents": [],
-  "last_checked": 1797373720,
+  "last_checked": 1797542715,
   "linked": {},
   "liq_pools": 1,
   "name": "JOBLESS",
@@ -191946,7 +190275,7 @@
   "removals": 0,
   "removed_by_dev": false,
   "removed_usd": 0,
-  "reserve": 0.00001708826293,
+  "reserve": 0.0174,
   "score": 0.395051,
   "seen_tx": [],
   "sell_usd": 0,
@@ -193492,6 +191821,33 @@
   "sell_usd": 15278.783240540864,
   "t0": 1797065535
  },
+ "E7gQDByD8SfjJVzMiBmBYkc1wti4XZR5vz1N4tWkpump": {
+  "chain_log": [],
+  "desired": null,
+  "dev": "8ySGmLLYzCpBtYcDMGX5QHfXMtdKQZp4WnG1RoPmAqQb",
+  "dev_n": 0,
+  "dev_usd": 0,
+  "incidents": [],
+  "last_checked": 1797546497,
+  "linked": {},
+  "liq_pools": 1,
+  "name": "$AURA",
+  "onchain": null,
+  "partial_hours": 0,
+  "removals": 0,
+  "removed_by_dev": false,
+  "removed_usd": 0,
+  "reserve": 3.2557,
+  "score": 0.038285,
+  "seen_tx": [
+   [
+    1797544225,
+    "cfdeb6b601"
+   ]
+  ],
+  "sell_usd": 0.003928603262874125,
+  "t0": 1797542073
+ },
  "E7zBmXyF7EXH3H23zjtstfc7yMdMtxcNaMpL8hvwEfyU": {
   "chain_log": [
    {
@@ -194033,28 +192389,6 @@
   "seen_tx": [],
   "sell_usd": 0,
   "t0": 1797530131
- },
- "EEfTU4CDV3KQxdqVYnEdsXAZdCJBJuGUhWuaeUVbpump": {
-  "chain_log": [],
-  "desired": null,
-  "dev": "HDetNHNjPQSbbxWJNQi3i3dmhNA8XqNKURjtXazX5frd",
-  "dev_n": 0,
-  "dev_usd": 0,
-  "incidents": [],
-  "last_checked": 1797534231,
-  "linked": {},
-  "liq_pools": 1,
-  "name": "MT",
-  "onchain": null,
-  "partial_hours": 0,
-  "removals": 0,
-  "removed_by_dev": false,
-  "removed_usd": 0,
-  "reserve": 3.5524,
-  "score": 0.043599,
-  "seen_tx": [],
-  "sell_usd": 0.24394998693695488,
-  "t0": 1797361431
  },
  "EFF3KgtLamZDEMiWro4ecePrLtyQMu2S59qAt2wxCXwy": {
   "chain_log": [],
@@ -194956,28 +193290,6 @@
   "seen_tx": [],
   "sell_usd": 1053.6105842485206,
   "t0": 1796756414
- },
- "EJnCrM6ysKgvCxCtTUhYkAB6moN48TM8V683szB7U9Vz": {
-  "chain_log": [],
-  "desired": null,
-  "dev": "F9JXtvKmtY7Dcy5GzhYASCZdRyvdurbViHRBCEPaDyL8",
-  "dev_n": 0,
-  "dev_usd": 0,
-  "incidents": [],
-  "last_checked": 1797534040,
-  "linked": {},
-  "liq_pools": 1,
-  "name": "BTC",
-  "onchain": null,
-  "partial_hours": 0,
-  "removals": 0,
-  "removed_by_dev": false,
-  "removed_usd": 0,
-  "reserve": 0.00167134538,
-  "score": 0.712387,
-  "seen_tx": [],
-  "sell_usd": 0.0016624755546573568,
-  "t0": 1797361240
  },
  "EJxjCvE2SGFmDDsGHrHrQBzNgse7qBMHnHZ5hcUFHf6L": {
   "chain_log": [
@@ -196724,28 +195036,6 @@
   "seen_tx": [],
   "sell_usd": 0,
   "t0": 1797466238
- },
- "ENYMeFDc3UMFcpsiTX54bQXDVv1szZZezy8XxtpaSyuN": {
-  "chain_log": [],
-  "desired": null,
-  "dev": "DwttPQQKNcxdNZBuhXx2ZR5guYozh2r8c1Z9gUPo4UAW",
-  "dev_n": 0,
-  "dev_usd": 0,
-  "incidents": [],
-  "last_checked": 1797534033,
-  "linked": {},
-  "liq_pools": 1,
-  "name": "HamX",
-  "onchain": null,
-  "partial_hours": 0,
-  "removals": 0,
-  "removed_by_dev": false,
-  "removed_usd": 0,
-  "reserve": 0.001702716613,
-  "score": 0.388241,
-  "seen_tx": [],
-  "sell_usd": 0.000005342831777338317,
-  "t0": 1797361233
  },
  "ENYW2mY6kb6PLqWiFymB2DNEWK39SGN2Yyw6H5znjs2q": {
   "chain_log": [],
@@ -199895,6 +198185,28 @@
   "sell_usd": 0,
   "t0": 1797518809
  },
+ "EXLrXCWekoCv93TEtr3CPcVrDRpKE9D6EWk1DRwNTgZD": {
+  "chain_log": [],
+  "desired": null,
+  "dev": "1KqUNDtmzDUkiT6F6iZUdPjYAuaKWKh5rPpwTFTxguT",
+  "dev_n": 0,
+  "dev_usd": 0,
+  "incidents": [],
+  "last_checked": 1797546497,
+  "linked": {},
+  "liq_pools": 0,
+  "name": "Fllr",
+  "onchain": null,
+  "partial_hours": 0,
+  "removals": 0,
+  "removed_by_dev": false,
+  "removed_usd": 0,
+  "reserve": 0,
+  "score": 0.048935,
+  "seen_tx": [],
+  "sell_usd": 0,
+  "t0": 1797542817
+ },
  "EXM6NFG9UKjuMVz4aGaAuJ74tPwRgvb4URSP5yp91V7E": {
   "chain_log": [],
   "desired": null,
@@ -202147,28 +200459,6 @@
   "sell_usd": 2262.7413157967217,
   "t0": 1796525542
  },
- "Edqp2XXAwLXX4UkTk51aH94sEqnUXjFpgjNco2tnpump": {
-  "chain_log": [],
-  "desired": null,
-  "dev": "D8na6cgPt5ndncmzZJNyofVMeRnRBnsj5VWjznY4C7yt",
-  "dev_n": 0,
-  "dev_usd": 0,
-  "incidents": [],
-  "last_checked": 1797534413,
-  "linked": {},
-  "liq_pools": 0,
-  "name": "uinhim",
-  "onchain": null,
-  "partial_hours": 0,
-  "removals": 0,
-  "removed_by_dev": false,
-  "removed_usd": 0,
-  "reserve": 0,
-  "score": 0.055177,
-  "seen_tx": [],
-  "sell_usd": 0,
-  "t0": 1797361613
- },
  "Edrg7P3oWunCzEBt53uQNdVMrXq5xNVgfn2cZYyrimZk": {
   "chain_log": [],
   "desired": null,
@@ -203408,6 +201698,28 @@
   "sell_usd": 0,
   "t0": 1797389758
  },
+ "EhqmZ6M2vFgft2wfF8ZYRLZpzCh64h1bycH5hP8QMrcH": {
+  "chain_log": [],
+  "desired": null,
+  "dev": "36eLPJr5LkY24tMXWJCqbnoG1rLQgBzmvqeWAhZkFYF9",
+  "dev_n": 0,
+  "dev_usd": 0,
+  "incidents": [],
+  "last_checked": 1797546497,
+  "linked": {},
+  "liq_pools": 1,
+  "name": "FROGE",
+  "onchain": null,
+  "partial_hours": 0,
+  "removals": 0,
+  "removed_by_dev": false,
+  "removed_usd": 0,
+  "reserve": 4.9179,
+  "score": 0.733249,
+  "seen_tx": [],
+  "sell_usd": 0,
+  "t0": 1797542656
+ },
  "EiR87x3vGiQtELPAuwfd4MsJzide6cBbqAkUvqjnMzUo": {
   "chain_log": [
    {
@@ -204470,6 +202782,41 @@
   "seen_tx": [],
   "sell_usd": 36625.60658997263,
   "t0": 1797466743
+ },
+ "EmCkBK5Q2SRJecVb5fZGdTHWfSRXNiWin8PtkMGd2BUJ": {
+  "chain_log": [],
+  "desired": null,
+  "dev": "BheU2gZekiX3RsvgAFUW2ZYrdmiy2g4GknM76eGu48Rg",
+  "dev_n": 0,
+  "dev_usd": 0,
+  "incidents": [],
+  "last_checked": 1797546497,
+  "linked": {},
+  "liq_pools": 1,
+  "name": "FROGE",
+  "onchain": null,
+  "partial_hours": 0,
+  "removals": 0,
+  "removed_by_dev": false,
+  "removed_usd": 0,
+  "reserve": 0.001845630263,
+  "score": 0.673893,
+  "seen_tx": [
+   [
+    1797544540,
+    "bcf9d736d5"
+   ],
+   [
+    1797544540,
+    "a4ae385e80"
+   ],
+   [
+    1797544240,
+    "0e53efba06"
+   ]
+  ],
+  "sell_usd": 0.004586035338374812,
+  "t0": 1797542378
  },
  "EmXakRRcTzHNkUZT3zJnWJbovVE7ThxstRx1LxtftCRJ": {
   "chain_log": [
@@ -205862,6 +204209,28 @@
   "seen_tx": [],
   "sell_usd": 0,
   "t0": 1797393674
+ },
+ "EwP57T2zSLxDbrEStcw4EieKGvzvHyv7LZT8crgVbonk": {
+  "chain_log": [],
+  "desired": null,
+  "dev": null,
+  "dev_n": 0,
+  "dev_usd": 0,
+  "incidents": [],
+  "last_checked": 1797546497,
+  "linked": {},
+  "liq_pools": 1,
+  "name": "USELESS",
+  "onchain": null,
+  "partial_hours": 0,
+  "removals": 0,
+  "removed_by_dev": false,
+  "removed_usd": 0,
+  "reserve": 2.763,
+  "score": 0.769846,
+  "seen_tx": [],
+  "sell_usd": 0,
+  "t0": 1797541353
  },
  "EwSuNzem6n6EXjwsUvYBvLhJej4n4gGsY7mLBNdRAM98": {
   "chain_log": [
@@ -208720,6 +207089,28 @@
   "sell_usd": 421506.87774247164,
   "t0": 1797162738
  },
+ "F84JoRgcXH3SYkSVeNtaXvt1RpGvdcif6PzTSY8DzHbg": {
+  "chain_log": [],
+  "desired": null,
+  "dev": null,
+  "dev_n": 0,
+  "dev_usd": 0,
+  "incidents": [],
+  "last_checked": 1797546497,
+  "linked": {},
+  "liq_pools": 1,
+  "name": "Crimecoin",
+  "onchain": null,
+  "partial_hours": 0,
+  "removals": 0,
+  "removed_by_dev": false,
+  "removed_usd": 0,
+  "reserve": 6429.3586,
+  "score": 0.149977,
+  "seen_tx": [],
+  "sell_usd": 0,
+  "t0": 1797542295
+ },
  "F8g69m7R5F99shaXsXQK6fHdmX8xMzoEeAbwdnkh5Txa": {
   "chain_log": [],
   "desired": null,
@@ -208750,6 +207141,12 @@
     "attestation": "FYCQRaDoTnbnvoiY3NNoPYea5NVi3d5xwCAM4PHQTmBw",
     "reason": "liquidity_pulled",
     "tx": "5cyiBXEFdBdD5tbw9dyb79v7oMmGioqH6DA6iJcUSUS4WPSrWNyVYiopTqGKUUwzXnXhQnSmTCmwzkavwtSckf2s"
+   },
+   {
+    "action": "closed",
+    "at": 1797546519,
+    "attestation": "FYCQRaDoTnbnvoiY3NNoPYea5NVi3d5xwCAM4PHQTmBw",
+    "tx": "46PGDnvx4QafaA1riLoQpJhRP4zy7aBGgDhNfvFsfPQM1maYkSd7UgkBrpGUPGboXbvoYp8Sn9mbxpRyVaFerhVM"
    }
   ],
   "desired": {
@@ -209076,14 +207473,7 @@
   },
   "liq_pools": 1,
   "name": "CALYPSO",
-  "onchain": {
-   "at": 1796940910,
-   "attestation": "FYCQRaDoTnbnvoiY3NNoPYea5NVi3d5xwCAM4PHQTmBw",
-   "expiry": 1797545534,
-   "reason": "liquidity_pulled",
-   "report_hash": "5e25fd089ea84cb7b7069ab07c4e93d7f5c4f5db52a56ed6b3b40b2705d30201",
-   "tx": "5cyiBXEFdBdD5tbw9dyb79v7oMmGioqH6DA6iJcUSUS4WPSrWNyVYiopTqGKUUwzXnXhQnSmTCmwzkavwtSckf2s"
-  },
+  "onchain": null,
   "partial_hours": 2,
   "removals": 1,
   "removed_by_dev": true,
@@ -210476,6 +208866,33 @@
   "seen_tx": [],
   "sell_usd": 2634.838371839351,
   "t0": 1797024189
+ },
+ "FH6zLW19C4piyBTYyMyjLHT7dNLLYDcFMdyt11WrUFu3": {
+  "chain_log": [],
+  "desired": null,
+  "dev": "9C61Liar4Dr6fbQREvP8ZuT1azTV6TKMRTZ1LgfsMZzz",
+  "dev_n": 0,
+  "dev_usd": 0,
+  "incidents": [],
+  "last_checked": 1797546497,
+  "linked": {},
+  "liq_pools": 1,
+  "name": "line",
+  "onchain": null,
+  "partial_hours": 0,
+  "removals": 0,
+  "removed_by_dev": false,
+  "removed_usd": 0,
+  "reserve": 1.41,
+  "score": 0.52532,
+  "seen_tx": [
+   [
+    1797544504,
+    "a5ea6f3d5d"
+   ]
+  ],
+  "sell_usd": 0.3769084279482004,
+  "t0": 1797541735
  },
  "FHiW8xkhbZVfSNbSoua6nXeft8Neox2QdXEv4jDjcAPM": {
   "chain_log": [
@@ -214767,50 +213184,6 @@
   "sell_usd": 0,
   "t0": 1797514760
  },
- "FahLKRhZfFY1qxneV3cYomKQYUv68h4peUWfpGVQjfaU": {
-  "chain_log": [],
-  "desired": null,
-  "dev": "4vLRXd9qjRTwL5Jk2xk97HWcrW8exVPsoE7AghDMGXbT",
-  "dev_n": 0,
-  "dev_usd": 0,
-  "incidents": [],
-  "last_checked": 1797534283,
-  "linked": {},
-  "liq_pools": 2,
-  "name": "ZAZU",
-  "onchain": null,
-  "partial_hours": 0,
-  "removals": 0,
-  "removed_by_dev": false,
-  "removed_usd": 0,
-  "reserve": 0.034699999999999995,
-  "score": 0.600022,
-  "seen_tx": [],
-  "sell_usd": 0,
-  "t0": 1797361483
- },
- "Fb5MiF8V26wEKo9RELakuux8SMDJZimvjj8uTbD9Y1r7": {
-  "chain_log": [],
-  "desired": null,
-  "dev": "Ezf4Lxpf1F1PyQo13Qh6Cq3iUS3nH6e46qWHrFBr56zb",
-  "dev_n": 0,
-  "dev_usd": 0,
-  "incidents": [],
-  "last_checked": 1797533833,
-  "linked": {},
-  "liq_pools": 2,
-  "name": "CLANKER",
-  "onchain": null,
-  "partial_hours": 0,
-  "removals": 0,
-  "removed_by_dev": false,
-  "removed_usd": 0,
-  "reserve": 0.0174,
-  "score": 0.31622,
-  "seen_tx": [],
-  "sell_usd": 0.0018924483161392599,
-  "t0": 1797361033
- },
  "Fb992s66uHZUadsTK1x2kC8XAn7L8S6sJfKzfQHQsU44": {
   "chain_log": [],
   "desired": null,
@@ -215131,6 +213504,28 @@
   "seen_tx": [],
   "sell_usd": 4.494932692397679,
   "t0": 1797530372
+ },
+ "Fe9XLpfVtcLEi1EbGhD9kCAFdbpqBiUDeAzK244tuKoY": {
+  "chain_log": [],
+  "desired": null,
+  "dev": "5QCEHvERTwHVg3Jum1rjwcGSUrFXhjaKnMUVZQnfyT1b",
+  "dev_n": 0,
+  "dev_usd": 0,
+  "incidents": [],
+  "last_checked": 1797546497,
+  "linked": {},
+  "liq_pools": 1,
+  "name": "INU",
+  "onchain": null,
+  "partial_hours": 0,
+  "removals": 0,
+  "removed_by_dev": false,
+  "removed_usd": 0,
+  "reserve": 10931.1588,
+  "score": 0.561886,
+  "seen_tx": [],
+  "sell_usd": 0,
+  "t0": 1797542705
  },
  "FeRBzXfgF4aMU4msfVDddQvsMTWM9K51TRACGAJRrGkk": {
   "chain_log": [
@@ -219219,28 +217614,6 @@
   "sell_usd": 0.4158927667323927,
   "t0": 1797436079
  },
- "FnFdFaTDMe8ZMfqAggxruLminbCBhhxktyFkaGA1qhJ1": {
-  "chain_log": [],
-  "desired": null,
-  "dev": "DiGdmuRRrMoCZooitB4RTVYY25EWuWFpiL8Pqr6dcHsN",
-  "dev_n": 0,
-  "dev_usd": 0,
-  "incidents": [],
-  "last_checked": 1797534070,
-  "linked": {},
-  "liq_pools": 1,
-  "name": "KRAKEN",
-  "onchain": null,
-  "partial_hours": 0,
-  "removals": 0,
-  "removed_by_dev": false,
-  "removed_usd": 0,
-  "reserve": 0.5108,
-  "score": 0.499429,
-  "seen_tx": [],
-  "sell_usd": 0.12149279703721702,
-  "t0": 1797361270
- },
  "Fnwmk8D8b2uUWfuJqYDmgPNMHJsLQKGCaV5GCTtkNGn8": {
   "chain_log": [
    {
@@ -219963,7 +218336,7 @@
   "dev_n": 0,
   "dev_usd": 0,
   "incidents": [],
-  "last_checked": 1797377919,
+  "last_checked": 1797542668,
   "linked": {},
   "liq_pools": 2,
   "name": "JOB",
@@ -219972,15 +218345,10 @@
   "removals": 0,
   "removed_by_dev": false,
   "removed_usd": 0,
-  "reserve": 10780.8532,
+  "reserve": 11391.4467,
   "score": 0.440311,
-  "seen_tx": [
-   [
-    1797377315,
-    "afb6d90438"
-   ]
-  ],
-  "sell_usd": 0.002789741934417679,
+  "seen_tx": [],
+  "sell_usd": 0.004242310230376535,
   "t0": 1797369868
  },
  "FoUT3n7BsVfyGDziWa6cMNYzazao8Yo9v7vEZeqm54Je": {
@@ -220004,6 +218372,28 @@
   "seen_tx": [],
   "sell_usd": 0,
   "t0": 1797519178
+ },
+ "FpPAki2Dyp8FXwsVSVb5Qr2AWoj2wz1q9ZsshtzjHEdK": {
+  "chain_log": [],
+  "desired": null,
+  "dev": "34Jbb62QQdXALwFMieGW4cxVhJTSA6K8WvAn7QMkojTq",
+  "dev_n": 0,
+  "dev_usd": 0,
+  "incidents": [],
+  "last_checked": 1797546497,
+  "linked": {},
+  "liq_pools": 1,
+  "name": "MUHARD",
+  "onchain": null,
+  "partial_hours": 0,
+  "removals": 0,
+  "removed_by_dev": false,
+  "removed_usd": 0,
+  "reserve": 0.0002207312119,
+  "score": 0.257464,
+  "seen_tx": [],
+  "sell_usd": 0,
+  "t0": 1797542425
  },
  "Fpfe6hMF5xDCom1ZrZjHHvTAucQfac9q96W1z8fk4MyQ": {
   "chain_log": [],
@@ -220735,6 +219125,28 @@
   "sell_usd": 27484.070278112617,
   "t0": 1796801399
  },
+ "Freu2ZMHNcirKJ3TKP6D36epmK2YJeqNKeMYgKtCXGHz": {
+  "chain_log": [],
+  "desired": null,
+  "dev": "36MjB1vm6xnptoGEPxnvC7TodFrnqmG61EbfFxdZnubN",
+  "dev_n": 0,
+  "dev_usd": 0,
+  "incidents": [],
+  "last_checked": 1797546497,
+  "linked": {},
+  "liq_pools": 1,
+  "name": "FOUNDR",
+  "onchain": null,
+  "partial_hours": 0,
+  "removals": 0,
+  "removed_by_dev": false,
+  "removed_usd": 0,
+  "reserve": 0.0057,
+  "score": 0.354807,
+  "seen_tx": [],
+  "sell_usd": 0,
+  "t0": 1797542758
+ },
  "FskK8TnmLcDHPGGskioDGehMqzt7FMPegWkKfoYbSorH": {
   "chain_log": [
    {
@@ -221108,7 +219520,7 @@
   "dev_n": 0,
   "dev_usd": 0,
   "incidents": [],
-  "last_checked": 1797381128,
+  "last_checked": 1797546372,
   "linked": {},
   "liq_pools": 1,
   "onchain": null,
@@ -221116,10 +219528,10 @@
   "removals": 0,
   "removed_by_dev": false,
   "removed_usd": 0,
-  "reserve": 1.6272,
+  "reserve": 0.579,
   "score": 0.71116,
   "seen_tx": [],
-  "sell_usd": 0,
+  "sell_usd": 0.37698605024426757,
   "t0": 1797373572
  },
  "FtQo2wnuZAnD21hzhTVRX8nSGPEJWLFq36gmM4tE84Kx": {
@@ -231001,7 +229413,7 @@
   "dev_n": 0,
   "dev_usd": 0,
   "incidents": [],
-  "last_checked": 1797377919,
+  "last_checked": 1797542851,
   "linked": {},
   "liq_pools": 0,
   "name": "cayenne",
@@ -232255,6 +230667,28 @@
   "seen_tx": [],
   "sell_usd": 0,
   "t0": 1797521675
+ },
+ "GUiNG3hyFrtZ735p9LXTcAF2zsugAknCTFudei9cgxqe": {
+  "chain_log": [],
+  "desired": null,
+  "dev": "3rHKFZg76YNh6YBKRm68BVnercQsuFrvuaSUuaer26KH",
+  "dev_n": 0,
+  "dev_usd": 0,
+  "incidents": [],
+  "last_checked": 1797546497,
+  "linked": {},
+  "liq_pools": 2,
+  "name": "FOUNDR",
+  "onchain": null,
+  "partial_hours": 0,
+  "removals": 0,
+  "removed_by_dev": false,
+  "removed_usd": 0,
+  "reserve": 0.057616012710299994,
+  "score": 0.461277,
+  "seen_tx": [],
+  "sell_usd": 0,
+  "t0": 1797542729
  },
  "GUqdHGv4DgSd5HbXvon6eDiy27XBgr8wmQ8C3GqGao9k": {
   "chain_log": [],
@@ -238011,28 +236445,6 @@
   "sell_usd": 647.3329018831425,
   "t0": 1797466844
  },
- "GhNHQA4mc7cWJqMbPFQxSRcFz5Nkprq1h1MpN5CM4jpU": {
-  "chain_log": [],
-  "desired": null,
-  "dev": "HGaipwakoQwQLD8hyFM3V5CBEHFTzgVZMW9ppqPno5qR",
-  "dev_n": 0,
-  "dev_usd": 0,
-  "incidents": [],
-  "last_checked": 1797534070,
-  "linked": {},
-  "liq_pools": 1,
-  "name": "BRIEFED",
-  "onchain": null,
-  "partial_hours": 0,
-  "removals": 0,
-  "removed_by_dev": false,
-  "removed_usd": 0,
-  "reserve": 10724.731,
-  "score": 0.507424,
-  "seen_tx": [],
-  "sell_usd": 0,
-  "t0": 1797361270
- },
  "Gi3pRX6rDdCD7DimDvRr8AHPdX6pyKe4k3qvVT6aFXr5": {
   "chain_log": [],
   "desired": null,
@@ -240433,7 +238845,7 @@
   "dev_n": 0,
   "dev_usd": 0,
   "incidents": [],
-  "last_checked": 1797373720,
+  "last_checked": 1797542509,
   "linked": {},
   "liq_pools": 1,
   "name": "ODALL",
@@ -240442,15 +238854,10 @@
   "removals": 0,
   "removed_by_dev": false,
   "removed_usd": 0,
-  "reserve": 0.3065,
+  "reserve": 0.2465,
   "score": 0.631186,
-  "seen_tx": [
-   [
-    1797372429,
-    "bafb9f1cd9"
-   ]
-  ],
-  "sell_usd": 0.005844016813758479,
+  "seen_tx": [],
+  "sell_usd": 0.009553179528433623,
   "t0": 1797369709
  },
  "Gx7j3XxWekyZJSgq6eooe2g3x1EaTqYAy7KWp7h9pump": {
@@ -256530,12 +254937,7 @@
     "tx": "jkPZLqX6gKFi5jwzTEKCQj4E1m92Sm7g52YwDgTHpAVhAJxHmB4kCCFHE9wXw5kXDAD5R4oSi3HQftDwWM2KBTS"
    }
   ],
-  "desired": {
-   "expiry": 1797537114,
-   "reason": "dev_sold,liquidity_pulled",
-   "report_hash": "830dc010559bfb21f0ad59df38a83639846a539f5cf87792cf2cc4a16b20369b",
-   "status": "alert"
-  },
+  "desired": null,
   "dev": "EdzZx9nLCBbmj2qM6PGBJNJa6Q2QqqDHeCpGEmcwHq9a",
   "dev_n": 1,
   "dev_usd": 6267.7772501765485,
@@ -257699,14 +256101,36 @@
   "sell_usd": 0,
   "t0": 1796609941
  },
+ "HoMn2KjsekXWefxUXtT4J4f8FUGnKRY6hhHyNLxCbonk": {
+  "chain_log": [],
+  "desired": null,
+  "dev": null,
+  "dev_n": 0,
+  "dev_usd": 0,
+  "incidents": [],
+  "last_checked": 1797546497,
+  "linked": {},
+  "liq_pools": 1,
+  "name": "USELESS",
+  "onchain": null,
+  "partial_hours": 0,
+  "removals": 0,
+  "removed_by_dev": false,
+  "removed_usd": 0,
+  "reserve": 5.0268,
+  "score": 0.479748,
+  "seen_tx": [],
+  "sell_usd": 0,
+  "t0": 1797541073
+ },
  "Hp5pR9FXAyj66z1wQodkj2tMc1pGFzHq4t8w2pxCuAvt": {
   "chain_log": [
    {
     "action": "issued",
     "at": 1797542485,
     "attestation": "DSqUsnQMDLWzVDcpd8XxPKH3pNrnmi2um7Tmr6hCSjPT",
-    "tx": "2upA6zPLxaQN362G9Er2CFrzgtsnVLtaGFmxQfpFqiUXyXhSG9bt4EpYirs8o6KxZGhddfLaJp5PR5cXq3wm41jC",
-    "reason": "liquidity_pulled"
+    "reason": "liquidity_pulled",
+    "tx": "2upA6zPLxaQN362G9Er2CFrzgtsnVLtaGFmxQfpFqiUXyXhSG9bt4EpYirs8o6KxZGhddfLaJp5PR5cXq3wm41jC"
    }
   ],
   "desired": {
@@ -257843,12 +256267,12 @@
   "liq_pools": 1,
   "name": "Rabbit",
   "onchain": {
+   "at": 1797542485,
    "attestation": "DSqUsnQMDLWzVDcpd8XxPKH3pNrnmi2um7Tmr6hCSjPT",
+   "expiry": 1798147214,
    "reason": "liquidity_pulled",
    "report_hash": "9b77590b269623c4a730d043be0aeb4a0a7aeffa332f7d18cb867e094698e1b9",
-   "expiry": 1798147214,
-   "tx": "2upA6zPLxaQN362G9Er2CFrzgtsnVLtaGFmxQfpFqiUXyXhSG9bt4EpYirs8o6KxZGhddfLaJp5PR5cXq3wm41jC",
-   "at": 1797542485
+   "tx": "2upA6zPLxaQN362G9Er2CFrzgtsnVLtaGFmxQfpFqiUXyXhSG9bt4EpYirs8o6KxZGhddfLaJp5PR5cXq3wm41jC"
   },
   "partial_hours": 0,
   "removals": 1,
@@ -260771,28 +259195,6 @@
   "seen_tx": [],
   "sell_usd": 682.3859202193632,
   "t0": 1797238707
- },
- "HtBAqrLjagnEiw4PSFrjrRn1iWC7GXZeCLNjdpSt2QaC": {
-  "chain_log": [],
-  "desired": null,
-  "dev": "5DDyvjTaZnq8q2QUvyNQPdLfW2WPDyBj1hsWzkrVB63D",
-  "dev_n": 0,
-  "dev_usd": 0,
-  "incidents": [],
-  "last_checked": 1797533984,
-  "linked": {},
-  "liq_pools": 1,
-  "name": "ZAZU",
-  "onchain": null,
-  "partial_hours": 0,
-  "removals": 0,
-  "removed_by_dev": false,
-  "removed_usd": 0,
-  "reserve": 0.001681436509,
-  "score": 0.472294,
-  "seen_tx": [],
-  "sell_usd": 0.0016769543268216295,
-  "t0": 1797361184
  },
  "HteNPfWzwCvtTXUnPZzt2VmTogYKsZcYQaaZvV38pump": {
   "chain_log": [
@@ -272326,7 +270728,15 @@
   "t0": 1796692158
  },
  "Z9EWP9brb3g94AvkqgFH5537FKX89T3Pf3ddoQ3cbTu": {
-  "chain_log": [],
+  "chain_log": [
+   {
+    "action": "issued",
+    "at": 1797546519,
+    "attestation": "CVfP8u6aMDXoPvvCt3oeVBLyqzJQ2U4Qzd9TL58jAjMh",
+    "tx": null,
+    "reason": "liquidity_pulled"
+   }
+  ],
   "desired": {
    "expiry": 1798147214,
    "reason": "liquidity_pulled",
@@ -272487,7 +270897,14 @@
   "linked_usd": 57.009111824260515,
   "liq_pools": 1,
   "name": "SPCX",
-  "onchain": null,
+  "onchain": {
+   "attestation": "CVfP8u6aMDXoPvvCt3oeVBLyqzJQ2U4Qzd9TL58jAjMh",
+   "reason": "liquidity_pulled",
+   "report_hash": "4b38896deb215880632d984fe3d30acf9f8cf476eb4934d06d216856526acefc",
+   "expiry": 1798147214,
+   "tx": null,
+   "at": 1797546519
+  },
   "partial_hours": 0,
   "removals": 1,
   "removed_by_dev": true,
@@ -272784,6 +271201,45 @@
   "seen_tx": [],
   "sell_usd": 0,
   "t0": 1797445167
+ },
+ "aCbDC9CJnCZSg4Wk7ZG9my8ydsFf7C5K8z1VAJEpump": {
+  "chain_log": [],
+  "desired": null,
+  "dev": "Bg8TMuKUn3YDXS9VNNMKQW8eS5veAxzSamtmMffcK8Vz",
+  "dev_n": 0,
+  "dev_usd": 0,
+  "incidents": [],
+  "last_checked": 1797546497,
+  "linked": {},
+  "liq_pools": 0,
+  "name": "EPSTEIN",
+  "onchain": null,
+  "partial_hours": 0,
+  "removals": 0,
+  "removed_by_dev": false,
+  "removed_usd": 0,
+  "reserve": 0,
+  "score": 0.060314,
+  "seen_tx": [
+   [
+    1797546418,
+    "f23c32d160"
+   ],
+   [
+    1797545518,
+    "05274ea933"
+   ],
+   [
+    1797544768,
+    "b3f3ee7de0"
+   ],
+   [
+    1797544614,
+    "7fa7a00170"
+   ]
+  ],
+  "sell_usd": 8.550602884102885,
+  "t0": 1797542795
  },
  "aNYuChMfT3iJb3NMNdR18aQUXdguQSEnwbMTBepTH5j": {
   "chain_log": [],
@@ -275105,6 +273561,37 @@
   "sell_usd": 24.246065589482093,
   "t0": 1797472986
  },
+ "gkCfSzxsKEmjUmrDNeP67pPUYkLqWJYXzikUf6cwPio": {
+  "chain_log": [],
+  "desired": null,
+  "dev": "Dk2PyUQNbmzGhQEWAH5cKVcwsmRfhY5v1M4xdYLPAn4",
+  "dev_n": 0,
+  "dev_usd": 0,
+  "incidents": [],
+  "last_checked": 1797546497,
+  "linked": {},
+  "liq_pools": 1,
+  "name": "Xmas",
+  "onchain": null,
+  "partial_hours": 0,
+  "removals": 0,
+  "removed_by_dev": false,
+  "removed_usd": 0,
+  "reserve": 0.002292093438,
+  "score": 0.211726,
+  "seen_tx": [
+   [
+    1797544540,
+    "d96c7fb734"
+   ],
+   [
+    1797544540,
+    "ab744e45d8"
+   ]
+  ],
+  "sell_usd": 0.004636046161140323,
+  "t0": 1797542382
+ },
  "gn4HDTZbC6Xm6BCePbBzyAvaDTMEv2uBp54A1Ajieye": {
   "chain_log": [
    {
@@ -276733,7 +275220,7 @@
   "dev_n": 0,
   "dev_usd": 0,
   "incidents": [],
-  "last_checked": 1797377919,
+  "last_checked": 1797542644,
   "linked": {},
   "liq_pools": 1,
   "name": "CATEMAS",
@@ -276742,7 +275229,7 @@
   "removals": 0,
   "removed_by_dev": false,
   "removed_usd": 0,
-  "reserve": 0.000082965729460613,
+  "reserve": 0.087,
   "score": 0.646917,
   "seen_tx": [],
   "sell_usd": 0,
