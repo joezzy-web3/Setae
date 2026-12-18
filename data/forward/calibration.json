@@ -1,6 +1,6 @@
 {
- "updated_at": 1797554922,
- "graded": 6798,
+ "updated_at": 1797557621,
+ "graded": 6799,
  "model": "prereg-795771c",
  "population": "launched from 2026-12-06 00:00 UTC, complete first-30-minute reads",
  "excluded": {
@@ -10,10 +10,10 @@
  "outcome": "alive_24h_strict: >= 10 trades from >= 5 wallets during day 2",
  "source": "Data by Coingecko API",
  "predictions": {
-  "made": 8549,
-  "official": 8108,
-  "matured": 6798,
-  "waiting": 1310
+  "made": 8579,
+  "official": 8138,
+  "matured": 6799,
+  "waiting": 1339
  },
  "by_day": [
   {
@@ -88,22 +88,22 @@
   }
  ],
  "all_graded": {
-  "graded": 7239,
+  "graded": 7240,
   "auc_model": 0.746,
   "auc_volume": 0.623
  },
  "base_rate": 0.02,
  "auc_model": 0.749,
- "auc_volume": 0.623,
+ "auc_volume": 0.624,
  "lift": 0.126,
  "lift_95": [
-  0.074,
-  0.172
+  0.077,
+  0.177
  ],
  "buckets": [
   {
    "bucket": "0-20%",
-   "n": 1668,
+   "n": 1669,
    "predicted": 0.099,
    "actual": 0.012
   },
@@ -141,7 +141,7 @@
   },
   {
    "launchpad": "pump-fun",
-   "n": 1733,
+   "n": 1734,
    "still_trading": 0.052,
    "mean_score": 0.182
   },
@@ -178,11 +178,11 @@
  ],
  "live_rates": {
   "pump-fun|0-40": {
-   "n": 1502,
+   "n": 1503,
    "alive": 22
   },
   "all|0-40": {
-   "n": 3215,
+   "n": 3216,
    "alive": 27
   },
   "pump-fun|60+": {
