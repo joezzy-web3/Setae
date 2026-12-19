@@ -6318,17 +6318,6 @@
 "tokens_raw": 97846370
 },
 {
-"strategy": "guarded",
-"mint": "Hs3Qcg4bfmpL73GKKD4k7dP5rJ2TrWaW9bvg1GdCiZrs",
-"name": "PENGU",
-"score": 0.664925,
-"entry_at": 1797624037,
-"usd_in": 100,
-"tokens_raw": 2957,
-"unknown": 0,
-"no_route": 2
-},
-{
 "strategy": "everything",
 "mint": "Hs3Qcg4bfmpL73GKKD4k7dP5rJ2TrWaW9bvg1GdCiZrs",
 "name": "PENGU",
@@ -7208,7 +7197,9 @@
 "score": 0.67425,
 "entry_at": 1797635451,
 "usd_in": 100,
-"tokens_raw": 2315073160978
+"tokens_raw": 2315073160978,
+"unknown": 0,
+"no_route": 1
 },
 {
 "strategy": "everything",
@@ -7524,5 +7515,14 @@
 "entry_at": 1797635451,
 "usd_in": 100,
 "tokens_raw": 856483626996870
+},
+{
+"strategy": "everything",
+"mint": "DvEE2kmmgFdLWvymLWNhH5eGm9uQ7QLZrxLoXViRrNcs",
+"name": "SNIPE",
+"score": 0.466097,
+"entry_at": 1797639072,
+"usd_in": 100,
+"tokens_raw": 3534827769624
 }
 ]
