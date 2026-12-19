@@ -516,7 +516,7 @@
  "XsqE9cRRpzxcGKDXj1BJ7Xmg4GRhZoyY1KpmGSxAWT2": {
   "active": {
    "price_drift": {
-    "clear": 0,
+    "clear": 1,
     "report_hash": "5ef940058498a026ca9015b8495379774d5ecb6b40d0bb004a235b09a44bc13d",
     "since": 1797653609
    }
@@ -566,8 +566,8 @@
     "action": "issued",
     "at": 1797653760,
     "attestation": "9LiLWW7nSF6adjf3mqsTe1EtkwnERrzkt7vuSUaCoCYq",
-    "tx": "2TvchMK4pCe59wdHET8eb7YyMd57swrN51FGswtyTzn17KRThR6MFoZPVETajthTGhFiVYGLdzYy9pKPzhgrRUej",
-    "reason": "price_drift"
+    "reason": "price_drift",
+    "tx": "2TvchMK4pCe59wdHET8eb7YyMd57swrN51FGswtyTzn17KRThR6MFoZPVETajthTGhFiVYGLdzYy9pKPzhgrRUej"
    }
   ],
   "desired": {
@@ -583,12 +583,12 @@
    "price_drift"
   ],
   "onchain": {
+   "at": 1797653760,
    "attestation": "9LiLWW7nSF6adjf3mqsTe1EtkwnERrzkt7vuSUaCoCYq",
+   "expiry": 1798258409,
    "reason": "price_drift",
    "report_hash": "5ef940058498a026ca9015b8495379774d5ecb6b40d0bb004a235b09a44bc13d",
-   "expiry": 1798258409,
-   "tx": "2TvchMK4pCe59wdHET8eb7YyMd57swrN51FGswtyTzn17KRThR6MFoZPVETajthTGhFiVYGLdzYy9pKPzhgrRUej",
-   "at": 1797653760
+   "tx": "2TvchMK4pCe59wdHET8eb7YyMd57swrN51FGswtyTzn17KRThR6MFoZPVETajthTGhFiVYGLdzYy9pKPzhgrRUej"
   }
  },
  "XsueG8BtpquVJX9LVLLEGuViXUungE6WmK5YZ3p3bd1": {
