@@ -1,6 +1,6 @@
 {
- "updated_at": 1797776199,
- "graded": 8513,
+ "updated_at": 1797779930,
+ "graded": 8537,
  "model": "prereg-795771c",
  "population": "launched from 2026-12-06 00:00 UTC, complete first-30-minute reads",
  "excluded": {
@@ -10,10 +10,10 @@
  "outcome": "alive_24h_strict: >= 10 trades from >= 5 wallets during day 2",
  "source": "Data by Coingecko API",
  "predictions": {
-  "made": 10240,
-  "official": 9799,
-  "matured": 8513,
-  "waiting": 1286
+  "made": 10272,
+  "official": 9831,
+  "matured": 8537,
+  "waiting": 1294
  },
  "by_day": [
   {
@@ -102,15 +102,15 @@
   },
   {
    "day": "2026-12-18",
-   "graded": 404,
+   "graded": 428,
    "still_trading": 5,
-   "auc_model": 0.674,
-   "auc_volume": 0.481
+   "auc_model": 0.668,
+   "auc_volume": 0.474
   }
  ],
  "all_graded": {
-  "graded": 8954,
-  "auc_model": 0.718,
+  "graded": 8978,
+  "auc_model": 0.717,
   "auc_volume": 0.598
  },
  "base_rate": 0.019,
@@ -118,71 +118,71 @@
  "auc_volume": 0.596,
  "lift": 0.122,
  "lift_95": [
-  0.076,
-  0.165
+  0.079,
+  0.166
  ],
  "buckets": [
   {
    "bucket": "0-20%",
-   "n": 2093,
+   "n": 2096,
    "predicted": 0.098,
    "actual": 0.013
   },
   {
    "bucket": "20-40%",
-   "n": 1914,
+   "n": 1916,
    "predicted": 0.323,
    "actual": 0.007
   },
   {
    "bucket": "40-60%",
-   "n": 2611,
+   "n": 2621,
    "predicted": 0.495,
    "actual": 0.01
   },
   {
    "bucket": "60-80%",
-   "n": 1704,
+   "n": 1711,
    "predicted": 0.675,
    "actual": 0.028
   },
   {
    "bucket": "80-100%",
-   "n": 191,
-   "predicted": 0.85,
-   "actual": 0.251
+   "n": 193,
+   "predicted": 0.849,
+   "actual": 0.249
   }
  ],
  "by_launchpad": [
   {
    "launchpad": "pumpswap",
-   "n": 2918,
+   "n": 2932,
    "still_trading": 0.008,
    "mean_score": 0.509
   },
   {
    "launchpad": "pump-fun",
-   "n": 2150,
+   "n": 2153,
    "still_trading": 0.053,
-   "mean_score": 0.177
+   "mean_score": 0.176
   },
   {
    "launchpad": "meteora-damm-v2",
-   "n": 2010,
+   "n": 2014,
    "still_trading": 0.002,
-   "mean_score": 0.459
+   "mean_score": 0.46
   },
   {
    "launchpad": "meteora-dbc",
-   "n": 1192,
+   "n": 1194,
    "still_trading": 0.004,
    "mean_score": 0.455
   },
   {
    "launchpad": "bags-fm",
-   "n": 185,
+   "n": 186,
    "still_trading": 0.011,
-   "mean_score": 0.405
+   "mean_score": 0.406
   },
   {
    "launchpad": "stonkfun",
@@ -199,11 +199,11 @@
  ],
  "live_rates": {
   "pump-fun|0-40": {
-   "n": 1877,
+   "n": 1880,
    "alive": 36
   },
   "all|0-40": {
-   "n": 4007,
+   "n": 4012,
    "alive": 41
   },
   "pump-fun|60+": {
@@ -211,27 +211,27 @@
    "alive": 64
   },
   "all|60+": {
-   "n": 1895,
+   "n": 1904,
    "alive": 96
   },
   "pumpswap|40-60": {
-   "n": 1107,
+   "n": 1116,
    "alive": 8
   },
   "all|40-60": {
-   "n": 2611,
+   "n": 2621,
    "alive": 26
   },
   "pumpswap|0-40": {
-   "n": 836,
+   "n": 837,
    "alive": 0
   },
   "pumpswap|60+": {
-   "n": 975,
+   "n": 979,
    "alive": 14
   },
   "other|0-40": {
-   "n": 1294,
+   "n": 1295,
    "alive": 5
   },
   "pump-fun|40-60": {
@@ -239,11 +239,11 @@
    "alive": 15
   },
   "other|40-60": {
-   "n": 1399,
+   "n": 1400,
    "alive": 3
   },
   "other|60+": {
-   "n": 752,
+   "n": 757,
    "alive": 18
   }
  }
