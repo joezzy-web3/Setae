@@ -259,7 +259,7 @@
  "XsaBXg8dU5cPM6ehmVctMkVqoiRG2ZjMo1cyBJ3AykQ": {
   "active": {
    "price_drift": {
-    "clear": 1,
+    "clear": 0,
     "report_hash": "ad33f0e68a6a7bec5d36b71cdee00fcbb1085a2e1660a26b375c2c0549d97430",
     "since": 1797203719
    }
@@ -474,12 +474,40 @@
   "onchain": null
  },
  "XsgSaSvNSqLTtFuyWPBhK9196Xb9Bbdyjj4fH3cPJGo": {
-  "active": {},
+  "active": {
+   "price_drift": {
+    "clear": 0,
+    "report_hash": "9f8861db323940f1cff7fe090b95238b186dfa567be665611b36c502b0b49abe",
+    "since": 1797744578
+   }
+  },
   "asset": "broadcom-xstock",
-  "chain_log": [],
-  "desired": null,
-  "incidents": [],
-  "onchain": null
+  "chain_log": [
+   {
+    "action": "issued",
+    "at": 1797744727,
+    "attestation": "AaWVWhg49NA1oRAAN6BBDyA1CBAMPmvN3YCzUGssiZSA",
+    "tx": "5ETT4CTzhzMN1JiwwnLL8XUSDvaXEKj1XHiex3rh9cPtBhHJu6HDePxHy5ag79A6cn9zNNXwKLbnEGt2Bf1VVWV1",
+    "reason": "price_drift"
+   }
+  ],
+  "desired": {
+   "expiry": 1798349378,
+   "reason": "price_drift",
+   "report_hash": "9f8861db323940f1cff7fe090b95238b186dfa567be665611b36c502b0b49abe",
+   "status": "alert"
+  },
+  "incidents": [
+   "price_drift"
+  ],
+  "onchain": {
+   "attestation": "AaWVWhg49NA1oRAAN6BBDyA1CBAMPmvN3YCzUGssiZSA",
+   "reason": "price_drift",
+   "report_hash": "9f8861db323940f1cff7fe090b95238b186dfa567be665611b36c502b0b49abe",
+   "expiry": 1798349378,
+   "tx": "5ETT4CTzhzMN1JiwwnLL8XUSDvaXEKj1XHiex3rh9cPtBhHJu6HDePxHy5ag79A6cn9zNNXwKLbnEGt2Bf1VVWV1",
+   "at": 1797744727
+  }
  },
  "XshPgPdXFRWB8tP1j82rebb2Q9rPgGX37RuqzohmArM": {
   "active": {},
