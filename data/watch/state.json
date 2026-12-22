@@ -6063,28 +6063,6 @@
   "sell_usd": 0,
   "t0": 1796736338
  },
- "27Y8Xc6QMzxGzKyebySQHYN5hmFDDHWo7iB1gq9BGKqk": {
-  "chain_log": [],
-  "desired": null,
-  "dev": "GUMMaEadt7BcveMnoVq179WNG3yAMsLFYxvJXgUVh5Yq",
-  "dev_n": 0,
-  "dev_usd": 0,
-  "incidents": [],
-  "last_checked": 1797788235,
-  "linked": {},
-  "liq_pools": 1,
-  "name": "USELESS",
-  "onchain": null,
-  "partial_hours": 0,
-  "removals": 0,
-  "removed_by_dev": false,
-  "removed_usd": 0,
-  "reserve": 1.9244,
-  "score": 0.617242,
-  "seen_tx": [],
-  "sell_usd": 0,
-  "t0": 1797775500
- },
  "27pM1wjAMHqBD3EANhiqFj9Wxyw5C2jnhyDBgRLqpump": {
   "chain_log": [],
   "desired": null,
@@ -12849,50 +12827,6 @@
   "sell_usd": 31439.21086005515,
   "t0": 1797259935
  },
- "2Nf9QH2ayCFGqqaH8D9ScP7qryrZxaAoZo2yPwusE6S1": {
-  "chain_log": [],
-  "desired": null,
-  "dev": "AQ6CPptKbdZKLRbhKwhHW8JRos6Ce5UeeR93JLJT2yfy",
-  "dev_n": 0,
-  "dev_usd": 0,
-  "incidents": [],
-  "last_checked": 1797788235,
-  "linked": {},
-  "liq_pools": 2,
-  "name": "MAGE",
-  "onchain": null,
-  "partial_hours": 0,
-  "removals": 0,
-  "removed_by_dev": false,
-  "removed_usd": 0,
-  "reserve": 0.0422189797292,
-  "score": 0.383657,
-  "seen_tx": [],
-  "sell_usd": 0,
-  "t0": 1797776239
- },
- "2NnDeL8FAqG2CYJxDeXTfGnmFu2pAcgDtu7Ym7MGhAZy": {
-  "chain_log": [],
-  "desired": null,
-  "dev": "2wLcE6zhMF6uaqebwPvMTZCFrKNv67SABtteLzMCrryt",
-  "dev_n": 0,
-  "dev_usd": 0,
-  "incidents": [],
-  "last_checked": 1797788235,
-  "linked": {},
-  "liq_pools": 1,
-  "name": "NEX Ai",
-  "onchain": null,
-  "partial_hours": 0,
-  "removals": 0,
-  "removed_by_dev": false,
-  "removed_usd": 0,
-  "reserve": 0.0009921787522,
-  "score": 0.726382,
-  "seen_tx": [],
-  "sell_usd": 0,
-  "t0": 1797775788
- },
  "2P3veYUuYDLT85fvHEPUViCiVNXFr4gwJXsMELybn5wc": {
   "chain_log": [
    {
@@ -14058,6 +13992,12 @@
     "attestation": "BXsQ4R1P7tPENmQTFdtM4sbEJZ6gxMagmu4JiFBWaEug",
     "reason": "dev_sold,liquidity_pulled",
     "tx": "X68V1ixWNRpZmb14LaPZXn2eaNs5uu6peBuJFpp3CoFaHwMpSNG4ojTzx4wb79D5hNGoyfVSnHZacsSEuXPLgqU"
+   },
+   {
+    "action": "closed",
+    "at": 1797962395,
+    "attestation": "BXsQ4R1P7tPENmQTFdtM4sbEJZ6gxMagmu4JiFBWaEug",
+    "tx": "3cJJq6hXanAgvLp8KGZw1WfGe8SoDtWziu1Fvn1GwMPwhddpDV3yPx57ZYcsfDq6JzHLKRs4RhKuGDVQ8AG4b3vc"
    }
   ],
   "desired": {
@@ -14393,14 +14333,7 @@
   },
   "liq_pools": 1,
   "name": "SKYNET",
-  "onchain": {
-   "at": 1797356959,
-   "attestation": "BXsQ4R1P7tPENmQTFdtM4sbEJZ6gxMagmu4JiFBWaEug",
-   "expiry": 1797961676,
-   "reason": "dev_sold,liquidity_pulled",
-   "report_hash": "c3cc4a54a2f8ef10980837d98beb1ce3f48275e5bf082a7d68fbccabfa02e2c9",
-   "tx": "X68V1ixWNRpZmb14LaPZXn2eaNs5uu6peBuJFpp3CoFaHwMpSNG4ojTzx4wb79D5hNGoyfVSnHZacsSEuXPLgqU"
-  },
+  "onchain": null,
   "partial_hours": 2,
   "removals": 2,
   "removed_by_dev": true,
@@ -24115,50 +24048,6 @@
   "sell_usd": 0,
   "t0": 1797885321
  },
- "38NVb13KM5pMmo6fTDoHrQy9khYViRXPtRmCrSPzpump": {
-  "chain_log": [],
-  "desired": null,
-  "dev": "EqiFgyNw6kgrmYstWyrP8VjKhka7XEmKTZzHSmwpr1Zb",
-  "dev_n": 0,
-  "dev_usd": 0,
-  "incidents": [],
-  "last_checked": 1797788235,
-  "linked": {},
-  "liq_pools": 1,
-  "name": "1",
-  "onchain": null,
-  "partial_hours": 0,
-  "removals": 0,
-  "removed_by_dev": false,
-  "removed_usd": 0,
-  "reserve": 1297.9794,
-  "score": 0.077349,
-  "seen_tx": [],
-  "sell_usd": 0,
-  "t0": 1797775663
- },
- "38PRzxPaiUh5LpUkDbPBLJ5sV25fbW72VSEH2bHnpump": {
-  "chain_log": [],
-  "desired": null,
-  "dev": "EqiFgyNw6kgrmYstWyrP8VjKhka7XEmKTZzHSmwpr1Zb",
-  "dev_n": 0,
-  "dev_usd": 0,
-  "incidents": [],
-  "last_checked": 1797788235,
-  "linked": {},
-  "liq_pools": 1,
-  "name": "1",
-  "onchain": null,
-  "partial_hours": 0,
-  "removals": 0,
-  "removed_by_dev": false,
-  "removed_usd": 0,
-  "reserve": 1245.4236,
-  "score": 0.095169,
-  "seen_tx": [],
-  "sell_usd": 0,
-  "t0": 1797775686
- },
  "38Qzkzc9BGEWHK82izAU4NaHnFEW2LQ3EsRMF98SpwTZ": {
   "chain_log": [],
   "desired": null,
@@ -24180,72 +24069,6 @@
   "seen_tx": [],
   "sell_usd": 0,
   "t0": 1797818861
- },
- "38cn9u4Y6NUwFMLvHubzbNtmTiTqfhXxDmGvWT8Wpump": {
-  "chain_log": [],
-  "desired": null,
-  "dev": "EqiFgyNw6kgrmYstWyrP8VjKhka7XEmKTZzHSmwpr1Zb",
-  "dev_n": 0,
-  "dev_usd": 0,
-  "incidents": [],
-  "last_checked": 1797788235,
-  "linked": {},
-  "liq_pools": 1,
-  "name": "last.",
-  "onchain": null,
-  "partial_hours": 0,
-  "removals": 0,
-  "removed_by_dev": false,
-  "removed_usd": 0,
-  "reserve": 1141.2412,
-  "score": 0.122661,
-  "seen_tx": [],
-  "sell_usd": 0,
-  "t0": 1797776095
- },
- "38dGvYyt1rv7XJpF5wBTjGomycUyeVcTL9NWBAqBpump": {
-  "chain_log": [],
-  "desired": null,
-  "dev": "EqiFgyNw6kgrmYstWyrP8VjKhka7XEmKTZzHSmwpr1Zb",
-  "dev_n": 0,
-  "dev_usd": 0,
-  "incidents": [],
-  "last_checked": 1797788235,
-  "linked": {},
-  "liq_pools": 1,
-  "name": "last.",
-  "onchain": null,
-  "partial_hours": 0,
-  "removals": 0,
-  "removed_by_dev": false,
-  "removed_usd": 0,
-  "reserve": 1187.7282,
-  "score": 0.097277,
-  "seen_tx": [],
-  "sell_usd": 2.9377065419636383,
-  "t0": 1797776112
- },
- "38fZsfqGhA4tEf8zQVhyjpuEVLUGoUDe4fP2nz3ppump": {
-  "chain_log": [],
-  "desired": null,
-  "dev": "EqiFgyNw6kgrmYstWyrP8VjKhka7XEmKTZzHSmwpr1Zb",
-  "dev_n": 0,
-  "dev_usd": 0,
-  "incidents": [],
-  "last_checked": 1797788235,
-  "linked": {},
-  "liq_pools": 1,
-  "name": "last.",
-  "onchain": null,
-  "partial_hours": 0,
-  "removals": 0,
-  "removed_by_dev": false,
-  "removed_usd": 0,
-  "reserve": 1056.806,
-  "score": 0.074696,
-  "seen_tx": [],
-  "sell_usd": 0.5785553032622106,
-  "t0": 1797776130
  },
  "393zBEWuHk9u7h5GHmyYrSg1Xhn9Wsr1fGh6zSVrq3bT": {
   "chain_log": [
@@ -40975,12 +40798,7 @@
     "tx": "3tE9s9Z4AkEUT9zCw56zNbdspRHRUAvbhQefL7PkWpUwweTfYPDSufzF2Cokd4CDLR7FmNR3UsjsEG9vaDMq9spQ"
    }
   ],
-  "desired": {
-   "expiry": 1797957477,
-   "reason": "linked_sold",
-   "report_hash": "903d7564e73625b3ad1236408bb7d2486eb4fda2369e09b1273608d0e9401b3c",
-   "status": "alert"
-  },
+  "desired": null,
   "dev": "FretyXFhKYuJ2ZKRBZ7QSsfFrpYB5mjqv613za79bCJE",
   "dev_n": 1,
   "dev_usd": 96.50334232963884,
@@ -45216,28 +45034,6 @@
   "seen_tx": [],
   "sell_usd": 0,
   "t0": 1797912403
- },
- "44fZShykG7KiyZ5FZU3BSKRsDuqKQ3v2pPrnBMSSBF9L": {
-  "chain_log": [],
-  "desired": null,
-  "dev": "2jBKuDdzpQFPp8gGTJWd9H4r9yhWh4LnWEXqnmpXfkdh",
-  "dev_n": 0,
-  "dev_usd": 0,
-  "incidents": [],
-  "last_checked": 1797788235,
-  "linked": {},
-  "liq_pools": 1,
-  "name": "KIN3TIQ",
-  "onchain": null,
-  "partial_hours": 0,
-  "removals": 0,
-  "removed_by_dev": false,
-  "removed_usd": 0,
-  "reserve": 1.659,
-  "score": 0.140816,
-  "seen_tx": [],
-  "sell_usd": 0.4650608949452806,
-  "t0": 1797775210
  },
  "45JFUF686ZDauu5LzPhVkZxdYoYxiKaUw1DzFa8e1MW1": {
   "chain_log": [],
@@ -53024,12 +52820,7 @@
     "tx": "5vcd1QZ2AzchnBed3NcYzfoNZBRyrJ4ZQKTjq9UhsXR1EZkd39eEzSwvV3cLpyzExdXbaSoYWzcqFC1nUK2Tv92e"
    }
   ],
-  "desired": {
-   "expiry": 1797957477,
-   "reason": "liquidity_pulled",
-   "report_hash": "73aad72bb5c75e8e48003080dfa0958a5921ea42d4dac66bac317ba6e4390fb3",
-   "status": "alert"
-  },
+  "desired": null,
   "dev": "8j1J4rTcdRPz72ntaycLz9Rnb3B3rY3LMexEoW7uqZFN",
   "dev_n": 0,
   "dev_usd": 0,
@@ -65162,28 +64953,6 @@
   "sell_usd": 69923.67534817575,
   "t0": 1797780233
  },
- "5EHjfdK4D9KU6MEWtAsfiarP6ZUzMKnqHnnFvtttQyfx": {
-  "chain_log": [],
-  "desired": null,
-  "dev": "DAK1aQXAQy5LBWRHTipjSaDcmGQncdZUvDh76R3tNSi5",
-  "dev_n": 0,
-  "dev_usd": 0,
-  "incidents": [],
-  "last_checked": 1797788235,
-  "linked": {},
-  "liq_pools": 1,
-  "name": "KIN3TIQ",
-  "onchain": null,
-  "partial_hours": 0,
-  "removals": 0,
-  "removed_by_dev": false,
-  "removed_usd": 0,
-  "reserve": 0.4766,
-  "score": 0.475446,
-  "seen_tx": [],
-  "sell_usd": 0.4683720811306726,
-  "t0": 1797775406
- },
  "5EzwrwcDjjWTKHXbKHVaG46fCTHHtsF3iW5CYnX4zzqY": {
   "chain_log": [
    {
@@ -75187,28 +74956,6 @@
   "sell_usd": 0,
   "t0": 1797857669
  },
- "5ea6ZUiuY13AV1vwAFfTkEKAi29D1BbUn4ZjUyZQdpLR": {
-  "chain_log": [],
-  "desired": null,
-  "dev": "Aq35fcfmMZpLiZuHgY9KogmJ8syvViid8uEGkpEMVoPV",
-  "dev_n": 0,
-  "dev_usd": 0,
-  "incidents": [],
-  "last_checked": 1797788235,
-  "linked": {},
-  "liq_pools": 2,
-  "name": "AKAME",
-  "onchain": null,
-  "partial_hours": 0,
-  "removals": 0,
-  "removed_by_dev": false,
-  "removed_usd": 0,
-  "reserve": 0.036211191048260004,
-  "score": 0.473247,
-  "seen_tx": [],
-  "sell_usd": 0,
-  "t0": 1797775972
- },
  "5egZvu7G4NekuZUUoXEeN1mJE2iuhKuySY7dTJe9FJzZ": {
   "chain_log": [],
   "desired": null,
@@ -81378,28 +81125,6 @@
   "seen_tx": [],
   "sell_usd": 966.0107943182219,
   "t0": 1797182955
- },
- "5xVRvn3mTPmJ4gA8SaF8p3VZMYGTqAw9VuJWcgvkw53k": {
-  "chain_log": [],
-  "desired": null,
-  "dev": "ApsaCWPS1BGBNJmJJZ1x38GLs8eTWCG1cZSQMZ8hxEPv",
-  "dev_n": 0,
-  "dev_usd": 0,
-  "incidents": [],
-  "last_checked": 1797788235,
-  "linked": {},
-  "liq_pools": 2,
-  "name": "AKAME",
-  "onchain": null,
-  "partial_hours": 0,
-  "removals": 0,
-  "removed_by_dev": false,
-  "removed_usd": 0,
-  "reserve": 0.0060006052262895,
-  "score": 0.464857,
-  "seen_tx": [],
-  "sell_usd": 0,
-  "t0": 1797775936
  },
  "5y1bFfSXAEbHS6GyYE1YzfenE4JWQ8YccKZXmQjxDbMh": {
   "chain_log": [
@@ -135112,28 +134837,6 @@
   "sell_usd": 0,
   "t0": 1797857714
  },
- "8KbMf2eDSyqoNzWbq1ysMbLnF689UDypzukMwD7Rb8ME": {
-  "chain_log": [],
-  "desired": null,
-  "dev": "Hp5evT1y1sAP7P4QJXsz1ZYWxv7u62zRUsbCGLK4c1mt",
-  "dev_n": 0,
-  "dev_usd": 0,
-  "incidents": [],
-  "last_checked": 1797788235,
-  "linked": {},
-  "liq_pools": 1,
-  "name": "CLAW",
-  "onchain": null,
-  "partial_hours": 0,
-  "removals": 0,
-  "removed_by_dev": false,
-  "removed_usd": 0,
-  "reserve": 0.001217742866,
-  "score": 0.632055,
-  "seen_tx": [],
-  "sell_usd": 0,
-  "t0": 1797776168
- },
  "8LA7pKL1ZnHXSbSgKWfyA24X3J918pGFjXiNMoRVDfY9": {
   "chain_log": [
    {
@@ -148232,29 +147935,6 @@
   "seen_tx": [],
   "sell_usd": 0,
   "t0": 1797889814
- },
- "96V8yxKdXZ8bYnaDvwEoBidoZL1ntjpnjtAvBWuoVEgi": {
-  "chain_log": [],
-  "desired": null,
-  "dev": null,
-  "dev_n": 0,
-  "dev_usd": 0,
-  "first_removal_at": 1797785132,
-  "incidents": [],
-  "last_checked": 1797788235,
-  "linked": {},
-  "liq_pools": 1,
-  "name": "YIELD",
-  "onchain": null,
-  "partial_hours": 0,
-  "removals": 2,
-  "removed_by_dev": false,
-  "removed_usd": 1.2670825632660905,
-  "reserve": 1.80110260856491e-7,
-  "score": 0.33741,
-  "seen_tx": [],
-  "sell_usd": 0,
-  "t0": 1797776096
  },
  "96mJ4AWugGvp7iY3ZnSTQ2NqWGjHNrB4i1a1UiRrgCeK": {
   "chain_log": [
@@ -168523,28 +168203,6 @@
   "sell_usd": 0.440676105353911,
   "t0": 1797920025
  },
- "AFKYQ2fEf4G2ScfWjcX9RVmH5SwmxfW3fydeULcDjAVA": {
-  "chain_log": [],
-  "desired": null,
-  "dev": "BbbmuR2TrnoRMzKejYP9u5hZE3pGzWoBPodFv1yK696t",
-  "dev_n": 0,
-  "dev_usd": 0,
-  "incidents": [],
-  "last_checked": 1797788235,
-  "linked": {},
-  "liq_pools": 1,
-  "name": "AKAME",
-  "onchain": null,
-  "partial_hours": 0,
-  "removals": 0,
-  "removed_by_dev": false,
-  "removed_usd": 0,
-  "reserve": 3.27027517059526e-7,
-  "score": 0.643084,
-  "seen_tx": [],
-  "sell_usd": 0,
-  "t0": 1797775981
- },
  "AFM3oNbinPUZnG8S26SH8rHKXMtQqPPuU8euoCCezmBx": {
   "chain_log": [],
   "desired": null,
@@ -173631,6 +173289,12 @@
     "attestation": "95YWXLbiwgrkr5BF2xgzMtcKhiwPCMpBze2m2XyT12FW",
     "reason": "dev_sold",
     "tx": "4Fzbusp4acc8iD64Ceq55Bx6NcYvxtk9Xe598B64F4tUGRWfxijsctcHcMN2WFDJHVYCf2vVscDBz2ysgSCT5Es1"
+   },
+   {
+    "action": "closed",
+    "at": 1797962395,
+    "attestation": "95YWXLbiwgrkr5BF2xgzMtcKhiwPCMpBze2m2XyT12FW",
+    "tx": "3utSUVRWj1jxGbDajPMixxgSVepUSPE7EDRFKgqfQYNFw6pnZ2eXMU9GV851NR3N7cXoVFHVHEK6mgXwECQhtzDs"
    }
   ],
   "desired": {
@@ -173698,14 +173362,7 @@
   },
   "liq_pools": 1,
   "name": "TWO",
-  "onchain": {
-   "at": 1797356959,
-   "attestation": "95YWXLbiwgrkr5BF2xgzMtcKhiwPCMpBze2m2XyT12FW",
-   "expiry": 1797961676,
-   "reason": "dev_sold",
-   "report_hash": "8ee093f4e55bf1d6e100d34efc94e3081d1d59b43019ff24871e3fd838b99aa7",
-   "tx": "4Fzbusp4acc8iD64Ceq55Bx6NcYvxtk9Xe598B64F4tUGRWfxijsctcHcMN2WFDJHVYCf2vVscDBz2ysgSCT5Es1"
-  },
+  "onchain": null,
   "partial_hours": 0,
   "removals": 0,
   "removed_by_dev": false,
@@ -181740,28 +181397,6 @@
   "seen_tx": [],
   "sell_usd": 1837.1524041923092,
   "t0": 1797612165
- },
- "Ar1zWpmpXazhFi8HhZGeaGPPBjSk5vj6N5VLbwHArKBb": {
-  "chain_log": [],
-  "desired": null,
-  "dev": "7qXqZ7567hgXLUbwMWkFaV1zJkWNpwaZJa8T381nUmn7",
-  "dev_n": 0,
-  "dev_usd": 0,
-  "incidents": [],
-  "last_checked": 1797788235,
-  "linked": {},
-  "liq_pools": 0,
-  "name": "NARSEA",
-  "onchain": null,
-  "partial_hours": 0,
-  "removals": 0,
-  "removed_by_dev": false,
-  "removed_usd": 0,
-  "reserve": 0,
-  "score": 0.086103,
-  "seen_tx": [],
-  "sell_usd": 0,
-  "t0": 1797776270
  },
  "ArGE6ybCwRr9ukevykpUWxgN6rD69bcpd4nTqHJUqyyy": {
   "chain_log": [
@@ -215876,28 +215511,6 @@
   "sell_usd": 0.06463694801281022,
   "t0": 1797844601
  },
- "CQPd9pW2Qqdd4p3pDTggEptWDTBoNzEczPzXyoAGJ2px": {
-  "chain_log": [],
-  "desired": null,
-  "dev": "BQL7fBRCp5kX6bm89ZAS3n7Qmayri9pJsrFDz6ypFw66",
-  "dev_n": 0,
-  "dev_usd": 0,
-  "incidents": [],
-  "last_checked": 1797788235,
-  "linked": {},
-  "liq_pools": 1,
-  "name": "Christmas",
-  "onchain": null,
-  "partial_hours": 0,
-  "removals": 0,
-  "removed_by_dev": false,
-  "removed_usd": 0,
-  "reserve": 0.006,
-  "score": 0.482235,
-  "seen_tx": [],
-  "sell_usd": 0,
-  "t0": 1797775977
- },
  "CQVSSCXcGBTfZJHJuRLhyZ8AgstZcXMjXXv1vmXMpump": {
   "chain_log": [],
   "desired": null,
@@ -216330,28 +215943,6 @@
   "seen_tx": [],
   "sell_usd": 0,
   "t0": 1797809008
- },
- "CSW9B5ZMVE1L9mnu3VFwFyabTDAWnQfX3uDJLsyxX6ua": {
-  "chain_log": [],
-  "desired": null,
-  "dev": "AwsA5n2M5nDXzXzqYdu2njCxzEJnMtAZna3HLw6zEZkq",
-  "dev_n": 0,
-  "dev_usd": 0,
-  "incidents": [],
-  "last_checked": 1797788235,
-  "linked": {},
-  "liq_pools": 1,
-  "name": "KIN3TIQ",
-  "onchain": null,
-  "partial_hours": 0,
-  "removals": 0,
-  "removed_by_dev": false,
-  "removed_usd": 0,
-  "reserve": 1.6348,
-  "score": 0.401723,
-  "seen_tx": [],
-  "sell_usd": 0.3128374150765911,
-  "t0": 1797774934
  },
  "CT2B9fPjncvUj9GFS7uXBsPq897EZ8FckQGbyVjqWjyM": {
   "chain_log": [],
@@ -223315,28 +222906,6 @@
   "seen_tx": [],
   "sell_usd": 12820.541886531779,
   "t0": 1797154684
- },
- "CdE4eJCRLabc2pqX7v4mFHTFNWnTo6RP5DEZp3xQN999": {
-  "chain_log": [],
-  "desired": null,
-  "dev": "JC3a4QDpt5rA26uHQMQgDBGyef8rERBKwgtUJ3nxJSxg",
-  "dev_n": 0,
-  "dev_usd": 0,
-  "incidents": [],
-  "last_checked": 1797788235,
-  "linked": {},
-  "liq_pools": 2,
-  "name": "FORGE",
-  "onchain": null,
-  "partial_hours": 0,
-  "removals": 0,
-  "removed_by_dev": false,
-  "removed_usd": 0,
-  "reserve": 0.0665375195553,
-  "score": 0.576522,
-  "seen_tx": [],
-  "sell_usd": 0,
-  "t0": 1797776137
  },
  "CdcfjCHXgNRcZWzFQZTiMGVa4vGzr4mkX3ZncXkY5FL4": {
   "chain_log": [
@@ -256156,28 +255725,6 @@
   "sell_usd": 1683.5074781647947,
   "t0": 1796522119
  },
- "EQsq3rNP7KkNAjURabLGobBM2HXgkCiEjt9Mx1QqELpH": {
-  "chain_log": [],
-  "desired": null,
-  "dev": "J5dNfoShaCSQdng3sgnXUf1EkPfsFWvg5PoLVs5eSi7u",
-  "dev_n": 0,
-  "dev_usd": 0,
-  "incidents": [],
-  "last_checked": 1797788235,
-  "linked": {},
-  "liq_pools": 1,
-  "name": "ANTG",
-  "onchain": null,
-  "partial_hours": 0,
-  "removals": 0,
-  "removed_by_dev": false,
-  "removed_usd": 0,
-  "reserve": 1.5986,
-  "score": 0.515499,
-  "seen_tx": [],
-  "sell_usd": 0,
-  "t0": 1797775127
- },
  "ERWPdZM2y8cQA24ssfaEiZtwsB6oGSRMN4U8Ze14scvk": {
   "chain_log": [],
   "desired": null,
@@ -266500,28 +266047,6 @@
   "sell_usd": 0,
   "t0": 1797814402
  },
- "EvNoLAhMUwHNwW3WM2AUBKWFQ19FGGkSNe6ts9Tcezz3": {
-  "chain_log": [],
-  "desired": null,
-  "dev": null,
-  "dev_n": 0,
-  "dev_usd": 0,
-  "incidents": [],
-  "last_checked": 1797788235,
-  "linked": {},
-  "liq_pools": 1,
-  "name": "KIN3TIQ",
-  "onchain": null,
-  "partial_hours": 0,
-  "removals": 0,
-  "removed_by_dev": false,
-  "removed_usd": 0,
-  "reserve": 0.000105390675863219,
-  "score": 0.579416,
-  "seen_tx": [],
-  "sell_usd": 0,
-  "t0": 1797776228
- },
  "EvVpvGs43eLZAPDVLXYEmiUZYj7Qt2g8xfUmRHaVdttt": {
   "chain_log": [],
   "desired": null,
@@ -275606,28 +275131,6 @@
   "seen_tx": [],
   "sell_usd": 0.19902503324433424,
   "t0": 1797840091
- },
- "FWXsqeLuZoadSJPQwaA4cj3yVWVvix2iW7J1ti8Fpump": {
-  "chain_log": [],
-  "desired": null,
-  "dev": null,
-  "dev_n": 0,
-  "dev_usd": 0,
-  "incidents": [],
-  "last_checked": 1797788235,
-  "linked": {},
-  "liq_pools": 1,
-  "name": "SEOUL",
-  "onchain": null,
-  "partial_hours": 0,
-  "removals": 0,
-  "removed_by_dev": false,
-  "removed_usd": 0,
-  "reserve": 0.000751503846152708,
-  "score": 0.75237,
-  "seen_tx": [],
-  "sell_usd": 0,
-  "t0": 1797775739
  },
  "FWzeujnUMQFjyZUDgmcYhEuYukjjkjHk2cGHPabJui6S": {
   "chain_log": [],
@@ -290544,28 +290047,6 @@
   "sell_usd": 31051.828755664323,
   "t0": 1797276473
  },
- "GHVZjej1nJGcxi7BZaCZy2YQ7hmPVNB2gV6UctgHeZif": {
-  "chain_log": [],
-  "desired": null,
-  "dev": "2wLcE6zhMF6uaqebwPvMTZCFrKNv67SABtteLzMCrryt",
-  "dev_n": 0,
-  "dev_usd": 0,
-  "incidents": [],
-  "last_checked": 1797788235,
-  "linked": {},
-  "liq_pools": 1,
-  "name": "NEX Ai",
-  "onchain": null,
-  "partial_hours": 0,
-  "removals": 0,
-  "removed_by_dev": false,
-  "removed_usd": 0,
-  "reserve": 0.2051,
-  "score": 0.444709,
-  "seen_tx": [],
-  "sell_usd": 0,
-  "t0": 1797775724
- },
  "GHzdS3wqCDMbeSCnRfG4ZinjgRvaJqRwXqHgjamKkvHb": {
   "chain_log": [
    {
@@ -302203,28 +301684,6 @@
   "seen_tx": [],
   "sell_usd": 0,
   "t0": 1797881019
- },
- "Gku5xAudVp7S8dvR3hJDBibCMwZ1Z79gpacYU4MJs777": {
-  "chain_log": [],
-  "desired": null,
-  "dev": "B9Pw2Yaa7K66MLpGE47LS6RLyrLmVAzKqf6XqRMuvR59",
-  "dev_n": 0,
-  "dev_usd": 0,
-  "incidents": [],
-  "last_checked": 1797788235,
-  "linked": {},
-  "liq_pools": 2,
-  "name": "KIN3TIQ",
-  "onchain": null,
-  "partial_hours": 0,
-  "removals": 0,
-  "removed_by_dev": false,
-  "removed_usd": 0,
-  "reserve": 0.002385790629,
-  "score": 0.290611,
-  "seen_tx": [],
-  "sell_usd": 0,
-  "t0": 1797775981
  },
  "Gm3JMNTkr1yeo5Q2NuuqiiLkHbGRPc6Cz6pPuRz2Wp9x": {
   "chain_log": [
@@ -315079,28 +314538,6 @@
   "seen_tx": [],
   "sell_usd": 0,
   "t0": 1797827118
- },
- "HVX2UgAZPmmS9N8pJqeigQ1DpCtoJ8GtQmRWLe9TN28k": {
-  "chain_log": [],
-  "desired": null,
-  "dev": "FretyXFhKYuJ2ZKRBZ7QSsfFrpYB5mjqv613za79bCJE",
-  "dev_n": 0,
-  "dev_usd": 0,
-  "incidents": [],
-  "last_checked": 1797788235,
-  "linked": {},
-  "liq_pools": 1,
-  "name": "OUINON",
-  "onchain": null,
-  "partial_hours": 0,
-  "removals": 0,
-  "removed_by_dev": false,
-  "removed_usd": 0,
-  "reserve": 0.9531,
-  "score": 0.267763,
-  "seen_tx": [],
-  "sell_usd": 0.08764903506394564,
-  "t0": 1797775776
  },
  "HVz8BheRzNLK3QWygiQukxm1CZipmfoecSpeJiCg9kzo": {
   "chain_log": [],
@@ -340167,28 +339604,6 @@
   "sell_usd": 55057.181910598905,
   "t0": 1796818304
  },
- "KQ1UeBKcWzCW1SVYFnnw43TojpjNNwC4giUCF9Z2H4g": {
-  "chain_log": [],
-  "desired": null,
-  "dev": "BniUbbSW5NW6aLkT4e6uLzR2Pn3Yi1n4nEAQYzPkVzTs",
-  "dev_n": 0,
-  "dev_usd": 0,
-  "incidents": [],
-  "last_checked": 1797788235,
-  "linked": {},
-  "liq_pools": 2,
-  "name": "大头",
-  "onchain": null,
-  "partial_hours": 0,
-  "removals": 0,
-  "removed_by_dev": false,
-  "removed_usd": 0,
-  "reserve": 0.02412593423342956,
-  "score": 0.503997,
-  "seen_tx": [],
-  "sell_usd": 0,
-  "t0": 1797776213
- },
  "KcDt5kG1dDngUs4SMfsqh72WZmYVi1JZUk3SwmDN999": {
   "chain_log": [],
   "desired": null,
@@ -342844,12 +342259,7 @@
     "tx": "5rY2nQ7sM9kb7catBCG47AdR7rSdRj8W5YpVdXwbmGvgyE1v9adJTy1S2e95tKh9GdAhv4qy6aGX353y8hrwcLZi"
    }
   ],
-  "desired": {
-   "expiry": 1797957477,
-   "reason": "liquidity_pulled",
-   "report_hash": "6fec7c00db83eaaf28fdf157d455dcc9aae3f313d50aad2c6f774e8ee3180013",
-   "status": "alert"
-  },
+  "desired": null,
   "dev": null,
   "dev_n": 0,
   "dev_usd": 0,
@@ -348731,28 +348141,6 @@
   "seen_tx": [],
   "sell_usd": 0,
   "t0": 1797872564
- },
- "XjKcjrcyoe71pBhtiLRfVq9yDh8YQYqKyro6v2hmJVp": {
-  "chain_log": [],
-  "desired": null,
-  "dev": "4sSbmeRfqJwDBRLhUm17hdyMwtJCn9uows1d1UULsWXm",
-  "dev_n": 0,
-  "dev_usd": 0,
-  "incidents": [],
-  "last_checked": 1797788235,
-  "linked": {},
-  "liq_pools": 1,
-  "name": "CHUMP",
-  "onchain": null,
-  "partial_hours": 0,
-  "removals": 0,
-  "removed_by_dev": false,
-  "removed_usd": 0,
-  "reserve": 1.2367,
-  "score": 0.479513,
-  "seen_tx": [],
-  "sell_usd": 0.462063937082388,
-  "t0": 1797775145
  },
  "Xp8ga55dgo9Q3q9QbX6APYt5VPCbucaxqvG6pxMXfW2": {
   "chain_log": [
