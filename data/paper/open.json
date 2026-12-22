@@ -8,7 +8,7 @@
 "usd_in": 100,
 "tokens_raw": 1139758264066104,
 "unknown": 0,
-"no_route": 1
+"no_route": 2
 },
 {
 "strategy": "everything",
@@ -19,7 +19,7 @@
 "usd_in": 100,
 "tokens_raw": 796967389698352,
 "unknown": 0,
-"no_route": 1
+"no_route": 2
 },
 {
 "strategy": "everything",
@@ -30,7 +30,7 @@
 "usd_in": 100,
 "tokens_raw": 901660935687933,
 "unknown": 0,
-"no_route": 1
+"no_route": 2
 },
 {
 "strategy": "everything",
@@ -41,7 +41,7 @@
 "usd_in": 100,
 "tokens_raw": 1762298015468621,
 "unknown": 0,
-"no_route": 1
+"no_route": 2
 },
 {
 "strategy": "everything",
@@ -52,7 +52,7 @@
 "usd_in": 100,
 "tokens_raw": 898663898464467,
 "unknown": 0,
-"no_route": 1
+"no_route": 2
 },
 {
 "strategy": "everything",
@@ -63,7 +63,7 @@
 "usd_in": 100,
 "tokens_raw": 157906229311,
 "unknown": 0,
-"no_route": 1
+"no_route": 2
 },
 {
 "strategy": "guarded",
@@ -74,7 +74,7 @@
 "usd_in": 100,
 "tokens_raw": 75986748313390,
 "unknown": 0,
-"no_route": 1
+"no_route": 2
 },
 {
 "strategy": "careful",
@@ -85,7 +85,7 @@
 "usd_in": 100,
 "tokens_raw": 75986748313390,
 "unknown": 0,
-"no_route": 1
+"no_route": 2
 },
 {
 "strategy": "everything",
@@ -96,7 +96,7 @@
 "usd_in": 100,
 "tokens_raw": 75986748313390,
 "unknown": 0,
-"no_route": 1
+"no_route": 2
 },
 {
 "strategy": "guarded",
@@ -107,7 +107,7 @@
 "usd_in": 100,
 "tokens_raw": 4948,
 "unknown": 0,
-"no_route": 1
+"no_route": 2
 },
 {
 "strategy": "everything",
@@ -118,7 +118,7 @@
 "usd_in": 100,
 "tokens_raw": 4948,
 "unknown": 0,
-"no_route": 1
+"no_route": 2
 },
 {
 "strategy": "everything",
@@ -129,7 +129,7 @@
 "usd_in": 100,
 "tokens_raw": 7,
 "unknown": 0,
-"no_route": 1
+"no_route": 2
 },
 {
 "strategy": "everything",
@@ -140,7 +140,7 @@
 "usd_in": 100,
 "tokens_raw": 5021,
 "unknown": 0,
-"no_route": 1
+"no_route": 2
 },
 {
 "strategy": "guarded",
@@ -151,7 +151,7 @@
 "usd_in": 100,
 "tokens_raw": 184028372,
 "unknown": 0,
-"no_route": 1
+"no_route": 2
 },
 {
 "strategy": "careful",
@@ -162,7 +162,7 @@
 "usd_in": 100,
 "tokens_raw": 184028372,
 "unknown": 0,
-"no_route": 1
+"no_route": 2
 },
 {
 "strategy": "everything",
@@ -173,169 +173,40 @@
 "usd_in": 100,
 "tokens_raw": 184028372,
 "unknown": 0,
+"no_route": 2
+},
+{
+"strategy": "guarded",
+"mint": "3F3hbKBeqXnWXWjrw6NmqyecLFiEM5VyiG7GCDUJhD3w",
+"name": "christmas",
+"score": 0.646917,
+"entry_at": 1797834500,
+"usd_in": 100,
+"tokens_raw": 6470796276,
+"unknown": 0,
+"no_route": 1
+},
+{
+"strategy": "careful",
+"mint": "3F3hbKBeqXnWXWjrw6NmqyecLFiEM5VyiG7GCDUJhD3w",
+"name": "christmas",
+"score": 0.646917,
+"entry_at": 1797834500,
+"usd_in": 100,
+"tokens_raw": 6470796276,
+"unknown": 0,
 "no_route": 1
 },
 {
 "strategy": "everything",
-"mint": "Co4zue9ReQkr5RqWdpmkhZuFSrfchyDk7X4gq4Qqui7g",
-"name": "OPENFACE",
-"score": 0.16335,
-"entry_at": 1797834500,
-"usd_in": 100,
-"tokens_raw": 878583186551554
-},
-{
-"strategy": "guarded",
-"mint": "7VhYfSyEzCNWzodku6h4iPgQhRcT7ydp8eJSzUrZwTv9",
-"name": "AGI",
-"score": 0.563505,
-"entry_at": 1797834500,
-"usd_in": 100,
-"tokens_raw": 625208123
-},
-{
-"strategy": "careful",
-"mint": "7VhYfSyEzCNWzodku6h4iPgQhRcT7ydp8eJSzUrZwTv9",
-"name": "AGI",
-"score": 0.563505,
-"entry_at": 1797834500,
-"usd_in": 100,
-"tokens_raw": 625208123
-},
-{
-"strategy": "everything",
-"mint": "7VhYfSyEzCNWzodku6h4iPgQhRcT7ydp8eJSzUrZwTv9",
-"name": "AGI",
-"score": 0.563505,
-"entry_at": 1797834500,
-"usd_in": 100,
-"tokens_raw": 625208123
-},
-{
-"strategy": "everything",
-"mint": "Cc6zJpGZ8MC1j3FJ28CrzJFaHVLHpWqPLY58APC1aRhp",
-"name": "SOLC",
-"score": 0.308397,
-"entry_at": 1797834500,
-"usd_in": 100,
-"tokens_raw": 903882541004303
-},
-{
-"strategy": "guarded",
-"mint": "4LMAM57Fh5r2Ppwb9S9BmbfxH8SVmxBifJGGt12Hb2uB",
-"name": "SLOP",
-"score": 0.622818,
-"entry_at": 1797834500,
-"usd_in": 100,
-"tokens_raw": 912000979209267
-},
-{
-"strategy": "careful",
-"mint": "4LMAM57Fh5r2Ppwb9S9BmbfxH8SVmxBifJGGt12Hb2uB",
-"name": "SLOP",
-"score": 0.622818,
-"entry_at": 1797834500,
-"usd_in": 100,
-"tokens_raw": 912000979209267
-},
-{
-"strategy": "everything",
-"mint": "4LMAM57Fh5r2Ppwb9S9BmbfxH8SVmxBifJGGt12Hb2uB",
-"name": "SLOP",
-"score": 0.622818,
-"entry_at": 1797834500,
-"usd_in": 100,
-"tokens_raw": 912000979209267
-},
-{
-"strategy": "everything",
-"mint": "D9w6pWzffNgJX8AK9eSEccJMbEBniJuApho4NXWur888",
-"name": "PAUSE",
-"score": 0.089654,
-"entry_at": 1797834500,
-"usd_in": 100,
-"tokens_raw": 428519847
-},
-{
-"strategy": "guarded",
 "mint": "3F3hbKBeqXnWXWjrw6NmqyecLFiEM5VyiG7GCDUJhD3w",
 "name": "christmas",
 "score": 0.646917,
 "entry_at": 1797834500,
 "usd_in": 100,
-"tokens_raw": 6470796276
-},
-{
-"strategy": "careful",
-"mint": "3F3hbKBeqXnWXWjrw6NmqyecLFiEM5VyiG7GCDUJhD3w",
-"name": "christmas",
-"score": 0.646917,
-"entry_at": 1797834500,
-"usd_in": 100,
-"tokens_raw": 6470796276
-},
-{
-"strategy": "everything",
-"mint": "3F3hbKBeqXnWXWjrw6NmqyecLFiEM5VyiG7GCDUJhD3w",
-"name": "christmas",
-"score": 0.646917,
-"entry_at": 1797834500,
-"usd_in": 100,
-"tokens_raw": 6470796276
-},
-{
-"strategy": "guarded",
-"mint": "9RdLrnS1gV7gPNxt7CvCW9JXDZt63mxSVKX2v395K66X",
-"name": "MISANTHROPIC",
-"score": 0.642603,
-"entry_at": 1797834500,
-"usd_in": 100,
-"tokens_raw": 909095100872930
-},
-{
-"strategy": "careful",
-"mint": "9RdLrnS1gV7gPNxt7CvCW9JXDZt63mxSVKX2v395K66X",
-"name": "MISANTHROPIC",
-"score": 0.642603,
-"entry_at": 1797834500,
-"usd_in": 100,
-"tokens_raw": 909095100872930
-},
-{
-"strategy": "everything",
-"mint": "9RdLrnS1gV7gPNxt7CvCW9JXDZt63mxSVKX2v395K66X",
-"name": "MISANTHROPIC",
-"score": 0.642603,
-"entry_at": 1797834500,
-"usd_in": 100,
-"tokens_raw": 909095100872930
-},
-{
-"strategy": "guarded",
-"mint": "FP7543KtkhFNB3PjJVho7TwkVPGeUog6QoSD9SAv62G",
-"name": "SLOP",
-"score": 0.689019,
-"entry_at": 1797834500,
-"usd_in": 100,
-"tokens_raw": 843855104372184
-},
-{
-"strategy": "careful",
-"mint": "FP7543KtkhFNB3PjJVho7TwkVPGeUog6QoSD9SAv62G",
-"name": "SLOP",
-"score": 0.689019,
-"entry_at": 1797834500,
-"usd_in": 100,
-"tokens_raw": 843855104372184
-},
-{
-"strategy": "everything",
-"mint": "FP7543KtkhFNB3PjJVho7TwkVPGeUog6QoSD9SAv62G",
-"name": "SLOP",
-"score": 0.689019,
-"entry_at": 1797834500,
-"usd_in": 100,
-"tokens_raw": 843855104372184
+"tokens_raw": 6470796276,
+"unknown": 0,
+"no_route": 1
 },
 {
 "strategy": "everything",
@@ -344,7 +215,9 @@
 "score": 0.137535,
 "entry_at": 1797834500,
 "usd_in": 100,
-"tokens_raw": 914096525613205
+"tokens_raw": 914096525613205,
+"unknown": 0,
+"no_route": 1
 },
 {
 "strategy": "everything",
@@ -353,43 +226,9 @@
 "score": 0.147085,
 "entry_at": 1797834500,
 "usd_in": 100,
-"tokens_raw": 1026639382479687
-},
-{
-"strategy": "everything",
-"mint": "BV6n62UXkR6e1TisrNSoRZMeLmGJjPoxrGLMcUD7pump",
-"name": "SI",
-"score": 0.187882,
-"entry_at": 1797834500,
-"usd_in": 100,
-"tokens_raw": 56337973771187
-},
-{
-"strategy": "everything",
-"mint": "FmwWFCjfYgC13PpCNgRbLzGDkCACavWumbYje2Dbpump",
-"name": "zaza",
-"score": 0.07392,
-"entry_at": 1797834500,
-"usd_in": 100,
-"tokens_raw": 56325434047129
-},
-{
-"strategy": "everything",
-"mint": "CRnFayPzaBvFcLeFgFWpukUTaMfXrxGacu9YRgeMpump",
-"name": "AI",
-"score": 0.067014,
-"entry_at": 1797834500,
-"usd_in": 100,
-"tokens_raw": 56315876816174
-},
-{
-"strategy": "everything",
-"mint": "CxuFFb91644AbqTx5odisk2PJxLzgz6AVZA2CcMmpump",
-"name": "XBT",
-"score": 0.232942,
-"entry_at": 1797834500,
-"usd_in": 100,
-"tokens_raw": 56300408056850
+"tokens_raw": 1026639382479687,
+"unknown": 0,
+"no_route": 1
 },
 {
 "strategy": "everything",
@@ -398,7 +237,9 @@
 "score": 0.097731,
 "entry_at": 1797834500,
 "usd_in": 100,
-"tokens_raw": 171646762708701
+"tokens_raw": 171646762708701,
+"unknown": 0,
+"no_route": 1
 },
 {
 "strategy": "everything",
@@ -407,52 +248,9 @@
 "score": 0.041263,
 "entry_at": 1797834500,
 "usd_in": 100,
-"tokens_raw": 1786360301251251
-},
-{
-"strategy": "everything",
-"mint": "BcvfBEkJsA95eNTJvpeyN6kMCuhw1TFTzN5QwUQBog1R",
-"name": "SOLC",
-"score": 0.367381,
-"entry_at": 1797834500,
-"usd_in": 100,
-"tokens_raw": 27481204
-},
-{
-"strategy": "everything",
-"mint": "39Jib8MKRwQ4GeL5uA4rpFEbrjDzUwbaEBPK6BNiHmFz",
-"name": "TUCKER28",
-"score": 0.322644,
-"entry_at": 1797834500,
-"usd_in": 100,
-"tokens_raw": 402774050
-},
-{
-"strategy": "everything",
-"mint": "4FwxUKpRX1YKnCodAHj2b6jZhAZFj5sDRfgNqVyx9LA4",
-"name": "neuron",
-"score": 0.35163,
-"entry_at": 1797834500,
-"usd_in": 100,
-"tokens_raw": 140807
-},
-{
-"strategy": "everything",
-"mint": "8RyctRDxNfKvErGiv1YRi8fGVQ9yDnV2XzcNteKUpump",
-"name": "NEBULA",
-"score": 0.044966,
-"entry_at": 1797834500,
-"usd_in": 100,
-"tokens_raw": 954691560446761
-},
-{
-"strategy": "everything",
-"mint": "8sPqoErPLSKEYg9ZrsEcRVwHv6MtsTaU9GAmBpkgpump",
-"name": "FROCEAN",
-"score": 0.034206,
-"entry_at": 1797834500,
-"usd_in": 100,
-"tokens_raw": 1181288937302433
+"tokens_raw": 1786360301251251,
+"unknown": 0,
+"no_route": 1
 },
 {
 "strategy": "everything",
@@ -461,7 +259,9 @@
 "score": 0.33042,
 "entry_at": 1797834500,
 "usd_in": 100,
-"tokens_raw": 17
+"tokens_raw": 17,
+"unknown": 0,
+"no_route": 1
 },
 {
 "strategy": "everything",
@@ -470,7 +270,9 @@
 "score": 0.388241,
 "entry_at": 1797834500,
 "usd_in": 100,
-"tokens_raw": 64082779256
+"tokens_raw": 64082779256,
+"unknown": 0,
+"no_route": 1
 },
 {
 "strategy": "everything",
@@ -479,7 +281,9 @@
 "score": 0.449619,
 "entry_at": 1797834500,
 "usd_in": 100,
-"tokens_raw": 7941
+"tokens_raw": 7941,
+"unknown": 0,
+"no_route": 1
 },
 {
 "strategy": "everything",
@@ -488,7 +292,9 @@
 "score": 0.375533,
 "entry_at": 1797834500,
 "usd_in": 100,
-"tokens_raw": 334278
+"tokens_raw": 334278,
+"unknown": 0,
+"no_route": 1
 },
 {
 "strategy": "guarded",
@@ -497,7 +303,9 @@
 "score": 0.502937,
 "entry_at": 1797834500,
 "usd_in": 100,
-"tokens_raw": 9461
+"tokens_raw": 9461,
+"unknown": 0,
+"no_route": 1
 },
 {
 "strategy": "everything",
@@ -506,43 +314,9 @@
 "score": 0.502937,
 "entry_at": 1797834500,
 "usd_in": 100,
-"tokens_raw": 9461
-},
-{
-"strategy": "guarded",
-"mint": "rJk4CABLdUEPtKvEYGZ7b7bnhg1vR61z3qaiBu4pump",
-"name": "bork",
-"score": 0.857535,
-"entry_at": 1797834500,
-"usd_in": 100,
-"tokens_raw": 16957359427890
-},
-{
-"strategy": "careful",
-"mint": "rJk4CABLdUEPtKvEYGZ7b7bnhg1vR61z3qaiBu4pump",
-"name": "bork",
-"score": 0.857535,
-"entry_at": 1797834500,
-"usd_in": 100,
-"tokens_raw": 16957359427890
-},
-{
-"strategy": "everything",
-"mint": "rJk4CABLdUEPtKvEYGZ7b7bnhg1vR61z3qaiBu4pump",
-"name": "bork",
-"score": 0.857535,
-"entry_at": 1797834500,
-"usd_in": 100,
-"tokens_raw": 16957359427890
-},
-{
-"strategy": "everything",
-"mint": "3P4HuyToZbf4LSi34iM8qNL5zesqfydZBgS5XUikvLJW",
-"name": "SOLC",
-"score": 0.34395,
-"entry_at": 1797834500,
-"usd_in": 100,
-"tokens_raw": 1941352895
+"tokens_raw": 9461,
+"unknown": 0,
+"no_route": 1
 },
 {
 "strategy": "everything",
@@ -551,16 +325,9 @@
 "score": 0.327762,
 "entry_at": 1797834500,
 "usd_in": 100,
-"tokens_raw": 7069
-},
-{
-"strategy": "everything",
-"mint": "MriJAJrCLxFkfFYtAg4uaiPRe9Mp82o2xedaeDgosZ4",
-"name": "TUCKER28",
-"score": 0.368009,
-"entry_at": 1797834500,
-"usd_in": 100,
-"tokens_raw": 778140396
+"tokens_raw": 7069,
+"unknown": 0,
+"no_route": 1
 },
 {
 "strategy": "everything",
@@ -569,34 +336,9 @@
 "score": 0.406808,
 "entry_at": 1797834500,
 "usd_in": 100,
-"tokens_raw": 6324
-},
-{
-"strategy": "guarded",
-"mint": "Fg5cT6rx8GpuXyA6JtWDH1FiSYGgoFNKcquwxsCH73E9",
-"name": "NEURON",
-"score": 0.559297,
-"entry_at": 1797834500,
-"usd_in": 100,
-"tokens_raw": 462671098
-},
-{
-"strategy": "careful",
-"mint": "Fg5cT6rx8GpuXyA6JtWDH1FiSYGgoFNKcquwxsCH73E9",
-"name": "NEURON",
-"score": 0.559297,
-"entry_at": 1797834500,
-"usd_in": 100,
-"tokens_raw": 462671098
-},
-{
-"strategy": "everything",
-"mint": "Fg5cT6rx8GpuXyA6JtWDH1FiSYGgoFNKcquwxsCH73E9",
-"name": "NEURON",
-"score": 0.559297,
-"entry_at": 1797834500,
-"usd_in": 100,
-"tokens_raw": 462671098
+"tokens_raw": 6324,
+"unknown": 0,
+"no_route": 1
 },
 {
 "strategy": "guarded",
@@ -605,7 +347,9 @@
 "score": 0.646917,
 "entry_at": 1797834500,
 "usd_in": 100,
-"tokens_raw": 2131122249
+"tokens_raw": 2131122249,
+"unknown": 0,
+"no_route": 1
 },
 {
 "strategy": "careful",
@@ -614,7 +358,9 @@
 "score": 0.646917,
 "entry_at": 1797834500,
 "usd_in": 100,
-"tokens_raw": 2131122249
+"tokens_raw": 2131122249,
+"unknown": 0,
+"no_route": 1
 },
 {
 "strategy": "everything",
@@ -623,7 +369,9 @@
 "score": 0.646917,
 "entry_at": 1797834500,
 "usd_in": 100,
-"tokens_raw": 2131122249
+"tokens_raw": 2131122249,
+"unknown": 0,
+"no_route": 1
 },
 {
 "strategy": "everything",
@@ -7760,7 +7508,9 @@
 "score": 0.669224,
 "entry_at": 1797916328,
 "usd_in": 100,
-"tokens_raw": 3675
+"tokens_raw": 3675,
+"unknown": 0,
+"no_route": 1
 },
 {
 "strategy": "everything",
@@ -8276,15 +8026,6 @@
 "tokens_raw": 803440662
 },
 {
-"strategy": "guarded",
-"mint": "FRqboZiTehPW4YgLbWhKmSu9UqzcE7PZYzudQdwEn7hw",
-"name": "QBTC",
-"score": 0.76832,
-"entry_at": 1797919932,
-"usd_in": 100,
-"tokens_raw": 5286053673986
-},
-{
 "strategy": "everything",
 "mint": "FRqboZiTehPW4YgLbWhKmSu9UqzcE7PZYzudQdwEn7hw",
 "name": "QBTC",
@@ -8544,5 +8285,491 @@
 "entry_at": 1797919932,
 "usd_in": 100,
 "tokens_raw": 905173941076114
+},
+{
+"strategy": "everything",
+"mint": "EBJNHYpcFH2c8QwzXu34voU2k3vesF9zQVKB9d8ipump",
+"name": "NUKE",
+"score": 0.16692,
+"entry_at": 1797923536,
+"usd_in": 100,
+"tokens_raw": 56901354009582
+},
+{
+"strategy": "everything",
+"mint": "CRzfVWMc6jCNZcST4S5tXZ82mbTeoMmpLLyL6umNpump",
+"name": "SOLSAVER",
+"score": 0.046128,
+"entry_at": 1797923536,
+"usd_in": 100,
+"tokens_raw": 58258557954150
+},
+{
+"strategy": "guarded",
+"mint": "D463jzo5bEKFL5bJrjyeoUPUtKiaGjm8dbmhJeppYLma",
+"name": "Christmas",
+"score": 0.743251,
+"entry_at": 1797923536,
+"usd_in": 100,
+"tokens_raw": 7
+},
+{
+"strategy": "everything",
+"mint": "D463jzo5bEKFL5bJrjyeoUPUtKiaGjm8dbmhJeppYLma",
+"name": "Christmas",
+"score": 0.743251,
+"entry_at": 1797923536,
+"usd_in": 100,
+"tokens_raw": 7
+},
+{
+"strategy": "guarded",
+"mint": "76n9PJirUaVJvcPANTXH7bh1SD2yqnCw9FXnam2FESWf",
+"name": "PARCEL",
+"score": 0.755038,
+"entry_at": 1797923536,
+"usd_in": 100,
+"tokens_raw": 7
+},
+{
+"strategy": "everything",
+"mint": "76n9PJirUaVJvcPANTXH7bh1SD2yqnCw9FXnam2FESWf",
+"name": "PARCEL",
+"score": 0.755038,
+"entry_at": 1797923536,
+"usd_in": 100,
+"tokens_raw": 7
+},
+{
+"strategy": "everything",
+"mint": "63zVVKbd2Yzv3kvjHW6CnBJ8BUjAeWRmCHdUuMVPN8RR",
+"name": "Anthropic",
+"score": 0.045955,
+"entry_at": 1797923536,
+"usd_in": 100,
+"tokens_raw": 83835185849750
+},
+{
+"strategy": "everything",
+"mint": "BneowNBCjcLSakXeJCvQZua8fXUmPsHgXofkVo5nJvhD",
+"name": "CNN",
+"score": 0.312645,
+"entry_at": 1797923536,
+"usd_in": 100,
+"tokens_raw": 78554416824716
+},
+{
+"strategy": "everything",
+"mint": "8PThQ7YTD1R1wQEPze59xZW3SE2Pmejb5FDedXC6pump",
+"name": "BBGRZ",
+"score": 0.052713,
+"entry_at": 1797923536,
+"usd_in": 100,
+"tokens_raw": 487338984248232
+},
+{
+"strategy": "everything",
+"mint": "2hX5RjGQ4694UwWZENH6xPaourq6Ndwqmdkzvck5bV7B",
+"name": "Pilly",
+"score": 0.38159,
+"entry_at": 1797923536,
+"usd_in": 100,
+"tokens_raw": 11490374304
+},
+{
+"strategy": "guarded",
+"mint": "HxYwbtyeUA9t1rNZXXbSNM32QJaiTEdYqA7xtuYbpVMr",
+"name": "MOOVEON",
+"score": 0.561839,
+"entry_at": 1797923536,
+"usd_in": 100,
+"tokens_raw": 436876853
+},
+{
+"strategy": "careful",
+"mint": "HxYwbtyeUA9t1rNZXXbSNM32QJaiTEdYqA7xtuYbpVMr",
+"name": "MOOVEON",
+"score": 0.561839,
+"entry_at": 1797923536,
+"usd_in": 100,
+"tokens_raw": 436876853
+},
+{
+"strategy": "everything",
+"mint": "HxYwbtyeUA9t1rNZXXbSNM32QJaiTEdYqA7xtuYbpVMr",
+"name": "MOOVEON",
+"score": 0.561839,
+"entry_at": 1797923536,
+"usd_in": 100,
+"tokens_raw": 436876853
+},
+{
+"strategy": "guarded",
+"mint": "JRgoYsTnXkpbYN1Ci1gLcYLZJme7eEhEQTAPfkHpump",
+"name": "MOOVEON",
+"score": 0.819705,
+"entry_at": 1797923536,
+"usd_in": 100,
+"tokens_raw": 880974480620
+},
+{
+"strategy": "everything",
+"mint": "JRgoYsTnXkpbYN1Ci1gLcYLZJme7eEhEQTAPfkHpump",
+"name": "MOOVEON",
+"score": 0.819705,
+"entry_at": 1797923536,
+"usd_in": 100,
+"tokens_raw": 880974480620
+},
+{
+"strategy": "everything",
+"mint": "G5bjXSAmZ4mYvyPhmchJvBjNLARVeWXixQdpq6FPafEG",
+"name": "RIPSOLVE",
+"score": 0.23933,
+"entry_at": 1797923536,
+"usd_in": 100,
+"tokens_raw": 621299468
+},
+{
+"strategy": "guarded",
+"mint": "4xq2ppdbzuq6VYk1XmZWfwAiT6hjrgA7avcDBjGXbonk",
+"name": "Agesc",
+"score": 0.710236,
+"entry_at": 1797923536,
+"usd_in": 100,
+"tokens_raw": 10039
+},
+{
+"strategy": "everything",
+"mint": "4xq2ppdbzuq6VYk1XmZWfwAiT6hjrgA7avcDBjGXbonk",
+"name": "Agesc",
+"score": 0.710236,
+"entry_at": 1797923536,
+"usd_in": 100,
+"tokens_raw": 10039
+},
+{
+"strategy": "guarded",
+"mint": "C8ZVekwBSULSELmizZgWi23KWQycP2oqJ7fRyUmH4gb5",
+"name": "YOKAI",
+"score": 0.623869,
+"entry_at": 1797923536,
+"usd_in": 100,
+"tokens_raw": 9703953719
+},
+{
+"strategy": "everything",
+"mint": "C8ZVekwBSULSELmizZgWi23KWQycP2oqJ7fRyUmH4gb5",
+"name": "YOKAI",
+"score": 0.623869,
+"entry_at": 1797923536,
+"usd_in": 100,
+"tokens_raw": 9703953719
+},
+{
+"strategy": "everything",
+"mint": "14VsLvANdudENhbyVDPtbYR2JF1oHXbGdQg4GLRVpump",
+"name": "ARTBLOOM",
+"score": 0.352585,
+"entry_at": 1797923536,
+"usd_in": 100,
+"tokens_raw": 81134732138709
+},
+{
+"strategy": "guarded",
+"mint": "CTXQdyjaa7FKPMn31Lacdbk41qxZ73Nc3z2Pz8Gtpump",
+"name": "SOLT",
+"score": 0.857621,
+"entry_at": 1797923536,
+"usd_in": 100,
+"tokens_raw": 5023216199112
+},
+{
+"strategy": "careful",
+"mint": "CTXQdyjaa7FKPMn31Lacdbk41qxZ73Nc3z2Pz8Gtpump",
+"name": "SOLT",
+"score": 0.857621,
+"entry_at": 1797923536,
+"usd_in": 100,
+"tokens_raw": 5023216199112
+},
+{
+"strategy": "everything",
+"mint": "CTXQdyjaa7FKPMn31Lacdbk41qxZ73Nc3z2Pz8Gtpump",
+"name": "SOLT",
+"score": 0.857621,
+"entry_at": 1797923536,
+"usd_in": 100,
+"tokens_raw": 5023216199112
+},
+{
+"strategy": "everything",
+"mint": "EwVZffKynYtmteMzx8zrmcEGATuCrCN663hWX4NC46C9",
+"name": "MIL",
+"score": 0.384794,
+"entry_at": 1797923536,
+"usd_in": 100,
+"tokens_raw": 449070770
+},
+{
+"strategy": "guarded",
+"mint": "eBZnS5uqC2Cw4cybXPbdj4JyeESLWne2BuvGabBc6M2",
+"name": "MIL",
+"score": 0.538195,
+"entry_at": 1797923536,
+"usd_in": 100,
+"tokens_raw": 3667379927
+},
+{
+"strategy": "everything",
+"mint": "eBZnS5uqC2Cw4cybXPbdj4JyeESLWne2BuvGabBc6M2",
+"name": "MIL",
+"score": 0.538195,
+"entry_at": 1797923536,
+"usd_in": 100,
+"tokens_raw": 3667379927
+},
+{
+"strategy": "guarded",
+"mint": "Ay8a6uMJKVfsaxht3JMWUrisdh9MMNsiCXqCM9vBmoon",
+"name": "Valmur",
+"score": 0.712622,
+"entry_at": 1797923536,
+"usd_in": 100,
+"tokens_raw": 13653
+},
+{
+"strategy": "everything",
+"mint": "Ay8a6uMJKVfsaxht3JMWUrisdh9MMNsiCXqCM9vBmoon",
+"name": "Valmur",
+"score": 0.712622,
+"entry_at": 1797923536,
+"usd_in": 100,
+"tokens_raw": 13653
+},
+{
+"strategy": "everything",
+"mint": "6HrQHmAx8KtXPGt4sGv7eBGgpjnGF8AeJbiX675VS5GL",
+"name": "Mil",
+"score": 0.456661,
+"entry_at": 1797923536,
+"usd_in": 100,
+"tokens_raw": 909410434514036
+},
+{
+"strategy": "guarded",
+"mint": "DRjkVDz2kF9dZAGmxevuaWajrxjk8ma688caMEr9Xh3v",
+"name": "NUKE",
+"score": 0.646917,
+"entry_at": 1797923536,
+"usd_in": 100,
+"tokens_raw": 125484149
+},
+{
+"strategy": "careful",
+"mint": "DRjkVDz2kF9dZAGmxevuaWajrxjk8ma688caMEr9Xh3v",
+"name": "NUKE",
+"score": 0.646917,
+"entry_at": 1797923536,
+"usd_in": 100,
+"tokens_raw": 125484149
+},
+{
+"strategy": "everything",
+"mint": "DRjkVDz2kF9dZAGmxevuaWajrxjk8ma688caMEr9Xh3v",
+"name": "NUKE",
+"score": 0.646917,
+"entry_at": 1797923536,
+"usd_in": 100,
+"tokens_raw": 125484149
+},
+{
+"strategy": "everything",
+"mint": "2SsqkUiqMrU4p2qTtWkgTNtk3rg1XpdTVUNDf56UfGvf",
+"name": "Anthropic",
+"score": 0.497083,
+"entry_at": 1797923536,
+"usd_in": 100,
+"tokens_raw": 869104233523689
+},
+{
+"strategy": "guarded",
+"mint": "6Nbp5E2SwwH2VNitTtbnUEAVK3DcNWYcK8fogHi7zMHo",
+"name": "Anthropic",
+"score": 0.504552,
+"entry_at": 1797923536,
+"usd_in": 100,
+"tokens_raw": 884111404864431
+},
+{
+"strategy": "careful",
+"mint": "6Nbp5E2SwwH2VNitTtbnUEAVK3DcNWYcK8fogHi7zMHo",
+"name": "Anthropic",
+"score": 0.504552,
+"entry_at": 1797923536,
+"usd_in": 100,
+"tokens_raw": 884111404864431
+},
+{
+"strategy": "everything",
+"mint": "6Nbp5E2SwwH2VNitTtbnUEAVK3DcNWYcK8fogHi7zMHo",
+"name": "Anthropic",
+"score": 0.504552,
+"entry_at": 1797923536,
+"usd_in": 100,
+"tokens_raw": 884111404864431
+},
+{
+"strategy": "everything",
+"mint": "CDs3TBm7158PEgPFzpijeqGnjLJifLZjqnKmjrzrLH7x",
+"name": "Loom",
+"score": 0.492788,
+"entry_at": 1797923536,
+"usd_in": 100,
+"tokens_raw": 944575827386741
+},
+{
+"strategy": "everything",
+"mint": "DWxFFtRM2us8GXv8mxRdHTKTFs1rtBwvANKBH4oxpump",
+"name": "Pilly",
+"score": 0.485459,
+"entry_at": 1797923536,
+"usd_in": 100,
+"tokens_raw": 884190142506344
+},
+{
+"strategy": "guarded",
+"mint": "2zm8fY4Gz964fgepSa4bxzpYLkxtnMLxiGkEum5VM3Y1",
+"name": "Anthropic",
+"score": 0.5075,
+"entry_at": 1797923536,
+"usd_in": 100,
+"tokens_raw": 839287297659191
+},
+{
+"strategy": "careful",
+"mint": "2zm8fY4Gz964fgepSa4bxzpYLkxtnMLxiGkEum5VM3Y1",
+"name": "Anthropic",
+"score": 0.5075,
+"entry_at": 1797923536,
+"usd_in": 100,
+"tokens_raw": 839287297659191
+},
+{
+"strategy": "everything",
+"mint": "2zm8fY4Gz964fgepSa4bxzpYLkxtnMLxiGkEum5VM3Y1",
+"name": "Anthropic",
+"score": 0.5075,
+"entry_at": 1797923536,
+"usd_in": 100,
+"tokens_raw": 839287297659191
+},
+{
+"strategy": "guarded",
+"mint": "DTuQRo7w7kqZjG1LbDhfe73rrdRXSFg6SDvSKwDWTK4p",
+"name": "Ripsolve",
+"score": 0.633351,
+"entry_at": 1797923536,
+"usd_in": 100,
+"tokens_raw": 7688414815
+},
+{
+"strategy": "careful",
+"mint": "DTuQRo7w7kqZjG1LbDhfe73rrdRXSFg6SDvSKwDWTK4p",
+"name": "Ripsolve",
+"score": 0.633351,
+"entry_at": 1797923536,
+"usd_in": 100,
+"tokens_raw": 7688414815
+},
+{
+"strategy": "everything",
+"mint": "DTuQRo7w7kqZjG1LbDhfe73rrdRXSFg6SDvSKwDWTK4p",
+"name": "Ripsolve",
+"score": 0.633351,
+"entry_at": 1797923536,
+"usd_in": 100,
+"tokens_raw": 7688414815
+},
+{
+"strategy": "guarded",
+"mint": "GanRSuWBgv41TpXqrKzgTPqwq94Gmz5CgyMqjSvXi59G",
+"name": "SuperSONIC",
+"score": 0.797987,
+"entry_at": 1797923536,
+"usd_in": 100,
+"tokens_raw": 833973331166651
+},
+{
+"strategy": "careful",
+"mint": "GanRSuWBgv41TpXqrKzgTPqwq94Gmz5CgyMqjSvXi59G",
+"name": "SuperSONIC",
+"score": 0.797987,
+"entry_at": 1797923536,
+"usd_in": 100,
+"tokens_raw": 833973331166651
+},
+{
+"strategy": "everything",
+"mint": "GanRSuWBgv41TpXqrKzgTPqwq94Gmz5CgyMqjSvXi59G",
+"name": "SuperSONIC",
+"score": 0.797987,
+"entry_at": 1797923536,
+"usd_in": 100,
+"tokens_raw": 833973331166651
+},
+{
+"strategy": "everything",
+"mint": "BhEbwGNbT9Sm5JeB1GDUXo2GNTS4ZqCPk3piLmBHdBjo",
+"name": "JERKMAN",
+"score": 0.366576,
+"entry_at": 1797923536,
+"usd_in": 100,
+"tokens_raw": 886975477208050
+},
+{
+"strategy": "everything",
+"mint": "5SsigGzAjspGY3GsPHaCM6g78DHEDm6K752umdrzStCr",
+"name": "MIHIRO",
+"score": 0.375614,
+"entry_at": 1797923536,
+"usd_in": 100,
+"tokens_raw": 871300874632540
+},
+{
+"strategy": "everything",
+"mint": "7irZFFHHmEa8GAKAbGkDAzw9eU2U9UX9VaQhj4Ym3X1V",
+"name": "pixel",
+"score": 0.374654,
+"entry_at": 1797923536,
+"usd_in": 100,
+"tokens_raw": 911058388312034
+},
+{
+"strategy": "guarded",
+"mint": "EeSmGzsWdg7WPE34QdskGSVQ3m6g1mpXApvkymAv5tWo",
+"name": "Ripsolve",
+"score": 0.646917,
+"entry_at": 1797923536,
+"usd_in": 100,
+"tokens_raw": 125625196
+},
+{
+"strategy": "careful",
+"mint": "EeSmGzsWdg7WPE34QdskGSVQ3m6g1mpXApvkymAv5tWo",
+"name": "Ripsolve",
+"score": 0.646917,
+"entry_at": 1797923536,
+"usd_in": 100,
+"tokens_raw": 125625196
+},
+{
+"strategy": "everything",
+"mint": "EeSmGzsWdg7WPE34QdskGSVQ3m6g1mpXApvkymAv5tWo",
+"name": "Ripsolve",
+"score": 0.646917,
+"entry_at": 1797923536,
+"usd_in": 100,
+"tokens_raw": 125625196
 }
 ]
