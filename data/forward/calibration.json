@@ -1,6 +1,6 @@
 {
- "updated_at": 1798025504,
- "graded": 10021,
+ "updated_at": 1798763237,
+ "graded": 10969,
  "model": "prereg-795771c",
  "population": "launched from 2026-12-06 00:00 UTC, complete first-30-minute reads",
  "excluded": {
@@ -12,8 +12,8 @@
  "predictions": {
   "made": 11500,
   "official": 11059,
-  "matured": 10021,
-  "waiting": 1038
+  "matured": 10969,
+  "waiting": 90
  },
  "by_day": [
   {
@@ -116,94 +116,101 @@
   },
   {
    "day": "2026-12-20",
-   "graded": 541,
-   "still_trading": 17,
-   "auc_model": 0.728,
-   "auc_volume": 0.562
+   "graded": 559,
+   "still_trading": 18,
+   "auc_model": 0.745,
+   "auc_volume": 0.573
   },
   {
    "day": "2026-12-21",
-   "graded": 29,
-   "still_trading": 3,
-   "auc_model": 0.885,
-   "auc_volume": 0.462
+   "graded": 658,
+   "still_trading": 13,
+   "auc_model": 0.758,
+   "auc_volume": 0.66
+  },
+  {
+   "day": "2026-12-22",
+   "graded": 301,
+   "still_trading": 10,
+   "auc_model": 0.654,
+   "auc_volume": 0.584
   }
  ],
  "all_graded": {
-  "graded": 10462,
-  "auc_model": 0.722,
-  "auc_volume": 0.587
+  "graded": 11410,
+  "auc_model": 0.721,
+  "auc_volume": 0.592
  },
- "base_rate": 0.021,
- "auc_model": 0.723,
- "auc_volume": 0.585,
- "lift": 0.138,
+ "base_rate": 0.022,
+ "auc_model": 0.722,
+ "auc_volume": 0.591,
+ "lift": 0.131,
  "lift_95": [
-  0.103,
-  0.18
+  0.095,
+  0.165
  ],
  "buckets": [
   {
    "bucket": "0-20%",
-   "n": 2455,
+   "n": 2677,
    "predicted": 0.097,
-   "actual": 0.012
+   "actual": 0.013
   },
   {
    "bucket": "20-40%",
-   "n": 2230,
+   "n": 2457,
    "predicted": 0.323,
-   "actual": 0.01
+   "actual": 0.009
   },
   {
    "bucket": "40-60%",
-   "n": 3093,
+   "n": 3379,
    "predicted": 0.496,
-   "actual": 0.011
+   "actual": 0.01
   },
   {
    "bucket": "60-80%",
-   "n": 2015,
-   "predicted": 0.675,
-   "actual": 0.033
+   "n": 2203,
+   "predicted": 0.674,
+   "actual": 0.032
   },
   {
    "bucket": "80-100%",
-   "n": 228,
-   "predicted": 0.85,
-   "actual": 0.272
+   "n": 253,
+   "predicted": 0.849,
+   "actual": 0.281
   }
  ],
  "by_launchpad": [
   {
    "launchpad": "pumpswap",
-   "n": 3426,
-   "still_trading": 0.008,
-   "mean_score": 0.513
+   "n": 3751,
+   "still_trading": 0.009,
+   "mean_score": 0.512
   },
   {
    "launchpad": "pump-fun",
-   "n": 2519,
-   "still_trading": 0.058,
-   "mean_score": 0.176
+   "n": 2731,
+   "still_trading": 0.059,
+   "mean_score": 0.175
   },
   {
    "launchpad": "meteora-damm-v2",
-   "n": 2301,
+   "n": 2484,
    "still_trading": 0.003,
-   "mean_score": 0.459
+   "mean_score": 0.461
   },
   {
    "launchpad": "meteora-dbc",
-   "n": 1508,
-   "still_trading": 0.011,
-   "mean_score": 0.448
+   "n": 1716,
+   "still_trading": 0.009,
+   "mean_score": 0.444
   },
   {
    "launchpad": "bags-fm",
-   "n": 209,
-   "still_trading": 0.024,
-   "mean_score": 0.411
+   "n": 228,
+   "still_trading": 0.022,
+   "mean_score": 0.412
   },
   {
    "launchpad": "stonkfun",
@@ -220,51 +227,51 @@
  ],
  "live_rates": {
   "pump-fun|0-40": {
-   "n": 2195,
-   "alive": 43
+   "n": 2385,
+   "alive": 48
   },
   "all|0-40": {
-   "n": 4685,
-   "alive": 53
+   "n": 5134,
+   "alive": 59
   },
   "pump-fun|60+": {
-   "n": 203,
-   "alive": 83
+   "n": 219,
+   "alive": 93
   },
   "all|60+": {
-   "n": 2243,
-   "alive": 128
+   "n": 2456,
+   "alive": 142
   },
   "pumpswap|40-60": {
-   "n": 1302,
-   "alive": 9
+   "n": 1417,
+   "alive": 10
   },
   "all|40-60": {
-   "n": 3093,
-   "alive": 34
+   "n": 3379,
+   "alive": 35
   },
   "pumpswap|0-40": {
-   "n": 949,
-   "alive": 0
+   "n": 1050,
+   "alive": 1
   },
   "pumpswap|60+": {
-   "n": 1175,
-   "alive": 19
+   "n": 1284,
+   "alive": 23
   },
   "other|0-40": {
-   "n": 1541,
+   "n": 1699,
    "alive": 10
   },
   "pump-fun|40-60": {
-   "n": 121,
+   "n": 127,
    "alive": 19
   },
   "other|40-60": {
-   "n": 1670,
+   "n": 1835,
    "alive": 6
   },
   "other|60+": {
-   "n": 865,
+   "n": 953,
    "alive": 26
   }
  }
